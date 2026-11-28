@@ -2464,3 +2464,14 @@ Card #197 still unanswered: upkeep only.
 owf-0 on 3^22 (77.4M nodes), owf-1 on 3^21 (118.2M nodes). Part 1 frozen (unchanged); part 2 `notes/data/omega6-v2-2.ck.gz`
 19410 → 19575 lines (497 KB; gzip OK; old part an exact prefix; 0 duplicates across parts); roots file unchanged.
 Card #197 still unanswered: upkeep only.
+
+### Session 126 (2026-11-28, 23:00–~23:10 UTC): read; checkpoint part size fixed before it hit the 1 MB cap
+
+`sh scripts/owf-queue.sh read` → exit 0, no FOUND/CLOSED/ERROR. **Gen-2 roots 3^21 and 3^22 DONE** (nfail 0) ⇒ roots 3^1…3^22 done.
+owf-0 on 3^24 (54.0M nodes), owf-1 on 3^23 (108.8M nodes). Checkpoint 59575 → 65581 lines.
+**Problem found:** part 2 was at 660 KB for 25581 lines (≈ 26 B/line, versus ≈ 21 for part 1). At 40000 lines it would be ≈ 1.03 MB,
+so in about 1.5 days `read` would have stopped with exit 4 (MAXGZ 900 KB). **Fix:** `scripts/owf-queue.sh` now has `OWF_PART2_LINES` (default
+20000) for parts ≥ 2. Part 1 stays at 40000 and is byte-identical. Part 2 was the last part (not frozen), so it was rewritten to its first
+20000 lines (511 KB; the old 19575-line committed part is an exact prefix). New part 3 `omega6-v2-3.ck.gz` has 5581 lines (150 KB).
+Checks: concatenation of the 3 parts = previous concatenation (byte-identical), 0 duplicates, second `read` rewrites nothing (idempotent).
+Docs banner in notes/omega6-job.md updated. No owf run, no Lean change.

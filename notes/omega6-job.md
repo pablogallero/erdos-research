@@ -5,6 +5,8 @@
 > frozen prefix (FROZEN = 0). `read` writes `notes/data/omega6-v2.ck.gz` + `notes/data/omega6-v2-roots.txt`.
 > **Since session 92 (2026-11-25)** the checkpoint is stored in parts of 40000 lines (`OWF_PART_LINES`, never change it once
 > parts exist; ≈ 780 KB gzipped each): part 1 is `omega6-v2.ck.gz`, part i ≥ 2 is `omega6-v2-i.ck.gz`. Full parts are frozen;
+> **Since session 126 (2026-11-28)** parts i ≥ 2 have 20000 lines (`OWF_PART2_LINES`; later lines are longer, ≈ 26 B/line
+> gzipped, so 40000 lines would pass 900 KB); part 1 stays at 40000. Never change either once a later part is full.
 > `read` rewrites only the parts that changed. Plain checkpoint = `zcat omega6-v2.ck.gz omega6-v2-2.ck.gz …` in order.
 > Everything below about the 36729-line frozen seed, `omega6-2.ck.gz` and roots 15/16 describes generation 1
 > (buggy code, kept as `notes/data/*-con-fallo.*`, not evidence).
