@@ -37,6 +37,9 @@ CKGZ=$DATA/omega6-v2.ck.gz
 ROOTS_FILE=$DATA/omega6-v2-roots.txt
 MAXGZ=900000   # stay well below the 1 MB per-file limit of the repo
 PART_LINES=${OWF_PART_LINES:-40000}   # checkpoint lines per part (≈ 20 bytes/line gzipped ⇒ ≈ 800 KB); never change it once parts exist
+PART2_LINES=${OWF_PART2_LINES:-20000}   # lines per part for parts >= 2 (≈ 26 bytes/line gzipped ⇒ ≈ 520 KB); part 1 stays $PART_LINES
+part_lines() { if [ "$1" -eq 1 ]; then echo "$PART_LINES"; else echo "$PART2_LINES"; fi; }
+part_start() { if [ "$1" -eq 1 ]; then echo 1; else echo $(( PART_LINES + ($1 - 2) * PART2_LINES + 1 )); fi; }
 part_name() { if [ "$1" -eq 1 ]; then echo "$CKGZ"; else echo "$DATA/omega6-v2-$1.ck.gz"; fi; }
 
 die() { echo "owf-queue: $1" >&2; exit "${2:-2}"; }
@@ -184,19 +187,19 @@ parse_dump() {
   : > "$TMP/old"; i=1; nold=0
   while [ -f "$(part_name $i)" ]; do
     zcat "$(part_name $i)" > "$TMP/p" || die "$(part_name $i) is not valid gzip" 4
-    [ -f "$(part_name $((i + 1)))" ] && [ "$(wc -l < "$TMP/p")" -ne "$PART_LINES" ] \
-      && die "$(part_name $i) is not the last part but has $(wc -l < "$TMP/p") lines (expected $PART_LINES)" 4
+    [ -f "$(part_name $((i + 1)))" ] && [ "$(wc -l < "$TMP/p")" -ne "$(part_lines $i)" ] \
+      && die "$(part_name $i) is not the last part but has $(wc -l < "$TMP/p") lines (expected $(part_lines $i))" 4
     cat "$TMP/p" >> "$TMP/old"; nold=$i; i=$((i + 1))
   done
   old=$(wc -l < "$TMP/old")
   head -n "$old" "$TMP/tail" | cmp -s - "$TMP/old" \
     || die "the committed omega6-v2 parts ($old lines) are not a prefix of the volume's tail: refusing to overwrite" 4
   total=$(wc -l < "$TMP/tail")
-  nparts=$(( (total + PART_LINES - 1) / PART_LINES )); [ "$nparts" -ge 1 ] || nparts=1
+  nparts=1; while [ "$total" -ge "$(part_start $((nparts + 1)))" ]; do nparts=$((nparts + 1)); done
   mkdir -p "$TMP/stage"; : > "$TMP/written"; size=0
   i=1
   while [ "$i" -le "$nparts" ]; do
-    sed -n "$(( (i - 1) * PART_LINES + 1 )),$(( i * PART_LINES ))p" "$TMP/tail" > "$TMP/p"
+    sed -n "$(part_start $i),$(( $(part_start $i) + $(part_lines $i) - 1 ))p" "$TMP/tail" > "$TMP/p"
     if [ "$i" -le "$nold" ] && zcat "$(part_name $i)" | cmp -s - "$TMP/p"; then i=$((i + 1)); continue; fi
     gzip -9 -n -c "$TMP/p" > "$TMP/stage/$i.gz"
     size=$(wc -c < "$TMP/stage/$i.gz")
@@ -206,7 +209,7 @@ parse_dump() {
   while read -r i; do cp "$TMP/stage/$i.gz" "$(part_name "$i")"; done < "$TMP/written"
   cp "$TMP/roots" "$ROOTS_FILE"
   echo "volume: $(awk '$1 == "lines" { print $2 }' "$d") lines; frozen prefix OK"
-  echo "omega6-v2 parts: $old -> $total lines in $nparts part(s) of <= $PART_LINES lines; rewrote part(s) $(tr '\n' ' ' < "$TMP/written")(last $size bytes); dropped $dropped partial/duplicate/garbage lines"
+  echo "omega6-v2 parts: $old -> $total lines in $nparts part(s) (part 1: $PART_LINES lines, then $PART2_LINES); rewrote part(s) $(tr '\n' ' ' < "$TMP/written")(last $size bytes); dropped $dropped partial/duplicate/garbage lines"
   echo "roots:"; sed 's/^/  /' "$ROOTS_FILE"
   [ -s "$ROOTS_FILE" ] || echo "  (none finished yet)"
   echo "Now commit notes/data/omega6-v2*.ck.gz and notes/data/omega6-v2-roots.txt on the working branch (PR, never main)."
