@@ -2475,3 +2475,10 @@ so in about 1.5 days `read` would have stopped with exit 4 (MAXGZ 900 KB). **Fix
 20000 lines (511 KB; the old 19575-line committed part is an exact prefix). New part 3 `omega6-v2-3.ck.gz` has 5581 lines (150 KB).
 Checks: concatenation of the 3 parts = previous concatenation (byte-identical), 0 duplicates, second `read` rewrites nothing (idempotent).
 Docs banner in notes/omega6-job.md updated. No owf run, no Lean change.
+
+### Session 127 (2026-11-28, 23:59–~00:05 UTC): read only (no owf run, no Lean)
+
+`sh scripts/owf-queue.sh read` → exit 0, no FOUND/CLOSED/ERROR. No new root (gen-2 3^1…3^22 DONE, nfail 0).
+owf-0 on 3^24 (62.4M nodes), owf-1 on 3^23 (114.0M nodes). Parts 1 (40000) and 2 (20000) frozen, unchanged; part 3
+`notes/data/omega6-v2-3.ck.gz` 5581 → 5813 lines (157 KB; gzip OK; old part an exact prefix; 0 duplicates across parts);
+roots file unchanged. Card #197 still unanswered: upkeep only.
