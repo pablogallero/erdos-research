@@ -2545,3 +2545,11 @@ roots file unchanged. Card #197 still unanswered: upkeep only.
 (112.2M nodes), owf-1 on 3^25 (58.6M nodes). Parts 1 (40000) and 2 (20000) frozen, unchanged; part 3
 `notes/data/omega6-v2-3.ck.gz` 8710 → 8886 lines (242 KB; gzip OK; old part an exact prefix; 0 duplicates across parts);
 roots file unchanged. Card #197 still unanswered: upkeep only.
+
+## Session 137 (2026-11-29, 23:00 UTC): read only
+
+`sh scripts/owf-queue.sh read` → exit 0, no FOUND/CLOSED/ERROR. **Gen-2 roots 3^24 (13:21 UTC) and 3^25 (22:19 UTC) DONE**, nfail 0
+⇒ roots 3^1…3^25 done. owf-0 on 3^26 (94.4M nodes), owf-1 on 3^27 (20.2M nodes). Parts 1 (40000) and 2 (20000) frozen, unchanged;
+part 3 `notes/data/omega6-v2-3.ck.gz` 8886 → 14412 lines (399 KB; gzip OK; old part an exact prefix; 0 duplicates across parts;
+≈ 555 KB projected at 20000 lines, under the cap) + roots file (+ 24, 25). Closing exponent ≥ 42 ⇒ ≥ 17 roots left (≈ 4+ days at
+≈ 9 h/root/worker). Card #197 still unanswered: upkeep only.
