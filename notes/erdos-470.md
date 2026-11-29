@@ -2482,3 +2482,10 @@ Docs banner in notes/omega6-job.md updated. No owf run, no Lean change.
 owf-0 on 3^24 (62.4M nodes), owf-1 on 3^23 (114.0M nodes). Parts 1 (40000) and 2 (20000) frozen, unchanged; part 3
 `notes/data/omega6-v2-3.ck.gz` 5581 → 5813 lines (157 KB; gzip OK; old part an exact prefix; 0 duplicates across parts);
 roots file unchanged. Card #197 still unanswered: upkeep only.
+
+### Session 128 (2026-11-29, 00:56–~01:00 UTC): read only (no owf run, no Lean)
+
+`sh scripts/owf-queue.sh read` → exit 0, no FOUND/CLOSED/ERROR. No new root (gen-2 3^1…3^22 DONE, nfail 0).
+owf-0 on 3^24 (69.0M nodes), owf-1 on 3^23 (118.8M nodes). Parts 1 (40000) and 2 (20000) frozen, unchanged; part 3
+`notes/data/omega6-v2-3.ck.gz` 5813 → 5977 lines (162 KB; gzip OK; old part an exact prefix; 0 duplicates across parts);
+roots file unchanged. Card #197 still unanswered: upkeep only.
