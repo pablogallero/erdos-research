@@ -2624,3 +2624,12 @@ unchanged. Card #197 still unanswered: upkeep only.
 done. owf-0 on 3^28 (15.6M nodes), owf-1 on 3^27 (90.8M nodes). Parts 1 (40000) and 2 (20000) frozen, unchanged; part 3
 `notes/data/omega6-v2-3.ck.gz` 16088 → 17488 lines (488 KB; gzip OK; old part an exact prefix; 0 dups across parts) +
 `omega6-v2-roots.txt` (+ root 26). Card #197 still unanswered: upkeep only. Closing exponent ≥ 42 ⇒ ≥ 16 roots left.
+
+### Session 146 (2026-11-30, 23:00 UTC): read only (no owf run, no Lean)
+
+`sh scripts/owf-queue.sh read` → exit 0, no FOUND/CLOSED/ERROR. No new root (gen-2 3^1…3^26 DONE, nfail 0). Both owf pods were
+recreated at ≈ 20:25 UTC (age 2h, 0 restarts; the logs show a second `=== attempt` line for roots 27 and 28) and resumed from the
+checkpoint, so node counters restarted: owf-0 on 3^28 (10.2M nodes since restart), owf-1 on 3^27 (6.2M since restart; root 27 running
+since 11-29 22:19). Not an error. Parts 1 (40000) and 2 (20000) frozen, unchanged; part 3 `notes/data/omega6-v2-3.ck.gz`
+17488 → 19867 lines (566 KB; gzip OK; old part an exact prefix; 0 dups across parts). It freezes at 20000 lines, so the next `read`
+creates part 4. Roots file unchanged. Card #197 still unanswered: upkeep only.
