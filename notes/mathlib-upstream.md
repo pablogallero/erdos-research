@@ -112,3 +112,44 @@ propext/Classical.choice/Quot.sound; `lake build ErdosResearchExtra` OK, 9095 jo
   `NumberTheory/FactorisationProperties.lean` (cc12abd2, 2026-11-24) predate the base 348837d3 (2026-11-25),
   so both patches still apply as they are. Search of open mathlib4 PRs: 0 mention `pseudoperfect`; the 3 hits
   for `subsetSum` are unrelated chores. Still waiting for #197.
+
+## Session 147 (2026-12-01, 00:00–~00:20 UTC): Euler's form of odd perfect numbers + Touchard (third patch)
+
+**Why this, now.** The task says that waiting on Pablo (#197) is never a reason for an empty session, and that
+`read` every ~6 h is enough (the last `read` was at 23:00 UTC in session 146, so this session did not run it).
+Within the line of work already chosen (upstream to Mathlib: high probability, real utility), the best item
+was one that Mathlib explicitly lacks. **mathlib4 PR #38614** ("Touchard's congruence for odd perfect numbers",
+closed and *not* merged; checked via the GitHub API) says in its description that Euler's 1747 theorem "is proved
+in the literature but not yet formalized in Mathlib", and its Touchard theorem took Euler's form as a *hypothesis*.
+Checked: master cdb08df4 (2026-11-30 23:17) has no `Mathlib/NumberTheory/OddPerfect.lean` (raw.githubusercontent
+404), and the local v4.35 Mathlib has only the even case (Euclid–Euler, `Archive/Wiedijk100Theorems/PerfectNumbers.lean`).
+GitHub issue search "odd perfect" / "Euler odd perfect" in mathlib4: only #38614 (closed) and unrelated items.
+
+**Done (Lean, ErdosResearchExtra only; module ≈ 20 s; no sorry/native_decide; axioms propext/Classical.choice/
+Quot.sound; `lake build ErdosResearchExtra` OK 9097 jobs; check-lean-sources OK; default build untouched):**
+`ErdosResearch/OddPerfectEuler.lean`, namespace `ErdosResearch.OddPerfect`:
+- `exists_eq_prime_pow_mul_sq_of_odd_perfect`: odd perfect `n` ⇒ `∃ p k m, p.Prime ∧ p % 4 = 1 ∧ k % 4 = 1 ∧
+  ¬ p ∣ m ∧ n = p ^ k * m ^ 2` (**Euler**);
+- `mod_four_eq_one_of_odd_perfect` (`n % 4 = 1`);
+- `touchard_of_odd_perfect`: `n % 12 = 1 ∨ n % 36 = 9` (**Touchard 1953**, proof à la Holdener 2002: if
+  `n ≡ 2 (mod 3)`, pairing `d ↔ n/d` gives `3 ∣ σ n = 2n`; if `3 ∣ n`, Euler's form gives `9 ∣ n` because `3 ≢ 1 (mod 4)`);
+- `three_le_card_primeFactors_of_odd_perfect` (`ω(n) ≥ 3`, from `OddWeird.lean`; repo-only, not in the patch).
+Helpers: `sum_range_two_mul`, `even_sum_range_pow_iff`, `even_sigma_prime_pow_iff`, `mod_four_of_not_four_dvd`.
+Proof of Euler: σ multiplicative; the set `T` of primes with `σ(q^{v_q})` even has `2^|T| ∣ σ n = 2n`, so `|T| ≤ 1`,
+and `|T| ≥ 1` because `σ n` is even. For the unique `p ∈ T`, `σ(p^k) = (1+p)·∑ p^{2i}` and `4 ∤ σ(p^k)` force
+`p ≡ k ≡ 1 (mod 4)`; the other exponents are even, so `m = ∏ q^{v_q/2}`.
+
+**`notes/mathlib-upstream-3.patch`** (sha256 f23d3a79…4e08; new file `Mathlib/NumberTheory/OddPerfect.lean` +
+one import line in `Mathlib.lean`, against master cdb08df4): `Nat.Perfect.exists_eq_prime_pow_mul_sq_of_odd`,
+`Nat.Perfect.mod_four_eq_one_of_odd`, `Nat.Perfect.mod_twelve_eq_one_or_mod_thirtySix_eq_nine_of_odd`, plus the helper
+lemmas (one `private`). Imports only `NumberTheory.ArithmeticFunction.Misc` and `NumberTheory.Divisors`.
+Checked: `git apply --check` OK on master's `Mathlib.lean`; the new file compiles against v4.35 (`lake env lean`, rc 0);
+lines ≤ 100 chars. The copyright/author line is a placeholder (`AUTHOR`): Pablo decides (same as #197).
+**Not checked:** master toolchain v4.37 (egress 403, as in session 93), `lake exe lint-style`/`#lint`, whether
+reviewers prefer the file name `OddPerfect` or putting it next to `Divisors`/`FactorisationProperties`, and the
+`references.bib` entries (Euler 1747; Touchard 1953, Scripta Math. 19; Holdener 2002, Amer. Math. Monthly 109).
+Classical mathematics; new only as a formalisation (and, if merged, as a Mathlib contribution).
+
+**Next:** if Pablo approves #197, the three patches can go as separate PRs (independent files). Low-cost follow-ups
+on the same theme, measured against Mathlib first: Nielsen-type bounds are much harder (skip); `ω(n) ≥ 3` for odd
+perfect could go upstream once `deficient_of_odd_of_card_primeFactors_le_two` is ported (Mathlib-style rewrite needed).
