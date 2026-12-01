@@ -33,3 +33,6 @@ what was tried, what failed and why, and the next step. Plain language; Lean goe
 - `mathlib-upstream.md` (session 92): the next work, chosen after card #192. It prepares the repo's general lemmas
   (`Pseudoperfect.of_dvd`, the chain criterion for `Finset.subsetSum`, …) for Mathlib, in `ErdosResearch/Upstream.lean`.
   Alternatives discarded, with the reasons, are listed there. The Mathlib PR waits for Pablo's approval (card #197).
+  Patches: `mathlib-upstream.patch` (pseudoperfect/weird + chain criterion), `mathlib-upstream-2.patch`
+  (`Finset.subsetSum` API), `mathlib-upstream-3.patch` (session 147: Euler's form of odd perfect numbers + Touchard's
+  congruence, new file `Mathlib/NumberTheory/OddPerfect.lean`; repo version `ErdosResearch/OddPerfectEuler.lean`).
