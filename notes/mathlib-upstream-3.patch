@@ -1,8 +1,8 @@
 diff --git a/Mathlib.lean b/Mathlib.lean
-index b5a852d..1f6892f 100644
+index 84d50d5..4038168 100644
 --- a/Mathlib.lean
 +++ b/Mathlib.lean
-@@ -6208,6 +6208,7 @@ public import Mathlib.NumberTheory.NumberField.QuadraticField.Basic
+@@ -6211,6 +6211,7 @@ public import Mathlib.NumberTheory.NumberField.QuadraticField.Basic
  public import Mathlib.NumberTheory.NumberField.Units.Basic
  public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
  public import Mathlib.NumberTheory.NumberField.Units.Regulator
@@ -12,10 +12,10 @@ index b5a852d..1f6892f 100644
  public import Mathlib.NumberTheory.Padics.Complex
 diff --git a/Mathlib/NumberTheory/OddPerfect.lean b/Mathlib/NumberTheory/OddPerfect.lean
 new file mode 100644
-index 0000000..4d1ab4f
+index 0000000..6f9ed57
 --- /dev/null
 +++ b/Mathlib/NumberTheory/OddPerfect.lean
-@@ -0,0 +1,234 @@
+@@ -0,0 +1,364 @@
 +/-
 +Copyright (c) 2026 AUTHOR (to be decided by Pablo Gallero). All rights reserved.
 +Released under Apache 2.0 license as described in the file LICENSE.
@@ -25,6 +25,7 @@ index 0000000..4d1ab4f
 +
 +public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 +public import Mathlib.NumberTheory.Divisors
++public import Mathlib.NumberTheory.FactorisationProperties
 +
 +/-!
 +# Euler's theorem on odd perfect numbers
@@ -39,6 +40,14 @@ index 0000000..4d1ab4f
 +* `Nat.Perfect.mod_four_eq_one_of_odd`: an odd perfect number is `≡ 1 (mod 4)`.
 +* `Nat.Perfect.mod_twelve_eq_one_or_mod_thirtySix_eq_nine_of_odd`: Touchard's congruence: an odd
 +  perfect number is `≡ 1 (mod 12)` or `≡ 9 (mod 36)`.
++* `Nat.sigma_one_mul_prod_sub_one_le`: the abundancy index `σ₁(n) / n` is at most
++  `∏_{p ∣ n} p / (p - 1)`.
++* `Nat.deficient_of_odd_of_card_primeFactors_le_two`: an odd number with at most two distinct prime
++  factors is deficient.
++* `Nat.Perfect.three_le_card_primeFactors_of_odd`: an odd perfect number has at least three
++  distinct prime factors.
++* `Nat.Perfect.not_dvd_one_hundred_five_of_odd`: an odd perfect number is not divisible by `105`
++  (Sylvester, 1888).
 +
 +## Tags
 +
@@ -248,5 +257,126 @@ index 0000000..4d1ab4f
 +      rw [hσ] at this
 +      omega
 +    omega
++
++/-! ### Odd perfect numbers have at least three prime factors -/
++
++/-- `(p - 1) * σ₁(p ^ k) ≤ p ^ k * p`: the prime power case of `sigma_one_mul_prod_sub_one_le`. -/
++theorem sub_one_mul_sigma_one_prime_pow_le {p : ℕ} (hp : p.Prime) (k : ℕ) :
++    (p - 1) * σ 1 (p ^ k) ≤ p ^ k * p := by
++  rw [sigma_one_apply_prime_pow hp]
++  obtain ⟨r, rfl⟩ : ∃ r, p = r + 1 := ⟨p - 1, by have := hp.one_lt; omega⟩
++  simp only [Nat.add_sub_cancel]
++  induction k with
++  | zero => simp
++  | succ k ih =>
++    rw [sum_range_succ, mul_add, pow_succ]
++    nlinarith [ih]
++
++/-- The abundancy index `σ₁(n) / n` is at most `∏_{p ∣ n} p / (p - 1)`, stated in `ℕ`. -/
++theorem sigma_one_mul_prod_sub_one_le (n : ℕ) :
++    σ 1 n * ∏ p ∈ n.primeFactors, (p - 1) ≤ n * ∏ p ∈ n.primeFactors, p := by
++  rcases eq_or_ne n 0 with rfl | hn
++  · simp
++  calc σ 1 n * ∏ p ∈ n.primeFactors, (p - 1)
++      = ∏ p ∈ n.primeFactors, ((p - 1) * σ 1 (p ^ n.factorization p)) := by
++        rw [isMultiplicative_sigma.multiplicative_factorization (σ 1) hn, Finsupp.prod,
++          Nat.support_factorization, ← prod_mul_distrib]
++        exact prod_congr rfl fun _ _ ↦ mul_comm _ _
++    _ ≤ ∏ p ∈ n.primeFactors, (p ^ n.factorization p * p) :=
++        prod_le_prod fun p hp ↦ sub_one_mul_sigma_one_prime_pow_le (prime_of_mem_primeFactors hp) _
++    _ = n * ∏ p ∈ n.primeFactors, p := by
++        rw [prod_mul_distrib, ← prod_primeFactors_pow_factorization hn]
++
++/-- For a set `s` of at most two odd primes, `8 * ∏ p ≤ 15 * ∏ (p - 1)`, i.e.
++`∏_{p ∈ s} p / (p - 1) ≤ (3 / 2) * (5 / 4)`. -/
++private theorem eight_mul_prod_le_fifteen_mul_prod_sub_one {s : Finset ℕ}
++    (hs : ∀ p ∈ s, p.Prime ∧ Odd p) (hcard : s.card ≤ 2) :
++    8 * ∏ p ∈ s, p ≤ 15 * ∏ p ∈ s, (p - 1) := by
++  have h3 : ∀ p ∈ s, 3 ≤ p ∧ p % 2 = 1 := fun p hp ↦ by
++    have h2 := (hs p hp).1.two_le
++    have ho := Nat.odd_iff.mp (hs p hp).2
++    omega
++  rcases (by omega : s.card = 0 ∨ s.card = 1 ∨ s.card = 2) with h | h | h
++  · simp [card_eq_zero.mp h]
++  · obtain ⟨p, rfl⟩ := card_eq_one.mp h
++    have := h3 p (mem_singleton_self p)
++    simp only [prod_singleton]
++    omega
++  · obtain ⟨p, q, hpq, rfl⟩ := card_eq_two.mp h
++    obtain ⟨hp, hp2⟩ := h3 p (by simp)
++    obtain ⟨hq, hq2⟩ := h3 q (by simp)
++    rw [prod_pair hpq, prod_pair hpq]
++    obtain ⟨a, rfl⟩ : ∃ a, p = a + 3 := ⟨p - 3, by omega⟩
++    obtain ⟨b, rfl⟩ : ∃ b, q = b + 3 := ⟨q - 3, by omega⟩
++    simp only [show ∀ x, x + 3 - 1 = x + 2 from fun _ ↦ rfl]
++    -- `p ≠ q` are both odd, so one of `a, b` is at least `2`
++    rcases Nat.lt_or_ge a 2 with ha | ha
++    · nlinarith [(by omega : 2 ≤ b)]
++    · nlinarith
++
++/-- An odd number with at most two distinct prime factors is deficient:
++its abundancy index is at most `(3 / 2) * (5 / 4) = 15 / 8 < 2`. -/
++theorem deficient_of_odd_of_card_primeFactors_le_two {n : ℕ} (hn : Odd n)
++    (h : n.primeFactors.card ≤ 2) : n.Deficient := by
++  have hn0 : 0 < n := hn.pos
++  have hs : ∀ p ∈ n.primeFactors, p.Prime ∧ Odd p := fun p hp ↦
++    ⟨prime_of_mem_primeFactors hp, (Nat.odd_mul.mp (by
++      rwa [Nat.mul_div_cancel' (dvd_of_mem_primeFactors hp)] : Odd (p * (n / p)))).1⟩
++  have hpos : 0 < ∏ p ∈ n.primeFactors, (p - 1) :=
++    prod_pos fun p hp ↦ by have := (hs p hp).1.two_le; omega
++  have h8 : 8 * σ 1 n ≤ 15 * n := by
++    refine Nat.le_of_mul_le_mul_right ?_ hpos
++    calc 8 * σ 1 n * ∏ p ∈ n.primeFactors, (p - 1)
++        = 8 * (σ 1 n * ∏ p ∈ n.primeFactors, (p - 1)) := by ring
++      _ ≤ 8 * (n * ∏ p ∈ n.primeFactors, p) :=
++          Nat.mul_le_mul_left _ (sigma_one_mul_prod_sub_one_le n)
++      _ = n * (8 * ∏ p ∈ n.primeFactors, p) := by ring
++      _ ≤ n * (15 * ∏ p ∈ n.primeFactors, (p - 1)) :=
++          Nat.mul_le_mul_left _ (eight_mul_prod_le_fifteen_mul_prod_sub_one hs h)
++      _ = 15 * n * ∏ p ∈ n.primeFactors, (p - 1) := by ring
++  have hσ : σ 1 n = ∑ i ∈ n.properDivisors, i + n := by
++    rw [sigma_one_apply, sum_divisors_eq_sum_properDivisors_add_self]
++  unfold Deficient
++  omega
++
++/-- An odd perfect number has at least three distinct prime factors. -/
++theorem Perfect.three_le_card_primeFactors_of_odd {n : ℕ} (hperf : n.Perfect) (hn : Odd n) :
++    3 ≤ n.primeFactors.card := by
++  by_contra h
++  have hd := deficient_of_odd_of_card_primeFactors_le_two hn (by omega)
++  have := hperf.1
++  unfold Deficient at hd
++  omega
++
++/-! ### Odd perfect numbers are not divisible by `105` -/
++
++/-- If a prime `q ≡ 3 (mod 4)` divides an odd perfect number `n`, then `q ^ 2 ∣ n`. -/
++theorem Perfect.sq_dvd_of_prime_of_mod_four_eq_three {n q : ℕ} (hperf : n.Perfect) (hn : Odd n)
++    (hq : q.Prime) (hq4 : q % 4 = 3) (hqn : q ∣ n) : q ^ 2 ∣ n := by
++  obtain ⟨p, k, m, hp, hp4, -, -, rfl⟩ := hperf.exists_eq_prime_pow_mul_sq_of_odd hn
++  rcases (Nat.Prime.dvd_mul hq).mp hqn with h | h
++  · have := (Nat.prime_dvd_prime_iff_eq hq hp).mp (hq.dvd_of_dvd_pow h)
++    omega
++  · exact Dvd.dvd.mul_left (pow_dvd_pow_of_dvd (hq.dvd_of_dvd_pow h) 2) _
++
++theorem abundant_two_thousand_two_hundred_five : Abundant 2205 := by
++  decide +kernel
++
++/-- **Sylvester (1888).** An odd perfect number is not divisible by `105`. -/
++theorem Perfect.not_dvd_one_hundred_five_of_odd {n : ℕ} (hperf : n.Perfect) (hn : Odd n) :
++    ¬ 105 ∣ n := by
++  intro h
++  have h9 : 3 ^ 2 ∣ n := hperf.sq_dvd_of_prime_of_mod_four_eq_three hn Nat.prime_three rfl
++    (dvd_trans (by norm_num) h)
++  have h49 : 7 ^ 2 ∣ n := hperf.sq_dvd_of_prime_of_mod_four_eq_three hn Nat.prime_seven rfl
++    (dvd_trans (by norm_num) h)
++  have h5 : 5 ∣ n := dvd_trans (by norm_num) h
++  have h2205 : 2205 ∣ n := by
++    have h1 : 9 * 49 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide) h9 h49
++    exact Nat.Coprime.mul_dvd_of_dvd_of_dvd (m := 9 * 49) (n := 5) (by decide) h1 h5
++  have ha := abundant_two_thousand_two_hundred_five.of_dvd h2205 hperf.2.ne'
++  have := hperf.1
++  unfold Abundant at ha
++  omega
 +
 +end Nat
