@@ -2650,3 +2650,30 @@ depth ≤ 3 subtrees already recorded True in the checkpoint and skipped on rest
 an error. owf-0 is on 3^28 (25.8M nodes), owf-1 on 3^29 (55.4M nodes). Parts 1 (40000) and 2 (20000) are unchanged. **Part 3 is now frozen at 20000 lines**
 (570 KB). **New part 4** `notes/data/omega6-v2-4.ck.gz` has 2066 lines (58 KB); total 82066 lines, frozen prefix OK, 0 dropped; gzip OK. Also
 `omega6-v2-roots.txt` (+ root 27). All of these are in this session's change. Closing exponent ≥ 42 ⇒ ≥ 14 roots left. Next `read` ≈ 10:45 UTC or later.
+
+## Session 152 (2026-12-01 05:43 UTC)
+No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and findings:
+- **Tried a new line, then dropped it:** proving "solved" variants that are still `sorry` in google-deepmind/formal-conjectures.
+  I proved three in Lean (v4.35, about 20–30 s each, standard axioms): Erdős 292 `mul`/`prime_pow`/`two_mul` (Egyptian fractions;
+  `prime_pow` uses `padicValRat.lt_sum_of_lt`), 1136 `multiples_of_three` (`AvoidsPowersOfTwo` plus density 1/3), and 1148 `weaker`
+  (x = ⌊√n⌋, split on the parity of n − x²). **Then the GitHub issue search showed open PRs for all three** in formal-conjectures (#7059 and #8193
+  for 292, #6870 for 1136, #8327 for 1148). There are also several more for 1148, and plby/lean-proofs covers many problems. They are duplicates
+  with no value, so I deleted the modules (repo Lean unchanged). **Lesson:** before proving any formal-conjectures statement, run
+  `curl "https://api.github.com/search/issues?q=<N>+repo:google-deepmind/formal-conjectures"` first. The "elementary solved
+  variant" niche is saturated (many AI agents open PRs daily).
+- **Literature (for the #470 paper task if v2 closes):** arXiv `abs:weird AND abs:odd` returns nothing new since 2022 (1803.00324,
+  2207.12906, 1504.02761, 1802.07178). OpenAlex has a new non-refereed Zenodo preprint: "Unconditional 43-Smooth Exclusion and
+  Structural Obstructions for Odd Weird Numbers (Erdős Problem #470)", doi 10.5281/zenodo.24589880, 2026-11-27, author "Nawaf".
+  It has no abstract in OpenAlex and zenodo.org is not reachable through the egress. If v2 closes, read and cite it before claiming
+  anything (it may overlap with a "no odd weird with small primes" statement).
+- **Egress probe (to decide on a non-math project):** reachable: api.github.com, raw.githubusercontent.com, codeload.github.com, pypi.org.
+  Not reachable (000): huggingface.co, gitlab.com, wikidata/wikipedia/dumps.wikimedia, Xunta open data, zenodo.org. A Galician
+  resources project would only have GitHub (e.g. the proxectonos org: 24 repos, low activity, ~4 open issues in total). It is not viable without
+  asking Pablo for more egress hosts.
+- **Candidate for a non-math line (evaluated, not started):** the Galician module of LanguageTool
+  (languagetool-org/languagetool, `languagetool-language-modules/gl`). Its `grammar.xml` is 283 KB, against pt 2.8 MB, es 2.1 MB and ca 9.6 MB.
+  Since 2024 its own commits are only version bumps. One human contributor (Gallaecio, KDE Galician translations) opened 2 PRs fixing false positives
+  in Nov 2026 (#12258, #12261). This would be real social value (a free Galician grammar checker) and testable (each rule carries
+  `<example>`s that the module's test suite checks). **Blockers:** there is no Java/Maven here (repo.maven.apache.org → 000), so the tests
+  cannot run, and any PR needs Pablo's approval. Needed from Pablo: egress for Maven Central plus a JDK, or an OK to work only on
+  rule files checked by a local script. Not started.

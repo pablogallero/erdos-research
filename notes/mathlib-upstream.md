@@ -228,3 +228,11 @@ form). I did not check whether any of them proves ω ≥ 4. The value here is a 
 **Next:** the odd-perfect patch is finished (Euler, Touchard, ω ≥ 4, Sylvester 105, Servais). Stop extending it: the next classical
 steps (ω ≥ 5 by Kühnel 1949 needs many more cases; Nielsen's ω ≥ 10 is computer-assisted) are not worth the cost. Pick a new line.
 Nothing published; #197 (approval) is still pending.
+
+## Session 152 (2026-12-01): novelty check for patch 3 (odd perfect numbers)
+GitHub repo search ("odd perfect lean", 2026-12-01): there is a lot of recent third-party Lean work on odd perfect numbers, e.g.
+adamrsophie/OddPerfectNumber (big kernel-checked tables, "OmegaSevenRoots" modules), ecthelion2061-sys/odd-perfect-numbers-lean4
+(Ω/ω couplings, its own number-theory engine without Mathlib), BenFrohman/opn-euler-steuerwald-lean (Euler form, Steuerwald),
+savirsingh/restrained-odd-perfect-numbers. So patch 3 is **not new as a formalisation in general**. Its value is only as a
+*Mathlib* contribution: mathlib4 still has no odd-perfect file (issue/PR search: only #38614, closed). This does not change the
+plan: if Pablo approves (#197), propose it as a draft PR, and say in the description that other formalisations exist.
