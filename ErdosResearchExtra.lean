@@ -49,3 +49,4 @@ public import ErdosResearch.SubsetSumPair2
 public import ErdosResearch.Upstream
 public import ErdosResearch.UpstreamSubsetSum
 public import ErdosResearch.OddPerfectEuler
+public import ErdosResearch.OddPerfectMathlib

@@ -69,3 +69,5 @@ Sums: everything 1804 s; default build without OddWeirdPlans **1333 s**; the mod
 - Session 86: four new GENERATED modules in **ErdosResearchExtra only** (star leaves and the star sub-tree theorem):
   SubsetSumPairGenStar 30 s, SubsetSumQuadGenAStar 48 s, SubsetSumQuadGenBStar 43 s, SubsetSumLateTreeStar 44 s
   (+ SubsetSumRowStar rebuilt, ≈ 40 s). Extra OK (9093 jobs); default build unchanged (9066 jobs).
+- Session 151: new `ErdosResearch/OddPerfectMathlib.lean` (a copy of patch 3's new file, including ω ≥ 4) in **ErdosResearchExtra
+  only**, ≈ 52 s. Extra OK (9098 jobs); default build unchanged.

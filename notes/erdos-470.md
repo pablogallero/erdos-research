@@ -2641,3 +2641,12 @@ expected). The session's work went into Mathlib patch 3 (see `notes/mathlib-upst
 ## Session 149 (2026-12-01 02:16 UTC)
 No `read` (the last was at 23:00 UTC; next ≈ 05:00 UTC or later, and part 4 must be committed). The work went into Mathlib
 patch 3: Servais's bound (see `notes/mathlib-upstream.md`).
+
+## Session 151 (2026-12-01 03:26 UTC)
+Work: ω ≥ 4 for odd perfect numbers, proved in Lean (Extra lib; see `notes/mathlib-upstream.md`).
+**`read` at 04:45 UTC** (5 h 45 min after the previous one) → exit 0, no FOUND/CLOSED/ERROR. **Gen-2 root 3^27 DONE** (2026-11-30 23:51 UTC, nfail 0)
+⇒ roots 3^1…3^27 are done. Its counters (n = 8.9M, `skip` 166) only cover the run after the pods were recreated at ≈ 20:25 UTC. `skip` counts
+depth ≤ 3 subtrees already recorded True in the checkpoint and skipped on restart (`odd_weird_family.py` l. 207), so it is expected, not
+an error. owf-0 is on 3^28 (25.8M nodes), owf-1 on 3^29 (55.4M nodes). Parts 1 (40000) and 2 (20000) are unchanged. **Part 3 is now frozen at 20000 lines**
+(570 KB). **New part 4** `notes/data/omega6-v2-4.ck.gz` has 2066 lines (58 KB); total 82066 lines, frozen prefix OK, 0 dropped; gzip OK. Also
+`omega6-v2-roots.txt` (+ root 27). All of these are in this session's change. Closing exponent ≥ 42 ⇒ ≥ 14 roots left. Next `read` ≈ 10:45 UTC or later.
