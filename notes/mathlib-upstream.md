@@ -190,3 +190,41 @@ odd-perfect file; a GitHub search of mathlib4 issues/PRs for "Servais" returns 0
 Quot.sound); lines ≤ 100 chars; `git apply --check` OK on master 55f142d2's `Mathlib.lean`, and the applied file is identical to
 the tested one. **Failed / fixed:** `Finset.induction_on_min` case names are `empty`/`insert` (not `h0`/`step`).
 **Not checked:** v4.37 toolchain, `lint-style`. Nothing published (#197).
+
+## Session 151 (2026-12-01, 03:26–~05:00 UTC): ω ≥ 4 for odd perfect numbers, proved in Lean (repo, Extra lib)
+
+**Why.** Sessions 148–149 left "ω ≥ 4 for odd perfect numbers" as the multi-session follow-up. Working out the maths first showed
+a short route, and it closed in one session. Each remaining case needs just one finite modular certificate:
+- **ω = 3 ⇒ primes {3,5,11} or {3,5,13}**: `2·∏(p-1) ≤ ∏p` (from `sigma_one_mul_prod_sub_one_le`) forces 3 < 5 < q ≤ 13; Sylvester's
+  `¬105 ∣ n` removes q = 7.
+- **{3,5,13}**: a = v₃(n) is even (Euler form; 3 ≡ 3 mod 4). Then σ(3^a) is odd, ≡ 1 mod 3, and prime to 5, because ord₅3 = 4 and a+1 is odd.
+  So σ(3^a) = 13^j and 3^(a+1) = 2·13^j + 1. If j ≥ 2, then 169 ∣ 3^(a+1) − 1, so 39 ∣ a+1, so 797161 = (3¹³−1)/2 ∣ 2·13^j: impossible
+  (certificate: 3³⁹ ≡ 1 mod 169·797161, plus a check of the 39 residues by `decide +kernel`). Hence a = 2, n = 9m,
+  σ(n) = 13σ(m), 48σ(m) ≤ 65m, and 864m ≤ 845m: contradiction.
+- **{3,5,11}**: c = v₁₁(n) is even. σ(11^c) is odd, ≡ 1 mod 3 and prime to 11, so σ(11^c) = 5^j and 11^(c+1) = 10·5^j + 1. If j ≥ 1, then
+  25 ∣ 11^(c+1) − 1, so 5 ∣ c+1, so 3221 = (11⁵−1)/50 ∣ 10·5^j: impossible (11⁵ ≡ 1 mod 25·3221). Hence c = 0, contradicting 11 ∣ n.
+  (The exponent of 3 is not needed in this case. An earlier lemma for 3^(a+1) = 2·11^j + 1 ⇒ a ∈ {0, 4} was proved and then dropped as unused.)
+
+**Done (Lean, Extra lib only; default build untouched):**
+- First I proved it in a research module (`OddPerfectOmegaThree.lean`), then ported it Mathlib-style into **patch 3**
+  (`notes/mathlib-upstream-3.patch`; the new file is now 793 lines, with new imports `Mathlib.Tactic.IntervalCases` and
+  `Mathlib.Tactic.NormNum.Prime`). Public results: `Nat.Perfect.primeFactors_eq_of_odd_of_card_eq_three`,
+  `Nat.Perfect.even_factorization_of_mod_four_eq_three`, `Nat.sigma_one_ordProj_dvd`, `Nat.mem_primeFactors_ordCompl`,
+  **`Nat.Perfect.four_le_card_primeFactors_of_odd`**; the Diophantine and case lemmas are `private`. The research module was then
+  dropped as redundant.
+- `ErdosResearch/OddPerfectMathlib.lean` (new, in `ErdosResearchExtra`) is a verbatim copy of the patch's new file, plus a note to keep
+  it in sync. So the Lean CI now checks patch 3. Build ≈ 52 s. It was 66 s until I replaced five permutation `nlinarith` calls
+  (≈ 3–6 s each, found with `-Dprofiler=true`) with `ring_nf at h ⊢; exact h`.
+- Checks: `lake build ErdosResearchExtra` OK; `check-lean-sources` OK; axioms propext/Classical.choice/Quot.sound; no sorry or
+  native_decide; lines ≤ 100 chars. `git apply --check` OK on master 55f142d2's `Mathlib.lean`, and the applied file is byte-identical
+  to the tested one. Not checked: v4.37 toolchain, `lint-style`, and whether reviewers would accept the `decide +kernel` checks.
+**Novelty:** none mathematically (Sylvester 1888 / Gradstein 1925). Mathlib has nothing on odd perfect numbers (only the closed PR #38614).
+Several third-party GitHub repos formalise pieces of odd-perfect-number theory (e.g. BenFrohman/opn-euler-steuerwald-lean, Euler's
+form). I did not check whether any of them proves ω ≥ 4. The value here is a clean Mathlib contribution, not a new result.
+**Failed / fixed:** an `omega` bound on z (x ≥ 5 ⇒ z ≥ 9, not 11); `Nat.mul_pos (by omega) _` with postponed metavariables;
+`decide` on `3^r % 797161` timed out (use `decide +kernel`); `Nat.ModEq` → `dvd` via `modEq_iff_dvd'` timed out (use
+`Nat.sub_mod_eq_zero_of_mod_eq`); `eq_prime_pow_of_unique_prime_dvd` gives `p ^ primeFactorsList.length`; `congr 1` already closes
+`σ 1 9 = 13`.
+**Next:** the odd-perfect patch is finished (Euler, Touchard, ω ≥ 4, Sylvester 105, Servais). Stop extending it: the next classical
+steps (ω ≥ 5 by Kühnel 1949 needs many more cases; Nielsen's ω ≥ 10 is computer-assisted) are not worth the cost. Pick a new line.
+Nothing published; #197 (approval) is still pending.
