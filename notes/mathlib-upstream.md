@@ -174,3 +174,19 @@ returns only #38614 (closed), and "abundancyIndex primeFactors" returns 0 hits. 
 propext/Classical.choice/Quot.sound); every line ≤ 100 chars; `git apply --check` passes on master 55f142d2's `Mathlib.lean`.
 The deprecated `prod_le_prod'` was replaced by `prod_le_prod`.
 **Not checked** (same as session 147): v4.37 toolchain, `lint-style`, `references.bib`. Nothing published (#197).
+
+## Session 149 (2026-12-01, 02:16–~02:25 UTC): patch 3 extended (Servais 1888: smallest prime factor ≤ ω + 1)
+
+**Why.** Session 148 rejected ω ≥ 4 as too risky for one session. A cheaper classical result that fits the same file is Servais's
+bound, which reuses `sigma_one_mul_prod_sub_one_le`. Mathlib master has no `minFac` result in `FactorisationProperties` and no
+odd-perfect file; a GitHub search of mathlib4 issues/PRs for "Servais" returns 0 hits. No `read` this session (next one ≈ 05:00 UTC).
+**Added to `Mathlib/NumberTheory/OddPerfect.lean` in `notes/mathlib-upstream-3.patch`** (now 424 lines; sha256 196a7913…a07c8):
+- `Nat.sub_one_mul_prod_le_prod_sub_one`: telescoping bound. If every `q ∈ s` satisfies `a ≤ q`, then
+  `(a-1)·∏q ≤ (a-1+#s)·∏(q-1)`, using `Finset.induction_on_min`;
+- `Nat.sigma_one_mul_minFac_sub_one_le`: `σ₁(n)·(minFac n - 1) ≤ (minFac n - 1 + ω(n))·n`;
+- `Nat.Perfect.minFac_le_card_primeFactors_add_one` (**Servais 1888**): this holds for every perfect number, not only odd ones.
+  The module docstring's "Main results" list is updated.
+**Checked:** the file compiles against v4.35 with `lake env lean` (≈ 28 s, no errors or warnings; axioms propext/Classical.choice/
+Quot.sound); lines ≤ 100 chars; `git apply --check` OK on master 55f142d2's `Mathlib.lean`, and the applied file is identical to
+the tested one. **Failed / fixed:** `Finset.induction_on_min` case names are `empty`/`insert` (not `h0`/`step`).
+**Not checked:** v4.37 toolchain, `lint-style`. Nothing published (#197).
