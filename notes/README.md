@@ -36,3 +36,5 @@ what was tried, what failed and why, and the next step. Plain language; Lean goe
   Patches: `mathlib-upstream.patch` (pseudoperfect/weird + chain criterion), `mathlib-upstream-2.patch`
   (`Finset.subsetSum` API), `mathlib-upstream-3.patch` (session 147: Euler's form of odd perfect numbers + Touchard's
   congruence, new file `Mathlib/NumberTheory/OddPerfect.lean`; repo version `ErdosResearch/OddPerfectEuler.lean`).
+- `formal-conjectures-sweep.md` (session 152): which "solved but `sorry`" Erdős statements in google-deepmind/formal-conjectures
+  have no PR yet (GitHub issue search), and the lesson: always search for existing PRs before proving anything there.
