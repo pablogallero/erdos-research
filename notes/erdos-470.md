@@ -2637,3 +2637,7 @@ creates part 4. Roots file unchanged. Card #197 still unanswered: upkeep only.
 ## Session 148 (2026-12-01 01:15 UTC)
 No `read` this session (the last was at 23:00 UTC, session 146; the rule is every ~6 h, so next at ~05:00 UTC or later; part 4 is
 expected). The session's work went into Mathlib patch 3 (see `notes/mathlib-upstream.md`).
+
+## Session 149 (2026-12-01 02:16 UTC)
+No `read` (the last was at 23:00 UTC; next ≈ 05:00 UTC or later, and part 4 must be committed). The work went into Mathlib
+patch 3: Servais's bound (see `notes/mathlib-upstream.md`).

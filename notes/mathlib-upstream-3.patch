@@ -12,10 +12,10 @@ index 84d50d5..4038168 100644
  public import Mathlib.NumberTheory.Padics.Complex
 diff --git a/Mathlib/NumberTheory/OddPerfect.lean b/Mathlib/NumberTheory/OddPerfect.lean
 new file mode 100644
-index 0000000..6f9ed57
+index 0000000..024892d
 --- /dev/null
 +++ b/Mathlib/NumberTheory/OddPerfect.lean
-@@ -0,0 +1,364 @@
+@@ -0,0 +1,424 @@
 +/-
 +Copyright (c) 2026 AUTHOR (to be decided by Pablo Gallero). All rights reserved.
 +Released under Apache 2.0 license as described in the file LICENSE.
@@ -48,6 +48,8 @@ index 0000000..6f9ed57
 +  distinct prime factors.
 +* `Nat.Perfect.not_dvd_one_hundred_five_of_odd`: an odd perfect number is not divisible by `105`
 +  (Sylvester, 1888).
++* `Nat.Perfect.minFac_le_card_primeFactors_add_one`: the smallest prime factor of a perfect number
++  `n` is at most `ω(n) + 1` (Servais, 1888).
 +
 +## Tags
 +
@@ -377,6 +379,64 @@ index 0000000..6f9ed57
 +  have ha := abundant_two_thousand_two_hundred_five.of_dvd h2205 hperf.2.ne'
 +  have := hperf.1
 +  unfold Abundant at ha
++  omega
++
++/-! ### The smallest prime factor of a perfect number (Servais) -/
++
++/-- Telescoping bound: if every element of `s` is at least `a`, then
++`∏_{q ∈ s} q / (q - 1) ≤ (a - 1 + #s) / (a - 1)`, stated in `ℕ`. -/
++theorem sub_one_mul_prod_le_prod_sub_one {s : Finset ℕ} {a : ℕ} (ha : ∀ q ∈ s, a ≤ q) :
++    (a - 1) * ∏ q ∈ s, q ≤ (a - 1 + s.card) * ∏ q ∈ s, (q - 1) := by
++  induction s using Finset.induction_on_min generalizing a with
++  | empty => simp
++  | insert m s hm ih =>
++    have hms : m ∉ s := fun h ↦ lt_irrefl m (hm m h)
++    rw [prod_insert hms, prod_insert hms, card_insert_of_notMem hms]
++    have ham : a ≤ m := ha m (mem_insert_self m s)
++    have ih' := ih (a := m + 1) fun q hq ↦ hm q hq
++    rw [Nat.add_sub_cancel] at ih'
++    rcases Nat.eq_zero_or_pos a with rfl | ha0
++    · simp
++    obtain ⟨A, rfl⟩ : ∃ A, a = A + 1 := ⟨a - 1, by omega⟩
++    obtain ⟨M, rfl⟩ : ∃ M, m = M + 1 := ⟨m - 1, by omega⟩
++    simp only [Nat.add_sub_cancel] at ih' ⊢
++    have key : A * (M + 1 + s.card) ≤ (A + (s.card + 1)) * M := by nlinarith
++    calc A * ((M + 1) * ∏ q ∈ s, q)
++        ≤ A * ((M + 1 + s.card) * ∏ q ∈ s, (q - 1)) := Nat.mul_le_mul_left _ ih'
++      _ = A * (M + 1 + s.card) * ∏ q ∈ s, (q - 1) := by ring
++      _ ≤ (A + (s.card + 1)) * M * ∏ q ∈ s, (q - 1) := Nat.mul_le_mul_right _ key
++      _ = (A + (s.card + 1)) * (M * ∏ q ∈ s, (q - 1)) := by ring
++
++/-- If `p` is the smallest prime factor of `n`, then `σ₁(n) / n ≤ (p - 1 + ω(n)) / (p - 1)`,
++stated in `ℕ`. -/
++theorem sigma_one_mul_minFac_sub_one_le (n : ℕ) :
++    σ 1 n * (n.minFac - 1) ≤ (n.minFac - 1 + n.primeFactors.card) * n := by
++  rcases eq_or_ne n 0 with rfl | hn
++  · simp
++  have hpos : 0 < ∏ q ∈ n.primeFactors, (q - 1) :=
++    prod_pos fun q hq ↦ by have := (prime_of_mem_primeFactors hq).two_le; omega
++  have hmin : ∀ q ∈ n.primeFactors, n.minFac ≤ q := fun q hq ↦
++    minFac_le_of_dvd (prime_of_mem_primeFactors hq).two_le (dvd_of_mem_primeFactors hq)
++  refine Nat.le_of_mul_le_mul_right ?_ hpos
++  calc σ 1 n * (n.minFac - 1) * ∏ q ∈ n.primeFactors, (q - 1)
++      = (n.minFac - 1) * (σ 1 n * ∏ q ∈ n.primeFactors, (q - 1)) := by ring
++    _ ≤ (n.minFac - 1) * (n * ∏ q ∈ n.primeFactors, q) :=
++        Nat.mul_le_mul_left _ (sigma_one_mul_prod_sub_one_le n)
++    _ = n * ((n.minFac - 1) * ∏ q ∈ n.primeFactors, q) := by ring
++    _ ≤ n * ((n.minFac - 1 + n.primeFactors.card) * ∏ q ∈ n.primeFactors, (q - 1)) :=
++        Nat.mul_le_mul_left _ (sub_one_mul_prod_le_prod_sub_one hmin)
++    _ = (n.minFac - 1 + n.primeFactors.card) * n * ∏ q ∈ n.primeFactors, (q - 1) := by ring
++
++/-- **Servais (1888).** The smallest prime factor of a perfect number `n` is at most `ω(n) + 1`. -/
++theorem Perfect.minFac_le_card_primeFactors_add_one {n : ℕ} (hperf : n.Perfect) :
++    n.minFac ≤ n.primeFactors.card + 1 := by
++  have h := sigma_one_mul_minFac_sub_one_le n
++  have hσ : σ 1 n = 2 * n := by
++    rw [sigma_one_apply, sum_divisors_eq_sum_properDivisors_add_self, hperf.1]; ring
++  rw [hσ] at h
++  have hn := hperf.2
++  have : 2 * (n.minFac - 1) ≤ n.minFac - 1 + n.primeFactors.card :=
++    Nat.le_of_mul_le_mul_right (by linarith) hn
 +  omega
 +
 +end Nat
