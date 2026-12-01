@@ -153,3 +153,24 @@ Classical mathematics; new only as a formalisation (and, if merged, as a Mathlib
 **Next:** if Pablo approves #197, the three patches can go as separate PRs (independent files). Low-cost follow-ups
 on the same theme, measured against Mathlib first: Nielsen-type bounds are much harder (skip); `ω(n) ≥ 3` for odd
 perfect could go upstream once `deficient_of_odd_of_card_primeFactors_le_two` is ported (Mathlib-style rewrite needed).
+
+## Session 148 (2026-12-01, 01:15–~01:25 UTC): patch 3 extended (ω ≥ 3 and Sylvester's "105 ∤ n")
+
+**Why.** Session 147 left "port ω ≥ 3 Mathlib-style" as the next cheap item in the same line of work. It costs almost nothing,
+and it fills a gap: Mathlib master 55f142d2 (2026-12-01 00:08) has `abundancyIndex` and `Abundant.of_dvd`, but no bound of
+the form `σ₁(n)/n ≤ ∏ p/(p-1)` and no result about odd perfect numbers. GitHub search in mathlib4 for "odd perfect" in titles
+returns only #38614 (closed), and "abundancyIndex primeFactors" returns 0 hits. No `read` this session (the last one was at
+23:00 UTC, session 146; the next is due around 05:00 UTC).
+
+**Added to `Mathlib/NumberTheory/OddPerfect.lean` in `notes/mathlib-upstream-3.patch`** (now 331 lines; new import
+`Mathlib.NumberTheory.FactorisationProperties`; sha256 c39a8f5e…1057):
+- `Nat.sub_one_mul_sigma_one_prime_pow_le`, `Nat.sigma_one_mul_prod_sub_one_le` (`σ₁(n)·∏(p-1) ≤ n·∏p`);
+- private `eight_mul_prod_le_fifteen_mul_prod_sub_one`; `Nat.deficient_of_odd_of_card_primeFactors_le_two`;
+- `Nat.Perfect.three_le_card_primeFactors_of_odd` (ω ≥ 3);
+- `Nat.Perfect.sq_dvd_of_prime_of_mod_four_eq_three` (from Euler's form: prime `q ≡ 3 (mod 4)` with `q ∣ n` ⇒ `q² ∣ n`);
+- `Nat.abundant_two_thousand_two_hundred_five` (`decide +kernel`, as `weird_seventy` in Mathlib);
+- `Nat.Perfect.not_dvd_one_hundred_five_of_odd` (**Sylvester 1888**: `9·5·49 = 2205 ∣ n` and 2205 is abundant ⇒ `n` abundant).
+**Checked:** the whole file compiles against v4.35 with `lake env lean` (≈ 25 s, no errors or warnings, no sorry; axioms
+propext/Classical.choice/Quot.sound); every line ≤ 100 chars; `git apply --check` passes on master 55f142d2's `Mathlib.lean`.
+The deprecated `prod_le_prod'` was replaced by `prod_le_prod`.
+**Not checked** (same as session 147): v4.37 toolchain, `lint-style`, `references.bib`. Nothing published (#197).

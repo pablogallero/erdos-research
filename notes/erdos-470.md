@@ -2633,3 +2633,7 @@ checkpoint, so node counters restarted: owf-0 on 3^28 (10.2M nodes since restart
 since 11-29 22:19). Not an error. Parts 1 (40000) and 2 (20000) frozen, unchanged; part 3 `notes/data/omega6-v2-3.ck.gz`
 17488 → 19867 lines (566 KB; gzip OK; old part an exact prefix; 0 dups across parts). It freezes at 20000 lines, so the next `read`
 creates part 4. Roots file unchanged. Card #197 still unanswered: upkeep only.
+
+## Session 148 (2026-12-01 01:15 UTC)
+No `read` this session (the last was at 23:00 UTC, session 146; the rule is every ~6 h, so next at ~05:00 UTC or later; part 4 is
+expected). The session's work went into Mathlib patch 3 (see `notes/mathlib-upstream.md`).
