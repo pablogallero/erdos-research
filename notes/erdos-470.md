@@ -2810,3 +2810,22 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
   Build: `gcc -O2 -o /tmp/emax2_tail scripts/emax2_tail.c`; run `/tmp/emax2_tail 3^2 7^2 11^2 13^2`.
 - **Next:** `read` ≈ 17:20 UTC or later. Optional: EMAX = 3 is probably out of reach (the q6 windows grow); a better independent item is a second
   implementation of the closing region test (draft TODO). Mathlib waits for #279.
+
+## Session 161 (2026-12-07 13:27 – ~15:00 UTC): exact (exhaustive) computation of E*, the closing exponent (no owf read)
+
+- **No `read`** (last at 11:20 UTC; next ≈ 17:20 UTC or later). Card #279 (Mathlib AI policy) is still open, so nothing was opened in mathlib4.
+- **Decision:** the open draft TODO was an "independent re-check of the closing region test". Session 155's E* ≥ 51 is a lower bound with heuristic caps.
+  An exhaustive computation of E* = sup E0(m) is independent of owf (different predicate, no shared code), cheap (one core, nice 19), and it fixes both the ETA and
+  the closing argument.
+- **Done:** `scripts/three_e0_exact.py J T [QCAP [CKFILE]]` (method in `notes/root-loop-3.md` §8). Calibration: J = 2 → 5, J = 3 → 11 (brute force agrees),
+  **J = 4 → 24** (the measured ω = 5 closing exponent; T = 23 fails at the genuine m = 5^5·17^7·251·570407^2). The first version used `fractions` and was 3× slower
+  (rewritten with integer cross-multiplication; node counts identical).
+- **Running: J = 5, T = 51** (`notes/data/e0exact-J5-T51.ck`, True subtrees of depth ≤ 2). No failure so far; it went through 5^5·17^7 (the witness subtree)
+  and reached 5^8 at 13:54 UTC (≈ 4 min per exponent of 5). Region (5, ≥e) probably needs e ≈ 36, then p1 = 7 and 11 (p1 ≥ 13 is pruned): several hours, so it will be split across sessions.
+- **QCAP:** at 14:26 the windows reached 2·10^6 ≈ 2·QCAP. A wide window always contains a bad prime within a few steps (the scan stops there), so the cap only
+  risks an inconclusive stop. Restarted from the checkpoint with QCAP = 10^12 (windows of 2.4·10^9 were then seen and handled quickly). True subtrees do not depend on QCAP.
+- **Resume:** `nice -n 19 timeout <until stop> python3 -I scripts/three_e0_exact.py 5 51 1000000000000 notes/data/e0exact-J5-T51.ck` (the checkpoint is only valid for J = 5,
+  T = 51). On True: E* = 51 exactly ⇒ update draft §3 and `notes/root-loop-3.md` §8. On an "exact" failure: a genuine m with E0 > 51 (verify by direct σ, then
+  the ETA moves later). On "window"/"cap": inconclusive, so raise QCAP/ECAP.
+- **State at 14:55 UTC (stopped on purpose):** no failure. The checkpoint has 1464 lines (28 KB) and reaches 5^20·17^9 (≈ 5 min per exponent of 5 after the restart). It is
+  still inside p1 = 5; then come the region (5, ≥e), p1 = 7 and p1 = 11.
