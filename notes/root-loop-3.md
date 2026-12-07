@@ -217,3 +217,19 @@ G = (3σ4 − Dq)/(4m4q) is at least 1/(4m4q), so only luck could make one of th
 windows ~100× wider; too slow in Python). So E* ≥ 51 is rigorous (explicit m); E* = 51 is only the best estimate.
 Reproduce: `python3 -I scripts/three_e0_general.py 1000 70 1e-9 1e-4` (≈ 4 min, one core) and
 `KM=4 python3 -I scripts/three_e0_general.py 1000 70 1e-5 1e-2` (12 s).
+
+## 8. Exact (exhaustive) computation of E* (2026-12-07, session 161): `scripts/three_e0_exact.py`
+
+§7 only gives a LOWER bound (explicit m with E0 = 51; heuristic caps). This script decides `E* ≤ T` with no cap that could hide a case:
+E0(m) ≤ T ⇔ ρ(m) ∉ (4/3, S_T), S_T = 4·3^T/(3^{T+1} − 1). DFS over primes 5 ≤ p1 < … < pJ (J = ω(m) = K − 1), each exponent exact or a
+region "≥ e" (prefix abundancy as an interval [lo, hi], hi a supremum; exact rational arithmetic, integer cross-multiplication). Prunes: completions all
+< 4/3 (stride-2 bound, as in owf) or all ≥ S_T (lo ≥ S_T). Last prime: only q in [1/(r2 − 1) − 1, 1 + 1/(r1 − 1)] (r1 = 4/(3 hi), r2 = S_T/lo) can hit
+the window, each tested over all exponents. A failure at an exact prefix names a genuine m with E0 > T; "window"/"cap" failures are inconclusive.
+No code shared with owf, and no pseudoperfect test (different predicate). Checkpoint: True subtrees of depth ≤ 2 (`notes/data/e0exact-J<J>-T<T>.ck`).
+
+**Calibration:** J = 2: E* = 5 (T = 4 fails at 5^2·13); J = 3: E* = 11 (T = 10 fails at 5^5·17^3·251^2); J = 4 (ω = 5): **E* = 24** (T = 23 fails at
+5^5·17^7·251·570407^2, T = 24 True, 1.2 s), which is the measured closing exponent of the ω = 5 search. Brute force (primes < 3000 resp. 20000, exponents ≤ 30
+resp. 10; scratch script) gives the same maxima 5 and 11 for J = 2, 3.
+
+**ω(m) = 5, T = 51 (session 161, unfinished):** about 85 min on one core at nice 19, no failure. It went through the witness subtree 5^5·17^7, and the checkpoint
+`notes/data/e0exact-J5-T51.ck` reaches 5^20·17^9. Resume with `python3 -I scripts/three_e0_exact.py 5 51 1000000000000 notes/data/e0exact-J5-T51.ck`.

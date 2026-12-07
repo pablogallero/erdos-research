@@ -129,6 +129,12 @@ region test is False for every `E < E0(m)`, for every `m` coprime to 6 with `ω(
 `E0(m) = ⌈log_3(σ(m)/(3σ(m) − 4m))⌉`. For `K = 6` this reaches **51** at `m = 5^5·17^7·251·570407·3235871116301` (general scan
 `scripts/three_e0_general.py`; the Fermat family `5^24·17^18·257^7·65537^3·4294967231` gives only 42). The same scan on `K = 5` gives
 24, which is exactly the measured closing exponent. So at least the roots `3^1 … 3^50` have to be done.
+That scan has heuristic caps, so 51 is only a lower bound for `E* = sup E0(m)`. `scripts/three_e0_exact.py` (session 161; no code shared with owf)
+decides `E* ≤ T` exhaustively: `E0(m) ≤ T ⇔ σ(m)/m ∉ (4/3, 4·3^T/(3^{T+1} − 1))`. It runs a DFS with exact or region exponents and exact rationals, and
+at the last prime it tests only the primes whose window can be hit. It reproduces `E* = 24` for `ω(m) = 4` (T = 23 fails at the genuine
+`m = 5^5·17^7·251·570407^2`) and 5 and 11 for `ω(m) = 2, 3` (brute force agrees). **For `ω(m) = 5`, T = 51 is still running (checkpointed): if it
+returns True, then `E* = 51` exactly.** The closing step can then be stated without the region search: for `E ≥ 51`, `3^E·m` is non-deficient
+whenever `ρ(m) > 4/3`, and deficient for every `E` otherwise.
 Each root runs with `START3 = STOP3 = E` on the shared checkpoint and is recorded DONE when the exact child `(3, E)` is True.
 CLOSED is recorded only when a run prints the top-level answer `6 True` (`deploy/owf/run-root.sh`). That needs the region child
 `(3, ≥ E)` to be True **and** the rest of the top-level loop (`p1 ≥ 5`, i.e. `3 ∤ n`) to be True. Together with roots `1 … E − 1`
