@@ -3,7 +3,8 @@
 > **Status (2026-12-06, session 154): the result is NOT established yet.** The ω = 6 search (generation v2) has
 > finished roots 3^1 … 3^36 with no failure. The loop over the exponent of 3 cannot close before 3^51
 > (`notes/root-loop-3.md` §7; the earlier figure 42 came from the Fermat family only). This file is a skeleton, prepared ahead of time so that the write-up is quick if the search
-> ends with CLOSED. Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com) or sent anywhere without Pablo's approval.
+> ends with CLOSED. Session 156 wrote out the proofs of §2 (Lemma A) and §3 (Lemmas B and C, star loop) and added brute-force checks.
+> Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com) or sent anywhere without Pablo's approval.
 > Authorship and AI-assistance wording are Pablo's decision.
 
 ## 1. Statement (conditional on the search closing)
@@ -15,11 +16,19 @@ A number is *weird* if it is abundant (`σ(n) ≥ 2n`) and not pseudoperfect, wh
 
 ## 2. Reduction
 
-1. A multiple of a pseudoperfect number is pseudoperfect. So if `n` is odd and weird, every odd primitive non-deficient
-   divisor `m ∣ n` is weird. It suffices to show: **every odd primitive abundant number `m` with `ω(m) = 6` is
-   pseudoperfect**, and the same for `ω ≤ 5`.
-   - TODO: state the precise primitive and perfect-divisor case. An odd perfect divisor is pseudoperfect, so that case
-     is harmless; check the wording.
+1. **Lemma A (reduction; written in session 156).** Call `m` *primitive non-deficient* if `σ(m) ≥ 2m` and every proper
+   divisor of `m` is deficient. If there is an odd weird `n` with `ω(n) ≤ K`, then there is an odd weird `m` with `ω(m) ≤ K`
+   that is primitive non-deficient, and in fact primitive *abundant* (`σ(m) > 2m`).
+   *Proof.* The divisors `d ∣ n` with `σ(d) ≥ 2d` include `n`. Let `m` be one that is minimal for divisibility. Then `m` is
+   odd, `ω(m) ≤ ω(n) ≤ K`, and `m` is primitive non-deficient. If `m` were pseudoperfect, then so would be its multiple `n`
+   (scale the subset: `d ↦ (n/m)·d` sends proper divisors of `m` to proper divisors of `n`), which is a contradiction. So `m` is not
+   pseudoperfect. In particular `m` is not perfect (a perfect number is pseudoperfect: take all its proper divisors), so
+   `σ(m) > 2m` and `m` is weird. ∎
+   So it suffices to show: **every odd primitive abundant `m` with `ω(m) ≤ 6` is pseudoperfect**. Odd perfect divisors need no
+   separate case: they are pseudoperfect, so the minimal `m` above is never perfect. The search proves the slightly stronger
+   statement that every odd non-deficient `n` with `ω(n) = 6` is pseudoperfect, without using primitivity.
+   (Also: an odd `n` with `3 ∤ n` and `ω(n) = 6` is deficient, because `∏_{p ∈ {5,7,11,13,17,19}} p/(p − 1) = 323323/165888 < 2`.
+   The search does not use this fact. It covers that branch itself; see "Roots and the region test".)
 2. `ω ≤ 4`: proved in Lean (`not_weird_of_odd_of_card_primeFactors_le_four` in `Solution.lean`, default build, CI green).
 3. `ω = 5`: Liddy–Riedl 2018. Independently re-checked by our search (`validate-owf.sh`: 706995 nodes, True, after the
    parity fix). Not in Lean.
@@ -36,7 +45,12 @@ prime factors that match the prefix. Its answer is **True** only when one of the
 1. *Deficient by the bound:* `U · ∏_{i<j} (q0 + 2i)/(q0 + 2i − 1) < 2` (the stride-2 bound over the smallest possible remaining
    primes). For `j = 0` this is just `U < 2`.
 2. *Non-deficient prefix:* `σ(M) ≥ 2M` with `ω(M) < K`. Then `M` has a primitive non-deficient divisor, which is pseudoperfect
-   by the result for smaller `ω` (§2), so every multiple of `M` is pseudoperfect. TODO: state the primitive/perfect case precisely.
+   by the result for smaller `ω` (§2), so every multiple of `M` is pseudoperfect. Precisely: let `m ∣ M` be minimal for
+   divisibility with `σ(m) ≥ 2m`. If `m` is perfect, it is pseudoperfect. Otherwise `m` is odd and abundant with `ω(m) ≤ ω(M) < K`,
+   and it is not weird by the case `ω < K`, so it is pseudoperfect. In both cases every multiple of `m` (so every `n` in the node)
+   is pseudoperfect. In the code this test runs before `j = 0` can be reached (`j = 1` nodes go to `family`), so it is
+   only applied with `ω(M) = K − j < K`. Induction hypothesis used for `K = 6`: no odd weird with `ω ≤ 5`
+   (ω ≤ 4 in Lean; ω = 5 by Liddy–Riedl and our re-run).
 3. *Family certificate* (`j = 1`, below).
 
 Otherwise the node returns **False**, and its parent refines it. For the next prime `q ≥ q0` and `e = 1, 2, …`, the parent first tries the
@@ -52,8 +66,54 @@ for larger region exponents), the family is False and the parent splits the expo
   (certified by the chain condition over the sorted divisors), and the symmetry `x ↔ σ(M) − M − x`. If this description does not
   exist, the family is False (`nostruct`).
 - `q ∈ [q0, qtop]`: `Mq` is abundant, and it is pseudoperfect iff there are `a ∈ P` and `k = D + a` with `kq ∈ P` or `kq − M ∈ P`
-  (TODO: write out the proof). For `q` such that `Dq` stays at least `C` away from the boundaries of `P` and `P + M`, the interval part
+  (Lemma B below). For `q` such that `Dq` stays at least `C` away from the boundaries of `P` and `P + M`, the interval part
   answers for all of them at once. Only the primes in three windows near the boundaries are tested one by one (counter `qchk`).
+
+  **Lemma B (written in session 156).** Let `M ≥ 1` and let `q` be a prime with `q ∤ M`. Let `P` be the set of subset sums of
+  the proper divisors of `M` (so `0 ∈ P`, and `P` is symmetric: `x ∈ P ⇔ s − x ∈ P`, where `s = σ(M) − M`), and let `D = 2M − σ(M)`.
+  Then `Mq` is pseudoperfect iff there is `a ∈ P` with `k = D + a ≥ 0` such that `kq ∈ P` or `kq − M ∈ P`.
+  *Proof.* Since `q ∤ M`, the proper divisors of `Mq` are, without repetition, the divisors `d ∣ M` (including `d = M`) and the
+  numbers `qd` with `d ∣ M`, `d < M`. A subset of them therefore has sum `x + qy`, where `x` is a subset sum of all divisors of `M`
+  (that is, `x ∈ P ∪ (P + M)`) and `y ∈ P`. Every such pair `(x, y)` occurs. So `Mq` is pseudoperfect iff `x + qy = Mq` for some
+  such `x, y`. Put `a = s − y`; by symmetry, `y` ranges over `P` exactly when `a` does. Then
+  `x = q(M − y) = q(M − s + a) = q(D + a) = kq`. So the condition reads `kq ∈ P ∪ (P + M)` for some `a ∈ P`, and `kq ≥ 0` forces
+  `k ≥ 0`. ∎
+  Only the direction "⇐" matters for soundness. In the family, `q ≥ q0` exceeds every prime of `M`, so `q ∤ M`. Every `n = M′q^e` of
+  the family (`M ∣ M′`, `e ≥ 1`) is a multiple of `Mq`, hence pseudoperfect once `Mq` is. `scripts/mq_criterion_check.py`
+  checks both directions by brute force for odd `M < 700` and prime `q < 120` above every prime of `M` (4136 cases, 0 mismatches).
+
+  **Windows.** If `Pstruct` returns an interval `[c, s − c] ⊆ P` with `c ≤ C`, take `a = 0`, `k = D`. The code tests one by one the
+  primes in `[q0, ⌊C/D⌋+1]`, `[⌊(s−C)/D⌋, ⌊(M+C)/D⌋+1]` and `[⌊(σ(M)−C)/D⌋, qtop]`. For any `q ∈ [q0, qtop]` outside these windows,
+  either `C < Dq < s − C` (so `Dq ∈ P`), or `M + C < Dq < σ(M) − C` (so `Dq − M ∈ [C, s − C] ⊆ P`). Either way Lemma B applies with
+  `a = 0`. (Strict inequalities: `q > ⌊y⌋ + 1 ⇒ q > y` and `q < ⌊y⌋ ⇒ q < y`. Since `M` is deficient here, `s < M`, so the second window is
+  non-empty and every `q` outside it falls in one of the two cases.)
+
+  **Lemma C (`Pstruct`, written in session 156).** Let `d1 < … < dt` be the proper divisors of `M`, `Si = d1 + … + di`, and `SSi` the
+  subset sums of `{d1, …, di}`. (i) `SSi` is symmetric: `x ∈ SSi ⇔ Si − x ∈ SSi` (take complements). (ii) *Chain step:* if
+  `[c, Si − c] ⊆ SSi` and `d(i+1) ≤ Si − 2c + 1`, then `[c, S(i+1) − c] ⊆ SS(i+1)`, because `[c, Si − c] ∪ [c + d(i+1), Si + d(i+1) − c]` has no gap.
+  The code adds divisors exactly (bitset) while `Si < 2C`. At the first `i` with `Si + d(i+1) ≥ 2C`, it sets `c` = 1 + the largest
+  `x ≤ ⌊Si/2⌋` not in `SSi` (all bits needed are `< C`). By (i), `[c, Si − c] ⊆ SSi`. Then it applies (ii) to every later divisor. The hop
+  version with `bisect` checks the same inequality, since `d` and `S` both increase. On the first violation it returns `None`, and the
+  family is then False (conservative). At the end `[c, s − c] ⊆ P` with `c ≤ ⌊Si/2⌋ + 1 ≤ C` and `s ≥ 2C`. *Low bits:* a subset sum
+  `x < c` uses only divisors `≤ x < c`. The code adds to the prefix bitset exactly the later divisors `< c`, so the bits below `c`
+  are exact. The bits in `[c, C)` are set, which is right because `C ≤ s − c`. So `inP` is exact: `x < C` by the bits, `x > s − C` by
+  (i) and the bits, and otherwise `c ≤ C ≤ x ≤ s − C` is inside the interval. If `s < 2C` the loop never stops early, the bitset holds
+  every sum `< C`, and (i) gives the rest. ∎
+
+  **Star loop (soundness).** For `N = M q^e` with `q ∤ M`, the proper divisors are `q^i d` (`d ∣ M`, `i < e`) and `q^e d` (`d ∣ M`, `d < M`).
+  `N` is pseudoperfect iff some subset of them sums to `σ(N) − 2N` (complement of a subset summing to `N`), i.e. iff
+  `σ(N) − 2N = Σ_{i<e} q^i s_i + q^e s_e` with `s_i ∈ P ∪ (P + M)` and `s_e ∈ P`. `pp_Mqe` returns True only after it has built such a
+  representation digit by digit, so a True answer is a certificate. The budget cap only loses completeness. For `M q^e` not abundant,
+  `U·σ(q^e)/q^e < 2` makes every `n` of the family with exponent exactly `e` deficient, because `U` bounds the abundancy of the other
+  prime powers. An abundant `M q^e` that is certified pseudoperfect covers every exponent `≥ e` (multiples). `U·q/(q − 1) < 2` covers
+  every larger `q` too, because `q/(q − 1)` decreases.
+
+  **Empirical checks of this section** (session 156; they run the script's own functions with a small `C` so that the compressed path
+  is used): `scripts/pstruct_check.py` compares `inP`, `pp_Mq` and the window shortcut with brute force (`C ∈ {16, 64, 256}`,
+  odd `M ≤ 60000` with ≤ 3 primes, 155 compressed descriptions, 315 primes decided only by the window argument, 2 600 688 comparisons,
+  0 mismatches). `scripts/family_bruteforce_check.py` checks the *outputs*: for 17749 exact prefixes (≤ 4 primes, `M ≤ 2·10^5`) it calls
+  `family()` and, for each of the 16116 True answers, brute-forces (plain subset-sum bitset) that every abundant `M q^e ≤ 6·10^6` is
+  pseudoperfect (1511 numbers, 0 violations). These checks test the Python. The C port is tied to it by `validate-owf.sh` (identical counters and checkpoints for ω ≤ 5).
   Every `n` in the family with such a `q` is a multiple of `Mq`.
 - `q > qtop` (the *star* loop, counter `star`): `Mq` is not abundant. For each prime `q` (odd `q` only: this is the 2026-11-23 parity
   fix) and `e = 1, 2, …`: if `M q^e` is abundant, it must be certified pseudoperfect by an exact digit DFS (`σ(N) − 2N` written in
@@ -69,6 +129,10 @@ region test is False for every `E < E0(m)`, for every `m` coprime to 6 with `ω(
 `E0(m) = ⌈log_3(σ(m)/(3σ(m) − 4m))⌉`. For `K = 6` this reaches **51** at `m = 5^5·17^7·251·570407·3235871116301` (general scan
 `scripts/three_e0_general.py`; the Fermat family `5^24·17^18·257^7·65537^3·4294967231` gives only 42). The same scan on `K = 5` gives
 24, which is exactly the measured closing exponent. So at least the roots `3^1 … 3^50` have to be done.
+Each root runs with `START3 = STOP3 = E` on the shared checkpoint and is recorded DONE when the exact child `(3, E)` is True.
+CLOSED is recorded only when a run prints the top-level answer `6 True` (`deploy/owf/run-root.sh`). That needs the region child
+`(3, ≥ E)` to be True **and** the rest of the top-level loop (`p1 ≥ 5`, i.e. `3 ∤ n`) to be True. Together with roots `1 … E − 1`
+DONE, that is the whole search. When writing up, check from the log that the CLOSED run started at the first root not yet DONE.
 
 **Checkpoint and workers.** Every subtree of depth ≤ 3 decided True is appended to the checkpoint (repr of the node key) and
 skipped on resume. Two workers take roots from a shared queue (`scripts/owf-queue.sh`). The checkpoint is stored in
