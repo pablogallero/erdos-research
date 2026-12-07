@@ -154,6 +154,12 @@ Roots 37 and 38 were in progress on 2026-12-06. The region test 3^≥E is False 
 ## 5. Trust and verification (what is checked how; be explicit in the paper)
 
 - Lean (kernel-checked): ω ≤ 4. The ω = 6 replay in Lean was **parked** (session 88: ≥ 500 kernel-hours per root).
+- Third-party Lean (unreviewed, not rebuilt by us): ω = 5, in AndrewRegnier/erdos-470-six-primes (§6).
+- Independent second algorithm, sub-cases only (session 157, `scripts/bounded_exp_omega6_check.py`, no code shared with owf):
+  every odd primitive non-deficient `n` with `ω(n) = 6` and all exponents ≤ EMAX is pseudoperfect. It enumerates that finite set and
+  tests whether `σ(n) − 2n` is a subset sum of the proper divisors. It is calibrated against brute force below 3·10^6.
+  EMAX = 1: 14 172 numbers, all pseudoperfect (11 s). EMAX = 2 takes several hours. It is split into chunks by second prime, with results in
+  `notes/erdos-470.md` from session 157 on. It does not cover the region test.
 - Computer only: ω = 5 (matches Liddy–Riedl) and ω = 6 (C program). `validate-owf.sh` checks that the C program and a
   Python version of the **same algorithm** give identical counters and byte-identical checkpoints for ω = 4 and ω = 5,
   and that resuming works across them. That tests the implementation, not the algorithm: it is not an independent check.
@@ -169,3 +175,25 @@ Roots 37 and 38 were in progress on 2026-12-06. The region test 3^≥E is False 
   (Erdős #470)". **Must be read and compared** (Zenodo is not reachable from the egress; ask Pablo). Also the 2026 Zenodo
   "complete proof" deposit listed by OpenAlex (not refereed; erdosproblems still lists #470 as open).
 - Before writing: search arXiv, zbMATH and erdosproblems #470 again for "ω ≥ 7" / "seven distinct prime factors" / odd weird.
+
+**Literature sweep of 2026-12-07 (session 157; OpenAlex, arXiv API, erdosproblems.com/470, GitHub repository search).**
+Nothing found claims `ω ≥ 7` for *general* odd weird numbers. erdosproblems.com/470 (last edited 18 January 2026) still cites
+Liddy–Riedl's `ω ≥ 6` and lists 0 proof claims. All the items below are unrefereed, most are AI-generated, and none has been read in full:
+- **AndrewRegnier/erdos-470-six-primes** (GitHub, 2026-11-28): a Lean 4.33.1 formalisation of `ω ≥ 6`, i.e. of the whole
+  `ω = 5` case (80 modules, certificate replay with `decide +kernel`; recorded axioms are standard; it targets the
+  formal-conjectures statement `Erdos470.erdos_470.variants.odd_weird_prime_div`). If it holds up, the induction hypothesis
+  `ω ≤ 5` of §2 is kernel-checked by a third party. **Cite it, and rebuild it before relying on it.**
+- **shu195/odd-weird-sqfree-bound** (GitHub, 2026-11-28, Barmase + "Gemini"): claims that squarefree odd weird numbers have `ω ≥ 8`. It reports
+  87 squarefree odd primitive abundant numbers (OPANs) with `ω = 5` and 14 172 with `ω = 6`, all semiperfect. Our independent
+  `scripts/bounded_exp_omega6_check.py` reproduces both counts (largest prime 383, resp. 29 947) and the semiperfectness (session 157).
+  This overlaps the squarefree sub-case of our claim.
+- **shu195/odd-weird-general-3nmid-bound** (2026-11-29): claims `ω ≥ 8` for odd weird numbers with `3 ∤ n`. Its "ω ≤ 6 is deficient" step is our
+  remark in §2.1.
+- **Epiqplayz/erdos-470-odd-weird-smoothness** (the GitHub source of the Zenodo "43-smooth" record 10.5281/zenodo.24589880; OpenAlex
+  types it as software, author "Nawaf"): no odd weird number is 43-smooth. Python certificates plus a partial Lean formalisation. Card #273
+  can be closed or narrowed, since the content is readable on GitHub.
+- Zenodo series of 2026-11-30 / 12-01 (AI pipeline, "not formalized in Lean"): 10.5281/zenodo.24698767, 24701728, 24701742 (prime cutoff
+  for odd weird multiples of 1155), 24701772, 24706035, 24721867 (weird numbers `2^k pq`, Erdős #470(ii)). These are not about `ω`.
+- arXiv:2607.25278 (Hisamoto, weird numbers with high abundancy index); arXiv:2611.32068 (Gaber, ℓ-abundant numbers). Not about `ω`.
+- Consequence for the write-up: the squarefree sub-case and the `3 ∤ n` sub-case are claimed elsewhere (unrefereed), and so is the
+  `ω = 5` case in Lean. What would be new is the **general** case `ω = 6`, with all exponents allowed.

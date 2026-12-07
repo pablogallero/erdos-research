@@ -2731,3 +2731,33 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
 - **Next:** `read` ≈ 06:00 UTC or later. Draft TODOs still open: independent re-check of the closing region test (second implementation), and
   the literature (#273 Zenodo). Possible next item: a second, independent implementation of the `family` decision (e.g. brute-force family
   checker for ω = 5 sub-families) to cross-check the C program beyond `validate-owf.sh`.
+
+## Session 157 (2026-12-07 03:55 – ~05:30 UTC): literature sweep for the ω = 6 note + independent sub-case check (no owf run)
+
+- **Decision:** the next `read` is not due before ≈ 05:30 UTC. Two draft TODOs were open: literature (§6, card #273) and an independent
+  second check. Both are cheap and directly needed for the write-up if CLOSED comes (≈ 2026-12-17 or later).
+- **Literature (OpenAlex, arXiv API, erdosproblems.com/470, GitHub repo search):** nothing found claims ω ≥ 7 for general odd weird numbers.
+  erdosproblems #470 was last edited 2026-01-18: it still says ω ≥ 6 and lists 0 proof claims. Relevant unrefereed items (details in `paper/omega6-draft.md` §6):
+  AndrewRegnier/erdos-470-six-primes (**Lean proof of ω ≥ 6**, i.e. ω = 5, 80 modules, Lean 4.33.1, standard axioms recorded);
+  shu195/odd-weird-sqfree-bound (squarefree: ω ≥ 8 claimed); shu195/odd-weird-general-3nmid-bound (3 ∤ n: ω ≥ 8 claimed);
+  Epiqplayz/erdos-470-odd-weird-smoothness = the Zenodo "43-smooth" record (no odd weird is 43-smooth; does NOT claim ω ≥ 7).
+  Six AI-pipeline Zenodo notes (2026-11-30/12-01) are not about ω. **Card #273 cancelled** (the Zenodo content is readable on GitHub).
+  Consequence: the novel part of a CLOSED result is the general (non-squarefree, 3 | n) ω = 6 case.
+- **Independent check:** `scripts/bounded_exp_omega6_check.py` shares no code with owf. It enumerates the finite set of odd primitive
+  non-deficient n with ω(n) = K and all exponents ≤ EMAX, and tests whether σ(n) − 2n is a subset sum of the proper divisors. Calibration
+  against a brute-force σ sieve below 3·10^6 (optional third argument NMAX): (K, EMAX) = (3,≤2) 2, (3,≤4) 7, (4,≤2) 52, (4,≤3) 99, (4,≤6) 131,
+  (5,1) 87, (5,≤2) 275, (5,≤3) 359, (6,1) 59. All match exactly.
+  Full runs: K = 5, EMAX = 1: 87 numbers (largest prime 383). K = 6, EMAX = 1: **14 172 numbers, all pseudoperfect, none perfect, largest prime 29 947**
+  (11 s). This reproduces shu195's squarefree counts.
+- **Failed / fixed:** the first version walked every odd q from p5 up to the abundance bound. With EMAX = 2 that range is huge, and the run
+  produced nothing in 7 min, so I stopped it. The fix computes the admissible interval [q_low, q_max] of the last prime by exact binary search; the
+  results above were unchanged.
+- **Not finished:** K = 6, EMAX = 2 (full) did not finish within its 62-min timeout (only the final line is printed, so there is no partial result; the node was busy, and it got only 10 min user + 12 min sys CPU). Even
+  K = 5, EMAX = 2 runs > 2 min (n up to 1.8·10^12, last prime up to 5531 after the 3^2·5 branch). The script now prints a progress line to stderr after
+  each p2 branch, and takes a 4th argument `P2` (run a single second-prime branch; use `-` for NMAX), so a later session can split the run into
+  short resumable chunks: `nice -n 19 timeout T python3 -I scripts/bounded_exp_omega6_check.py 6 2 - 5`, then 7, 11, …, and record each
+  branch's stats here. Optional value: it independently confirms a sub-case that nobody else claims (ω = 6, exponents ≤ 2). Low priority.
+- **owf read (05:04 UTC, 5.5 h after the last):** exit 0, nothing FOUND/CLOSED/ERROR. No new root DONE: 1–36 DONE (nfail 0); owf-0 on 3^38 (68.6 M nodes),
+  owf-1 on 3^37 (121.4 M nodes; a full root is ≈ 135 M). Part 5 grew 11249 → 11877 lines (380 KB). It and the unchanged roots file are in the change.
+- **Next:** `read` ≈ 11:00 UTC or later (root 37 should be DONE). Between reads: EMAX = 2 chunks (above), or rebuild AndrewRegnier's ω = 5 Lean proof
+  (Lean 4.33.1 is a different toolchain, so the cache download is large; only if it is cheap) to cite it with confidence. Mathlib patches still wait for #197.
