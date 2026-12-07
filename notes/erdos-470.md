@@ -2793,3 +2793,20 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
 - **Next:** `read` ≈ 11:00 UTC or later. If the ledger still says OPEN: `nice -n 19 timeout 3000 python3 -I scripts/bounded_exp_omega6_check.py 6 2 - 7 3^2 11 13`.
   Once everything is DONE, add one line to `paper/omega6-draft.md` (independent check: every odd primitive non-deficient n with ω = 6 and exponents ≤ 2 is pseudoperfect,
   ≈ 8.5 M numbers in total, sum of the ledger's "found" column).
+
+## Session 160 (2026-12-07 11:20 – ~12:55 UTC): owf read + last EMAX = 2 chunk
+
+- **owf read (11:20 UTC):** exit 0, no FOUND/CLOSED/ERROR, no new DONE (roots 1–36 DONE). owf-0 on 3^38, owf-1 on 3^37. Part 5 grew to 12337 lines
+  (397 KB), in the change. All pgal pods (incl. owf-0/1) were ~40 min old at the read (namespace redeploy ≈ 10:40 UTC; dispatcher OOMKilled at 11:03):
+  the owf progress counters restarted, but `odd_weird_family.py` resumes from CKFILE (decided True subtrees are skipped), so little work is lost.
+  Next `read` ≈ 17:20 UTC or later.
+- **Card #279** (Mathlib AI policy) still open: nothing opened or answered in mathlib4.
+- **Independent check K = 6, EMAX = 2: COMPLETE.** The last OPEN chunk, 3^2·7^2·11^2·13, was infeasible in Python. Its 13^2 part has prefix
+  abundancy 1.99991, so p5 runs over 22027…44041 and the q6 windows reach 9.7·10^7: 3.7·10^7 leaves. The Python run was killed after 30 min (only 7^1 done).
+  New `scripts/emax2_tail.c` (C port of the last two levels for one fixed 4-prime prefix: exact 128-bit checks, segmented sieve, witness DFS re-checked by
+  summation; NOWITNESS leaves are reported, never counted as pp). Calibrated against Python: p4 = 17/19/23 → 4255/1325/818; 7^1·11^{1,2}·13^{1,2} → 1706;
+  7^2·11^2·13^1 → 9173, all equal. Result: 13^1 = 9173 and **13^2 = 37 444 278**, all pp, 0 perfect, 0 without witness (≈ 35 min, nice 19).
+  The ledger says every chunk is DONE (≈ 44.1 M numbers). Draft §5 updated.
+  Build: `gcc -O2 -o /tmp/emax2_tail scripts/emax2_tail.c`; run `/tmp/emax2_tail 3^2 7^2 11^2 13^2`.
+- **Next:** `read` ≈ 17:20 UTC or later. Optional: EMAX = 3 is probably out of reach (the q6 windows grow); a better independent item is a second
+  implementation of the closing region test (draft TODO). Mathlib waits for #279.
