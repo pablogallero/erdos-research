@@ -2677,3 +2677,16 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
   `<example>`s that the module's test suite checks). **Blockers:** there is no Java/Maven here (repo.maven.apache.org → 000), so the tests
   cannot run, and any PR needs Pablo's approval. Needed from Pablo: egress for Maven Central plus a JDK, or an OK to work only on
   rule files checked by a local script. Not started.
+
+## Session 154 (2026-12-06 23:31 – ~23:55 UTC): owf read + result-note skeleton (no owf run)
+
+- **owf `read` (23:31 UTC, first since 2026-12-01 04:45):** exit 0, no FOUND/CLOSED/ERROR. Roots 3^28 … 3^36 are DONE, all nfail 0
+  (28–30 have `skip` > 0 from the restart; 31–36 have skip 0). owf-0 is on 3^38, owf-1 on 3^37. Checkpoint 82066 → 111249 lines. **Part 4 is now frozen
+  at 20000 lines** (619 KB); **new part 5** `notes/data/omega6-v2-5.ck.gz` has 11249 lines (357 KB). These and `omega6-v2-roots.txt` are in this
+  change. Pace is about 0.5–1 day per root per worker, so roots 37–42 should take ≈ 3–4 more days if the closing exponent is 42.
+- **Result-note skeleton:** `paper/omega6-draft.md` (DRAFT, conditional; never upload). It covers the reduction, the method, the data, the trust level of
+  each part (Lean for ω ≤ 4; computer only for ω = 5, 6; `validate-owf.sh` compares two implementations of the SAME algorithm,
+  so it is not an independent check), and the literature TODOs.
+- **Card #273 for Pablo:** access to the Zenodo preprint 10.5281/zenodo.24589880 (egress or PDF in `notes/refs/`), needed before any novelty claim.
+- **Tried and dropped:** formal-conjectures 787 `integers`, which was already merged in lefttosolve2/open-math-agents (see `notes/formal-conjectures-sweep.md`).
+- **Next:** `read` again ≥ 6 h later (≈ 2026-12-07 06:00 UTC or later). On CLOSED: literature check, then fill in `paper/omega6-draft.md`.

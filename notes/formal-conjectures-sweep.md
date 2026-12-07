@@ -89,3 +89,11 @@ First assessment (session 152, by reading the statements): most are research-lev
 `no_four_term_ap`; Balakran = 727 `k_1`, where n+1 prime does NOT work because v_p C(2p−2,p−1) = 1; 675 `squarefree` needs a sieve; the 436 values
 are big computations). None looked like a one-session elementary proof. If this line is picked up again, start with 675 `squarefree`
 (elementary sieve) or 787 `integers` (Choi's observation), after checking by problem number.
+
+**Session 154 (2026-12-06): line CLOSED.** I proved 787 `integers` (Choi: `g ℤ n = g ℝ n`) in Lean: v4.35, about 7 s, standard axioms,
+using a ℚ-linear functional `ℝ → ℚ` from `Module.exists_dual_forall_apply_ne_zero` and then clearing denominators. Then I found that
+`lefttosolve2/open-math-agents` (lefttosolve.com) had already merged it: PR #76 on 2026-11-26, the same idea, later shortened to 657 characters
+(#62089, #123740). The proof was deleted, so the repo is unchanged. That project systematically covers the formal-conjectures "solved"
+statements: a statement with no PR in google-deepmind/formal-conjectures is NOT unproved. Always search ALL of GitHub
+(`api.github.com/search/issues?q=<full theorem name>`, without a repo filter) before starting. With this saturation, the
+formal-conjectures sweep is not worth continuing.
