@@ -236,3 +236,27 @@ adamrsophie/OddPerfectNumber (big kernel-checked tables, "OmegaSevenRoots" modul
 savirsingh/restrained-odd-perfect-numbers. So patch 3 is **not new as a formalisation in general**. Its value is only as a
 *Mathlib* contribution: mathlib4 still has no odd-perfect file (issue/PR search: only #38614, closed). This does not change the
 plan: if Pablo approves (#197), propose it as a draft PR, and say in the description that other formalisations exist.
+
+## Session 159 (2026-12-07): Pablo approved the 3 patches, but Mathlib's AI policy forbids the agreed workflow ⇒ no PR opened, card #279
+
+Pablo (task 2026-12-07) approved the patches and asked me to open the PRs and run them myself (answering the reviewers from his account
+through `mcp__upstream__*`), **after reading Mathlib's contribution rules, AI rules included, and following them**. I read them:
+`leanprover-community/mathlib-landing`, `community/templates/contribute/index.md` (commit a48ec852, 2026-11-30; mathlib.org is not
+reachable, but the old leanprover-community.github.io page redirects there). Section "Use of AI", verbatim excerpts:
+- "Please do not use an LLM when writing comments on Zulip. […] This guideline includes GitHub repositories such as
+  leanprover-community/mathlib4. […] Messages and comments that appear LLM-generated will be deleted, and can lead to suspension."
+- "code written by an AI without the supervision of a Lean subject expert fails to meet that bar by a large margin. Members of the review
+  team will summarily close without comment any low quality PR produced using LLMs, especially if the author has made little effort to
+  directly engage in the community […] If we notice that you open several PRs without putting in this learning effort […] we will
+  suspend (or permanently ban) you both from opening new PRs and from the Zulip chat."
+- "It is essential that you understand all the content written by an AI. This includes […] being able to justify each decision to
+  reviewers without the use of an AI."
+- If AI is used: say which tools and how in the PR description, and add the `LLM-generated` label (comment `LLM-generated`).
+
+**Decision:** I did NOT open patch 1. An agent that writes the PR text and answers the reviewers in mathlib4 is exactly what the rules
+forbid, even when the auto-note marks it as agent-written. Following the rules (which Pablo asked for) and running the PR alone are
+incompatible. The likely cost is a suspension or ban of Pablo's GitHub account, which cannot be undone. Not opening loses nothing:
+the patches stay ready. Card **#279** for Pablo with the options: (a) he is the human author (reviews the code, opens the PR with the AI
+disclosure and the `LLM-generated` label, answers the reviewers himself; I prepare code and explain every design decision);
+(b) he first raises it on Zulip; (c) keep the lemmas as this repo's library only. No `mcp__upstream__*` call except `mis_prs` (no open PRs).
+**Next:** wait for #279. Do not open anything in mathlib4 unless Pablo explicitly chooses an option that allows it.

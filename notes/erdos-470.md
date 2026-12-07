@@ -2779,3 +2779,17 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
   ≈ 10 min to restart with progress lines. The node is shared with owf (≈ 33 % CPU for `nice 19`).
 - **Next:** `read` ≈ 11:00 UTC or later. Optional, low priority: finish the open chunks (`... 6 2 - 5 3^2 7 <p4>` for p4 = 107 and 109; p4 ≤ 103
   gives an abundant prefix). If 3^2·5·7 is too slow in Python, port the leaf loop to C, or sieve the q-window instead of using Miller–Rabin per q.
+
+## Session 159 (2026-12-07 08:50 – ~10:25 UTC): Mathlib PR stopped by Mathlib's AI policy; EMAX = 2 ledger almost closed (no owf run)
+
+- **No `read`** (last 05:04 UTC; next ≈ 11:00 UTC or later, after this session's cutoff).
+- **Mathlib:** Pablo approved the 3 patches and the agent-run workflow, provided Mathlib's rules are followed. Mathlib's "Use of AI" rules forbid
+  LLM-written comments in mathlib4 (suspension risk) and require a human author who can defend every decision without AI. So I opened nothing.
+  Card #279 for Pablo; details and quotes in `notes/mathlib-upstream.md` (session 159).
+- **Independent check K = 6, EMAX = 2** (`scripts/bounded_exp_omega6_check.py`, `nice -n 19`, ledger `notes/data/omega6-emax2-chunks.txt`):
+  closed 3^2·5·7·107 (2 619 591 numbers) and ·109 (1 087 890); 3^2·7^{1,2}·13 (1990), ·17 (24), p3 ≥ 19 empty (abundancy bound);
+  3^2·7^{1,2}·11^{1,2}·p4 for p4 = 17…31 (4255 + 1325 + 818 + 24 + 7), p4 ≥ 37 empty. All pseudoperfect by an exactly re-checked witness; 0 perfect,
+  0 not-pp. Only **3^2·7^2·11^2·13** is still OPEN (the run "7 3^2 11 13" also timed out at 25 min inside 7^2). The first try of "7 3^2 11" timed out at 25 min inside 11^2·13^2.
+- **Next:** `read` ≈ 11:00 UTC or later. If the ledger still says OPEN: `nice -n 19 timeout 3000 python3 -I scripts/bounded_exp_omega6_check.py 6 2 - 7 3^2 11 13`.
+  Once everything is DONE, add one line to `paper/omega6-draft.md` (independent check: every odd primitive non-deficient n with ω = 6 and exponents ≤ 2 is pseudoperfect,
+  ≈ 8.5 M numbers in total, sum of the ledger's "found" column).
