@@ -6,6 +6,9 @@
 # Coverage: p1 in {3,5,7} ((q/(q-1))^6 > 2 forces q <= 7). p1=3^1: p2 in {5,7,11} (13 is pruned). p1=3^2: p2 in {5,7,11,13,17}.
 #   For 3^2*5: p3 in {7,...,29}; 31, 37 and 41 were run and are empty.
 #
+# Session 160: scripts/emax2_tail.c (C port of the last two levels for one fixed 4-prime prefix) was calibrated against the Python
+#   script on p4 = 17/19/23 (4255/1325/818, summed over 7^{1,2}*11^{1,2}*p4^{1,2}), 3^2*7^1*11^{1,2}*13^{1,2} (1706) and 7^2*11^2*13^1 (9173): all equal.
+# STATUS (session 160): every chunk is DONE. Claim holds: ~44.1 M numbers (rows overlap slightly in the 3^2*7 branch), all pseudoperfect, 0 perfect.
 # chunk           status  found     notpp perfect maxn                         maxq     maxE
 3^1 (all p2)      DONE    87125     0     0       102267066134273040525        66943    1297659710622
 3^2*5*7*p4, p4 in 113..313 (36 primes)  DONE  1019073  0  0  12185399503490694896835  2603371  50681298743226
@@ -22,7 +25,8 @@
 3^2*7^2*11^1      DONE    4852      0     0       (two runs agree: 8919-4067 = 8445-3593 = 4852)
 3^2*7^2*11^2*p4, p4 in 17..31  DONE  run "7 3^2 11 <p4>" (covers 7^{1,2}, 11^{1,2}): found 4255/1325/818/24/7 for p4=17/19/23/29/31, all pp by witness, 0 perfect (session 159)
 3^2*7^2*11^2*p4, p4 >= 37      DONE  0 (run p4=37 empty; abundancy bound: 13/9*57/49*133/121*(37,41,43 factors) < 2)
-3^2*7^2*11^2*13                OPEN  (session 159: "7 3^2 11 13" timed out twice at 25 min inside 7^2 (7^1 part: 1706, all pp); heavy: 11^2*13^1 alone gave 9173 numbers, all pp, in a timed-out run; run "7 3^2 11 13" with a long timeout)
+3^2*7^2*11^2*13^1              DONE  9173  0  0  maxq 65701 (session 160, C port scripts/emax2_tail.c, all by re-checked witness; same count as the session-159 partial Python run)
+3^2*7^2*11^2*13^2              DONE  37444278  0  0  maxq 97010429 (session 160, C port, 0 perfect, 0 without witness, ~35 min with nice 19; A4 = 1.99991 so p5 runs to 44041 and q6 windows reach 1e8)
 3^2*7^{1,2}*13     DONE    1990      0     0       10171442783452041            3547     95981246361       (session 159; redoes 7^1*13)
 3^2*7^{1,2}*17     DONE    24        0     0       60529971570201               61       34692573195       (session 159)
 3^2*7^{1,2}*p3, p3 in 19..47  DONE  0  (session 159; empty as expected: 13/9*57/49*(1+1/19+1/361)*(23,29,31 analogues) < 2, so every p3 >= 19 is pruned)
