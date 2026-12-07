@@ -158,8 +158,9 @@ Roots 37 and 38 were in progress on 2026-12-06. The region test 3^≥E is False 
 - Independent second algorithm, sub-cases only (session 157, `scripts/bounded_exp_omega6_check.py`, no code shared with owf):
   every odd primitive non-deficient `n` with `ω(n) = 6` and all exponents ≤ EMAX is pseudoperfect. It enumerates that finite set and
   tests whether `σ(n) − 2n` is a subset sum of the proper divisors. It is calibrated against brute force below 3·10^6.
-  EMAX = 1: 14 172 numbers, all pseudoperfect (11 s). EMAX = 2 takes several hours. It is split into chunks by second prime, with results in
-  `notes/erdos-470.md` from session 157 on. It does not cover the region test.
+  EMAX = 1: 14 172 numbers, all pseudoperfect (11 s). EMAX = 2 (session 158 onwards): pseudoperfection is shown by an explicit subset of
+  proper divisors summing to `σ(n) − 2n`, found by a pruned depth-first search and re-checked exactly. There are millions of numbers, so the run is
+  split into chunks by (p1^e1, p2, p3, p4). The ledger is `notes/data/omega6-emax2-chunks.txt`, and the heavy 3²·5·7 chunk is still open. It does not cover the region test.
 - Computer only: ω = 5 (matches Liddy–Riedl) and ω = 6 (C program). `validate-owf.sh` checks that the C program and a
   Python version of the **same algorithm** give identical counters and byte-identical checkpoints for ω = 4 and ω = 5,
   and that resuming works across them. That tests the implementation, not the algorithm: it is not an independent check.
