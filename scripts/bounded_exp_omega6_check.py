@@ -11,7 +11,7 @@ It shares NO code with odd_weird_family.py / .c. It is a different algorithm: pl
   * Pruning: a prefix with abundancy A and j primes still to choose, all > p, can only be completed to a
     non-deficient number if A * (p/(p-1))^j > 2 (every later factor sigma(q^e)/q^e < q/(q-1) < p/(p-1)).
     Every proper prefix must be deficient (it is a proper divisor).
-All arithmetic is exact (integers / Fraction). Usage: python3 -I bounded_exp_omega6_check.py [K] [EMAX] [NMAX|-] [P2]
+All arithmetic is exact (integers / Fraction). Usage: python3 -I bounded_exp_omega6_check.py [K] [EMAX] [NMAX|-] [P2|-] [P1^E|-] [P3|-] [P4]
 For K = 6, EMAX = 1 this re-derives the count of squarefree odd primitive abundant numbers with
 omega = 6 claimed by github.com/shu195/odd-weird-sqfree-bound (14172) and checks they are pseudoperfect.
 """
@@ -22,7 +22,11 @@ K = int(sys.argv[1]) if len(sys.argv) > 1 else 6
 EMAX = int(sys.argv[2]) if len(sys.argv) > 2 else 1
 NMAX = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] != '-' else None  # calibration only: count n <= NMAX
 # optional: only the branch with second prime p2 = P2 (to split long runs into resumable chunks)
-P2 = int(sys.argv[4]) if len(sys.argv) > 4 else None
+P2 = int(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] != '-' else None
+# optional (session 158): first prime power P1E = '3^2' and third prime P3, for finer chunks of the heavy 3^2*5 branch
+P1E = tuple(map(int, sys.argv[5].split('^'))) if len(sys.argv) > 5 and sys.argv[5] != '-' else None
+P3 = int(sys.argv[6]) if len(sys.argv) > 6 and sys.argv[6] != '-' else None
+P4 = int(sys.argv[7]) if len(sys.argv) > 7 else None  # session 158: the 3^2*5*7 branch alone is ~5e7 leaf candidates
 
 
 def is_prime(n):
@@ -60,10 +64,61 @@ def divisors(fac):
     return ds
 
 
+DFS_LIMIT = 200000  # node budget of the witness search before falling back to the exact bitset
+
+
+def find_witness(ds, E):
+    """Depth-first search for a subset of ds (sorted descending, distinct) summing to E, largest first,
+    pruned by suffix sums. Returns the subset or None (None = not found within DFS_LIMIT nodes, NOT a proof)."""
+    suf = [0] * (len(ds) + 1)
+    for i in range(len(ds) - 1, -1, -1):
+        suf[i] = suf[i + 1] + ds[i]
+    budget = [DFS_LIMIT]
+    chosen = []
+
+    def go(i, t):
+        if t == 0:
+            return True
+        budget[0] -= 1
+        if budget[0] < 0 or i == len(ds) or suf[i] < t:
+            return False
+        # skip divisors larger than t
+        lo, hi = i, len(ds)
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if ds[mid] > t:
+                lo = mid + 1
+            else:
+                hi = mid
+        for k in range(lo, len(ds)):
+            if suf[k] < t or budget[0] < 0:
+                return False
+            chosen.append(ds[k])
+            if go(k + 1, t - ds[k]):
+                return True
+            chosen.pop()
+        return False
+
+    return list(chosen) if go(0, E) else None
+
+
+stats_dfs = dict(witness=0, bitset=0)
+
+
 def pseudoperfect(fac, n, s):
     E = s - 2 * n
     if E == 0:
         return True
+    # fast path: an explicit witness (verified exactly) proves pseudoperfection
+    ds = sorted((d for d in divisors(fac) if d < n and d <= E), reverse=True)
+    w = find_witness(ds, E)
+    if w is not None:
+        assert sum(w) == E and len(set(w)) == len(w) and all(n % d == 0 and d < n for d in w)
+        stats_dfs['witness'] += 1
+        return True
+    stats_dfs['bitset'] += 1
+    if E > 1 << 33:
+        raise SystemExit(f"bitset too large for {fac} (E={E}); raise DFS_LIMIT")
     mask = (1 << (E + 1)) - 1
     bits = 1
     for d in sorted(divisors(fac)):
@@ -170,16 +225,28 @@ def dfs(fac, A, p0):
                 A2 = A * Fraction(sig_pp(q, e), q ** e)
                 if j > 1 and A2 >= 2:
                     break  # proper prefix non-deficient: no primitive completion (larger e only worse)
+                if len(fac) == 0 and P1E is not None and (q, e) != P1E:
+                    continue
                 if len(fac) == 1 and P2 is not None and q != P2:
                     continue
+                if len(fac) == 2 and P3 is not None and q != P3:
+                    continue
+                if len(fac) == 3 and P4 is not None and q != P4:
+                    continue
                 dfs(fac + [(q, e)], A2, q + 2)
+                if len(fac) == 3 and P3 is not None and P4 is None:
+                    print(f"progress4: {fac} p4={q}^{e} done, found={stats['found']} notpp={stats['notpp']}",
+                          file=sys.stderr, flush=True)
+                if len(fac) == 2 and P3 is None:
+                    print(f"progress3: {fac} p3={q}^{e} done, found={stats['found']} notpp={stats['notpp']}",
+                          file=sys.stderr, flush=True)
                 if len(fac) == 1:
                     print(f"progress: p2={q}^{e} done, {stats}", file=sys.stderr, flush=True)
         q += 2
 
 
 dfs([], Fraction(1), 3)
-print(f"K={K} EMAX={EMAX} NMAX={NMAX} P2={P2}", stats)
+print(f"K={K} EMAX={EMAX} NMAX={NMAX} P2={P2} P1E={P1E} P3={P3} P4={P4}", stats, stats_dfs)
 for b in bad[:20]:
     print(b)
 sys.exit(1 if stats['notpp'] else 0)

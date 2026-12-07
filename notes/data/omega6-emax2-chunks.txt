@@ -1,0 +1,28 @@
+# Ledger: independent check K = 6, EMAX = 2 (scripts/bounded_exp_omega6_check.py), session 158 onwards.
+# Claim checked: every odd primitive non-deficient n with omega(n) = 6 and all exponents <= 2 is pseudoperfect.
+# Command: nice -n 19 timeout T python3 -I scripts/bounded_exp_omega6_check.py 6 2 - <P2|-> <P1^E|-> <P3|-> [P4]
+# A chunk is fixed by its leading prime powers (P2 and P3 cover both exponents 1 and 2 of that prime).
+# "pp" = pseudoperfect, shown by an explicit, exactly re-checked subset of proper divisors summing to sigma(n)-2n (witness column).
+# Coverage: p1 in {3,5,7} ((q/(q-1))^6 > 2 forces q <= 7). p1=3^1: p2 in {5,7,11} (13 is pruned). p1=3^2: p2 in {5,7,11,13,17}.
+#   For 3^2*5: p3 in {7,...,29}; 31, 37 and 41 were run and are empty.
+#
+# chunk           status  found     notpp perfect maxn                         maxq     maxE
+3^1 (all p2)      DONE    87125     0     0       102267066134273040525        66943    1297659710622
+3^2*5*7*p4, p4 in 113..313 (36 primes)  DONE  1019073  0  0  12185399503490694896835  2603371  50681298743226
+3^2*5*7*p4, p4 = 107, 109                OPEN  (run "- 5 3^2 7 107" and "... 109"; the heaviest, 113 alone took ~6.5 min; p4 <= 103 is an abundant prefix, p4 >= 317 is pruned)
+3^2*5*11          DONE    1542097   0     0       184632048747931179114225     2602367  1381550118431853
+3^2*5*13          DONE    216332    0     0       3171863452732169366925       173483   15108687975771
+3^2*5*17          DONE    79013     0     0       5795955146715075675          212923   3064141344297
+3^2*5*19          DONE    11118     0     0       10831451206422510225         25471    1445052440187
+3^2*5*23          DONE    913       0     0       2243742108104025             3433     394842146733
+3^2*5*29          DONE    22        0     0       944475185259225              61       506612291499
+3^2*5*{31,37,41}  DONE    0         0     0       -                            -        -
+3^2*7^1 (all p3)  DONE    4067      0     0       512792850657087              11213    8020604634
+3^2*7^2*11^1      DONE    4852      0     0       (two runs agree: 8919-4067 = 8445-3593 = 4852)
+3^2*7^2*11^2      OPEN    -         -     -       (run "7 3^2 11"; it redoes 7^1*11 and 7^2*11^1, which is cheap; or split by P4)
+3^2*7^2*p3, p3>11 OPEN    -         -     -       (run "7 3^2 <p3>" for p3 = 13, 17, ... until the prune bound gives 0)
+3^2*11            DONE    4         0     0       33970670019                  23       139555494
+3^2*13            DONE    0         0     0       -                            -        -
+3^2*17            DONE    0         0     0       -                            -        -
+5^1, 5^2          DONE    0         0     0       -                            -        -
+7^1, 7^2          DONE    0         0     0       -                            -        -

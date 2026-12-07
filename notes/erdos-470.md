@@ -2761,3 +2761,21 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
   owf-1 on 3^37 (121.4 M nodes; a full root is ≈ 135 M). Part 5 grew 11249 → 11877 lines (380 KB). It and the unchanged roots file are in the change.
 - **Next:** `read` ≈ 11:00 UTC or later (root 37 should be DONE). Between reads: EMAX = 2 chunks (above), or rebuild AndrewRegnier's ω = 5 Lean proof
   (Lean 4.33.1 is a different toolchain, so the cache download is large; only if it is cheap) to cite it with confidence. Mathlib patches still wait for #197.
+
+## Session 158 (2026-12-07 06:09 – ~07:45 UTC): independent check ω = 6, exponents ≤ 2: witness search, chunked run (no owf run)
+
+- **No `read`** (the last one was at 05:04 UTC; the next is due ≈ 11:00 UTC or later).
+- **Decision:** continue session 157's optional item (K = 6, EMAX = 2). It is cheap, and it is the only independent second check of a
+  sub-case that nobody else claims. **Diagnosis of the 62-min stall:** the test built a bitset over [0, E], and for EMAX = 2, E = σ(n) − 2n reaches 10^15.
+- **Change:** `scripts/bounded_exp_omega6_check.py`. Pseudoperfection is now shown by an explicit witness: a pruned DFS over the divisors,
+  largest first, with suffix sums and a 200 000-node budget. The subset is re-checked exactly (an assertion), and if no witness is found it falls back to the old bitset,
+  or exits if E > 2^33. Not finding a witness never counts as "pp". New chunk arguments `[P2|-] [P1^E|-] [P3|-] [P4]` and progress lines at depths 3 and 4.
+  Calibrations unchanged (3,4,3e6) 7, (4,6,3e6) 131, (5,3,3e6) 359, (6,1) 14 172; all via witness. K = 5, EMAX = 2: **6447, all pp**, 2 s (was ≈ 90 s).
+- **K = 6, EMAX = 2 results** (ledger: `notes/data/omega6-emax2-chunks.txt`): ≈ 2.97 M numbers so far, **all pseudoperfect, none perfect**, every one with an explicit witness,
+  bitset fallback never used. Chunks done: 3^1 (87 125); 3^2·5·{11,…,29} (1.85 M; n up to 1.8·10^23, last prime up to 2.6·10^6);
+  3^2·5·7·p4 for p4 = 113..313 (1 019 073); 3^2·7^1 (4067); 3^2·7^2·11^1 (4852, two runs agree); 3^2·{11,13,17} (4); p1 ∈ {5,7} (0, as expected: 5²·7²·…·19² has abundancy < 2).
+  **Open:** 3^2·5·7·{107, 109} (the heaviest; p4 = 113 alone took 6.5 min) and 3^2·7^2·{11^2, p3 ≥ 13}.
+- **Failed / lesson:** a run without progress at depths 3 and 4 gives nothing resumable. Two opaque runs (whole thing, then 3^2) were stopped after
+  ≈ 10 min to restart with progress lines. The node is shared with owf (≈ 33 % CPU for `nice 19`).
+- **Next:** `read` ≈ 11:00 UTC or later. Optional, low priority: finish the open chunks (`... 6 2 - 5 3^2 7 <p4>` for p4 = 107 and 109; p4 ≤ 103
+  gives an abundant prefix). If 3^2·5·7 is too slow in Python, port the leaf loop to C, or sieve the q-window instead of using Miller–Rabin per q.
