@@ -2690,3 +2690,23 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
 - **Card #273 for Pablo:** access to the Zenodo preprint 10.5281/zenodo.24589880 (egress or PDF in `notes/refs/`), needed before any novelty claim.
 - **Tried and dropped:** formal-conjectures 787 `integers`, which was already merged in lefttosolve2/open-math-agents (see `notes/formal-conjectures-sweep.md`).
 - **Next:** `read` again ≥ 6 h later (≈ 2026-12-07 06:00 UTC or later). On CLOSED: literature check, then fill in `paper/omega6-draft.md`.
+
+## Session 155 (2026-12-07 00:41 – ~01:25 UTC): general E0 scan ⇒ the ω = 6 loop cannot close before 3^51 (no owf run)
+
+- **No `read`** (last one at 23:31 UTC; next ≈ 06:00 UTC or later).
+- **Decision:** item suggested by session 154: broaden the E0 scan beyond the Fermat family (`notes/root-loop-3.md` §0.2). It is cheap
+  (one core, niced, minutes) and decides the ETA of the running search, which the result note depends on.
+- **Done:** `scripts/three_e0_general.py` (DFS for p1, p2 and the exponents, window-solve for p3 and p4, optimal q, exact E0) and
+  `notes/root-loop-3.md` §7. **Result: E0 = 51** for m = 5^5·17^7·251·570407·3235871116301, verified independently (trial-division primality,
+  direct σ). So **E* ≥ 51** (rigorous), not ≈ 42: the region test is False for every E ≤ 50, and at least roots 37–50 must be done. At ≈ 0.7 days per root
+  that is ≈ 10 days, so CLOSED no earlier than ≈ 2026-12-17. Calibration on ω = 5 (`KM=4`): max 24, the measured E*, with two cap settings, so the
+  method finds the true value there and nothing above it. The Fermat family itself reaches 45 with q^3 (session 31's scan stopped at h ≤ 2).
+  `paper/omega6-draft.md` was updated (42 → 51).
+- **Failed / fixed:** the first version enumerated every (p3, e3) and bisected with 200 steps: too slow (killed at 2 min for PMAX = 300).
+  The fix was to solve p3 and p4 in windows with Newton on t = 1/p.
+- **No card:** the method is unchanged (lifting §6 stays rejected) and nothing needs Pablo, only the later ETA (reported in the summary).
+- **Also done:** section 3 (method) of `paper/omega6-draft.md` written from `scripts/odd_weird_family.py`: nodes, the three True reasons, the region/exact
+  refinement, families (`Pstruct`, `qchk` windows, star loop), Miller–Rabin, roots and region test, checkpoint, and the parity bug. Open TODOs there: proof of the `Mq`
+  pseudoperfection criterion, and the precise primitive/perfect wording of reason 2.
+- **Next:** `read` ≈ 06:00 UTC or later. Between reads: write the proofs of the TODOs in §2–3 of the draft, or DELTA = 1e-7 for the E0 scan
+  (needs a faster implementation).

@@ -34,6 +34,8 @@ was run on one core, niced, for at most a few minutes each, with the binary and 
      So the loop runs at least over 3^1 … 3^41 and cannot close before E = 42 (rigorous for the fixed algorithm).
      By the ω = 5 calibration, the expected closing exponent is **E* ≈ 42**. It could be a bit higher if another
      family of m is worse; I only scanned the Fermat family exhaustively (q within 3·10^6 of 2^32, exponents ≤ 70).
+     **Superseded 2026-12-07 (session 155, §7): a general scan finds E0 = 51**, for m = 5^5·17^7·251·570407·3235871116301
+     (independently verified), so **E* ≥ 51**. The Fermat family is not the worst one.
    - **Whether it closes at all:** E* is finite unless there is an exact "limit configuration": at most 4 primes ≥ 5,
      with exponents in {1, 2, …} ∪ {∞} (at least one ∞), and value exactly ∏ = 4/3 (§3). Exhaustive search within caps
      (`scripts/three_limit_configs.py`: first 3 primes ≤ 3000, finite exponents ≤ 6, last prime solved exactly with no
@@ -174,3 +176,44 @@ need the same E0-type closing argument per prime. That is a new algorithm and ne
 **Decision:** not correct as a complete method (wrong verdict on ω = 4, no verdict on ω = 5 below E*) and not faster,
 so the workers stay on root-by-root with the fix (generation v2), as Pablo specified for this case.
 The theory in §2 still gives where root-by-root must close: E* ≥ 42 for ω = 6.
+
+## 7. General scan of E0 (2026-12-07, session 155): E* ≥ 51, not ≈ 42
+
+`scripts/three_e0_general.py` drops the Fermat-family assumption of §2. It enumerates m = p1^e1·p2^e2·p3^e3·p4^e4·q^h with
+5 ≤ p1 < … < q in general: p1 and p2 (≤ PMAX) and every exponent ≤ EMAX by DFS with the limit bound; p3 and p4 SOLVED in a
+window (ρ3 within a factor 1+EPS3 below 4/3, and ρ4 within 1+DELTA of 4/3); and for q the largest prime with 3σ(m) > 4m (h ≤ 3).
+That q is optimal for the given prefix and h. If ρ4 ≥ 4/3, the remaining prime can be taken → ∞ (prefix value). Every E0 is recomputed in
+exact integers. Caps are heuristic (EPS3, DELTA), so the output is a LOWER BOUND for E*, like §2.
+
+**Calibration (ω = 5, `KM=4`; measured E* = 24):** max E0 = **24** with `1000 70 1e-5 1e-2` (12 s) and with `3000 70 1e-4 5e-2`
+(453 s). Witnesses: the Fermat one 5^12·17^6·257^4·65521 and a new one, 5^5·17^7·251·570407^2. The method finds the true value and
+nothing above it.
+
+**ω = 6 (`1000 70 1e-9 1e-4`, 249 s): max E0 = 51.**
+
+| m (ω(m) = 5) | E0 |
+|---|---|
+| 5^5·17^7·251·570407·3235871116301 (also with q^2, q^3) | **51** |
+| 5^5·17^6·251·569663^3·810287197891 | 50 |
+| 5^7·17^6·257^4·56113^4·178485133139 | 49 |
+| 5^30·17^3·257^5·36721·92340457537 | 46 |
+| 5^24·17^11·257^3·65537^6·2164219787^3 (Fermat family, but q^3: §2's scan only tried h ≤ 2 near 2^32) | 45 |
+| 5^24·17^18·257^7·65537^3·4294967231 (§2's witness) | 42 |
+
+Independent check (`/tmp` script, trial-division primality, direct σ(3^E)σ(m) vs 2·3^E·m): all five rows above are confirmed.
+**Why the Fermat family is not the worst:** the chain 5 → 17 → 251 has ε3 = 4/(3ρ3) − 1 ≈ 1.75·10^-6 (5^5·17^7·251), against 2^-16 ≈
+1.5·10^-5 for 5·17·257. So p4 ≈ 1/ε3 ≈ 5.7·10^5 instead of 65537, q ≈ 3·10^12 instead of 4·10^9, and G is about 10^5 times smaller.
+(The ω = 5 picture is the same: 5^5·17^7·251·570407^2 ties the Fermat witness at 24.)
+
+**Consequences:**
+- The region test 3^≥E is False for every E ≤ 50 (§2's argument), so the root loop must do the exact roots 37–50 at least
+  (≈ 14 more roots; at the 2026-12-02…06 pace of ≈ 0.7 days per root with both workers together (roots 31–36), that is ≈ 10 days,
+  so CLOSED no earlier than about 2026-12-17, and later if E* > 51 or the roots get dearer). The "3–4 more days" estimate of session 154 is wrong.
+- Consistent with §1: ROOTTEST=50 had to fail anyway (50 < 51).
+- Nothing changes in the method (lifting §6 stays rejected), so there is no new decision for Pablo, only a later ETA.
+
+**Larger cap `1000 70 1e-9 1e-3`** (642 s, 259907 3-prefixes against 40891): same maximum, **51**, same witness. New family in the top 25: (5, 19, 97, 8527) and (5, 17, 311, 1321) with 44. **Caps that remain heuristic:** DELTA (prefixes with ρ4 more than 1e-9 from 4/3 put q below ≈ 1e9;
+G = (3σ4 − Dq)/(4m4q) is at least 1/(4m4q), so only luck could make one of them win), h ≤ 3, EMAX = 70, p1, p2 ≤ 1000. Not tried: DELTA = 1e-7 (p4
+windows ~100× wider; too slow in Python). So E* ≥ 51 is rigorous (explicit m); E* = 51 is only the best estimate.
+Reproduce: `python3 -I scripts/three_e0_general.py 1000 70 1e-9 1e-4` (≈ 4 min, one core) and
+`KM=4 python3 -I scripts/three_e0_general.py 1000 70 1e-5 1e-2` (12 s).
