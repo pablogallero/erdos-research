@@ -2937,3 +2937,14 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
   p ∣ d (d/p proper divisors of n summing to n). Standard axioms, no sorry, check-lean-sources OK, `lake build ErdosResearchExtra` OK.
   This is a candidate for a 4th upstream patch, but only if #279 is resolved. Not new mathematics.
 - **Next:** owf `read` ≈ 16:45 UTC or later. The draft waits for CLOSED (≈ 12-16/17).
+
+## Session 170 (2026-12-08 13:42 – ~14:00 UTC): strict abundancy monotonicity in Lean (no owf read)
+
+**No `read`** (last at 10:46; next ≈ 16:45 UTC or later, commit the changed parts). #279 is still open ⇒ nothing opened in mathlib4. #288 (Palomar) belongs to Pablo.
+**Decision:** another short item between reads. Mathlib master (checked today) has only the non-strict `Nat.abundancyIndex_le_of_dvd` / `Abundant.of_dvd`. The strict
+version and its classical consequences are missing (GitHub issue/PR search "abundancyIndex" in mathlib4: only #46870 squarefree, closed, and #34109, merged; no overlap).
+These consequences are also the basic facts behind "primitive abundant/non-deficient" in Lemma A.
+**Done:** `ErdosResearch/PerfectDivisors.lean` (Extra, ≈ 15 s): `Nat.sigma_mul_lt_sigma_mul` (k·σ(m) < σ(mk) for m ≠ 0, k > 1; the divisor 1 of mk is not d·k),
+`Nat.abundancyIndex_lt_of_dvd`, `Nat.abundant_of_dvd_of_not_deficient`, `Nat.deficient_of_dvd_of_not_abundant`, `Nat.Perfect.abundant_of_dvd`, `Nat.Perfect.deficient_of_dvd`.
+Standard axioms, no sorry, check-lean-sources OK, `lake build ErdosResearchExtra` OK. It could go with a possible 4th upstream patch (with `WeirdInfinite`), but only if #279 allows it.
+**Failed / fixed:** `sum_lt_sum_of_subset` takes `i ∈ t` and `i ∉ s` as separate arguments; `Nat.mul_eq_one` does not exist (use `Nat.eq_one_of_mul_eq_one_left`).
