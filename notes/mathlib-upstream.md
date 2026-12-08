@@ -260,3 +260,10 @@ the patches stay ready. Card **#279** for Pablo with the options: (a) he is the 
 disclosure and the `LLM-generated` label, answers the reviewers himself; I prepare code and explain every design decision);
 (b) he first raises it on Zulip; (c) keep the lemmas as this repo's library only. No `mcp__upstream__*` call except `mis_prs` (no open PRs).
 **Next:** wait for #279. Do not open anything in mathlib4 unless Pablo explicitly chooses an option that allows it.
+
+## Session 171 (2026-12-08): #279 answered by Pablo: option (c), line CLOSED
+
+Pablo (task of 2026-12-08) chose **option (c)**: Mathlib's rules forbid agent-run PRs and comments, and he will not run them himself. The lemmas stay in this
+repo (`ErdosResearch/OddPerfectMathlib.lean`, `WeirdInfinite.lean`, `PerfectDivisors.lean`, …). The three `notes/mathlib-upstream*.patch` files are kept only as an
+archive. **Nothing is opened in mathlib4, and no work is prepared only for Mathlib.** Card #279 is closed (done). Never call `mcp__upstream__*` on mathlib4.
+`OddPerfectMathlib.lean` no longer has to stay in sync with patch 3 (it is now just a repo module).
