@@ -166,9 +166,14 @@ Roots 37 and 38 were in progress on 2026-12-06. The region test 3^≥E is False 
 ## 5. Trust and verification (what is checked how; be explicit in the paper)
 
 - Lean (kernel-checked): ω ≤ 4. The ω = 6 replay in Lean was **parked** (session 88: ≥ 500 kernel-hours per root).
-- Third-party Lean (unreviewed): ω = 5, in AndrewRegnier/erdos-470-six-primes (§6). Re-check on our Lean 4.35 IN PROGRESS (session 166,
-  `scripts/regnier-omega5-replay.sh`, ledger `notes/data/regnier-omega5/ledger.txt`): support modules, final assembly and certificate parts
-  000–018 and 056 of 57 compile with no error. Not yet a claim: parts 019–055 are pending.
+- Third-party Lean (unreviewed by its author's community): ω = 5, in AndrewRegnier/erdos-470-six-primes (§6), commit 9a6cdbf.
+  **Re-checked on our Lean/Mathlib 4.35 (split), sessions 166–168** (`scripts/regnier-omega5-replay.sh`, ledger
+  `notes/data/regnier-omega5/ledger.txt`): the 22 support modules, all 57 certificate parts (000–018 in the real import chain, the rest
+  split) and the final assembly compile with no error. The only port changes are 2 Mathlib renames (`notes/data/regnier-omega5/port.patch`).
+  "Split" means that each part imports a verbatim copy of the statements of the earlier blocks it uses (`scripts/regnier_split.py`), proved
+  there with `sorry` and for real in their own part. The `sorry` warnings of each part equal its interface count, and the final theorem's axioms
+  are the standard three plus `sorryAx` from the interface only. So this is a piecewise check, not one end-to-end olean: a full chained
+  build (≈ 4 CPU-h) would remove that caveat.
 - Independent second algorithm, sub-cases only (session 157, `scripts/bounded_exp_omega6_check.py`, no code shared with owf):
   every odd primitive non-deficient `n` with `ω(n) = 6` and all exponents ≤ EMAX is pseudoperfect. It enumerates that finite set and
   tests whether `σ(n) − 2n` is a subset sum of the proper divisors. It is calibrated against brute force below 3·10^6.
