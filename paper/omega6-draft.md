@@ -30,7 +30,10 @@ A number is *weird* if it is abundant (`σ(n) ≥ 2n`) and not pseudoperfect, wh
    separate case: they are pseudoperfect, so the minimal `m` above is never perfect. The search proves the slightly stronger
    statement that every odd non-deficient `n` with `ω(n) = 6` is pseudoperfect, without using primitivity.
    (Also: an odd `n` with `3 ∤ n` and `ω(n) = 6` is deficient, because `∏_{p ∈ {5,7,11,13,17,19}} p/(p − 1) = 323323/165888 < 2`.
-   The search does not use this fact. It covers that branch itself; see "Roots and the region test".)
+   The search does not use this fact. It covers that branch itself; see "Roots and the region test".
+   *Lean (session 173):* `deficient_of_odd_of_not_three_dvd` and `not_weird_of_odd_of_not_three_dvd` in
+   `ErdosResearch/OddWeirdCoprimeThree.lean` (Extra lib, standard axioms, no sorry) prove it for every `ω(n) ≤ 6`. So the `p1 ≥ 5` branch of the
+   top-level loop is kernel-checked independently of the search, and only the `3 ∣ n` roots rest on owf.)
 2. `ω ≤ 4`: proved in Lean (`not_weird_of_odd_of_card_primeFactors_le_four` in `Solution.lean`, default build, CI green).
 3. `ω = 5`: Liddy–Riedl 2018. Independently re-checked by our search (`validate-owf.sh`: 706995 nodes, True, after the
    parity fix). Not in Lean.
@@ -146,7 +149,7 @@ whenever `ρ(m) > 4/3`, and deficient for every `E` otherwise. The "deficient ot
 checked in Lean (`ErdosResearch/ThreePowAbundancy.lean`, session 163: `4·3^E·m + σ(m) ≤ 3^{E+1}·σ(m)`, hence `4m < 3σ(m)`). The other half rests on the computation above.
 Each root runs with `START3 = STOP3 = E` on the shared checkpoint and is recorded DONE when the exact child `(3, E)` is True.
 CLOSED is recorded only when a run prints the top-level answer `6 True` (`deploy/owf/run-root.sh`). That needs the region child
-`(3, ≥ E)` to be True **and** the rest of the top-level loop (`p1 ≥ 5`, i.e. `3 ∤ n`) to be True. Together with roots `1 … E − 1`
+`(3, ≥ E)` to be True **and** the rest of the top-level loop (`p1 ≥ 5`, i.e. `3 ∤ n`) to be True (that branch is also proved in Lean, §2.1). Together with roots `1 … E − 1`
 DONE, that is the whole search. When writing up, check from the log that the CLOSED run started at the first root not yet DONE.
 
 **Checkpoint and workers.** Every subtree of depth ≤ 3 decided True is appended to the checkpoint (repr of the node key) and
@@ -168,7 +171,7 @@ Roots 37 and 38 were in progress on 2026-12-06. The region test 3^≥E is False 
 
 ## 5. Trust and verification (what is checked how; be explicit in the paper)
 
-- Lean (kernel-checked): ω ≤ 4. The ω = 6 replay in Lean was **parked** (session 88: ≥ 500 kernel-hours per root).
+- Lean (kernel-checked): ω ≤ 4; and for ω ≤ 6 the whole case `3 ∤ n` (deficient, session 173, `OddWeirdCoprimeThree.lean`). The ω = 6 replay in Lean was **parked** (session 88: ≥ 500 kernel-hours per root).
 - Third-party Lean (unreviewed by its author's community): ω = 5, in AndrewRegnier/erdos-470-six-primes (§6), commit 9a6cdbf.
   **Re-checked on our Lean/Mathlib 4.35 (split), sessions 166–168** (`scripts/regnier-omega5-replay.sh`, ledger
   `notes/data/regnier-omega5/ledger.txt`): the 22 support modules, all 57 certificate parts (000–018 in the real import chain, the rest
