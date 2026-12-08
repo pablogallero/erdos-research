@@ -1,0 +1,31 @@
+# Ledger: replay of AndrewRegnier/erdos-470-six-primes (commit 9a6cdbf9dc99a08f0e8a1eafecde7a8d3cf5904e)
+# against this repo's Lean/Mathlib v4.35.0. Script: scripts/regnier-omega5-replay.sh. Notes: notes/erdos-470.md (session 166).
+# A part counts as CHECKED when its module compiled with no error, either in the original import chain
+# ("chain": every earlier part also compiled for real in the same run) or split ("split": earlier parts
+# replaced by the verbatim interface of scripts/regnier_split.py, whose statements are proved in their own parts).
+# Times are wall-clock with the lean lock shared (upper bounds); the node is shared with the owf workers.
+#
+# module                      status   mode    session  time
+support (22 modules)          CHECKED  -       166      ≈ 10 min (2 Mathlib renames in CoprimeThree, see port.patch)
+ExactNineFive (final)         CHECKED  split   166      199 s; axioms: propext, Classical.choice, Quot.sound + sorryAx (only from the nineFiveRootClosed interface)
+LiteralPart000                CHECKED  chain   166      224 s
+LiteralPart001                CHECKED  chain   166      146 s
+LiteralPart002                CHECKED  chain   166      235 s
+LiteralPart003                CHECKED  chain   166      300 s
+LiteralPart004                CHECKED  chain   166      375 s
+LiteralPart005                CHECKED  chain   166      221 s
+LiteralPart006                CHECKED  chain   166      147 s
+LiteralPart007                CHECKED  chain   166      147 s
+LiteralPart008                CHECKED  chain   166      209 s
+LiteralPart009                CHECKED  chain   166      230 s
+LiteralPart010                CHECKED  chain   166      213 s
+LiteralPart011                CHECKED  chain   166      178s
+LiteralPart012                CHECKED  chain   166      306s
+LiteralPart013                CHECKED  chain   166      250s
+LiteralPart014                CHECKED  chain   166      313s
+LiteralPart015                CHECKED  chain   166      288s
+LiteralPart016                CHECKED  chain   166      147s
+LiteralPart017                CHECKED  chain   166      259s
+LiteralPart018                CHECKED  chain   166      192s
+LiteralPart056                CHECKED  split   166      342 s (7 interface sorry warnings = its 7 interface theorems)
+# Pending: LiteralPart019 … LiteralPart055 (37 parts). Run: sh scripts/regnier-omega5-replay.sh /tmp/regnier parts 19 55 (resumable, wrap in timeout).
