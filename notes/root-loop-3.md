@@ -231,5 +231,8 @@ No code shared with owf, and no pseudoperfect test (different predicate). Checkp
 5^5·17^7·251·570407^2, T = 24 True, 1.2 s), which is the measured closing exponent of the ω = 5 search. Brute force (primes < 3000 resp. 20000, exponents ≤ 30
 resp. 10; scratch script) gives the same maxima 5 and 11 for J = 2, 3.
 
-**ω(m) = 5, T = 51 (session 161, unfinished):** about 85 min on one core at nice 19, no failure. It went through the witness subtree 5^5·17^7, and the checkpoint
+**ω(m) = 5, T = 51: True (session 162, 2026-12-08 00:0x UTC). So E* = 51 exactly** (lower bound: the §7 witness with E0 = 51). Final counters
+{'n': 52829782, 'leaf': 28456243, 'qtest': 19710713, 'maxwin': 88204329286, 'skip': 89}. The resumed run took 3300 s (from 5^20·17^9, through p1 = 5, the region
+(5, ≥e), and p1 = 7, 11, 13), and session 161 had already run ≈ 85 min. QCAP changed from 10^6 to 10^12 mid-run, which is harmless: True subtrees do not depend on QCAP, and an
+inconclusive stop would have printed False. History: session 161: about 85 min on one core at nice 19, no failure. It went through the witness subtree 5^5·17^7, and the checkpoint
 `notes/data/e0exact-J5-T51.ck` reaches 5^20·17^9. Resume with `python3 -I scripts/three_e0_exact.py 5 51 1000000000000 notes/data/e0exact-J5-T51.ck`.

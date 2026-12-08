@@ -90,7 +90,7 @@ of the commit on main + the path `comparator.json`.
 
 ## Still to do
 
-- Nothing on the Palomar side unless Pablo replies on card #106.
+- Session 162: re-submission after the 3 warning fixes, see the session-162 section at the end.
 
 ## Re-check (2026-11-23 00:5x UTC, session 60 review)
 
@@ -100,3 +100,31 @@ of the commit on main + the path `comparator.json`.
   .lean (`scripts/check-lean-sources.py` OK), `Challenge.lean`, `Solution.lean`, `comparator.json` (root),
   `formalization.yaml` v0.4, preflight workflow. On that commit **Lean = success** and **Palomar preflight = success**
   (GitHub API, `actions/runs?branch=main`). Palomar files unchanged; Pablo already has the hand-over (card #106).
+
+## Session 162 (2026-12-07 23:00 UTC): fixes for the three review warnings before re-submission
+
+Pablo (2026-12-07): the 2026-11-18 submission (commit `0005a6d`, #1052) passed verification, but the automatic review
+left three warnings. Fixed in the repo (branch `pgal/task-286`):
+
+1. **Citation of unitary perfect numbers.** `formalization.yaml` no longer credits everything to Wall 1988. It cites
+   Wall 1975 (*The fifth unitary perfect number*, Canad. Math. Bull. 18 (1975) 115–122, Zbl 0312.10004: no UPN between
+   87360 and N) and Wall 1988 (Zbl 0657.10003: every UPN above N has ≥ 9 odd prime factors) as two separate `background`
+   sources. A third entry, "Combined classical result", is the `independently-proves` one and explains the combination
+   (plus N has 11 odd primes and the four below 87360 come from Subbarao–Warren 1966). The alignment `source` and `status.scope`
+   say "Wall 1975 + Wall 1988 combined". The docstring of `Challenge.lean` (theorem `isUnitaryPerfect_iff_of_card_primeFactors_le_seven`)
+   says the same. The statement is unchanged.
+2. **Automation account.** `automation.methods[0].tool_setup` now keeps three things apart: (a) local `lake build` / `lake comparator`
+   before each PR; (b) CI before merging, which did NOT always happen: PR #15 was merged with `lean.yml` invalid (0 jobs; only the
+   preflight ran); (c) verification after merging: green on main from `0005a6d` on, once the YAML was fixed.
+3. **Proof methods.** `project.description` now says that the large searches are reflective checkers (`decide +kernel` + soundness),
+   but the branch containing 87360 (four odd prime factors, `arith_sorted_5`) is split by hand and closed with `omega`/`norm_num`.
+   In the first submission it was the generated case tree of `scripts/upn_case_tree.py` (omega/linarith/norm_num).
+
+Checks: `formalization.yaml` validates against the official v0.4 schema (jsonschema, 0 errors; downloaded from
+raw.githubusercontent.com at mathlib-initiative/formalization.yaml main). `yaml.safe_load` OK. `scripts/check-lean-sources.py` OK.
+`lake build Challenge Solution` OK. Only a docstring changed, so the compared statements and `comparator.json` are unchanged.
+
+**Commit to submit:** the main commit that merges this PR (task 286), once both the `Lean` and the `Palomar preflight` workflows are
+green on it. Its SHA does not exist yet (PGAL creates the branch and the PR). Pablo: copy the full SHA of that merge commit from
+main, fill it in at Palomar with `pablogallero/erdos-research` + `comparator.json`, and press «Register». Do NOT resubmit `0005a6d`,
+because it still contains the three warnings. PGAL does not submit anything. Board card **#288** for Pablo.
