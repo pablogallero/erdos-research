@@ -28,4 +28,27 @@ LiteralPart016                CHECKED  chain   166      147s
 LiteralPart017                CHECKED  chain   166      259s
 LiteralPart018                CHECKED  chain   166      192s
 LiteralPart056                CHECKED  split   166      342 s (7 interface sorry warnings = its 7 interface theorems)
-# Pending: LiteralPart019 … LiteralPart055 (37 parts). Run: sh scripts/regnier-omega5-replay.sh /tmp/regnier parts 19 55 (resumable, wrap in timeout).
+LiteralPart019                CHECKED  split   167      134s (1 interface sorry warnings = its interface theorems)
+LiteralPart020                CHECKED  split   167      141s (4 interface sorry warnings = its interface theorems)
+LiteralPart021                CHECKED  split   167      155s (4 interface sorry warnings = its interface theorems)
+LiteralPart022                CHECKED  split   167      241s (4 interface sorry warnings = its interface theorems)
+LiteralPart023                CHECKED  split   167      272s (2 interface sorry warnings = its interface theorems)
+LiteralPart024                CHECKED  split   167      253s (1 interface sorry warnings = its interface theorems)
+LiteralPart025                CHECKED  split   167      319s (3 interface sorry warnings = its interface theorems)
+LiteralPart026                CHECKED  split   167      236s (4 interface sorry warnings = its interface theorems)
+LiteralPart027                CHECKED  split   167      286s (4 interface sorry warnings = its interface theorems)
+LiteralPart028                CHECKED  split   167      262s (2 interface sorry warnings = its interface theorems)
+LiteralPart029                CHECKED  split   167      237s (2 interface sorry warnings = its interface theorems)
+LiteralPart030                CHECKED  split   167      304s (0 interface sorry warnings = its interface theorems)
+LiteralPart031                CHECKED  split   167      129s (2 interface sorry warnings = its interface theorems)
+LiteralPart032                CHECKED  split   167      300s (6 interface sorry warnings = its interface theorems)
+LiteralPart033                CHECKED  split   167      219s (1 interface sorry warnings = its interface theorems)
+LiteralPart034                CHECKED  split   167      212s (3 interface sorry warnings = its interface theorems)
+LiteralPart035                CHECKED  split   167      157s (0 interface sorry warnings = its interface theorems)
+LiteralPart036                CHECKED  split   167      243s (3 interface sorry warnings = its interface theorems)
+LiteralPart037                CHECKED  split   167      194s (2 interface sorry warnings = its interface theorems)
+LiteralPart038                CHECKED  split   167      196s (2 interface sorry warnings = its interface theorems)
+LiteralPart039                CHECKED  split   167      176s (5 interface sorry warnings = its interface theorems)
+LiteralPart040                CHECKED  split   167      252s (5 interface sorry warnings = its interface theorems)
+LiteralPart041                CHECKED  split   167      203s (2 interface sorry warnings = its interface theorems)
+# Pending: LiteralPart042 … LiteralPart055 (14 parts; 042 was cut by the session-167 timeout). Run: sh scripts/regnier-omega5-replay.sh /tmp/regnier parts 42 55 (resumable, wrap in timeout).
