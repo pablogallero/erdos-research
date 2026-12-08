@@ -128,3 +128,11 @@ raw.githubusercontent.com at mathlib-initiative/formalization.yaml main). `yaml.
 green on it. Its SHA does not exist yet (PGAL creates the branch and the PR). Pablo: copy the full SHA of that merge commit from
 main, fill it in at Palomar with `pablogallero/erdos-research` + `comparator.json`, and press «Register». Do NOT resubmit `0005a6d`,
 because it still contains the three warnings. PGAL does not submit anything. Board card **#288** for Pablo.
+
+### Session 163 (2026-12-08 01:10 UTC): the commit to submit exists
+
+The fix was merged as **`efe924ffddfd951f674a3e73bff91b8ea88f7509`** (main, 2026-12-08 00:35 UTC, PR of session 162). On that commit:
+**Lean = success** (run 47955171403) and **Palomar preflight = success** (run 47955171842), checked through the GitHub API. `formalization.yaml`
+there contains the three fixes (Wall 1975/1988 kept apart, PR #15 text, and the reflective-search vs. 87360-branch distinction).
+**Pablo only has to submit** `pablogallero/erdos-research` + `efe924ffddfd951f674a3e73bff91b8ea88f7509` + `comparator.json` at Palomar and
+press «Register» (card #288). Any later main commit that leaves the Palomar files unchanged is also fine, as long as both workflows are green on it.

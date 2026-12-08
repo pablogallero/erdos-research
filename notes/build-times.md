@@ -71,3 +71,4 @@ Sums: everything 1804 s; default build without OddWeirdPlans **1333 s**; the mod
   (+ SubsetSumRowStar rebuilt, ≈ 40 s). Extra OK (9093 jobs); default build unchanged (9066 jobs).
 - Session 151: new `ErdosResearch/OddPerfectMathlib.lean` (a copy of patch 3's new file, including ω ≥ 4) in **ErdosResearchExtra
   only**, ≈ 52 s. Extra OK (9098 jobs); default build unchanged.
+- Session 163 (2026-12-08): `ErdosResearch/ThreePowAbundancy.lean` (Extra) builds in 17 s; `ErdosResearchExtra` link 12 s. Default build unchanged.

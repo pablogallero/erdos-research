@@ -50,3 +50,4 @@ public import ErdosResearch.Upstream
 public import ErdosResearch.UpstreamSubsetSum
 public import ErdosResearch.OddPerfectEuler
 public import ErdosResearch.OddPerfectMathlib
+public import ErdosResearch.ThreePowAbundancy

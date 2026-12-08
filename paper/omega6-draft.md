@@ -135,7 +135,8 @@ at the last prime it tests only the primes whose window can be hit. It reproduce
 `m = 5^5·17^7·251·570407^2`) and 5 and 11 for `ω(m) = 2, 3` (brute force agrees). **For `ω(m) = 5`, T = 51 returned True** (session 162, 2026-12-08;
 52.8 M nodes, ≈ 3.3 core-hours over two sessions, resumed from the checkpoint `notes/data/e0exact-J5-T51.ck`). With the witness above (E0 = 51), **`E* = 51`
 exactly**. The closing step can then be stated without the region search: for `E ≥ 51`, `3^E·m` is non-deficient
-whenever `ρ(m) > 4/3`, and deficient for every `E` otherwise.
+whenever `ρ(m) > 4/3`, and deficient for every `E` otherwise. The "deficient otherwise" half holds for every `m` with `3 ∤ m` and is
+checked in Lean (`ErdosResearch/ThreePowAbundancy.lean`, session 163: `4·3^E·m + σ(m) ≤ 3^{E+1}·σ(m)`, hence `4m < 3σ(m)`). The other half rests on the computation above.
 Each root runs with `START3 = STOP3 = E` on the shared checkpoint and is recorded DONE when the exact child `(3, E)` is True.
 CLOSED is recorded only when a run prints the top-level answer `6 True` (`deploy/owf/run-root.sh`). That needs the region child
 `(3, ≥ E)` to be True **and** the rest of the top-level loop (`p1 ≥ 5`, i.e. `3 ∤ n`) to be True. Together with roots `1 … E − 1`
