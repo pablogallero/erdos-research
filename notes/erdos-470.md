@@ -2905,3 +2905,11 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
   lean lock, so the times are upper bounds.
 - **Next:** between owf reads, run `timeout <until 25 min before the stop> sh scripts/regnier-omega5-replay.sh /tmp/regnier parts A B` for the parts not yet CHECKED in the ledger
   (≈ 12–15 parts per session ⇒ 3–4 sessions), then add them to the ledger. When all 57 are CHECKED: change draft §5 "not rebuilt by us" to "re-checked on Lean 4.35 (split)".
+
+## Session 167 (2026-12-08 08:12 – ~09:50 UTC): ω = 5 replay, parts 019–041 (no owf read)
+
+- **No `read`** (last at 04:36; next ≈ 10:35 UTC or later). Card #279 (Mathlib AI policy) is still open, so nothing was opened in mathlib4. #288 (Palomar) belongs to Pablo.
+- **Done:** ran `nice timeout 5300 sh scripts/regnier-omega5-replay.sh /tmp/regnier parts 19 55` from a fresh WORKDIR (download + sha256 manifest OK, LiteralReplay deps ≈ 2 min).
+  **Parts 019–041 (23 parts) CHECKED, split, 0 errors.** For each part, the number of `declaration uses 'sorry'` warnings equals the interface count in `split.txt`,
+  so no sorry comes from anything except the interface. Each part took 129–319 s. 042 was cut by the timeout (no olean, not counted).
+- **Pending:** 042–055 (14 parts ≈ 1 session). Then all 57 + support + final are CHECKED ⇒ update draft §5.
