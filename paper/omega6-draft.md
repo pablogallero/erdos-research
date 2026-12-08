@@ -24,6 +24,8 @@ A number is *weird* if it is abundant (`σ(n) ≥ 2n`) and not pseudoperfect, wh
    (scale the subset: `d ↦ (n/m)·d` sends proper divisors of `m` to proper divisors of `n`), which is a contradiction. So `m` is not
    pseudoperfect. In particular `m` is not perfect (a perfect number is pseudoperfect: take all its proper divisors), so
    `σ(m) > 2m` and `m` is weird. ∎
+   *Lean (session 165):* `exists_odd_primitive_weird_dvd` and `not_weird_of_primitive` in `ErdosResearch/OddWeirdReduction.lean`
+   (Extra lib, standard axioms, no sorry).
    So it suffices to show: **every odd primitive abundant `m` with `ω(m) ≤ 6` is pseudoperfect**. Odd perfect divisors need no
    separate case: they are pseudoperfect, so the minimal `m` above is never perfect. The search proves the slightly stronger
    statement that every odd non-deficient `n` with `ω(n) = 6` is pseudoperfect, without using primitivity.
@@ -50,7 +52,8 @@ prime factors that match the prefix. Its answer is **True** only when one of the
    and it is not weird by the case `ω < K`, so it is pseudoperfect. In both cases every multiple of `m` (so every `n` in the node)
    is pseudoperfect. In the code this test runs before `j = 0` can be reached (`j = 1` nodes go to `family`), so it is
    only applied with `ω(M) = K − j < K`. Induction hypothesis used for `K = 6`: no odd weird with `ω ≤ 5`
-   (ω ≤ 4 in Lean; ω = 5 by Liddy–Riedl and our re-run).
+   (ω ≤ 4 in Lean; ω = 5 by Liddy–Riedl and our re-run). *Lean (session 165):* this step, with the induction hypothesis as a
+   premise, is `pseudoperfect_of_dvd_of_not_deficient` in `ErdosResearch/OddWeirdReduction.lean`.
 3. *Family certificate* (`j = 1`, below).
 
 Otherwise the node returns **False**, and its parent refines it. For the next prime `q ≥ q0` and `e = 1, 2, …`, the parent first tries the
@@ -78,7 +81,8 @@ for larger region exponents), the family is False and the parent splits the expo
   such `x, y`. Put `a = s − y`; by symmetry, `y` ranges over `P` exactly when `a` does. Then
   `x = q(M − y) = q(M − s + a) = q(D + a) = kq`. So the condition reads `kq ∈ P ∪ (P + M)` for some `a ∈ P`, and `kq ≥ 0` forces
   `k ≥ 0`. ∎
-  Only the direction "⇐" matters for soundness. In the family, `q ≥ q0` exceeds every prime of `M`, so `q ∤ M`. Every `n = M′q^e` of
+  Only the direction "⇐" matters for soundness. It is in Lean as `pseudoperfect_mul_prime` (`ErdosResearch/OddWeirdLastPrime.lean`,
+  with `A` = a set of proper divisors of `M` with sum `M − k = s − a = y`, and `B` = a set of divisors of `M` with sum `kq`). In the family, `q ≥ q0` exceeds every prime of `M`, so `q ∤ M`. Every `n = M′q^e` of
   the family (`M ∣ M′`, `e ≥ 1`) is a multiple of `Mq`, hence pseudoperfect once `Mq` is. `scripts/mq_criterion_check.py`
   checks both directions by brute force for odd `M < 700` and prime `q < 120` above every prime of `M` (4136 cases, 0 mismatches).
 

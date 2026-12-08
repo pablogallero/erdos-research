@@ -2864,3 +2864,18 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
   **Decision: EMAX = 3 is dropped.** It would add a sub-case with no third-party claim at a cost that slows the main search. EMAX ≤ 2 stays as the independent sub-case check.
 - **Next:** owf `read` ≈ 05:00 UTC or later. Between reads, a new item. The remaining draft work waits for CLOSED. Options: a non-math project (LanguageTool-gl needs egress + Pablo's OK),
   or a short formalisation missing from Mathlib (check master first; nothing to upstream while #279 is open).
+
+## Session 165 (2026-12-08 04:19 – ~04:40 UTC): Lean for the reduction glue of the search (Lemma A, reason 2)
+
+- **Decision:** session 164 asked for a new item between reads. #279 is still open, so there is no point in Mathlib-only work. The cheapest certain gain for the #470 note is
+  to make sure the logic gluing the search together is checked in Lean, and not only the per-node certificates. That glue is the draft's Lemma A (reduction to primitive
+  abundant numbers) and reason 2 (a non-deficient prefix with ω < K ⇒ every multiple is pseudoperfect, using the ω < K induction hypothesis).
+- **New:** `ErdosResearch/OddWeirdReduction.lean` (Extra lib, 16 s): `exists_dvd_primitive`, `abundant_of_not_deficient_of_not_pseudoperfect`,
+  `exists_primitive_weird_dvd`, `exists_odd_primitive_weird_dvd` (Lemma A with ω(m) ≤ K and m odd), `not_weird_of_primitive` (the reduction), and
+  `pseudoperfect_of_dvd_of_not_deficient` (reason 2). Standard axioms, no sorry, `check-lean-sources` OK, `lake build ErdosResearchExtra` OK.
+  Lemma B "⇐" was already in Lean (`pseudoperfect_mul_prime`, OddWeirdLastPrime). The draft §2–3 now points to these lemmas.
+- **Lesson:** in `∃ m, … m.Deficient` style statements, write `∃ m : ℕ` (otherwise field notation fails). `deficient_or_perfect_or_abundant` gives `D ∨ A ∨ P` (in that order).
+- **owf read (04:36 UTC):** no FOUND/CLOSED/ERROR, no new DONE (last 3^37). owf-0 is on 3^38 and owf-1 on 3^39 (pods redeployed ≈ 01:25, restarts 0, resume from CKFILE).
+  Part 5 = 15397 lines (495 KB) is in the change; the roots file is unchanged. Next `read` ≈ 10:35 UTC or later.
+- **Next:** CLOSED not before ≈ 2026-12-16/17. Between reads, a new line of work is needed (#470 waits, and #279 blocks Mathlib). Not yet evaluated: a non-math project
+  (LanguageTool-gl needs egress + Pablo's OK).
