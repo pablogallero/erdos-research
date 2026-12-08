@@ -1,7 +1,7 @@
 # DRAFT (not for publication): odd weird numbers have at least 7 distinct prime factors
 
 > **Status (2026-12-06, session 154): the result is NOT established yet.** The ω = 6 search (generation v2) has
-> finished roots 3^1 … 3^36 with no failure. The loop over the exponent of 3 cannot close before 3^51
+> finished roots 3^1 … 3^37 with no failure (read of 2026-12-07 23:02 UTC). The loop over the exponent of 3 cannot close before 3^51, and E* = 51 exactly (§3)
 > (`notes/root-loop-3.md` §7; the earlier figure 42 came from the Fermat family only). This file is a skeleton, prepared ahead of time so that the write-up is quick if the search
 > ends with CLOSED. Session 156 wrote out the proofs of §2 (Lemma A) and §3 (Lemmas B and C, star loop) and added brute-force checks.
 > Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com) or sent anywhere without Pablo's approval.
@@ -132,8 +132,9 @@ region test is False for every `E < E0(m)`, for every `m` coprime to 6 with `ω(
 That scan has heuristic caps, so 51 is only a lower bound for `E* = sup E0(m)`. `scripts/three_e0_exact.py` (session 161; no code shared with owf)
 decides `E* ≤ T` exhaustively: `E0(m) ≤ T ⇔ σ(m)/m ∉ (4/3, 4·3^T/(3^{T+1} − 1))`. It runs a DFS with exact or region exponents and exact rationals, and
 at the last prime it tests only the primes whose window can be hit. It reproduces `E* = 24` for `ω(m) = 4` (T = 23 fails at the genuine
-`m = 5^5·17^7·251·570407^2`) and 5 and 11 for `ω(m) = 2, 3` (brute force agrees). **For `ω(m) = 5`, T = 51 is still running (checkpointed): if it
-returns True, then `E* = 51` exactly.** The closing step can then be stated without the region search: for `E ≥ 51`, `3^E·m` is non-deficient
+`m = 5^5·17^7·251·570407^2`) and 5 and 11 for `ω(m) = 2, 3` (brute force agrees). **For `ω(m) = 5`, T = 51 returned True** (session 162, 2026-12-08;
+52.8 M nodes, ≈ 3.3 core-hours over two sessions, resumed from the checkpoint `notes/data/e0exact-J5-T51.ck`). With the witness above (E0 = 51), **`E* = 51`
+exactly**. The closing step can then be stated without the region search: for `E ≥ 51`, `3^E·m` is non-deficient
 whenever `ρ(m) > 4/3`, and deficient for every `E` otherwise.
 Each root runs with `START3 = STOP3 = E` on the shared checkpoint and is recorded DONE when the exact child `(3, E)` is True.
 CLOSED is recorded only when a run prints the top-level answer `6 True` (`deploy/owf/run-root.sh`). That needs the region child

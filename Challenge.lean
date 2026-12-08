@@ -42,8 +42,9 @@ namespace ErdosResearch.Palomar
 open ErdosResearch.Erdos1052
 
 /-- **Classification for `ω(n) ≤ 7`.** The unitary perfect numbers with at most seven distinct
-prime factors are exactly `6`, `60`, `90` and `87360`. (Known: Wall 1988 shows that every
-unitary perfect number other than the five known ones has at least nine odd prime factors.) -/
+prime factors are exactly `6`, `60`, `90` and `87360`. (Known by combining two papers of Wall:
+by Wall 1975 there is no unitary perfect number between `87360` and the fifth one `N`, and by
+Wall 1988 every one above `N` has at least nine odd prime factors.) -/
 theorem isUnitaryPerfect_iff_of_card_primeFactors_le_seven {n : ℕ}
     (hcard : n.primeFactors.card ≤ 7) :
     IsUnitaryPerfect n ↔ n = 6 ∨ n = 60 ∨ n = 90 ∨ n = 87360 := by

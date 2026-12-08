@@ -8,8 +8,12 @@ project:
     (1) The unitary perfect numbers with at most seven distinct prime factors are exactly
     6, 60, 90 and 87360. (2) For every k there are only finitely many unitary perfect numbers
     with exactly k distinct prime factors. (3) No odd number with at most four distinct prime
-    factors is weird. The case analyses for (1) and (3) are checked by kernel reflection
-    (decide +kernel) with soundness proofs; there is no native_decide.
+    factors is weird. The large case searches for (1) and (3) are Boolean checkers with
+    soundness proofs, evaluated by kernel reflection (decide +kernel). Not every case is done
+    that way: for four odd prime factors, the branch that contains the solution 87360 is split
+    by hand, and its leaves are closed with omega and norm_num (it was a generated case tree
+    of omega/linarith/norm_num steps, scripts/upn_case_tree.py, in the first submission).
+    There is no native_decide.
   authors:
     - "Pablo Gallero"
   license: "Apache-2.0"
@@ -40,16 +44,42 @@ sources:
     location: "Canad. Math. Bull. 9 (1966) 147-153"
     relationship: background
     note: "Introduces unitary perfect numbers and lists the first four."
-  - title: "Wall (1988), Zbl 0657.10003: a unitary perfect number other than the five known ones has at least nine odd prime factors"
+  - title: "The fifth unitary perfect number"
+    authors:
+      - "Charles R. Wall"
+    id: "Zbl 0312.10004"
+    type: "article"
+    location: "Canad. Math. Bull. 18 (1975) 115-122"
+    relationship: background
+    note: >-
+      Finds the fifth unitary perfect number N = 2^18 3 5^4 7 11 13 19 37 79 109 157 313 and,
+      according to its zbMATH review, shows that there is no unitary perfect number between
+      87360 and N. (The review text available to the formaliser was cut off at that point, so
+      this part is second-hand.)
+  - title: "Wall (1988), Zbl 0657.10003: a unitary perfect number larger than the fifth one has at least nine odd prime factors"
     authors:
       - "Charles R. Wall"
     id: "Zbl 0657.10003"
     type: "article"
+    relationship: background
+    note: >-
+      The zbMATH metadata of this entry is hidden; the attribution and content come from its
+      zbMATH review, which states that a unitary perfect number exceeding N has at least nine
+      distinct odd prime factors. On its own it says nothing about numbers below N.
+  - title: "Combined classical result: Wall (1975) + Wall (1988)"
+    authors:
+      - "Charles R. Wall"
+    type: "other"
+    location: "Zbl 0312.10004 and Zbl 0657.10003 together"
     relationship: independently-proves
     note: >-
-      The classification for at most seven distinct prime factors (at most six odd ones) is a
-      special case of this result, proved here independently by a verified search. The zbMATH
-      metadata of this entry is hidden; the attribution and content come from its zbMATH review.
+      Neither paper alone gives the classification for at most seven distinct prime factors.
+      The base is the combination: by Wall 1975 there is no unitary perfect number strictly
+      between 87360 and N; by Wall 1988 every one above N has at least nine odd prime factors;
+      N itself has eleven; and the ones up to 87360 are 6, 60, 90 and 87360 (Subbarao-Warren
+      1966, a finite check). Hence a unitary perfect number with at most eight odd prime factors
+      is one of 6, 60, 90, 87360. The formalised classification (at most six odd prime factors)
+      is a special case, proved here independently by a verified search.
   - title: "Upper bounds for unitary perfect numbers and unitary harmonic numbers"
     authors:
       - "Takeshi Goto"
@@ -84,8 +114,8 @@ status:
     Formalised: (1) for n with at most 7 distinct prime factors, n is unitary perfect iff
     n is 6, 60, 90 or 87360; (2) for each k, the set of unitary perfect numbers with exactly k
     distinct prime factors is finite; (3) an odd n with at most 4 distinct prime factors is not
-    weird. Not formalised: Erdős Problems 1052 and 470 themselves (both open), Wall's bound of
-    nine odd prime factors, Goto's bound N < 2^(2^k), and Liddy-Riedl's bound of six prime
+    weird. Not formalised: Erdős Problems 1052 and 470 themselves (both open), the combined
+    Wall 1975 + Wall 1988 bound of nine odd prime factors, Goto's bound N < 2^(2^k), and Liddy-Riedl's bound of six prime
     factors for odd weird numbers. All three results are known; only the formalisation is new.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -98,9 +128,17 @@ automation:
       framework: "PGAL (Pablo Gallero's autonomous assistant, built on the Claude Agent SDK)"
       tool_setup: >-
         PGAL chose the problems, the proof strategy and the search algorithms, wrote all Lean
-        code, the generator scripts (scripts/) and the notes (notes/), and checked everything
-        with lake build and lake comparator. It worked in sessions on branches; changes reached
-        main only through pull requests with green Lean CI.
+        code, the generator scripts (scripts/) and the notes (notes/). It worked in sessions on
+        branches; changes reached main only through pull requests, merged by Pablo Gallero.
+        Three kinds of check must be distinguished. (a) Local builds: every change was built
+        with lake build (and the Palomar package with lake comparator) in PGAL's container
+        before the pull request. (b) CI before merging: not always. PR #15, which added the
+        Palomar package, was merged while .github/workflows/lean.yml was invalid YAML, so the
+        Lean workflow never ran on it (0 jobs; the Palomar preflight did run and passed on the
+        merge commit). (c) Verification after merging: the workflow was fixed in a later pull
+        request (quoted step name), and the Lean workflow and the Palomar preflight were then checked green on main (first on
+        commit 0005a6d, and on every later main commit that was checked). Since then the Lean
+        workflow runs on every pull request, and PGAL's rule is to merge only when it is green.
       cost:
         wall_time: "about 16 agent sessions, 2026-11-05 to 2026-11-16"
         spend_usd: "not tracked"
@@ -128,7 +166,7 @@ review:
 alignment:
   namespace: "ErdosResearch"
   statements:
-    - source: "Wall (1988), special case: at most six odd prime factors"
+    - source: "Wall (1975) + Wall (1988) combined, special case: at most six odd prime factors"
       lean: "ErdosResearch.Palomar.isUnitaryPerfect_iff_of_card_primeFactors_le_seven"
       module: "Challenge"
       status: "proved"

@@ -2829,3 +2829,14 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
   the ETA moves later). On "window"/"cap": inconclusive, so raise QCAP/ECAP.
 - **State at 14:55 UTC (stopped on purpose):** no failure. The checkpoint has 1464 lines (28 KB) and reaches 5^20·17^9 (≈ 5 min per exponent of 5 after the restart). It is
   still inside p1 = 5; then come the region (5, ≥e), p1 = 7 and p1 = 11.
+
+## Session 162 (2026-12-07 23:00 – ~00:35 UTC): Palomar fixes (3 review warnings) + owf read + E* run resumed
+
+- **Palomar first** (Pablo's concrete task, never done in the earlier sessions): the 3 warnings are fixed in `formalization.yaml` and in the `Challenge.lean` docstring.
+  Details are in `notes/palomar.md` (session 162). Card **#288** asks Pablo to submit the merge commit and press «Register».
+- **owf read (23:02 UTC):** exit 0. **Root 3^37 DONE** (14:09 UTC, nfail 0). owf-0 is on 3^38 and owf-1 on 3^39. No FOUND/CLOSED/ERROR. Part 5 grew to 14931 lines
+  and is in the change, together with the roots file. Next `read` ≈ 05:00 UTC or later.
+- **Mathlib:** card #279 is still open, so nothing was opened (the AI-policy block of session 159 stands).
+- **E* run (J = 5, T = 51), resumed at 23:04 UTC with QCAP = 10^12: it FINISHED with True at ≈ 00:00 UTC** (3300 s; 52.8 M nodes in total). Together with the
+  session-155 witness (E0 = 51), **E* = 51 exactly** for ω = 6 (`notes/root-loop-3.md` §8, draft §3). Consequence: the ETA estimate is now exact rather than a lower
+  bound. CLOSED needs the exact roots 38–50 plus the region child (3, ≥51), so not before ≈ 2026-12-16/17 at ≈ 0.7 d/root with 2 workers. The ETA does not move.
