@@ -72,3 +72,4 @@ Sums: everything 1804 s; default build without OddWeirdPlans **1333 s**; the mod
 - Session 151: new `ErdosResearch/OddPerfectMathlib.lean` (a copy of patch 3's new file, including ω ≥ 4) in **ErdosResearchExtra
   only**, ≈ 52 s. Extra OK (9098 jobs); default build unchanged.
 - Session 163 (2026-12-08): `ErdosResearch/ThreePowAbundancy.lean` (Extra) builds in 17 s; `ErdosResearchExtra` link 12 s. Default build unchanged.
+- Session 169 (2026-12-08): `ErdosResearch/WeirdInfinite.lean` (Extra) builds in ≈ 15 s (`lake env lean` 21 s cold); `ErdosResearchExtra` link 14 s. Default build unchanged.

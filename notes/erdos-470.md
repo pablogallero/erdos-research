@@ -2924,3 +2924,16 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
 - Card #279 (Mathlib AI policy) is still open ⇒ nothing opened in mathlib4. #288 (Palomar) belongs to Pablo.
 - **Next:** a NEW line of work until CLOSED (≈ 12-16/17); write the evaluation down before starting. Optional and low priority: a full chained replay (≈ 4 CPU-h over
   2–3 sessions; it needs olean persistence that we do not have, so probably not worth it).
+
+## Session 169 (2026-12-08 12:36 – ~12:50 UTC): Benkoski–Erdős in Lean, infinitely many weird numbers (no owf read)
+
+- **No `read`** (last at 10:46; next ≈ 16:45 UTC or later, commit the changed parts). #279 is still open ⇒ nothing opened in mathlib4. #288 (Palomar) belongs to Pablo.
+- **Decision (new line, evaluated first):** a short classical formalisation in the #470 area that Mathlib master is missing. I checked raw `FactorisationProperties.lean`
+  on master on 2026-12-08: it has `weird_seventy` and the infinitude of (odd/even) abundant and deficient numbers, but nothing on infinitely many weird numbers.
+  A GitHub issue/PR search (mathlib4, "weird infinite") found nothing. The repo had no earlier version (grep `Benkoski|infinite_weird`). The cost was minutes and the risk low.
+  Rejected: infinitely many *primitive* weird numbers (Melfi 2015: it needs a large computation and Cramér-type prime gaps), and positive density of weird numbers (long analytic proof).
+- **Done:** `ErdosResearch/WeirdInfinite.lean` (Extra, ≈ 15 s): `Nat.Weird.mul_prime` (n weird, p prime, σ(n) < p ⇒ n·p weird; Benkoski–Erdős 1974,
+  Zbl 0279.10005) and `Nat.infinite_weird` (70·p for primes p > 144). Proof: split a subset sum of proper divisors of np into p ∤ d (sum ≤ σ(n) < p, so 0 mod p ⇒ 0) and
+  p ∣ d (d/p proper divisors of n summing to n). Standard axioms, no sorry, check-lean-sources OK, `lake build ErdosResearchExtra` OK.
+  This is a candidate for a 4th upstream patch, but only if #279 is resolved. Not new mathematics.
+- **Next:** owf `read` ≈ 16:45 UTC or later. The draft waits for CLOSED (≈ 12-16/17).
