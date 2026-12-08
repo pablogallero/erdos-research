@@ -1,7 +1,7 @@
 # DRAFT (not for publication): odd weird numbers have at least 7 distinct prime factors
 
 > **Status (2026-12-06, session 154): the result is NOT established yet.** The ω = 6 search (generation v2) has
-> finished roots 3^1 … 3^37 with no failure (read of 2026-12-07 23:02 UTC). The loop over the exponent of 3 cannot close before 3^51, and E* = 51 exactly (§3)
+> finished roots 3^1 … 3^37 with no failure (last read 2026-12-08 20:09 UTC; roots 3^38 and 3^39 running). The loop over the exponent of 3 cannot close before 3^51, and E* = 51 exactly (§3)
 > (`notes/root-loop-3.md` §7; the earlier figure 42 came from the Fermat family only). This file is a skeleton, prepared ahead of time so that the write-up is quick if the search
 > ends with CLOSED. Session 156 wrote out the proofs of §2 (Lemma A) and §3 (Lemmas B and C, star loop) and added brute-force checks.
 > Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com) or sent anywhere without Pablo's approval.
@@ -188,6 +188,8 @@ Roots 37 and 38 were in progress on 2026-12-06. The region test 3^≥E is False 
   and that resuming works across them. That tests the implementation, not the algorithm: it is not an independent check.
 - TODO before any submission: independent re-check of the closing region test, ideally with a second implementation, and
   publication of the checkpoint so that any subtree can be re-verified.
+  *Partial (sessions 161–163):* the closing **threshold** is re-checked independently: `E* = 51` exactly, by `scripts/three_e0_exact.py`, which shares no code with owf, plus the Lean
+  "deficient otherwise" half. Still open: an independent re-check of owf's region child `(3, ≥ E)` itself, and publication of the checkpoint.
 
 ## 6. Related work (TODO: read in full before claiming novelty)
 

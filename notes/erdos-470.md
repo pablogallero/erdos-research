@@ -2948,3 +2948,13 @@ These consequences are also the basic facts behind "primitive abundant/non-defic
 `Nat.abundancyIndex_lt_of_dvd`, `Nat.abundant_of_dvd_of_not_deficient`, `Nat.deficient_of_dvd_of_not_abundant`, `Nat.Perfect.abundant_of_dvd`, `Nat.Perfect.deficient_of_dvd`.
 Standard axioms, no sorry, check-lean-sources OK, `lake build ErdosResearchExtra` OK. It could go with a possible 4th upstream patch (with `WeirdInfinite`), but only if #279 allows it.
 **Failed / fixed:** `sum_lt_sum_of_subset` takes `i ∈ t` and `i ∉ s` as separate arguments; `Nat.mul_eq_one` does not exist (use `Nat.eq_one_of_mul_eq_one_left`).
+
+## Session 171 (2026-12-08 20:09 – ~20:20 UTC): owf read + #279 closed (option c)
+
+- **owf read (20:09):** exit 0, no FOUND/CLOSED/ERROR, no new DONE (3^1…3^37 DONE, nfail 0; owf-0 on 3^38 at 1.0 M progress, owf-1 on 3^39 at 0.6 M). Part 5 = 16045 lines
+  (521 KB) in the change; the roots file is unchanged. Next `read` ≈ 2026-12-09 02:10 UTC or later.
+- **Mathlib:** Pablo chose option (c) for #279: the lemmas stay local, and nothing goes to mathlib4. Card #279 is closed; see `notes/mathlib-upstream.md` (session 171). The "candidate 4th upstream
+  patch" from sessions 169–170 is dropped. Those modules remain repo library only.
+- No new Lean this session (short slot).
+- **Next:** the draft waits for CLOSED (≈ 12-16/17). Short Lean items are worth less now that upstream is closed, so prefer items that strengthen the #470 result note
+  (for example, Lean for draft lemmas still on paper) or evaluate a non-math project (LanguageTool-gl needs egress + Pablo's OK).
