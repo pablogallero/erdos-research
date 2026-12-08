@@ -2913,3 +2913,14 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
   **Parts 019–041 (23 parts) CHECKED, split, 0 errors.** For each part, the number of `declaration uses 'sorry'` warnings equals the interface count in `split.txt`,
   so no sorry comes from anything except the interface. Each part took 129–319 s. 042 was cut by the timeout (no olean, not counted).
 - **Pending:** 042–055 (14 parts ≈ 1 session). Then all 57 + support + final are CHECKED ⇒ update draft §5.
+
+## Session 168 (2026-12-08 10:46 – ~11:45 UTC): owf read + ω = 5 replay COMPLETE (parts 042–055)
+
+- **owf read (10:46):** exit 0, no FOUND/CLOSED/ERROR, no new DONE (roots 3^1…3^37 DONE, all nfail 0). owf-0 is on 3^38 and owf-1 on 3^39. Part 5 has 15722 lines
+  (507951 bytes < 1 MB; 115722 lines in total) and is in the change. Next `read` ≈ 16:45 UTC or later.
+- **ω = 5 replay:** `nice timeout 5100 sh scripts/regnier-omega5-replay.sh /tmp/regnier parts 42 55` from a fresh WORKDIR. **Parts 042–055 CHECKED, split, 0 errors**,
+  133–250 s each (≈ 49 min in total). For each part, the `sorry` warning count equals its interface count in `split.txt`. With sessions 166–167, the ledger now has the support modules, all 57 parts and
+  the final assembly CHECKED. Draft §5 now says "re-checked on Lean 4.35 (split)" and states the caveat (piecewise via verbatim interfaces, not one chained olean).
+- Card #279 (Mathlib AI policy) is still open ⇒ nothing opened in mathlib4. #288 (Palomar) belongs to Pablo.
+- **Next:** a NEW line of work until CLOSED (≈ 12-16/17); write the evaluation down before starting. Optional and low priority: a full chained replay (≈ 4 CPU-h over
+  2–3 sessions; it needs olean persistence that we do not have, so probably not worth it).
