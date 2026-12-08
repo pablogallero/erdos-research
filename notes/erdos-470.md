@@ -2840,3 +2840,12 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
 - **E* run (J = 5, T = 51), resumed at 23:04 UTC with QCAP = 10^12: it FINISHED with True at ≈ 00:00 UTC** (3300 s; 52.8 M nodes in total). Together with the
   session-155 witness (E0 = 51), **E* = 51 exactly** for ω = 6 (`notes/root-loop-3.md` §8, draft §3). Consequence: the ETA estimate is now exact rather than a lower
   bound. CLOSED needs the exact roots 38–50 plus the region child (3, ≥51), so not before ≈ 2026-12-16/17 at ≈ 0.7 d/root with 2 workers. The ETA does not move.
+
+## Session 163 (2026-12-08 01:07 – ~02:00 UTC): Palomar commit recorded + Lean easy half of the closing lemma (no owf read)
+
+- **No `read`** (last at 23:02; next ≈ 05:00 UTC or later). Card #279 (Mathlib AI policy) is still open, so nothing was opened in mathlib4.
+- **Palomar:** the session-162 fix is merged as main `efe924ffddfd951f674a3e73bff91b8ea88f7509`. Lean and Palomar preflight are both green on it. The SHA is in
+  `notes/palomar.md` and in a comment on card #288 (Pablo submits it and presses «Register»).
+- **Lean:** new module `ErdosResearch/ThreePowAbundancy.lean` (in `ErdosResearchExtra`). For `3 ∤ m`: `2·3^E·m ≤ σ(3^E·m) ⇒ 4·3^E·m + σ(m) ≤ 3^{E+1}·σ(m)`
+  and `⇒ 4m < 3σ(m)`. This is the "deficient otherwise" half of the closing lemma (draft §3). The exhaustive half (E ≥ 51 and ρ(m) > 4/3 ⇒ non-deficient) is
+  only the computation `three_e0_exact.py 5 51`. Formalising it would mean replaying 52.8 M nodes, which is not worth it.
