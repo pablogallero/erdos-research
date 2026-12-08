@@ -103,6 +103,9 @@ for larger region exponents), the family is False and the parent splits the expo
   are exact. The bits in `[c, C)` are set, which is right because `C ≤ s − c`. So `inP` is exact: `x < C` by the bits, `x > s − C` by
   (i) and the bits, and otherwise `c ≤ C ≤ x ≤ s − C` is inside the interval. If `s < 2C` the loop never stops early, the bitset holds
   every sum `< C`, and (i) gives the rest. ∎
+  *Lean (session 172):* (i), the start of the chain, the chain step (ii), its iteration over the later divisors and the exactness of the low bits
+  are `subsetSum_symm`, `interval_of_half`, `interval_insert`, `interval_chain` and `isSubsetSum_filter_lt` in `ErdosResearch/SubsetSumSymChain.lean`
+  (Extra lib, standard axioms, no sorry). They prove the lemma, not the code: that `Pstruct` implements it is covered by the empirical checks below.
 
   **Star loop (soundness).** For `N = M q^e` with `q ∤ M`, the proper divisors are `q^i d` (`d ∣ M`, `i < e`) and `q^e d` (`d ∣ M`, `d < M`).
   `N` is pseudoperfect iff some subset of them sums to `σ(N) − 2N` (complement of a subset summing to `N`), i.e. iff
