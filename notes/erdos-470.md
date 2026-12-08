@@ -2970,3 +2970,16 @@ check-lean-sources OK, `lake build ErdosResearchExtra` OK. Overlap: (ii) is also
 Draft §3 cites them (lemma only; the code ↔ lemma link stays empirical: `pstruct_check.py`).
 **Next:** the draft's remaining paper-only parts are the window argument (pure inequalities, low value) and the star-loop digit certificate (`pseudoperfect_of_compl` already covers the
 complement step). Prefer a non-math project evaluation or another draft item until CLOSED (≈ 12-16/17).
+
+## Session 173 (2026-12-08 22:53 – ~23:15 UTC): the `3 ∤ n` branch in Lean (no owf read)
+
+**No `read`** (last at 20:09; next ≈ 2026-12-09 02:10 UTC or later, commit the changed parts).
+**Decision:** CLOSED needs the top-level branch `p1 ≥ 5` (`3 ∤ n`) to be True as well as the `3 ∣ n` roots. On paper, that branch is the one-line remark of draft §2.1
+(`∏_{5..19} p/(p−1) = 323323/165888 < 2`), and until now it was checked only by owf itself. A Lean proof takes that branch out of the trusted computation, which is cheap and directly useful for the note.
+**Done:** `ErdosResearch/OddWeirdCoprimeThree.lean` (Extra, ≈ 24 s): `prod_f_le` (≤ 6 primes ≥ 5 ⇒ `∏ p/(p−1) ≤ 323323/165888`, by the exchange `s \ T` ↔ `T \ s` with
+`T = {5,…,19}` and the pivot 19/18), `deficient_of_odd_of_not_three_dvd` and `not_weird_of_odd_of_not_three_dvd` (odd, `3 ∤ n`, `ω(n) ≤ 6`). It reuses `sigma_mul_prod_sub_one_le`
+(`OddWeird.lean`). Standard axioms, no sorry, check-lean-sources OK, `lake build ErdosResearchExtra` OK. Draft §2.1, §3 (roots) and §5 are updated.
+Also a corollary: an odd weird number prime to 3 has ω ≥ 7 (classical; shu195's unrefereed repo claims ω ≥ 8 there).
+**Failed / fixed:** `Finset.prod_le_prod` is the monoid version (use `prod_le_prod₀` in ℚ); `prod_sdiff_mul_prod_inter` does not exist (use `prod_inter_mul_prod_sdiff`); `push_neg` is deprecated (use `push Not`).
+**Next:** owf `read` ≈ 02:10 UTC or later. What still rests only on owf is the `3 ∣ n` part: roots 3^1…3^50 plus the region child. Until CLOSED (≈ 12-16/17), consider an independent
+re-check of the region child `(3, ≥ 51)` (draft §5 TODO), or a non-math project evaluation.

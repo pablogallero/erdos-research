@@ -55,3 +55,4 @@ public import ErdosResearch.OddWeirdReduction
 public import ErdosResearch.WeirdInfinite
 public import ErdosResearch.PerfectDivisors
 public import ErdosResearch.SubsetSumSymChain
+public import ErdosResearch.OddWeirdCoprimeThree
