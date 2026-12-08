@@ -170,7 +170,8 @@ Roots 37 and 38 were in progress on 2026-12-06. The region test 3^≥E is False 
   proper divisors summing to `σ(n) − 2n`, found by a pruned depth-first search and re-checked exactly. There are millions of numbers, so the run is
   split into chunks by (p1^e1, p2, p3, p4). The ledger is `notes/data/omega6-emax2-chunks.txt`. **EMAX = 2 is complete (session 160):** ≈ 44.1 M
   numbers, all pseudoperfect by a witness, none perfect. The heaviest chunk, 3²·7²·11²·13² (37 444 278 numbers, abundancy of the prefix 1.99991, q6 up to
-  9.7·10^7), was run by `scripts/emax2_tail.c`, a C port of the last two levels. The port was calibrated against the Python script on five chunks with equal counts. It does not cover the region test.
+  9.7·10^7), was run by `scripts/emax2_tail.c`, a C port of the last two levels. The port was calibrated against the Python script on five chunks with equal counts. It does not cover the region test. EMAX = 3 was not run: a calibrated leaf-count estimate (`scripts/emax_leaf_estimate.py`, session 164) gives ≥ 5.7·10^8 numbers
+  (lower bound, the estimate itself did not finish), i.e. ≥ 9 CPU-hours of the C port.
 - Computer only: ω = 5 (matches Liddy–Riedl) and ω = 6 (C program). `validate-owf.sh` checks that the C program and a
   Python version of the **same algorithm** give identical counters and byte-identical checkpoints for ω = 4 and ω = 5,
   and that resuming works across them. That tests the implementation, not the algorithm: it is not an independent check.

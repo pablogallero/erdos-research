@@ -2849,3 +2849,18 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
 - **Lean:** new module `ErdosResearch/ThreePowAbundancy.lean` (in `ErdosResearchExtra`). For `3 ∤ m`: `2·3^E·m ≤ σ(3^E·m) ⇒ 4·3^E·m + σ(m) ≤ 3^{E+1}·σ(m)`
   and `⇒ 4m < 3σ(m)`. This is the "deficient otherwise" half of the closing lemma (draft §3). The exhaustive half (E ≥ 51 and ρ(m) > 4/3 ⇒ non-deficient) is
   only the computation `three_e0_exact.py 5 51`. Formalising it would mean replaying 52.8 M nodes, which is not worth it.
+
+## Session 164 (2026-12-08 02:45 – ~03:40 UTC): leaf-count estimate for the EMAX = 3 independent check ⇒ not worth running (no owf read)
+
+- **No `read`** (last at 23:02; next ≈ 05:00 UTC or later). Card #279 (Mathlib AI policy) is still open ⇒ nothing opened in mathlib4.
+- **Decision:** session 163's suggested item: an EMAX = 3 extension of `scripts/bounded_exp_omega6_check.py`, but only after a leaf-count estimate (lesson of session 160).
+- **New:** `scripts/emax_leaf_estimate.py K EMAX`: same DFS and pruning as the checker over the first K−1 primes. For the last prime it only takes the admissible window
+  [qlo, qmax] (exact prime count if the width is ≤ 20 000, otherwise width/ln). Calibration (estimate vs real count): K=5/EMAX=2 6 896 vs 6 447; K=6/EMAX=1 14 640 vs 14 172;
+  K=6/EMAX=2 4.87·10^7 vs ≈ 4.41·10^7 (2 min). The estimate is about 5–10 % high (the window ignores some primitivity failures).
+- **K = 6, EMAX = 3:** the estimate did NOT finish in 25 min. It stopped inside the (3^3, 5^3) branch with **≥ 5.7·10^8 leaves** already counted (a lower bound: (3^3, 5^3),
+  (3^3, 7^e), … and (3^e1 ≥ 4, ·) are missing). Increments per branch: (3^1, ·) 1.35·10^6; (3^2, 5^1) 6.6·10^6; (3^2, 5^2) 2.64·10^8; (3^2, 5^3) 2.03·10^8;
+  (3^2, 7^e) 4.2·10^7; (3^3, 5^1) 3.3·10^6; (3^3, 5^2) 5.2·10^7 (from the stderr progress lines, which are cumulative).
+  At the C rate of EMAX = 2 (`emax2_tail.c`, ≈ 1.8·10^4 leaves/s) that is ≥ 9 h of CPU, and probably several times more, on 2 cores shared with owf.
+  **Decision: EMAX = 3 is dropped.** It would add a sub-case with no third-party claim at a cost that slows the main search. EMAX ≤ 2 stays as the independent sub-case check.
+- **Next:** owf `read` ≈ 05:00 UTC or later. Between reads, a new item. The remaining draft work waits for CLOSED. Options: a non-math project (LanguageTool-gl needs egress + Pablo's OK),
+  or a short formalisation missing from Mathlib (check master first; nothing to upstream while #279 is open).
