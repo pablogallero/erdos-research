@@ -1,0 +1,45 @@
+diff -ru src/CoprimeThree.lean port/CoprimeThree.lean
+--- src/CoprimeThree.lean
++++ port/CoprimeThree.lean
+@@ -105,12 +105,12 @@
+   have hproduct : (∏ p ∈ S, R p) ≤ ∏ i ∈ Finset.range k, primeSaturationRatio (b + 2 * i) := by
+     calc
+       _ ≤ ∏ p ∈ S, primeSaturationRatio p :=
+-        Finset.prod_le_prod (fun p _ => hR p) (fun p hp =>
++        Finset.prod_le_prod₀ (fun p _ => hR p) (fun p hp =>
+           geomRatio_le_primeSaturationRatio p _ (hb.trans_le (hmin p hp)))
+       _ ≤ ∏ i ∈ Finset.range S.card, primeSaturationRatio (b + 2 * i) :=
+         primeSaturationRatio_prod_le _ S b hb rfl hS
+       _ ≤ ∏ i ∈ Finset.range k, primeSaturationRatio (b + 2 * i) :=
+-        Finset.prod_le_prod_of_subset_of_one_le (Finset.range_mono hcard)
++        Finset.prod_le_prod_of_subset_of_one_le₀ (Finset.range_mono hcard)
+           (fun i _ => zero_le_one.trans (primeSaturationRatio_one_le (by omega)))
+           (fun i _ _ => primeSaturationRatio_one_le (by omega))
+   rw [abundancyIndex_eq_factorization_product hn]
+diff -ru src/ExactNineFive.lean port/ExactNineFive.lean
+--- src/ExactNineFive.lean
++++ port/ExactNineFive.lean
+@@ -1,4 +1,3 @@
+-import FormalConjectures.ErdosProblems.«470»
+ import SupportSplit
+ import LiteralPart056
+ import Mathlib.Tactic.IntervalCases
+@@ -6,7 +5,7 @@
+ open OddWeirdSubproblems
+ 
+ theorem OddWeirdSubproblems.oddWeird_primeDivisorNcard_ge_six :
+-    type_of% @Erdos470.erdos_470.variants.odd_weird_prime_div := by
++    ∀ n : ℕ, Odd n → n.Weird → 6 ≤ {m | m ∈ n.divisors ∧ m.Prime}.ncard := by
+   apply atLeastSixOfPrimitive (noPrimitiveWeird_throughFiveOfNineRoots ?_)
+   intro r hr
+   interval_cases r
+@@ -21,8 +20,7 @@
+   rw [← primeDivisorNcard]
+   exact oddWeird_primeDivisorNcard_ge_six n ho hw
+ 
+-theorem OMA.solution : type_of% @Erdos470.erdos_470.variants.odd_weird_prime_div :=
++theorem OMA.solution : ∀ n : ℕ, Odd n → n.Weird → 6 ≤ {m | m ∈ n.divisors ∧ m.Prime}.ncard :=
+   oddWeird_primeDivisorNcard_ge_six
+ 
+-#print axioms OMA.solution
+ #print axioms OddWeirdSubproblems.oddWeird_primeFactors_card_ge_six

@@ -166,7 +166,9 @@ Roots 37 and 38 were in progress on 2026-12-06. The region test 3^≥E is False 
 ## 5. Trust and verification (what is checked how; be explicit in the paper)
 
 - Lean (kernel-checked): ω ≤ 4. The ω = 6 replay in Lean was **parked** (session 88: ≥ 500 kernel-hours per root).
-- Third-party Lean (unreviewed, not rebuilt by us): ω = 5, in AndrewRegnier/erdos-470-six-primes (§6).
+- Third-party Lean (unreviewed): ω = 5, in AndrewRegnier/erdos-470-six-primes (§6). Re-check on our Lean 4.35 IN PROGRESS (session 166,
+  `scripts/regnier-omega5-replay.sh`, ledger `notes/data/regnier-omega5/ledger.txt`): support modules, final assembly and certificate parts
+  000–018 and 056 of 57 compile with no error. Not yet a claim: parts 019–055 are pending.
 - Independent second algorithm, sub-cases only (session 157, `scripts/bounded_exp_omega6_check.py`, no code shared with owf):
   every odd primitive non-deficient `n` with `ω(n) = 6` and all exponents ≤ EMAX is pseudoperfect. It enumerates that finite set and
   tests whether `σ(n) − 2n` is a subset sum of the proper divisors. It is calibrated against brute force below 3·10^6.

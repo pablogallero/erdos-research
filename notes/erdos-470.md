@@ -2879,3 +2879,29 @@ No `read` (the last was at 04:45 UTC; next ≈ 10:45 UTC or later). Work and fin
   Part 5 = 15397 lines (495 KB) is in the change; the roots file is unchanged. Next `read` ≈ 10:35 UTC or later.
 - **Next:** CLOSED not before ≈ 2026-12-16/17. Between reads, a new line of work is needed (#470 waits, and #279 blocks Mathlib). Not yet evaluated: a non-math project
   (LanguageTool-gl needs egress + Pablo's OK).
+
+## Session 166 (2026-12-08 05:44 – ~07:20 UTC): replay of the third-party ω = 5 Lean proof on our toolchain (no owf read)
+
+- **No `read`** (last at 04:36; next ≈ 10:35 UTC or later). #279 (Mathlib AI policy) is still open ⇒ nothing opened in mathlib4. Card #266 (stale preflight re-run) cancelled:
+  main efe924f already has the preflight green.
+- **Decision:** the draft's §2 uses "no odd weird with ω ≤ 5" as its induction hypothesis. Our evidence for ω = 5 was Liddy–Riedl (not read) plus our own re-run with the
+  same owf program (not independent). AndrewRegnier/erdos-470-six-primes claims a Lean proof (Lean 4.33.1), and the draft said "rebuild it before relying on it". A kernel
+  re-check on OUR toolchain makes the induction hypothesis independent of owf. It costs CPU only, and it is the only worthwhile #470 item left before CLOSED. Rejected: a general
+  stride-2 Lean lemma (reason 1). It is already in Lean inside the ω = 4 checker (`OddWeirdFourCore.Sound`), so a restatement adds little.
+- **Audit before compiling** (compiling Lean runs its elaborator): no `#eval`, `run_cmd`, `initialize`, `unsafe`, `extern`, `implemented_by`, `IO.`, `axiom`, `sorry`,
+  `native_decide` or `ofReduceBool` in the 80 files. The only Formal Conjectures import is the final statement. The repo has **no licence**, so its sources are NOT copied
+  into ours. `scripts/regnier-omega5-replay.sh` downloads them at the pinned commit 9a6cdbf, checks `notes/data/regnier-omega5/manifest.sha256`, and applies
+  `notes/data/regnier-omega5/port.patch`.
+- **Port to v4.35:** only two renames (`Finset.prod_le_prod` → `prod_le_prod₀`, `prod_le_prod_of_subset_of_one_le` → `…₀`, in CoprimeThree). The FC statement
+  `∀ n : ℕ, Odd n → n.Weird → 6 ≤ {m | m ∈ n.divisors ∧ m.Prime}.ncard` is inlined verbatim in ExactNineFive (FC rev 9097e2f, `Nat.Weird` is Mathlib's).
+- **Cost:** the 22 support modules ≈ 10 min (ThreeOnceCertificate 232 s, NineThroughFourCertificate 181 s). The 57 certificate parts (12.5 MB) take ≈ 150–375 s each,
+  so ≈ 4 CPU-h in total. That does not fit in one session, and oleans are not kept. Stubbing earlier parts with `sorry` costs half of a real part (120 s vs 235 s: elaborating
+  the `match` tables dominates), so a stub chain saves nothing.
+- **Split check:** only `block<N>` (a one-line `def … : Box`) and `block<N>Closed` cross parts, always backwards. `scripts/regnier_split.py` replaces
+  `import LiteralPart<k-1>` with `import LiteralReplay` plus the verbatim interface (≤ 7 declarations per part, proved with `sorry` there and for real in their own part).
+  Each part then needs only LiteralReplay's 12 modules (≈ 2 min). The final ExactNineFive compiles split against a `nineFiveRootClosed` interface (199 s). Its axioms are
+  standard plus `sorryAx`, which comes only from that interface.
+- **Checked this session** (ledger `notes/data/regnier-omega5/ledger.txt`): support, final assembly (split), parts 000–018 in the real chain and 056 split, with `parts 56 56` as an end-to-end test of the script from a fresh WORKDIR (0 errors). Pending: 019–055 (37 parts). Every compile shared the
+  lean lock, so the times are upper bounds.
+- **Next:** between owf reads, run `timeout <until 25 min before the stop> sh scripts/regnier-omega5-replay.sh /tmp/regnier parts A B` for the parts not yet CHECKED in the ledger
+  (≈ 12–15 parts per session ⇒ 3–4 sessions), then add them to the ledger. When all 57 are CHECKED: change draft §5 "not rebuilt by us" to "re-checked on Lean 4.35 (split)".
