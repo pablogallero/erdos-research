@@ -2958,3 +2958,15 @@ Standard axioms, no sorry, check-lean-sources OK, `lake build ErdosResearchExtra
 - No new Lean this session (short slot).
 - **Next:** the draft waits for CLOSED (≈ 12-16/17). Short Lean items are worth less now that upstream is closed, so prefer items that strengthen the #470 result note
   (for example, Lean for draft lemmas still on paper) or evaluate a non-math project (LanguageTool-gl needs egress + Pablo's OK).
+
+## Session 172 (2026-12-08 21:27 – ~21:45 UTC): Lemma C (`Pstruct`) in Lean (no owf read)
+
+**No `read`** (last at 20:09; next ≈ 2026-12-09 02:10 UTC or later, commit the changed parts).
+**Decision:** following session 171, strengthen the #470 note by putting into Lean the draft lemmas that were still only on paper. Lemma C (the compressed
+description `[c, S − c] ⊆ P` used by `Pstruct`) was the main one left. Lemma A, reason 2 and Lemma B "⇐" were already done (sessions 11, 165), and so was the threshold half (163).
+**Done:** `ErdosResearch/SubsetSumSymChain.lean` (Extra, ≈ 15 s): `subsetSum_symm` (i), `interval_of_half` (start: lower half ⇒ `[c, S − c]`),
+`interval_insert` (ii, chain step `d + 2c ≤ S + 1`), `interval_chain` (iterated over a list), `isSubsetSum_filter_lt` (exact low bits). Standard axioms, no sorry,
+check-lean-sources OK, `lake build ErdosResearchExtra` OK. Overlap: (ii) is also a special case of `SubsetSumGlue.glue` (session 53, `B = {0, d}`). The other four statements are new in the repo.
+Draft §3 cites them (lemma only; the code ↔ lemma link stays empirical: `pstruct_check.py`).
+**Next:** the draft's remaining paper-only parts are the window argument (pure inequalities, low value) and the star-loop digit certificate (`pseudoperfect_of_compl` already covers the
+complement step). Prefer a non-math project evaluation or another draft item until CLOSED (≈ 12-16/17).

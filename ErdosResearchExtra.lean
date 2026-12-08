@@ -54,3 +54,4 @@ public import ErdosResearch.ThreePowAbundancy
 public import ErdosResearch.OddWeirdReduction
 public import ErdosResearch.WeirdInfinite
 public import ErdosResearch.PerfectDivisors
+public import ErdosResearch.SubsetSumSymChain
