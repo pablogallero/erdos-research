@@ -124,6 +124,10 @@ for larger region exponents), the family is False and the parent splits the expo
   `U·σ(q^e)/q^e < 2` makes every `n` of the family with exponent exactly `e` deficient, because `U` bounds the abundancy of the other
   prime powers. An abundant `M q^e` that is certified pseudoperfect covers every exponent `≥ e` (multiples). `U·q/(q − 1) < 2` covers
   every larger `q` too, because `q/(q − 1)` decreases.
+  *Lean (session 181):* the certificate direction is `pseudoperfect_of_digits` (digits as subset sums) and `pseudoperfect_of_digit_sets`
+  (explicit subsets: `{q^i d : i ≤ e, d ∈ B_i}` is a set of proper divisors of `N` with sum `σ(N) − 2N`; injectivity of `(i, d) ↦ q^i d` comes from
+  `q ∤ M`) in `ErdosResearch/StarDigits.lean` (Extra lib, standard axioms, no sorry). Coverage of multiples is `ErdosResearch.Upstream.Pseudoperfect.of_dvd`.
+  The deficiency side (`U·σ(q^e)/q^e < 2`) is the abundancy bound of `RegionSoundness.lean`/`ThreePowAbundancy.lean` and is not restated.
 
   **Empirical checks of this section** (session 156; they run the script's own functions with a small `C` so that the compressed path
   is used): `scripts/pstruct_check.py` compares `inP`, `pp_Mq` and the window shortcut with brute force (`C ∈ {16, 64, 256}`,

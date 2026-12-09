@@ -3088,3 +3088,18 @@ Alternatives rejected: (1) LanguageTool-gl rule fixes, which would be upstream-o
 **Still not in Lean:** the star loop's digit-DFS certificate (it outputs a witness, so a Lean checker would be per-instance only), and that the code implements Lemmas B and C (empirical checks only).
 **Next:** owf `read` ≈ 13:00 UTC or later. Next low-CPU Lean candidate: the star-loop soundness lemma
 (`σ(N) − 2N = Σ_{i<e} q^i s_i + q^e s_e` with `s_i ∈ P ∪ (P+M)`, `s_e ∈ P` ⇒ `N = Mq^e` pseudoperfect). If #309 is resolved, read Kawane. If #313 is (a)/(b), follow session 177's plan.
+
+## Session 181 (2026-12-09 11:49 – ~13:20 UTC): Lean star-loop soundness (+ owf read, see below)
+
+**Choice:** the next low-CPU Lean step named by session 180, independent of Pablo (#309 and #313 are still open; #279 is closed). It covers the last paper-only argument in draft §3:
+a True answer of the star loop (`pp_Mqe`) is a certificate.
+**Done:** `ErdosResearch/StarDigits.lean` (Extra, 32 s): `pow_mul_inj` (`q^i d = q^j d'` with `d, d' ∣ M`, `q ∤ M` ⇒ `i = j`, `d = d'`),
+`pseudoperfect_of_digit_sets` (subsets `B_i ⊆ divisors M` for `i < e`, `B_e ⊆ properDivisors M`, `∑_{i≤e} q^i ∑B_i + 2N = σ(N)` ⇒ `N = M q^e` pseudoperfect, via the complement
+lemma `pseudoperfect_of_compl`), `pseudoperfect_of_digits` (same with `IsSubsetSum` digits, the draft's form) and a worked example (`945 = 35·3^3`, `30 = 6 + 3·8`). Multiples: the existing
+`Upstream.Pseudoperfect.of_dvd` (I had started a duplicate and removed it). Standard axioms (`#print axioms` on a copy), no sorry, `check-lean-sources.py` OK, `lake build ErdosResearchExtra` OK.
+Draft §3 cites it. **Failed / fixed:** `hN.mul_right` does not exist in Mathlib (Pseudoperfect has no multiples lemma there; the repo has it); `dif_pos/dif_neg` are deprecated → `simp only [B, h, dite_true]`.
+**Still not in Lean:** that the code implements these lemmas (empirical checks only) and the DFS search itself (per-instance only).
+**owf read (≈ 12:00 UTC, 5 h after the previous one):** exit 0, no FOUND/CLOSED/ERROR, **still no new DONE** (roots file unchanged; owf-0 on 3^38 at 1.6 M nodes, owf-1 on 3^39 at 4.8 M).
+Part 5 (`notes/data/omega6-v2-5.ck.gz`, 16377 lines, 535 KB) is in the change. Cluster: both owf pods were recreated AGAIN ≈ 09:00 UTC (age 3 h, 0 restarts since), the third time in ≈ 24 h.
+At ≈ 1–1.6 M nodes/h per worker against ≈ 1.3·10^8 nodes per root, each root takes days; CLOSED (root 3^51) is weeks away unless the pods stop being recreated. Reported to Pablo in the summary (card #50 covers resources).
+**Next:** next `read` ≥ 18:00 UTC. Low-CPU options: Kawane if #309 is resolved; session 177's plan if #313 is (a)/(b); otherwise draft polishing (§3 is now fully backed by Lean lemmas except "code = lemma").

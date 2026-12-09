@@ -59,3 +59,4 @@ public import ErdosResearch.OddWeirdCoprimeThree
 public import ErdosResearch.OddWeirdRegionClose
 public import ErdosResearch.RegionSoundness
 public import ErdosResearch.FamilyWindow
+public import ErdosResearch.StarDigits

@@ -79,3 +79,4 @@ Sums: everything 1804 s; default build without OddWeirdPlans **1333 s**; the mod
 - Session 174 (2026-12-09): `ErdosResearch/OddWeirdRegionClose.lean` (Extra) builds in ≈ 15 s (`lake env lean` 22 s); `ErdosResearchExtra` link 14 s. Default build unchanged.
 - Session 179 (2026-12-09): `ErdosResearch/RegionSoundness.lean` (Extra) builds in ≈ 19 s; `ErdosResearchExtra` link 14 s. Default build unchanged.
 - Session 180 (2026-12-09): `ErdosResearch/FamilyWindow.lean` (Extra) builds in ≈ 19 s; `ErdosResearchExtra` link 14 s. Default build unchanged.
+- Session 181 (2026-12-09): `ErdosResearch/StarDigits.lean` (Extra) builds in ≈ 32 s; `ErdosResearchExtra` link 12 s. Default build unchanged.
