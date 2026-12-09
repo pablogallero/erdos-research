@@ -3052,3 +3052,19 @@ and BMAX = 3 it gives **≈ 584 741** (a lower estimate, because of the caps); t
 Consequence for reading Kawane: the abstract's "697 OPAN(5) witnesses" cannot be the full ω = 5 set (≥ 5.8·10^5), so it is some subset; ask which one when reading. "584 OPAN(3,4)" = 8 + 576 matches us exactly,
 so their OPAN definition agrees with ours. Their OPAN(6) count of 5.97·10^13 has a plausible order of magnitude (×10^3 per ω step here, growing), but it is NOT checked. An exact OPAN(6) count
 needs prime counting up to much larger q (a primecount binary plus hours of CPU), which is not worth it on this node while owf needs the CPU.
+
+## Session 179 (2026-12-09 07:58 – ~08:20 UTC): the `3 ∤ n, ω = 7` check made exact (no owf read)
+
+**No `read`** (last at 06:54; next ≈ 13:00 UTC or later). #309 (Kawane) and #313 (LanguageTool-gl) are still open; zenodo.org still returns HTTP 000 (API and doi.org).
+**Decision:** both blocked lines wait on Pablo, and the node's CPU belongs to owf, so I picked a cheap item that removes a weak point written down in session 176
+("floating point with margins") from the independent check of `3 ∤ n ⇒ ω ≥ 8`.
+**Done:** `scripts/coprime3_omega7/exact.c` (GMP integers, no floats) redoes the enumeration and the region test. Result: the same 229 vectors (the witness file regenerated
+byte-identical), 0 region flags, and node counts identical to the float programs (e.g. 2 079 679 / 19 180 628 for q = 23). ≈ 3 s CPU per tuple. Controls (in `run.sh`):
+`brute_small.py` (Fraction brute force) equals exact.c for caps 10^3/10^4, and `region_control.py` checks that every primitive vector above tiny caps (18 + 35 + 43 of them,
+exponents up to cap + 2) is flagged, as the soundness argument predicts. Note: an empty brute-force output first printed a blank line (a false "mismatch"), fixed.
+`sh scripts/coprime3_omega7/run.sh` ≈ 75 s wall (≈ 26 s CPU) and prints "OK: exact and float stages agree". Draft §6 is updated.
+**Lean (same session):** `ErdosResearch/RegionSoundness.lean` (Extra, 19 s): `one_sub_sum_le_prod_one_sub` (Weierstrass), `region_flag` (the region-test soundness inequality,
+abstract over ℝ) and `sigma_prime_pow_div` (σ(p^a)/p^a = p/(p−1)·(1 − 1/p^(a+1))). Standard axioms, no sorry, check-lean-sources OK, `lake build ErdosResearchExtra` OK.
+Lesson: for ordered semirings use `prod_le_one₀` (nonnegativity first); `prod_le_one` is the monoid version.
+**Still weak:** the enumeration is exact C, not Lean, and nobody else has reviewed the code.
+**Next:** owf `read` ≈ 13:00 UTC or later. If #309/#313 are still open, stay low-CPU (reading/writing, small Lean in Extra).
