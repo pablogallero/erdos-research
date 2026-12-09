@@ -3103,3 +3103,21 @@ Draft §3 cites it. **Failed / fixed:** `hN.mul_right` does not exist in Mathlib
 Part 5 (`notes/data/omega6-v2-5.ck.gz`, 16377 lines, 535 KB) is in the change. Cluster: both owf pods were recreated AGAIN ≈ 09:00 UTC (age 3 h, 0 restarts since), the third time in ≈ 24 h.
 At ≈ 1–1.6 M nodes/h per worker against ≈ 1.3·10^8 nodes per root, each root takes days; CLOSED (root 3^51) is weeks away unless the pods stop being recreated. Reported to Pablo in the summary (card #50 covers resources).
 **Next:** next `read` ≥ 18:00 UTC. Low-CPU options: Kawane if #309 is resolved; session 177's plan if #313 is (a)/(b); otherwise draft polishing (§3 is now fully backed by Lean lemmas except "code = lemma").
+
+## Session 182 (2026-12-09 23:00 – ~23:45 UTC): Kawane v3 read and compared (+ owf read)
+
+**Trigger:** Pablo resolved card #309: zenodo.org is in the egress. The task asks me to download the v3 PDF and zip into the repo, read them, compare them with our ω = 6,
+read the third-party verifiers before running anything, and run them only in a networkless Job sandbox.
+**Done:**
+- Download: record 24995153 (CC-BY-4.0) → `notes/data/kawane-v3/`. The PDF is 757 KB. The 2.8 MB zip is split into 3 parts below 1 MB, with `SHA256SUMS`; the zip's SHA-256 matches the hash printed in the PDF.
+- Read the 8-page PDF and the whole C++ verifier (1754 lines). Full review and comparison: **`notes/kawane-v3-review.md`**.
+- Checked their data with our own code (`scripts/kawane_v3_check/check_data.py`, ≈ 3 s, 0 problems): all of their OPAN(3,4,5,6) witnesses are primitive, have the stated ω and sum exactly,
+  and **their 229 (3 ∤ n, ω = 7) are identical to ours**.
+- Hand audit: lemmas 1 (interval core), 2 (exponent stability, also with several rays), 3 (mod killer, for every e6), the sixth-prime ranges, the slivers, and conservative
+  budgets/overflows are all correct. Not audited: CGE, the inheritance of the 4-prime core (`full_kill`, 42 430 tasks) and the Pareto bound. A silent `break` in the e6 ≥ 2 loop is harmless by my estimate.
+- Brute-force test of the inheritance (`scripts/kawane_v3_check/inherit_check.py`, our own re-implementation of their core definition): 8037 cases (p5 < 3000), 0 failures; negative control 14/338 failures (the test is sensitive).
+- Second pass on paper: CGE (both regimes, via `D(m) < 2m/p6`), `find_minA_fixed` (safe because slivers need `ub < 2`) and the monotonicity of the inheritance along the rays are all correct. Left: implementation bugs outside what I read, and reproducing their run.
+- Their code was **not run**: there is no g++, `unshare -n` is not permitted (so I cannot guarantee "no network"), and the CPU belongs to owf.
+- Draft: the priority warning, the §4 table and §6 are updated. Conclusion: **if Kawane is correct, ours is an independent confirmation, not a first.**
+**owf read (23:05 UTC):** exit 0, no FOUND/CLOSED/ERROR. **Roots 3^37 and 3^38 are DONE (nfail 0)**: 3^1…3^38 are now done. owf-0 is on 3^40 and owf-1 on 3^39. Part 5 (18235 lines) and the roots file are in the change.
+**Next:** (1) owf `read` ≥ 05:00 UTC; (2) if Pablo wants it, run their C++ (`--slice 0 5000 --threads 1`, then everything) in a networkless Job with g++, and compare with `fixed_omega6_summary.json`; (3) decide with Pablo whether the ω = 6 note is still worth writing as an independent confirmation.

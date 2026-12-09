@@ -1,0 +1,110 @@
+# Kawane v3 (Zenodo 10.5281/zenodo.24995153): reading and comparison with our ω = 6 (session 182, 2026-12-09)
+
+Card #309, answered by Pablo on 2026-12-09: zenodo.org is now in the egress.
+
+## Provenance
+
+- Record 24995153 (concept 24899810), published 2026-12-09, author Reid Ryo Kawane (R4 Industries Kauai LLC), licence **CC-BY-4.0**
+  (so the copy in the repo is allowed, with attribution). Unrefereed preprint.
+- Files, stored in `notes/data/kawane-v3/` (see `SHA256SUMS`):
+  - `kawane-erdos470-v3.pdf`: 8 pages, 757 588 bytes, md5 7b0f32cc… (matches the Zenodo API).
+  - `kawane-erdos470-v3.zip.part00..02`: the 2 796 150-byte zip, split because of the repo's 1 MB limit. Reassemble with
+    `cat kawane-erdos470-v3.zip.part* > x.zip`. SHA-256 c63626429c…b66b88a matches the hash printed in the PDF.
+- The text was extracted with pypdf, installed in /tmp (poppler is not available). The README inside the zip still says "(v2)", and page 1 cites the v2 DOI. Both are cosmetic.
+
+## What it claims (Part I, the part that overlaps our work)
+
+- **Theorem 1:** every odd weird number has ω ≥ 7. Every one of the 59 687 996 404 445 OPAN(6) (Liddy–Riedl's count) is pseudoperfect, by an exact 768-bit
+  branch-and-bound: 51 564 "parity-resolved depth-4 tasks". Of these, 42 430 are killed at depth 4 and 9 134 go to depth 5 (4 225 650 nodes, 0 unresolved, 0 weird). The same holds for odd
+  σ(n) = 2n + 2.
+- **Theorem 2:** 3 ∤ n ⇒ ω ≥ 8, from the 229 OPANs on {5,…,19, q ∈ {23,29,31,37}}. **Theorem 3:** squarefree ⇒ ω ≥ 9 (confirming Amato–Hasler–Melfi–Parton), and
+  squarefree with 3 ∤ n ⇒ ω ≥ 11.
+- Part II (primitive weird numbers 2^k p q: a multi-band criterion, Melfi's constant improved from 1/10 to 1/√6, records) and Part III (DRAT) do not overlap with us, and I did not review them.
+
+### Method, in short (from the PDF and the C++ verifier)
+
+Prefixes of the first 4 primes take exponents e ≤ e_cut (4 for p = 3, 3 for p = 5, 2 otherwise) plus two **infinite rays** of fixed parity, `e_cut+1+2k` and `e_cut+2+2k`.
+The rays are handled symbolically by five lemmas:
+1. an interval core (sums of proper divisors cover `[A, s(m)−A]`, with explicit low holes);
+2. "K-dense infinite-exponent stability" (the core persists as the exponent of a ray grows);
+3. a modular killer for the holes (`G | gcd(m, σ(m))`, and `δ ≡ 2 mod 4` when `4 | σ(m)`);
+4. central-gap eradication (CGE);
+5. dual-bound bisection (`I_lo` / `I_ub`), with "slivers" of the sixth prime closed by Pareto/Dickson enumeration.
+
+The 5th prime takes e ≤ 2 plus rays 3 + 2k / 4 + 2k. The 6th prime is handled in "windows" around the uncovered δ.
+
+## Comparison with our ω = 6 (generation v2, `paper/omega6-draft.md`)
+
+| | Kawane v3 | ours (owf v2) |
+|---|---|---|
+| Claim | ω ≥ 7, CLOSED | ω ≥ 7 only once roots 3^1…3^51 are DONE (E* = 51, exact) |
+| Unbounded exponents | symbolic rays + stability lemma (any e ≥ e_cut) | explicit root 3^k for k ≤ 51; region test + Lean `OddWeirdRegionClose` beyond that |
+| Arithmetic | exact 768-bit C++ (own bignum) | exact (Python ints / C port) |
+| Status | finished, "0 unresolved" (their run) | roots 3^1…3^38 DONE, nfail 0 (read 2026-12-09 23:05); 3^39 and 3^40 running; 3^41…3^51 still to do |
+| Formal backing | none (no Lean) | Lean for the reduction, Lemmas A–C, window, region and star loop (Extra); the search itself is not in Lean |
+| 3 ∤ n, ω = 7 | 229 OPANs | **the same 229, vector by vector** (checked below) |
+| ω = 3 / 4 / 5 | 8 / 576 / 3 913 172 (A303933) | 8 / 576 matched our estimate (session 178) |
+
+Our E* = 51 is a property of **our** method (the region test at a fixed root), not of the problem. Kawane avoids it with lemma (2). The two approaches are independent,
+which is what makes our run valuable as a cross-check if theirs is correct.
+
+## What I checked (session 182)
+
+**Data, with our own code** (`scripts/kawane_v3_check/check_data.py`, which parses the JSON as data and does not run their code; about 3 s): **0 problems.**
+- The 8 + 576 OPAN(3,4), the 697 concrete OPAN(5) and the 6004 OPAN(6) "d5_concrete_e1" samples all pass: n equals the product, σ and δ are as stated, n is odd, ω is as stated,
+  n is abundant and **primitive**, and the witness consists of distinct proper divisors summing to δ. The 15 odd abundant numbers pass the witness check.
+- **The 229 (3 ∤ n, ω = 7) are identical to ours** (`notes/data/coprime3-omega7-witnesses.txt`): 229 in common, 0 on either side only.
+- The task file has 51 564 tasks (42 430 `d4_full_kill` and 9 134 `d5_resolved`), consistent with the PDF.
+- The arXiv references [9] Fang 2207.12906 and [10] Hisamoto 2607.25278 exist and match.
+
+**Code read** (`scripts/verify_part1_opan6_full.cpp`, 1754 lines; read in full before deciding whether to run it):
+- It has no network, files or `system` calls. The Python scripts only open the data files, and `verify_part2_and_part3.py` uses `subprocess` only to call drat-trim/gp, which are optional.
+- Overflows end in `FATAL` (exit 3). Budget caps (Pareto 500 000, DFS 3·10^7 nodes, split depth 80, e ≤ 160/200/250) end in `UNRES`, `ok_all=false`, or "weird" (ALERT).
+  All of these are conservative. Integers > 2^64 are treated as prime in the windows, which is also conservative (more checks).
+- **Checked by hand and correct:**
+  - Lemma (1): the inductive condition `d_j + 2A − 1 ≤ Σ_{i<j} d_i` and the symmetric low holes.
+  - Lemma (2): stability via `y = p^e d'` scaled by p, plus 1, and `D(p m0) = p D(m0) − σ(u)`. It also holds with several rays at once (the LHS scales by ≥ q).
+  - Lemma (3): `δ = σ(m) − p6 D(m p6^{e6−1})`, and the G / 2-adic guarantees for every e6, including odd rays (`p+1 | σ(p^E)`, E odd).
+  - The sixth prime: `e6 = 1 ⇔ p6 < σ(m)/D(m)`, while e6 ≥ 2 forces `p6 = ⌈σ(m)/D(m)⌉ < 2m/D(m)` (an interval of length 1, so at most one prime). The code checks exactly that.
+  - Slivers: "`p6 ≤ P_lo` ⇒ a multiple of `m_lo p6` (abundant)" is correct (non-primitive, or exactly `m_lo p6`, which is checked).
+  - The upper-bound pruning `ub · Π q/(q−1)` over consecutive primes is exact near 2 (rationals).
+- **Checked in the second pass (same session):**
+  - (a) CGE, lemma (4). The **k = 1 regime** (`p6 ≥ D + 2A`) is exact. `D ≥ 2` (an odd exponent) together with δ in the gap gives `p6·D < m + A`. The code condition `5A ≤ m(1 − 4/p)`
+    implies the condition that is needed, `m ≥ 2D + 5A` (since `2D < 2(m+A)/p`). It also holds for e6 ≥ 2, with `D(m·p6^{e6−1})` in place of `D(m)`.
+    **General-k regime, also checked:** the key fact is `D(m) < 2m/p6` for EVERY e6, because `m·p6^∞` must be abundant. Then:
+    - the threshold is `δ − s + A < D(m) + 2A`;
+    - if `p6 < D(m) + 2A`, the shifts `p6·k` (k a subset sum of proper divisors of m; the gaps are at most gmax) step by at most `p6·gmax ≤ (D+2A)·gmax`;
+    - `(gmax+2)(D+2A) ≤ m+1` follows from `(gmax+2)(2m/p+2A) ≤ m`, which is `lhs1 ≤ rhs1`;
+    - the k = 1 regime needs `m ≥ 2D + 5A`, which follows from `5A ≤ m(1−4/p)` (that is `lhs2`);
+    - `p6·k` and `x` are disjoint divisors (p6 ∤ x).
+
+    It is monotone in m along the rays (A and gmax are fixed by lemma 2). The variant at the Pareto leaf (l.1061–1066) uses `D5` directly and is the same argument.
+  - (b) The **inheritance** of the 4-prime core to `m4·p5^e5` (`gmax·p5 ≤ s−2A+1`, `s·p5+1 ≥ D+2A`). Brute-force test with our own re-implementation of their core
+    definition (`scripts/kawane_v3_check/inherit_check.py`): in every case the actual subset sums of `m5` cover `[A, s(m5)−A]` and keep every low value outside the inherited holes.
+    Results: `inherit_check.py 5000000 normal 3000` gives **8037 cases (351 m4, p5 < 3000, e5 ∈ {1,2}), 0 failures**, and the first run (MAX 5e6, p5 < 400) gave 7183 cases, 0 failures. **Negative control** (`inherit_check.py 2000000 control 3000`, primes that violate `gmax·p5 ≤ s−2A+1`): 14 failures in 338 cases, so the test does detect breakage.
+    The bound `p_tree_max = ⌊4·den/D_ub⌋` of `full_kill` is correct, with slack (`(1+x)² ≤ 1 + D/num` for `x ≤ D/(4den−D)`; worked out by hand).
+  - (c) The Pareto bound: `min_e_for_A` uses `A(e) = A_∞·(1 − p^{−(e+1)})`, so above `e_hi` every completion that is abundant at ∞ is already abundant (non-primitive).
+    This is correct **if** `bestA` really is the minimum over completions.
+    **`find_minA_fixed` is checked too.** At first sight its pruning `nxt ≥ 2` at positions < 5 (l.941, 981) discards completions, and with `!sf → return` (l.1109)
+    that would be a gap. But slivers/Pareto are only entered with `ub_rat < 2` (l.1188), and `ub` bounds every partial product before p6, so that pruning never fires.
+    Also, once any non-pruned completion exists, it has `A < 2(1+1/p6)`, which is ≤ any pruned one.
+  - (d) One silent exit: in `certify_concrete_base`, the e6 ≥ 2 loop does `break` without an alert if `p2^e` reaches the 768-bit limit (lines 802 and 852). By my estimate (`p2^e ≲ p2·σ(m)`) it should never trigger, but there is no counter for it.
+  - (e) The task invariant `tasks.size() == 51564` is hard-coded, so it is self-consistency, not evidence.
+- **Not run.** This sandbox has neither g++ nor `unshare -n`, so I cannot guarantee "no network", as Pablo required. CPU: the node's 2 CPUs belong to owf.
+  If it is ever run, it should be in a Job without network: `g++ -O3 -std=c++17` and `--slice 0 5000 --threads 1`, compared against `fixed_omega6_summary.json`.
+
+## Assessment and consequences for us
+
+- The preprint is serious and coherent. The checkable data are exact, and after the second pass the **five lemmas and their code conditions are sound** as far as I can tell.
+  I also checked that the inheritance conditions are monotone along the rays: `s(pm0) ≥ p·s(m0)` and `D(pm0) < p·D(m0)`, so checking at `m_lo` is enough, and it holds for every e5.
+  **What remains unverified:**
+  - (1) that the C++ has no implementation bug beyond what I read: for example the inherited `low_holes` of pc4, or `verify_symbolic_propcore` on rays at slot 5;
+  - (2) that it really outputs `UNRES=0 weird=0`: we only have their `fixed_omega6_summary.json`, because nobody has reproduced the run;
+  - (3) refereeing.
+
+  Point (2) is the cheapest next check, but it needs a networkless Job with g++, which is Pablo's call.
+- **Priority:** if it is correct, "ω ≥ 7 for odd weird" is Kawane's (public since 2026-12-06), and our result can only be an **independent confirmation** by a
+  different method, with partial Lean backing. The draft (`paper/omega6-draft.md`) is reframed that way. It is never uploaded without Pablo.
+- owf continues as it is: low cost, and it is the independent cross-check. It does not justify more resources. A **discrepancy** (FOUND) would be the important result.
+- Next step: reproduce their run (point 2), in a networkless Job with g++. A slice first, then all of it, compared against `fixed_omega6_summary.json`. That is Pablo's call (CPU and sandbox).
+  The audit on paper has nothing left that is cheap.

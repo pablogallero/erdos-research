@@ -8,8 +8,10 @@
 > Authorship and AI-assistance wording are Pablo's decision.
 >
 > **Priority warning (session 175, 2026-12-09):** an unrefereed Zenodo preprint of 2026-12-06 (Kawane, doi 10.5281/zenodo.24899810, v2) claims
-> exactly this result: all six-prime odd primitive abundant numbers are pseudoperfect, so every odd weird number has `ω ≥ 7`. See §6. It has not
-> been read (Zenodo is not reachable from the egress). Unless it turns out to be wrong, this note can only be an **independent confirmation**
+> exactly this result: all six-prime odd primitive abundant numbers are pseudoperfect, so every odd weird number has `ω ≥ 7`. See §6.
+> **Read in session 182** (v3, doi 10.5281/zenodo.24995153; review `notes/kawane-v3-review.md`). All its explicit data check out against our code,
+> and the 229 (`3 ∤ n`, ω = 7) are identical to ours. Its five closure lemmas and their code conditions hold up on a paper audit, but their run
+> has not been reproduced. Unless it turns out to be wrong, this note can only be an **independent confirmation**, by a different method
 > with partial Lean support, not a new result.
 
 ## 1. Statement (conditional on the search closing)
@@ -181,9 +183,10 @@ generation v2 restarted from 3^1 with the fix.
 | Roots | Outcome | Nodes (sum over the final run of each root) | Failures |
 |---|---|---|---|
 | 3^1 … 3^36 | DONE | 3 755 962 127 | 0 |
+| 3^37, 3^38 | DONE (resumed, `skip` > 0) | 7 337 193 | 0 |
 
-Roots 27–30 were resumed after a worker restart (`skip` > 0), so their node counts cover only the resumed part.
-Roots 37 and 38 were in progress on 2026-12-06. The region test 3^≥E is False for every E < 51, so at least the exact roots 37–50 must be done first.
+Roots 27–30, 37 and 38 were resumed after a worker restart (`skip` > 0), so their node counts cover only the resumed part.
+As of the read on 2026-12-09 at 23:05 UTC, roots 39 and 40 are in progress. The region test 3^≥E is False for every E < 51, so the exact roots 39–50 must be done first.
 
 ## 5. Trust and verification (what is checked how; be explicit in the paper)
 
@@ -282,3 +285,11 @@ Liddy–Riedl's `ω ≥ 6` and lists 0 proof claims. All the items below are unr
   arXiv API: no answer this session (timeout).
 - Re-sweep of 2026-12-09 09:51 (session 180): nothing new on arXiv (`all:"odd weird"`), GitHub (repos "erdos 470" created after 12-07) or erdosproblems.com/470.
   DOI 10.5281/zenodo.24954485 is the same OpenAlex work as Kawane v2, not a new version. Kawane is still unread.
+- **Kawane v3 read (session 182, 2026-12-09; record 24995153, CC-BY-4.0; copy in `notes/data/kawane-v3/`; full review in `notes/kawane-v3-review.md`).**
+  Method: 4-prime prefixes with exponents ≤ e_cut plus parity-resolved **infinite rays**, closed symbolically by an interval core, an
+  exponent-stability lemma, a modular hole killer, central-gap eradication and dual-bound bisection; the 6th prime is handled in windows and "slivers".
+  This is a different route from ours: we need exact roots 3^k up to E* = 51, which is an artefact of our region test. The two searches are independent.
+  Checked with our own code (`scripts/kawane_v3_check/check_data.py`, 0 problems): all of the 8 + 576 + 697 + 6004 OPAN witnesses (primitive, ω as stated, exact sums),
+  and the 229 are identical to ours, vector by vector. Their ω = 5 count is 3 913 172 (A303933). Our session-178 estimate (≳ 5.8·10^5 under caps) is consistent with that.
+  The "697" are only the OPAN(5) not killed by the interval core. Checked by hand in their C++ verifier: lemmas 1–3, the sixth-prime ranges (e6 = 1 / the single
+  e6 ≥ 2 candidate), slivers, and conservative handling of budgets and overflows. A second pass audited CGE (both regimes), the core inheritance (also brute-forced: 8037 cases, 0 failures, and the negative control catches failures) and the Pareto exponent bound: **nothing wrong found**. What remains is implementation bugs outside what was read, and their run (`UNRES=0 weird=0`), which no one has reproduced. Their code was not run: there is no networkless sandbox here, and the CPU belongs to owf.
