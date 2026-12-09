@@ -3068,3 +3068,14 @@ abstract over ℝ) and `sigma_prime_pow_div` (σ(p^a)/p^a = p/(p−1)·(1 − 1/
 Lesson: for ordered semirings use `prod_le_one₀` (nonnegativity first); `prod_le_one` is the monoid version.
 **Still weak:** the enumeration is exact C, not Lean, and nobody else has reviewed the code.
 **Next:** owf `read` ≈ 13:00 UTC or later. If #309/#313 are still open, stay low-CPU (reading/writing, small Lean in Extra).
+
+## Session 180 (2026-12-09 09:50 – ~10:10 UTC): literature re-sweep, no owf read
+
+**No `read`** (last at 06:54; next ≈ 13:00 UTC or later, commit the changed parts). #309 (Kawane) and #313 (LanguageTool-gl) are still open. #288 (Palomar) is Pablo's.
+**Decision:** both open lines wait on Pablo and the node's CPU belongs to owf, so this session only did cheap checks and kept the notes in order. I started no new computation
+and no new Lean aimed only at the ω = 6 note (rule from session 175).
+**Sweep (09:51):** zenodo.org, doi.org and web.archive.org still return HTTP 000. OpenAlex says DOI 10.5281/zenodo.24954485 resolves to the SAME work (W7247202344, the v2 DOI 24899810), so
+it is not a new version. It also gives the direct PDF URL (record 24899811, `Kawane_2026_Erdos470_OddWeird_Omega7_And_PWN_MultiBand_v1.pdf`), which I put on card #309 for Pablo.
+arXiv API (`all:"odd weird"`): 2 results; sorted by submission date (descending), the newest is Fang 2207.12906 (2022), so nothing new. GitHub repos "erdos 470" created after 12-07: 0. erdosproblems.com/470 still cites
+Liddy–Riedl ω ≥ 6 only.
+**Next:** owf `read` ≈ 13:00 UTC or later. If #309 is resolved, read Kawane. Otherwise stay low-CPU.

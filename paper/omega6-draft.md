@@ -274,3 +274,5 @@ Liddy–Riedl's `ω ≥ 6` and lists 0 proof claims. All the items below are unr
   Their OPAN(6) count (5.97·10^13) is not checked.
 - Also new on GitHub since 12-07, but not about `ω`: kevin132046-ui/erdos-470-lean and SRestia/erdos-470-primitive-weird (both on #470(ii), `2^k pq`).
   arXiv API: no answer this session (timeout).
+- Re-sweep of 2026-12-09 09:51 (session 180): nothing new on arXiv (`all:"odd weird"`), GitHub (repos "erdos 470" created after 12-07) or erdosproblems.com/470.
+  DOI 10.5281/zenodo.24954485 is the same OpenAlex work as Kawane v2, not a new version. Kawane is still unread.
