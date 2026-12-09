@@ -261,8 +261,14 @@ Liddy–Riedl's `ω ≥ 6` and lists 0 proof claims. All the items below are unr
   (5^17, 7^14, 11^11, 13^10, 17^9, 19^9, q^8 or 37^7) are enumerated in long double with ±10⁻¹³ margins and re-checked exactly. Larger exponents are excluded by a
   near-equality argument: if T is the set of exponents above their cap, minimality forces 0 < A_T − 2 < 2.1·Σ_{i∈T} p_i^{−(cap_i+1)}, where A_T is the
   abundancy with the T exponents sent to ∞. No vector comes within that margin (`region.c`; sanity test: with tiny caps it flags 69). Together with the
-  Lean `3 ∤ n, ω ≤ 6 ⇒ deficient` (§2.1) this gives **odd weird with `3 ∤ n` ⇒ ω ≥ 8**, in agreement with Kawane and shu195. Weak points: the
-  enumeration and the region check use floating point with margins (not Lean), and the code is ours and was not reviewed by anyone else.
+  Lean `3 ∤ n, ω ≤ 6 ⇒ deficient` (§2.1) this gives **odd weird with `3 ∤ n` ⇒ ω ≥ 8**, in agreement with Kawane and shu195.
+  **Exact since session 179:** `exact.c` redoes the enumeration and the region test in GMP integers (no floating point). It gives the same 229 vectors,
+  0 region flags, and node counts identical to the float programs (which `run.sh` keeps as a cross-check). Controls: with tiny caps (10^3, 10^4) its vectors equal
+  a Fraction brute force (`brute_small.py`), and every primitive vector above those caps (18 + 35 + 43, exponents up to cap + 2) is flagged by the region test
+  (`region_control.py`), as the soundness argument predicts. The argument: let T ≠ ∅ be the coordinates above their caps and y_i = p_i^{−(a_i+1)}. Then
+  A(m) = A_T·∏_{i∈T}(1 − y_i), and for j ∈ T, A(m − e_j) ≥ A_T·(1 − Σ_{i∈T} p_i^{−(CAP_i+1)}) = A_T(1 − ε_T). Primitivity gives A(m − e_j) ≤ 2 < A(m) < A_T.
+  That inequality is in Lean (`ErdosResearch/RegionSoundness.lean`, session 179: `region_flag`, with the Weierstrass product inequality and the factor
+  identity `sigma_prime_pow_div`), with the abundancies as real numbers. Remaining weak points: the enumeration itself is C code (exact, but not Lean), and the code is ours and has not been reviewed by anyone else.
 - **Count consistency (session 178, `scripts/opan_count_est/est.c`, an estimate only).** The abstract's "584 OPAN(3,4) witnesses" equals our 8 + 576 odd primitive
   abundant numbers with ω = 3, 4 (same OPAN definition). For ω = 5 our capped float count is already ≈ 5.8·10^5, so their "697 OPAN(5) witnesses" is some subset (ask which one when reading).
   Their OPAN(6) count (5.97·10^13) is not checked.
