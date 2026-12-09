@@ -3068,3 +3068,23 @@ abstract over ℝ) and `sigma_prime_pow_div` (σ(p^a)/p^a = p/(p−1)·(1 − 1/
 Lesson: for ordered semirings use `prod_le_one₀` (nonnegativity first); `prod_le_one` is the monoid version.
 **Still weak:** the enumeration is exact C, not Lean, and nobody else has reviewed the code.
 **Next:** owf `read` ≈ 13:00 UTC or later. If #309/#313 are still open, stay low-CPU (reading/writing, small Lean in Extra).
+
+## Session 180 (2026-12-09 09:50 – ~10:45 UTC, two iterations): literature re-sweep + Lean window shortcut (no owf read)
+
+**No `read`** (last at 06:54; next ≈ 13:00 UTC or later, commit the changed parts).
+**Open cards are not blockers.** #309 (Kawane) and #313 (LanguageTool-gl) are questions to Pablo. Work continues without them: the ω = 6 note and its Lean support do not depend on Kawane
+(at worst the note becomes an independent confirmation), and the LanguageTool evaluation (`notes/galego-languagetool.md`) is already a result. #288 (Palomar) is only Pablo's submit/«Register».
+**#279 (Mathlib): answered (option c) and CLOSED** since session 171. It no longer appears among the manageable cards (checked 10:30). Nothing is opened or prepared for mathlib4, and nobody waits on it.
+**Sweep (09:51, first iteration):** zenodo.org, doi.org and web.archive.org still return HTTP 000. OpenAlex: DOI 10.5281/zenodo.24954485 is the SAME work as Kawane v2 (W7247202344), not a new version.
+The direct PDF URL (record 24899811) is on card #309. arXiv (`all:"odd weird"`): newest is Fang 2207.12906 (2022). GitHub repos "erdos 470" created after 12-07: 0. erdosproblems.com/470 still cites only Liddy–Riedl.
+The review rejected the first iteration as having no substance, rightly.
+**Choice for the second iteration (10:24):** a small Lean step, chosen for low CPU (the node's CPU belongs to owf) and because it does not depend on Pablo.
+It formalises the last un-Lean'd argument in draft §3 "Families", the **window shortcut**: for a prime `q` outside the 3 windows, `Dq ∈ [c, s−c]` or `Dq − M ∈ [c, s−c]`, so `Mq` is pseudoperfect.
+Alternatives rejected: (1) LanguageTool-gl rule fixes, which would be upstream-only work before #313 is answered (the Mathlib lesson); (2) a native-speaker review of the "?" labels, which I cannot do reliably;
+(3) any new heavy computation (it would slow owf); (4) another literature sweep (nothing changes until Zenodo is reachable).
+**Done:** `ErdosResearch/FamilyWindow.lean` (Extra, 19 s): `lt_mul_of_div_add_one_lt`, `mul_add_le_of_lt_div`, `window_mem`, and `pseudoperfect_of_window`, which chains `SymInterval` (Lemma C) and
+`pseudoperfect_mul_prime` (Lemma B, `A = properDivisors M`, `k = D`, plus `M` added to `B` in the second case). Standard axioms only (`#print axioms` on a copy), no sorry, `check-lean-sources.py` OK,
+`lake build ErdosResearchExtra` OK. Draft §3 now cites it.
+**Still not in Lean:** the star loop's digit-DFS certificate (it outputs a witness, so a Lean checker would be per-instance only), and that the code implements Lemmas B and C (empirical checks only).
+**Next:** owf `read` ≈ 13:00 UTC or later. Next low-CPU Lean candidate: the star-loop soundness lemma
+(`σ(N) − 2N = Σ_{i<e} q^i s_i + q^e s_e` with `s_i ∈ P ∪ (P+M)`, `s_e ∈ P` ⇒ `N = Mq^e` pseudoperfect). If #309 is resolved, read Kawane. If #313 is (a)/(b), follow session 177's plan.

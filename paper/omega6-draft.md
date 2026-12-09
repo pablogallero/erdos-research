@@ -99,6 +99,8 @@ for larger region exponents), the family is False and the parent splits the expo
   either `C < Dq < s − C` (so `Dq ∈ P`), or `M + C < Dq < σ(M) − C` (so `Dq − M ∈ [C, s − C] ⊆ P`). Either way Lemma B applies with
   `a = 0`. (Strict inequalities: `q > ⌊y⌋ + 1 ⇒ q > y` and `q < ⌊y⌋ ⇒ q < y`. Since `M` is deficient here, `s < M`, so the second window is
   non-empty and every `q` outside it falls in one of the two cases.)
+  *Lean (session 180):* `window_mem` (the floor arithmetic) and `pseudoperfect_of_window` (with Lemma B, `a = 0`: every prime `q ∤ M` outside
+  the three windows gives a pseudoperfect `Mq`, given `[c, s − c] ⊆ P` with `c ≤ C`) in `ErdosResearch/FamilyWindow.lean` (Extra lib, standard axioms, no sorry).
 
   **Lemma C (`Pstruct`, written in session 156).** Let `d1 < … < dt` be the proper divisors of `M`, `Si = d1 + … + di`, and `SSi` the
   subset sums of `{d1, …, di}`. (i) `SSi` is symmetric: `x ∈ SSi ⇔ Si − x ∈ SSi` (take complements). (ii) *Chain step:* if
@@ -274,3 +276,5 @@ Liddy–Riedl's `ω ≥ 6` and lists 0 proof claims. All the items below are unr
   Their OPAN(6) count (5.97·10^13) is not checked.
 - Also new on GitHub since 12-07, but not about `ω`: kevin132046-ui/erdos-470-lean and SRestia/erdos-470-primitive-weird (both on #470(ii), `2^k pq`).
   arXiv API: no answer this session (timeout).
+- Re-sweep of 2026-12-09 09:51 (session 180): nothing new on arXiv (`all:"odd weird"`), GitHub (repos "erdos 470" created after 12-07) or erdosproblems.com/470.
+  DOI 10.5281/zenodo.24954485 is the same OpenAlex work as Kawane v2, not a new version. Kawane is still unread.

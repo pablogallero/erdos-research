@@ -58,3 +58,4 @@ public import ErdosResearch.SubsetSumSymChain
 public import ErdosResearch.OddWeirdCoprimeThree
 public import ErdosResearch.OddWeirdRegionClose
 public import ErdosResearch.RegionSoundness
+public import ErdosResearch.FamilyWindow
