@@ -3013,3 +3013,16 @@ non-deficient?), compare the six-prime OPAN count with an enumeration of ours (c
 **owf read (01:06 UTC, ≈ 5 h after the previous one; done early instead of idling until 02:10):** exit 0, no FOUND/CLOSED/ERROR, no new DONE (3^1…3^37 DONE, all nfail 0; owf-0 on 3^38, owf-1 on 3^39).
 Part 5 grew 116045 → 116130 lines in total (part 5 = 524 598 bytes) and is in the change. The checkpoint is growing slowly (85 lines in 5 h, against 323 in the 9.5 h before), and 3^38 has been running since 12-07 14:09.
 Not acted on (sessions do not touch owf); if the next read still shows no new DONE, mention it to Pablo. Next `read` ≈ 07:10 UTC or later.
+
+## Session 176 (2026-12-09 03:34 – ~04:10 UTC): independent check of the `3 ∤ n ⇒ ω ≥ 8` side claim (no owf read)
+
+**No `read`** (last at 01:06; next ≈ 07:10 UTC or later, commit the changed parts). Card #309 (Kawane PDF/zip) is still open; zenodo.org still gives HTTP 000 (api, records, doi.org).
+**Decision:** the full OpenAlex abstract of Kawane v2 (reconstructed in this session) gives checkable side numbers: "four surviving 7-prime tuples not divisible by 3 (229 OPANs)".
+This is a cheap independent test of the preprint's reliability, and it extends our Lean `3 ∤ n, ω ≤ 6` result by one ω. Rejected for this session: the squarefree claims
+(ω ≥ 9; `3 ∤ n` squarefree ⇒ ω ≥ 11), because they need q-interval closures (long), and the OPAN(6) count of 5.97·10^13 (needs their definitions first).
+**Done:** `scripts/coprime3_omega7/` (`tuples.py`, `enum.c`, `region.c`, `check_pp.py`, `run.sh`; ≈ 10 s). Result: 4 prime sets, **exactly 229** primitive abundant numbers
+(44/82/55/48 for q = 23/29/31/37; max exponents 8,7,6,5,5,5,4, far below the caps), **all pseudoperfect** with explicit witnesses (`notes/data/coprime3-omega7-witnesses.txt`, 35 KB).
+Unbounded exponents are excluded by the near-equality bound documented in `region.c` (no flags; with tiny caps it does flag, as it should). Divisors with a_i = 0 are deficient
+by `OddWeirdCoprimeThree.lean`. Conclusion: odd weird with `3 ∤ n` ⇒ ω ≥ 8. This matches Kawane (229) and shu195, so the side numbers of the preprint check out. Draft §6 is updated.
+**Failed:** greedy pseudoperfect test fails for 94 of the 229 numbers. Fix: subset-sum on the excess σ(n) − 2n (greedy, then DFS), which proves all of them. A recursive DFS overflowed the Python stack, so the DFS is iterative.
+**Not done:** a Lean certificate (the 229 witnesses would be easy, but completeness of the enumeration would not). Not worth it while the main claim is unread.

@@ -254,5 +254,14 @@ Liddy–Riedl's `ω ≥ 6` and lists 0 proof claims. All the items below are unr
   this note is an **independent** confirmation: our own search program (owf, written independently of theirs; exact roots of 3 plus the region closure at E* = 51),
   the third-party ω = 5 Lean proof re-checked, and the Lean pieces (`3 ∤ n` branch, Lemmas A/C, threshold half, region ⇐ root).
   Before any write-up, the record and its archive must be read and compared, for example the OPAN(6) count against an enumeration of ours.
+- **Independent reproduction of the `3 ∤ n` side claim (session 176, `scripts/coprime3_omega7/run.sh`, ≈ 10 s; witnesses in
+  `notes/data/coprime3-omega7-witnesses.txt`).** Odd `n` with `3 ∤ n` and `ω(n) = 7` can be non-deficient only on the four prime sets {5,…,19, q},
+  q ∈ {23, 29, 31, 37} (`tuples.py`, exact). On those sets there are **exactly 229** primitive abundant numbers (44 + 82 + 55 + 48), the same as Kawane's 229.
+  All 229 are pseudoperfect, with an explicit witness (distinct proper divisors summing to σ(n) − 2n), checked in exact integers. Exponents ≤ the caps
+  (5^17, 7^14, 11^11, 13^10, 17^9, 19^9, q^8 or 37^7) are enumerated in long double with ±10⁻¹³ margins and re-checked exactly. Larger exponents are excluded by a
+  near-equality argument: if T is the set of exponents above their cap, minimality forces 0 < A_T − 2 < 2.1·Σ_{i∈T} p_i^{−(cap_i+1)}, where A_T is the
+  abundancy with the T exponents sent to ∞. No vector comes within that margin (`region.c`; sanity test: with tiny caps it flags 69). Together with the
+  Lean `3 ∤ n, ω ≤ 6 ⇒ deficient` (§2.1) this gives **odd weird with `3 ∤ n` ⇒ ω ≥ 8**, in agreement with Kawane and shu195. Weak points: the
+  enumeration and the region check use floating point with margins (not Lean), and the code is ours and was not reviewed by anyone else.
 - Also new on GitHub since 12-07, but not about `ω`: kevin132046-ui/erdos-470-lean and SRestia/erdos-470-primitive-weird (both on #470(ii), `2^k pq`).
   arXiv API: no answer this session (timeout).
