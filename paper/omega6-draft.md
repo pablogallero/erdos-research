@@ -263,5 +263,8 @@ Liddy–Riedl's `ω ≥ 6` and lists 0 proof claims. All the items below are unr
   abundancy with the T exponents sent to ∞. No vector comes within that margin (`region.c`; sanity test: with tiny caps it flags 69). Together with the
   Lean `3 ∤ n, ω ≤ 6 ⇒ deficient` (§2.1) this gives **odd weird with `3 ∤ n` ⇒ ω ≥ 8**, in agreement with Kawane and shu195. Weak points: the
   enumeration and the region check use floating point with margins (not Lean), and the code is ours and was not reviewed by anyone else.
+- **Count consistency (session 178, `scripts/opan_count_est/est.c`, an estimate only).** The abstract's "584 OPAN(3,4) witnesses" equals our 8 + 576 odd primitive
+  abundant numbers with ω = 3, 4 (same OPAN definition). For ω = 5 our capped float count is already ≈ 5.8·10^5, so their "697 OPAN(5) witnesses" is some subset (ask which one when reading).
+  Their OPAN(6) count (5.97·10^13) is not checked.
 - Also new on GitHub since 12-07, but not about `ω`: kevin132046-ui/erdos-470-lean and SRestia/erdos-470-primitive-weird (both on #470(ii), `2^k pq`).
   arXiv API: no answer this session (timeout).
