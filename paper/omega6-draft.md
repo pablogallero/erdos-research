@@ -1,11 +1,16 @@
 # DRAFT (not for publication): odd weird numbers have at least 7 distinct prime factors
 
 > **Status (2026-12-06, session 154): the result is NOT established yet.** The ω = 6 search (generation v2) has
-> finished roots 3^1 … 3^37 with no failure (last read 2026-12-08 20:09 UTC; roots 3^38 and 3^39 running). The loop over the exponent of 3 cannot close before 3^51, and E* = 51 exactly (§3)
+> finished roots 3^1 … 3^37 with no failure (last read 2026-12-09 01:06 UTC; roots 3^38 and 3^39 running). The loop over the exponent of 3 cannot close before 3^51, and E* = 51 exactly (§3)
 > (`notes/root-loop-3.md` §7; the earlier figure 42 came from the Fermat family only). This file is a skeleton, prepared ahead of time so that the write-up is quick if the search
 > ends with CLOSED. Session 156 wrote out the proofs of §2 (Lemma A) and §3 (Lemmas B and C, star loop) and added brute-force checks.
 > Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com) or sent anywhere without Pablo's approval.
 > Authorship and AI-assistance wording are Pablo's decision.
+>
+> **Priority warning (session 175, 2026-12-09):** an unrefereed Zenodo preprint of 2026-12-06 (Kawane, doi 10.5281/zenodo.24899810, v2) claims
+> exactly this result: all six-prime odd primitive abundant numbers are pseudoperfect, so every odd weird number has `ω ≥ 7`. See §6. It has not
+> been read (Zenodo is not reachable from the egress). Unless it turns out to be wrong, this note can only be an **independent confirmation**
+> with partial Lean support, not a new result.
 
 ## 1. Statement (conditional on the search closing)
 
@@ -234,3 +239,20 @@ Liddy–Riedl's `ω ≥ 6` and lists 0 proof claims. All the items below are unr
 - arXiv:2607.25278 (Hisamoto, weird numbers with high abundancy index); arXiv:2611.32068 (Gaber, ℓ-abundant numbers). Not about `ω`.
 - Consequence for the write-up: the squarefree sub-case and the `3 ∤ n` sub-case are claimed elsewhere (unrefereed), and so is the
   `ω = 5` case in Lean. What would be new is the **general** case `ω = 6`, with all exponents allowed.
+  **Superseded by the sweep of 2026-12-09 (below): the general case is now claimed too.**
+
+**Literature sweep of 2026-12-09 (session 175; OpenAlex, arXiv API, GitHub repository search).**
+- **Kawane, "Unconditional Prime-Factor Lower Bounds for Odd Weird Numbers and Sharp Multi-Band Criteria for Primitive Weird Numbers in
+  Erdős Problem 470", Zenodo, 2026-12-06, doi 10.5281/zenodo.24899810 (Version 2; PDF in record 24899811).** Unrefereed. The author deposited
+  dozens of records on unrelated topics in Nov–Dec 2026, which looks like an AI pipeline. The OpenAlex abstract claims: an "exact 768-bit dual-bound symbolic closure"
+  over 51 564 parity-resolved depth-4 tasks certifies that all **59 687 996 404 445 six-prime odd primitive abundant numbers** are pseudoperfect, hence
+  **ω(n) ≥ 7 for every odd weird n** (and for odd +2-abundant n). It also claims `3 ∤ n ⇒ ω ≥ 8` (229 seven-prime OPANs) and squarefree ⇒ ω ≥ 9.
+  It ships a 2.8 MB archive `Erdos470_Certificates_And_Witnesses_v2.zip` with Python/C++ verifiers and 6 004 "OPAN(6) witnesses".
+  Note that 6 004 witnesses for ≈ 6·10^13 numbers means the certificate is the closure of the search, not one witness per number.
+  **Not read**: zenodo.org gives no answer from the egress (HTTP 000). There is no GitHub mirror (repository search by name).
+- **Consequence:** the priority for `ω ≥ 7` is claimed (unrefereed) by 2026-12-06, before our search closes (≈ 2026-12-17). The value left in
+  this note is an **independent** confirmation: our own search program (owf, written independently of theirs; exact roots of 3 plus the region closure at E* = 51),
+  the third-party ω = 5 Lean proof re-checked, and the Lean pieces (`3 ∤ n` branch, Lemmas A/C, threshold half, region ⇐ root).
+  Before any write-up, the record and its archive must be read and compared, for example the OPAN(6) count against an enumeration of ours.
+- Also new on GitHub since 12-07, but not about `ω`: kevin132046-ui/erdos-470-lean and SRestia/erdos-470-primitive-weird (both on #470(ii), `2^k pq`).
+  arXiv API: no answer this session (timeout).

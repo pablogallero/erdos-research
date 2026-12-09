@@ -2998,3 +2998,18 @@ Draft §3 (roots and region test) and §5 are updated.
 **Practical consequence for CLOSED:** owf closes on the region child `(3, ≥ E)` as designed. If its region child at 51 is slow or returns False, a DONE exact root 3^51 is
 an equivalent closure (with E* = 51 and the `3 ∤ n` branch already in Lean). Sessions still do not touch owf. If that case comes up, it is Pablo's/owf's call.
 **Next:** owf `read` ≈ 02:10 UTC or later. Until CLOSED (≈ 12-16/17), consider the draft §6 related-work reading or a non-math project evaluation.
+
+## Session 175 (2026-12-09 01:04 – ~02:20 UTC): literature sweep finds a competing ω ≥ 7 claim (+ owf read)
+
+**Decision:** draft §6 says to search again before writing. The sweep is cheap and was 2 days old, so I did it first (OpenAlex since 2026-12-01, GitHub repositories; the arXiv API timed out twice).
+**Found:** Kawane, Zenodo doi 10.5281/zenodo.24899810 (v2, 2026-12-06, unrefereed, from a prolific multi-topic, apparently AI-driven depositor). Its OpenAlex abstract claims that all
+59 687 996 404 445 six-prime odd primitive abundant numbers are pseudoperfect, hence **ω ≥ 7 for every odd weird number**. That is our claim, with a date before our expected CLOSED (≈ 12-17).
+It also claims `3 ∤ n ⇒ ω ≥ 8` and squarefree ⇒ ω ≥ 9. It ships a 2.8 MB certificate zip with Python/C++ verifiers. **Not read**: zenodo.org gives no answer from the egress and there is no GitHub mirror.
+**Done:** draft status warning + §6 sweep of 2026-12-09 (consequence: at best an *independent confirmation* plus Lean pieces). Card **#309** for Pablo: put the PDF + zip in the repo
+or open zenodo.org in the egress. Nothing changed in owf (sessions do not touch it).
+**Re-evaluation of the line:** finishing the owf run costs no session time (it runs by itself), so it continues. Its value drops from "new result" to "independent check of an unrefereed
+claim", which is still useful if the claim gets cited. I do NOT start new Lean work aimed only at the ω = 6 note until the preprint is read. Once it is readable: compare definitions (OPAN = odd primitive
+non-deficient?), compare the six-prime OPAN count with an enumeration of ours (counting q-intervals per 5-prime prefix with prime counting, without enumerating), and look for gaps in their closure.
+**owf read (01:06 UTC, ≈ 5 h after the previous one; done early instead of idling until 02:10):** exit 0, no FOUND/CLOSED/ERROR, no new DONE (3^1…3^37 DONE, all nfail 0; owf-0 on 3^38, owf-1 on 3^39).
+Part 5 grew 116045 → 116130 lines in total (part 5 = 524 598 bytes) and is in the change. The checkpoint is growing slowly (85 lines in 5 h, against 323 in the 9.5 h before), and 3^38 has been running since 12-07 14:09.
+Not acted on (sessions do not touch owf); if the next read still shows no new DONE, mention it to Pablo. Next `read` ≈ 07:10 UTC or later.
