@@ -3036,3 +3036,19 @@ Maven Central and the Temurin GitHub releases are reachable now (the JVM needs a
 sentences; ≈ 29 k words each). Results: 75 % and 95 % false alarms among the clear-cut matches. The GENERAL_*_AGREEMENT rules dominate, and there are two
 trivial bugs (`ceo` = sky flagged as CEO; `EVITAR` placeholders shown as suggestions). It reproduces from an empty directory in ≈ 5 min. Evaluation and
 alternatives: `notes/galego-languagetool.md`. **Card #313**: Pablo has to choose a/b/c (PRs from his account / patches he sends / stop). No Lean changes.
+
+## Session 178 (2026-12-09 06:38 – ~07:05 UTC): owf read (no new DONE, pods restarted) + OPAN(5) count estimate
+
+**owf read (06:54 UTC, ≈ 5 h 50 min after the previous one):** exit 0, no FOUND/CLOSED/ERROR, **still no new DONE** (3^1…3^37 DONE, all nfail 0; owf-0 on 3^38, owf-1 on 3^39).
+Lines 116130 → 116287 (+157 in ≈ 6 h); the changed part 5 is in the change. The cluster shows why the counters are low: **both owf pods were restarted ≈ 01:00 UTC** (age 6 h, 0 restarts,
+StatefulSet generation 11; no OOM/eviction events). Since then: owf-0 5.6 M nodes, owf-1 5.4 M nodes (≈ 0.9 M nodes/h each). Complete roots have ≈ 1.3·10^8 nodes, so at this rate one root
+takes days, not the ≈ 19 h per root of late November. Likely causes (not proven): the node has 2 CPUs shared with PGAL task pods (and with session computations, so sessions should not run heavy
+CPU jobs), and every redeploy resumes from CKFILE with some re-work. Sessions do not touch owf; this was reported to Pablo in the session summary. If he wants CLOSED around 12-17, he could avoid
+restarting the owf pods and/or give them more CPU. Next `read` ≈ 13:00 UTC or later.
+**Accidental extra read:** at 06:53 a first `read` ran with its output discarded (a mistake in a command chain). It is read-only and idempotent, so nothing changed. The second read above is the one logged.
+**OPAN(5) count estimate (Kawane cross-check prep):** `scripts/opan_count_est/est.c` counts odd primitive abundant numbers with ω = K. Prefix exponents are capped and the last prime is counted
+per q-window with an exact sieve. It is long double without margins, so it is only an ESTIMATE. It reproduces ω = 3 → 8 and ω = 4 → 576 (our counts from session ~60). For ω = 5 with CAP = 6
+and BMAX = 3 it gives **≈ 584 741** (a lower estimate, because of the caps); the largest q-window bound is 2.4·10^6. CAP = 10 did not finish in 400 s on the loaded node.
+Consequence for reading Kawane: the abstract's "697 OPAN(5) witnesses" cannot be the full ω = 5 set (≥ 5.8·10^5), so it is some subset; ask which one when reading. "584 OPAN(3,4)" = 8 + 576 matches us exactly,
+so their OPAN definition agrees with ours. Their OPAN(6) count of 5.97·10^13 has a plausible order of magnitude (×10^3 per ω step here, growing), but it is NOT checked. An exact OPAN(6) count
+needs prime counting up to much larger q (a primecount binary plus hours of CPU), which is not worth it on this node while owf needs the CPU.
