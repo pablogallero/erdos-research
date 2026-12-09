@@ -99,6 +99,8 @@ for larger region exponents), the family is False and the parent splits the expo
   either `C < Dq < s − C` (so `Dq ∈ P`), or `M + C < Dq < σ(M) − C` (so `Dq − M ∈ [C, s − C] ⊆ P`). Either way Lemma B applies with
   `a = 0`. (Strict inequalities: `q > ⌊y⌋ + 1 ⇒ q > y` and `q < ⌊y⌋ ⇒ q < y`. Since `M` is deficient here, `s < M`, so the second window is
   non-empty and every `q` outside it falls in one of the two cases.)
+  *Lean (session 180):* `window_mem` (the floor arithmetic) and `pseudoperfect_of_window` (with Lemma B, `a = 0`: every prime `q ∤ M` outside
+  the three windows gives a pseudoperfect `Mq`, given `[c, s − c] ⊆ P` with `c ≤ C`) in `ErdosResearch/FamilyWindow.lean` (Extra lib, standard axioms, no sorry).
 
   **Lemma C (`Pstruct`, written in session 156).** Let `d1 < … < dt` be the proper divisors of `M`, `Si = d1 + … + di`, and `SSi` the
   subset sums of `{d1, …, di}`. (i) `SSi` is symmetric: `x ∈ SSi ⇔ Si − x ∈ SSi` (take complements). (ii) *Chain step:* if
