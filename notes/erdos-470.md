@@ -2983,3 +2983,18 @@ Also a corollary: an odd weird number prime to 3 has ω ≥ 7 (classical; shu195
 **Failed / fixed:** `Finset.prod_le_prod` is the monoid version (use `prod_le_prod₀` in ℚ); `prod_sdiff_mul_prod_inter` does not exist (use `prod_inter_mul_prod_sdiff`); `push_neg` is deprecated (use `push Not`).
 **Next:** owf `read` ≈ 02:10 UTC or later. What still rests only on owf is the `3 ∣ n` part: roots 3^1…3^50 plus the region child. Until CLOSED (≈ 12-16/17), consider an independent
 re-check of the region child `(3, ≥ 51)` (draft §5 TODO), or a non-math project evaluation.
+
+## Session 174 (2026-12-09 00:00 – ~00:20 UTC): the region test reduces to the exact root 3^51 (Lean; no owf read)
+
+**No `read`** (last at 2026-12-08 20:09; next ≈ 02:10 UTC or later, after this session's stop at 01:58, commit the changed parts).
+**Decision:** the last TODO in draft §5 is an independent re-check of owf's region child `(3, ≥ 51)`. Before estimating its cost, I looked at what it has to prove.
+Once `E* = 51` is known exactly (session 162), the region child is *implied* by the exact root `3^51`: if `3^e·m` (`e ≥ 51`, `3 ∤ m`) were weird, it would be
+non-deficient, so `ρ(m) > 4/3` (session 163), so `3^51·m` is non-deficient (E* = 51), so it is pseudoperfect (root 3^51 True, plus perfect ⇒ pseudoperfect). Since it divides
+`3^e·m`, that is a contradiction. So closing needs only the exact roots 3^1…3^51 (the same code path as the DONE roots) plus the E* computation, and no region-exponent code.
+An independent re-check of the region child is therefore not needed. What remains is an independent check of the exact roots, which is the parked Lean replay (session 88).
+**Done:** `ErdosResearch/OddWeirdRegionClose.lean` (Extra, ≈ 15 s): `not_deficient_iff_two_mul_le_sigma`, `pseudoperfect_of_not_deficient_of_not_weird`,
+`not_weird_three_pow_of_root` and `region_of_root` (the threshold and the root are premises). Standard axioms, no sorry, check-lean-sources OK, `lake build ErdosResearchExtra` OK.
+Draft §3 (roots and region test) and §5 are updated.
+**Practical consequence for CLOSED:** owf closes on the region child `(3, ≥ E)` as designed. If its region child at 51 is slow or returns False, a DONE exact root 3^51 is
+an equivalent closure (with E* = 51 and the `3 ∤ n` branch already in Lean). Sessions still do not touch owf. If that case comes up, it is Pablo's/owf's call.
+**Next:** owf `read` ≈ 02:10 UTC or later. Until CLOSED (≈ 12-16/17), consider the draft §6 related-work reading or a non-math project evaluation.

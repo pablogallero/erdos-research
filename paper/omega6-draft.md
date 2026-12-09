@@ -147,6 +147,11 @@ at the last prime it tests only the primes whose window can be hit. It reproduce
 exactly**. The closing step can then be stated without the region search: for `E ≥ 51`, `3^E·m` is non-deficient
 whenever `ρ(m) > 4/3`, and deficient for every `E` otherwise. The "deficient otherwise" half holds for every `m` with `3 ∤ m` and is
 checked in Lean (`ErdosResearch/ThreePowAbundancy.lean`, session 163: `4·3^E·m + σ(m) ≤ 3^{E+1}·σ(m)`, hence `4m < 3σ(m)`). The other half rests on the computation above.
+**The region test is implied by the exact root 3^51** (session 174, Lean: `not_weird_three_pow_of_root` / `region_of_root` in
+`ErdosResearch/OddWeirdRegionClose.lean`, with the two facts below as premises). Let `e ≥ 51` and `3 ∤ m`. If `3^e·m` were weird, it would be non-deficient, so
+`ρ(m) > 4/3` (the Lean half above). Then `3^51·m` is non-deficient (`E* = 51`), so, if the exact root `3^51` is True, it is pseudoperfect (or perfect, hence
+pseudoperfect), and so is its multiple `3^e·m`. So the closing step needs only the exact roots `3^1 … 3^51` (the same code path as every other root) plus
+the `E*` computation. The region-exponent code of owf is a shortcut, not a necessity.
 Each root runs with `START3 = STOP3 = E` on the shared checkpoint and is recorded DONE when the exact child `(3, E)` is True.
 CLOSED is recorded only when a run prints the top-level answer `6 True` (`deploy/owf/run-root.sh`). That needs the region child
 `(3, ≥ E)` to be True **and** the rest of the top-level loop (`p1 ≥ 5`, i.e. `3 ∤ n`) to be True (that branch is also proved in Lean, §2.1). Together with roots `1 … E − 1`
@@ -171,7 +176,7 @@ Roots 37 and 38 were in progress on 2026-12-06. The region test 3^≥E is False 
 
 ## 5. Trust and verification (what is checked how; be explicit in the paper)
 
-- Lean (kernel-checked): ω ≤ 4; and for ω ≤ 6 the whole case `3 ∤ n` (deficient, session 173, `OddWeirdCoprimeThree.lean`). The ω = 6 replay in Lean was **parked** (session 88: ≥ 500 kernel-hours per root).
+- Lean (kernel-checked): ω ≤ 4; and for ω ≤ 6 the whole case `3 ∤ n` (deficient, session 173, `OddWeirdCoprimeThree.lean`); the reduction "region test ⇐ exact root 3^51 + E* = 51" (session 174, `OddWeirdRegionClose.lean`). The ω = 6 replay in Lean was **parked** (session 88: ≥ 500 kernel-hours per root).
 - Third-party Lean (unreviewed by its author's community): ω = 5, in AndrewRegnier/erdos-470-six-primes (§6), commit 9a6cdbf.
   **Re-checked on our Lean/Mathlib 4.35 (split), sessions 166–168** (`scripts/regnier-omega5-replay.sh`, ledger
   `notes/data/regnier-omega5/ledger.txt`): the 22 support modules, all 57 certificate parts (000–018 in the real import chain, the rest
@@ -195,7 +200,8 @@ Roots 37 and 38 were in progress on 2026-12-06. The region test 3^≥E is False 
 - TODO before any submission: independent re-check of the closing region test, ideally with a second implementation, and
   publication of the checkpoint so that any subtree can be re-verified.
   *Partial (sessions 161–163):* the closing **threshold** is re-checked independently: `E* = 51` exactly, by `scripts/three_e0_exact.py`, which shares no code with owf, plus the Lean
-  "deficient otherwise" half. Still open: an independent re-check of owf's region child `(3, ≥ E)` itself, and publication of the checkpoint.
+  "deficient otherwise" half. *Session 174:* the region child itself no longer needs a separate re-check, since it is implied by the exact root `3^51` plus `E* = 51`
+  (§3, Lean `OddWeirdRegionClose.lean`). Still open: an independent check of the exact roots (the Lean replay, parked), and publication of the checkpoint.
 
 ## 6. Related work (TODO: read in full before claiming novelty)
 

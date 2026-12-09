@@ -76,3 +76,4 @@ Sums: everything 1804 s; default build without OddWeirdPlans **1333 s**; the mod
 - Session 170 (2026-12-08): `ErdosResearch/PerfectDivisors.lean` (Extra) builds in ≈ 15 s (`lake env lean` 23 s); `ErdosResearchExtra` link 12 s. Default build unchanged.
 - Session 172 (2026-12-08): `ErdosResearch/SubsetSumSymChain.lean` (Extra) builds in ≈ 15 s (`lake env lean` 20 s); `ErdosResearchExtra` link 13 s. Default build unchanged.
 - Session 173 (2026-12-08): `ErdosResearch/OddWeirdCoprimeThree.lean` (Extra) builds in ≈ 24 s (`lake env lean` 32 s); `ErdosResearchExtra` link 14 s. Default build unchanged.
+- Session 174 (2026-12-09): `ErdosResearch/OddWeirdRegionClose.lean` (Extra) builds in ≈ 15 s (`lake env lean` 22 s); `ErdosResearchExtra` link 14 s. Default build unchanged.
