@@ -1,0 +1,201 @@
+n	rule	category	flagged	context	suggestions	label
+1	ACRONYMS_PLURAL	CAT7	IDs	o usuario da plataforma preferida ⏎  ⏎ Máximo de [[IDs]] de terceiros confiables para defin	ID	TP
+2	AMBOS_TODOS	CAT2	ambos perfís	iou sesión noutro perfil. Queres sincronizar [[ambos perfís]]? ⏎  ⏎ Ver unha lista das lapelas dos o	ambos os perfís | ámbolos perfís	TP
+3	APOCOPES	CAT2	Gran	cronice os seus marcadores en todas partes. ⏎  ⏎ [[Gran]] achado! Agora non te quedes sen es	Grande	?
+4	CARA	CAT2	cara	 a saída non se borrará cada vez que navegue [[cara]] unha páxina nova ⏎  ⏎ Se habilita esta	cara a	?
+5	CHEMICAL_FORMULAS_TYPOGRAPHY	TYPOGRAPHY	F7	x ⏎  ⏎ Navegación co cursor do teclado ⏎  ⏎ Premendo [[F7]] activa ou desactiva a navegación c	F₇	FP
+6	CHEMICAL_FORMULAS_TYPOGRAPHY	TYPOGRAPHY	V2	tica. ⏎  ⏎ A lista de revogación do certificados [[V2]] do emisor ten unha extensión críti	V₂	FP
+7	DASH_RULE	TYPOGRAPHY	-	 prema «Engadir unha excepción». ⏎  ⏎ Excepcións [[-]] Cookies e datos do sitio ⏎  ⏎ Pode esp	—	FP
+8	DASH_RULE	TYPOGRAPHY	-	os que aparecen aquí. ⏎  ⏎ Sitios web permitidos [[-]] Instalación de complementos ⏎  ⏎ Pode 	—	FP
+9	DASH_RULE	TYPOGRAPHY	-	ón automática predeterminada. ⏎  ⏎ Configuración [[-]] Permisos de notificacións ⏎  ⏎ Os segu	—	FP
+10	DASH_RULE	TYPOGRAPHY	-	acterísticas das páxinas web. ⏎  ⏎ Configuración [[-]] Permisos de localización ⏎  ⏎ Os segui	—	FP
+11	DASH_RULE	TYPOGRAPHY	-	 funcións dalgúns sitios web. ⏎  ⏎ Configuración [[-]] Permisos da cámara ⏎  ⏎ Os seguintes s	—	FP
+12	DASH_RULE	TYPOGRAPHY	-	óns e servizos do dispositivo ⏎  ⏎ Configuración [[-]] Permisos do micrófono ⏎  ⏎ Os seguinte	—	FP
+13	DASH_RULE	TYPOGRAPHY	-	racterísticas dos sitios web. ⏎  ⏎ Configuración [[-]] Permisos de altofalantes ⏎  ⏎ Os segui	—	FP
+14	DASH_RULE	TYPOGRAPHY	-	n nome como «Traballo» ou «Persoal» ⏎  ⏎ Firefox [[-]] Escolle un perfil ⏎  ⏎ Firefox elimina	—	FP
+15	DASH_RULE	TYPOGRAPHY	-	nova páxina de inicio? ⏎  ⏎ Traducir esta páxina [[-]] Beta ⏎  ⏎ Probar as traducións privada	—	FP
+16	DASH_RULE	TYPOGRAPHY	-	ta ⏎  ⏎ Probar as traducións privadas en Firefox [[-]] Beta ⏎  ⏎ Xestiona a configuración da 	—	FP
+17	DASH_RULE	TYPOGRAPHY	-	 infrinxir as políticas de Mozilla. ⏎  ⏎ Firefox [[-]] Indicador de compartición ⏎  ⏎ Está a 	—	FP
+18	DASH_RULE	TYPOGRAPHY	-	l para esta instalación de Firefox. ⏎  ⏎ Firefox [[-]] Elección de perfil de usuario ⏎  ⏎ Fir	—	FP
+19	DASH_RULE	TYPOGRAPHY	1-2	imaxe ou cando non se carga. ⏎  ⏎ Tenta escribir [[1-2]] frases que describan o tema, o esc	1 – 2 | 1–2	?
+20	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	servizo Políticas	 Coincidencia exacta da entrada existente ⏎  ⏎ O [[servizo Políticas]] de empresa está activo pero non ha	(servizo) Políticas | servizo político	FP
+21	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	servizo Políticas	 pero non hai ningunha política activada. ⏎  ⏎ O [[servizo Políticas]] de empresa está inactivo. ⏎  ⏎ Actualm	(servizo) Políticas | servizo político	FP
+22	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	modo Pantalla	e complementos para este sitio web. ⏎  ⏎ Saír do [[modo Pantalla]] completa ⏎  ⏎ Estabelecer como motor d	(modo) Pantalla | modo (Pantalla)	FP
+23	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	código fonte	ura de pantalla ⏎  ⏎ Ver o código da páxina ⏎  ⏎ ver [[código fonte]], código fonte, código fonte da páx	(código) fonte | código (fonte)	FP
+24	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	código fonte	a ⏎  ⏎ Ver o código da páxina ⏎  ⏎ ver código fonte, [[código fonte]], código fonte da páxina ⏎  ⏎ Máis info	(código) fonte | código (fonte)	FP
+25	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	código fonte	o da páxina ⏎  ⏎ ver código fonte, código fonte, [[código fonte]] da páxina ⏎  ⏎ Máis información sobre 	(código) fonte | código (fonte)	FP
+26	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	Este páxina	. ⏎  ⏎ Esta páxina cargouse desde outra páxina. ⏎  ⏎ [[Este páxina]] cargouse dende unha extensión. ⏎  ⏎ Fi	Esta páxina | Este (páxina)	TP
+27	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	conceptos clave	es de pasar á seguinte pregunta. ⏎  ⏎ Explica os [[conceptos clave]] desta selección con palabras sinxe	(conceptos) clave | conceptos (clave)	FP
+28	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	nun portátil rodeada	rasinais, e moito máis. ⏎  ⏎ Persoa que traballa [[nun portátil rodeada]] de estrelas e flores ⏎  ⏎ Persoa que a	nun portátil (rodeada)	FP
+29	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	lapelas contedor	barra de tarefas de Windows ⏎  ⏎ Pechar todas as [[lapelas contedor]]? ⏎  ⏎ Mostra unha vista previa da imax	(lapelas) contedor | lapelas (contedor)	FP
+30	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	certificados raíz	mitir que Firefox confíe automaticamente nos [[certificados raíz]] de terceiros que instales ⏎  ⏎ Como fu	(certificados) raíz | certificados (raíz)	FP
+31	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	os parénteses	tido do código fonte ⏎  ⏎ Insire automaticamente [[os parénteses]] de peche ⏎  ⏎ Usar espazos no lugar do	as parénteses | os (parénteses)	FP
+32	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	branco pasada	páxina ata que se recargue de novo ⏎  ⏎ Cadea en [[branco pasada]] a getElementById(). ⏎  ⏎ Ignorouse unh	branca pasada | branco pasado	FP
+33	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	expresión inesperado	on válido: ⏎  ⏎ Erro na análise de XPath: Fin da [[expresión inesperado]]: ⏎  ⏎ Erro na análise de XPath: Esperá	(expresión) inesperado | expresión inesperada	FP
+34	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	código fonte	 Visite https://www.openh264.org/ para ver o [[código fonte]] do códec e obter máis información 	(código) fonte | código (fonte)	FP
+35	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	puntos clave	about:inference ⏎  ⏎ Firefox usa isto para xerar [[puntos clave]] cando previsualizas as ligazóns ⏎  ⏎ F	(puntos) clave | puntos (clave)	FP
+36	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	modo imaxe	erro descoñecido. ⏎  ⏎ Este vídeo reprodúcese no [[modo imaxe]] en imaxe. ⏎  ⏎ Introduza o número de l	(modo) imaxe | modo (imaxe)	FP
+37	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	certificado raíz	ure o seu dispositivo para que confíe no seu [[certificado raíz]]. ⏎  ⏎ Non foi posíbel comunicar de mod	(certificado) raíz | certificado (raíz)	FP
+38	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	mensaxe incorrecto	u un rexistro cun código de autenticación da [[mensaxe incorrecto]]. ⏎  ⏎ O elemento do mesmo nivel de SSL	(mensaxe) incorrecto | mensaxe incorrecta	FP
+39	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	protocolo escollida	quete de cifrado non permitido na versión do [[protocolo escollida]]. ⏎  ⏎ SSL recibiu unha mensaxe incorre	(protocolo) escollida | protocolo escollido	FP
+40	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	información descoñecido	oblema co token ou slot. ⏎  ⏎ Método de acceso á [[información descoñecido]] na extensión do certificado. ⏎  ⏎ Prod	(información) descoñecido | información descoñecida	FP
+41	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	sen distraccións	que te rastrexen menos e volvas á navegación [[sen distraccións]]. ⏎  ⏎ Non deixe rastro neste dispositi	sen distracción | sens distraccións	FP
+42	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	Garda os	tio ⏎  ⏎ Abre o panel de reprodución automática ⏎  ⏎ [[Garda os]] datos en almacenamento persistente	Garda o | Gardas os	FP
+43	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	vídeo necesarios	ducir o vídeo, precisa instalar os códecs de [[vídeo necesarios]]. ⏎  ⏎ Para mellorar a calidade do víde	vídeo necesario | vídeos necesarios	FP
+44	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	Arrastre os	teas afectado. ⏎  ⏎ Os cambios non se gardarán. ⏎  ⏎ [[Arrastre os]] seus elementos favoritos á barra d	Arrastre o | Arrastres os	FP
+45	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	palabras sinxela	plica os conceptos clave desta selección con [[palabras sinxela]]. Utiliza tamén exemplos. ⏎  ⏎ Revisa a	palabra sinxela | palabras sinxelas	TP
+46	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	Sen cesións	o Firefox. Máis privado. Menos rastreadores. [[Sen cesións]]. ⏎  ⏎ Probe agora o último Firefox, an	Sen cesión | Sens cesións	FP
+47	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	o fas	sde calquera lugar cun só clic. Cada vez que [[o fas]], elixes unha web máis aberta e ind	o fa | os fas	FP
+48	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	polo usuarios	un administrador que non poden ser cambiados [[polo usuarios]]. ⏎  ⏎ Permitir só actualizacións manua	polo usuario | polos usuarios	TP
+49	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	do sitios	io ⏎  ⏎ Cookies de rastreo entre sitios ⏎  ⏎ Cookies [[do sitios]] non visitados ⏎  ⏎ Bloqueo de rastread	do sitio | dos sitios	TP
+50	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	do sitios	 de rastreo entre sitios bloqueados ⏎  ⏎ Cookies [[do sitios]] non visitados bloqueadas ⏎  ⏎ Rastrexa	do sitio | dos sitios	TP
+51	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	especificación Extensións	produción de soportes cifrados de acordo coa [[especificación Extensións]] de Multimedia Cifrada (Encrypted M	especificación extensión | especificacións Extensións	FP
+52	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	cobre os	. Note que o IME pode presentar un panel que [[cobre os]] resultados da barra de enderezos; 	cobre o | cobres os	FP
+53	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	do usos	historial de navegación ⏎  ⏎ Facer un seguimento [[do usos]] das extensións e xestionar os tema	do uso | dos usos	TP
+54	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	contra interaccións	ións para eles mesmos e para persoas coma ti [[contra interaccións]] non desexadas con outros sitios. ⏎  ⏎ 	contra interacción | contras interaccións	FP
+55	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	do certificados	ha extensión crítica. ⏎  ⏎ A lista de revogación [[do certificados]] V2 do emisor ten unha extensión cr	do certificado | dos certificados	TP
+56	GENERAL_NUMBER_FORMAT	TYPOGRAPHY	10000	 ⏎  ⏎ As copias deben estar entre o número 1 e o [[10000]]. ⏎  ⏎ O número de páxina "desde" debe 	10 000	?
+57	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	os rastros pode	e sitio e actualizará a páxina. Borrar todos [[os rastros pode]] que peche a súa sesión ou baleire 	os rastros podan | os rastros poden | os rastros poidan	FP
+58	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	outros sitios públicos non requirirá	de todo… ⏎  ⏎ A lexitimación de bancos, tendas e [[outros sitios públicos non requirirá]] este proceso. ⏎  ⏎ Almacenar esta exce	outros sitios públicos non requirirán	FP
+59	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	outros usuarios pode	e está a compartir esta copia de Firefox con [[outros usuarios pode]] usar os perfís para manter separad	outros usuarios podan | outros usuarios poden | outros usuarios poidan	FP
+60	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	TI pode	nunha intranet corporativa, o teu persoal de [[TI pode]] utilizar certificados autoasinados	TI podas | TI podes | TI poidas	FP
+61	GL_BARBARISM_REPLACE	STYLE	scripts	web contén contido que non é seguro (como os [[scripts]]) e a súa conexión non é privada. ⏎  ⏎ 	guións	ST
+62	GL_BARBARISM_REPLACE	STYLE	Pack	, precisa instalar Microsoft’s Media Feature [[Pack]]. ⏎  ⏎ Para reproducir o son, precisa i	Conxunto | Embalaxe	FP
+63	GL_BARBARISM_REPLACE	STYLE	Ceo	 de Firefox ⏎  ⏎ Predición de hoxe dunha ollada ⏎  ⏎ [[Ceo]] con nubes rosas e vermellas ⏎  ⏎ Forma	Director executivo	FP
+64	GL_BARBARISM_REPLACE	STYLE	ceo	o escondido no bosque ⏎  ⏎ Paisaxe da cidade cun [[ceo]] nocturno ⏎  ⏎ Un raposo no pavimento p	director executivo	FP
+65	GL_BARBARISM_REPLACE	STYLE	intranet	va. ⏎  ⏎ Forzar a navegación directa no sitio da [[intranet]] en lugar de buscar ao escribir ent	rede interna	ST
+66	GL_BARBARISM_REPLACE	STYLE	hardware	os. ⏎  ⏎ Se é falso, desactiva a aceleración por [[hardware]]. ⏎  ⏎ Estabelece e opcionalmente bloqu	equipamento físico	ST
+67	GL_BARBARISM_REPLACE	STYLE	Management	ar os ficheiros ⏎  ⏎ Contido DRM (Digital Rights [[Management]], Xestión de dereitos dixitais) ⏎  ⏎ Re	Xerencia	FP
+68	GL_BARBARISM_REPLACE	STYLE	hardware	 esta actualización? ⏎  ⏎ Usar a aceleración por [[hardware]] cando estea dispoñíbel ⏎  ⏎ Límite de 	equipamento físico	ST
+69	GL_BARBARISM_REPLACE	STYLE	Password	ntrasinais ⏎  ⏎ Antigamente coñecida como Master [[Password]] ⏎  ⏎ Actualmente está en modo FIPS. FI	Sinal	FP
+70	GL_BARBARISM_REPLACE	STYLE	scripts	bloquea moitos destes rastrexadores e outros [[scripts]] maliciosos. ⏎  ⏎ Está a usar Illamento	guións	ST
+71	GL_BARBARISM_REPLACE	STYLE	scripts	itios ou contido. ⏎  ⏎ Escolla os rastreadores e [[scripts]] que bloquear. ⏎  ⏎ Tracexamento de con	guións	ST
+72	GL_BARBARISM_REPLACE	STYLE	hardware	 sobre o teu dispositivo, a configuración de [[hardware]] e como usas Firefox axudan a mello	equipamento físico	ST
+73	GL_BARBARISM_REPLACE	STYLE	scripts	o seu sistema para minar diñeiro dixital. Os [[scripts]] de criptomoeda drenan a batería, d	guións	ST
+74	GL_BARBARISM_REPLACE	STYLE	script	lación do complemento temporal. ⏎  ⏎ Finalizar o [[script]] en segundo plano ⏎  ⏎ Seleccione o fic	guión	ST
+75	GL_BARBARISM_REPLACE	STYLE	zip	 ficheiro manifest.json ou o arquivo .xpi / .[[zip]] ⏎  ⏎ Empurrón do Traballador de serviz	fecho de correr	FP
+76	GL_BARBARISM_REPLACE	STYLE	script	ustar as liñas ⏎  ⏎ Engadir unha substitución de [[script]] ⏎  ⏎ Retirar a substitución de script ⏎ 	guión	ST
+77	GL_BARBARISM_REPLACE	STYLE	script	itución de script ⏎  ⏎ Retirar a substitución de [[script]] ⏎  ⏎ Ignorar os ficheiros deste grupo ⏎ 	guión	ST
+78	GL_BARBARISM_REPLACE	STYLE	script	le.info, console.warn, console.error) por un [[script]] nesta páxina. ⏎  ⏎ console.clear() evi	guión	ST
+79	GL_BARBARISM_REPLACE	STYLE	script	aliación ⏎  ⏎ campo de texto de buscas ⏎  ⏎ Aviso: O [[script]] non responde ⏎  ⏎ Hai un script nesta 	guión	ST
+80	GL_BARBARISM_REPLACE	STYLE	script	buscas ⏎  ⏎ Aviso: O script non responde ⏎  ⏎ Hai un [[script]] nesta páxina que parece estar ocup	guión	ST
+81	GL_BARBARISM_REPLACE	STYLE	script	r. Pode detelo agora ou continuar a ver se o [[script]] acaba. ⏎  ⏎ Aviso: o script dun comple	guión	ST
+82	GL_BARBARISM_REPLACE	STYLE	script	continuar a ver se o script acaba. ⏎  ⏎ Aviso: o [[script]] dun complemento no responde ⏎  ⏎ Imped	guión	ST
+83	GL_BARBARISM_REPLACE	STYLE	script	t dun complemento no responde ⏎  ⏎ Impedir que o [[script]] da extensión se execute nesta páxi	guión	ST
+84	GL_BARBARISM_REPLACE	STYLE	script	use unha chamada a document.write() desde un [[script]] externo cargado de forma asíncrona	guión	ST
+85	GL_BARBARISM_REPLACE	STYLE	hardware	icados a partir de dispositivos de seguranza [[hardware]] como, por exemplo, un cartón intel	equipamento físico	ST
+86	GL_BARBARISM_REPLACE	STYLE	hardware	nto do fallo. ⏎  ⏎ Comprobar se hai problemas de [[hardware]] e configuración no meu dispositivo	equipamento físico	ST
+87	GL_BARBARISM_REPLACE	STYLE	hardware	 saia do programa. ⏎  ⏎ Comprobando problemas de [[hardware]] e configuración... ⏎  ⏎ Produciuse un 	equipamento físico	ST
+88	GL_BARBARISM_REPLACE	STYLE	premium	texeren contra a copia de contido multimedia [[premium]]. Visite https://www.w3.org/TR/encr	de luxo	?
+89	GL_BARBARISM_REPLACE	STYLE	scripts	odelos de IA no teu dispositivo ⏎  ⏎ Permite que [[scripts]] de terceiros non verificados acced	guións	ST
+90	GL_BARBARISM_REPLACE	STYLE	scripts	á actividade do navegador mentres navega ⏎  ⏎ Os [[scripts]] non verificados poden supor riscos	guións	ST
+91	GL_BARBARISM_REPLACE	STYLE	scripts	trexar a actividade do sitio web. Executa só [[scripts]] de extensións ou fontes de confian	guións	ST
+92	GL_BARBARISM_REPLACE	STYLE	scripts	ts de extensións ou fontes de confianza. ⏎  ⏎ Os [[scripts]] non verificados poden supor riscos	guións	ST
+93	GL_BARBARISM_REPLACE	STYLE	scripts	scos de seguridade e privacidade. Executa só [[scripts]] de extensións ou fontes de confian	guións	ST
+94	GL_BARBARISM_REPLACE	STYLE	intranet	: Se estás tentando visitar este sitio nunha [[intranet]] corporativa, o teu persoal de TI p	rede interna	ST
+95	GL_BARBARISM_REPLACE	STYLE	ticket	ha mensaxe inesperada de negociación de novo [[ticket]] de sesión. ⏎  ⏎ SSL recibiu unha mensa	billete	ST
+96	GL_BARBARISM_REPLACE	STYLE	ticket	a de estabelecemento de comunicación de novo [[ticket]] de sesión. ⏎  ⏎ SSL recibiu un rexistr	billete	ST
+97	GL_BARBARISM_REPLACE	STYLE	Status	cemento de comunicación de tipo «Certificate [[Status]]» ⏎  ⏎ Non se admite o algoritmo hash u	Estatuto	FP
+98	GL_CAST_WORDS	MISC	archivo	rtar os contrasinais ⏎  ⏎ Asegúrate de que o teu [[archivo]] inclúe unha columna para sitios we	arquivo	TP
+99	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	Resume	va xanela privada ⏎  ⏎ Mover a unha nova xanela ⏎  ⏎ [[Resume]] a selección utilizando unha lingua	Resumo	FP
+100	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	Respaldar	 información en todos os teus dispositivos. ⏎  ⏎ [[Respaldar]] os datos do navegador ⏎  ⏎ Mantén os t	Apoiar | Protexer | Amparar	?
+101	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	apariencia	n de control de contraste prevalence sobre a [[apariencia]] do sitio web. ⏎  ⏎ Xestiona os temas d	aparencia	TP
+102	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	enchemento	neste programa. ⏎  ⏎ SSL recibiu un rexistro cun [[enchemento]] de bloque incorrecto. ⏎  ⏎ SSL recibiu	enchedura	?
+103	GL_WORDINESS_REPLACE	REDUNDANCY	Actualmente	servizo Políticas de empresa está inactivo. ⏎  ⏎ [[Actualmente]] non está nunha xanela privada. ⏎  ⏎ Ag	Agora	ST
+104	GL_WORDINESS_REPLACE	REDUNDANCY	máis ou menos	nas. Ademais, podes axustar o ancho para ver [[máis ou menos]] dos títulos das pestanas. ⏎  ⏎ Perdes 	EVITAR | ESPECIFICAR	FP
+105	GL_WORDINESS_REPLACE	REDUNDANCY	neste momento	s datos meteorolóxicos non están dispoñibles [[neste momento]]. ⏎  ⏎ Seleccionar temas para afinar o 	agora	ST
+106	GL_WORDINESS_REPLACE	REDUNDANCY	neste momento	osíbel que Firefox actualice os seus idiomas [[neste momento]]. Comprobe que está conectado á Int	agora	ST
+107	GL_WORDINESS_REPLACE	REDUNDANCY	Actualmente	 ⏎  ⏎ Antigamente coñecida como Master Password ⏎  ⏎ [[Actualmente]] está en modo FIPS. FIPS require un	Agora	ST
+108	GL_WORDINESS_REPLACE	REDUNDANCY	Actualmente	 sigan a súa presenza en segredo pola rede. ⏎  ⏎ [[Actualmente]] todas as proteccións están desacti	Agora	ST
+109	GL_WORDINESS_REPLACE	REDUNDANCY	neste momento	 enganoso ⏎  ⏎ Non é posíbel informar deste erro [[neste momento]]. ⏎  ⏎ Configuración para o borrado do 	agora	ST
+110	GL_WORDINESS_REPLACE	REDUNDANCY	É necesario que	a sesión. ⏎  ⏎ Instalar o servizo de mantemento ⏎  ⏎ [[É necesario que]] reinicie o computador para rematar	Debe	ST
+111	GL_WORDINESS_REPLACE	REDUNDANCY	É necesario que	ie o computador para rematar a instalación. ⏎  ⏎ [[É necesario que]] reinicie o computador para rematar	Debe	ST
+112	GL_WORDINESS_REPLACE	REDUNDANCY	actualmente	 ⏎ A inspección do traballador de servizo está [[actualmente]] desactivada para multiproceso Fire	agora	ST
+113	GL_WORDINESS_REPLACE	REDUNDANCY	un maior	o da memoria: os bloques maiores representan [[un maior]] por cento do uso da memoria ⏎  ⏎ Ver u	máis	ST
+114	GL_WORDINESS_REPLACE	REDUNDANCY	en si	os os subgrupos ⏎  ⏎ A suma do tamaño do obxecto [[en si]] e os tamaños de todos os outros ob	EVITAR	FP
+115	GL_WORDINESS_REPLACE	REDUNDANCY	en si	s mantidos vivos por el ⏎  ⏎ O tamaño do obxecto [[en si]] ⏎  ⏎ A etiqueta dun obxecto na memoria	EVITAR	FP
+116	GL_WORDINESS_REPLACE	REDUNDANCY	Actualmente	contrasinais e chaves privadas almacenadas. ⏎  ⏎ [[Actualmente]] está en modo FIPS. FIPS require un	Agora	ST
+117	GL_WORDINESS_REPLACE	REDUNDANCY	actualmente	itio con HTTP ⏎  ⏎ Módulos de rexistro activados [[actualmente]]: ⏎  ⏎ Estabelecer un ficheiro de rexis	agora	ST
+118	GL_WORDINESS_REPLACE	REDUNDANCY	Actualmente	sistema ⏎  ⏎ Abrir localización do ficheiro ... ⏎  ⏎ [[Actualmente]] bloqueado. Faga clic para desbloqu	Agora	ST
+119	GL_WORDINESS_REPLACE	REDUNDANCY	actualmente	. ⏎  ⏎ Desbloquear este módulo (lista de bloqueo [[actualmente]] desactivada) ⏎  ⏎ Para bloquear un mód	agora	ST
+120	GL_WORDINESS_REPLACE	REDUNDANCY	Neste momento	nxe a especificación dun modo incompatíbel. ⏎  ⏎ [[Neste momento]], non hai ningún evento novo dispoñ	Agora	ST
+121	GL_WORDINESS_REPLACE	REDUNDANCY	actualmente	ra imprimirse. ⏎  ⏎ Atopar o elemento delimitado [[actualmente]] ⏎  ⏎ Atopar a anterior aparición da fr	agora	ST
+122	REFLEXIVOS	CAT1	cargouse	 está almacenada no computador. ⏎  ⏎ Esta páxina [[cargouse]] desde outra páxina. ⏎  ⏎ Este páxina c	cargou	?
+123	REFLEXIVOS	CAT1	cargouse	na cargouse desde outra páxina. ⏎  ⏎ Este páxina [[cargouse]] dende unha extensión. ⏎  ⏎ Firefox blo	cargou	?
+124	REFLEXIVOS	CAT1	te quedes	res en todas partes. ⏎  ⏎ Gran achado! Agora non [[te quedes]] sen este marcador nos teus disposi	quedes	?
+125	REFLEXIVOS	CAT1	se rompan	irefox. Isto pode provocar que algúns sitios [[se rompan]]. ⏎  ⏎ Equilibrado para a protección e 	rompan	?
+126	REFLEXIVOS	CAT1	cargaranse	para a protección e o rendemento. As páxinas [[cargaranse]] normalmente. ⏎  ⏎ Unha protección máis	cargarán	?
+127	REFLEXIVOS	CAT1	Cargáronse	e campos de inicio de sesión non funcionen. ⏎  ⏎ [[Cargáronse]] todos os rastreadores deste sitio 	Cargaron	?
+128	REFLEXIVOS	CAT1	cargarse	ntido de seguimento pode axudar aos sitios a [[cargarse]] máis rápido, pero é posible que al	cargar	?
+129	REFLEXIVOS	CAT1	Esperábase	 ⏎  ⏎ Valor de atributo incorrecto en XSLT 1.0. ⏎  ⏎ [[Esperábase]] que unha expresión XPath devolvese	Esperaba	?
+130	REFLEXIVOS	CAT1	esperábase	Path descoñecida. ⏎  ⏎ Erro na análise de XPath: [[esperábase]] ')': ⏎  ⏎ Erro na análise de XPath: ei	esperaba	?
+131	REFLEXIVOS	CAT1	Esperábase	 eixo non válido: ⏎  ⏎ Erro na análise de XPath: [[Esperábase]] unha proba Name ou Nodetype: ⏎  ⏎ Erro	Esperaba	?
+132	REFLEXIVOS	CAT1	Esperábase	Name ou Nodetype: ⏎  ⏎ Erro na análise de XPath: [[Esperábase]] ']': ⏎  ⏎ Erro na análise de XPath: No	Esperaba	?
+133	REFLEXIVOS	CAT1	Esperábase	esión inesperado: ⏎  ⏎ Erro na análise de XPath: [[Esperábase]] un operador: ⏎  ⏎ Erro na análise de X	Esperaba	?
+134	REFLEXIVOS	CAT1	Esperábase	ácter incorrecto: ⏎  ⏎ Erro na análise de XPath: [[Esperábase]] un operador binario: ⏎  ⏎ Bloqueouse a	Esperaba	?
+135	REFLEXIVOS	CAT1	se cargue	mixto, non é posible permitir que este cadro [[se cargue]] manualmente. ⏎  ⏎ Continuar ao sitio c	cargue	?
+136	REFLEXIVOS	CAT1	se cargou	 módulo de terceiros. ⏎  ⏎ O número de veces que [[se cargou]] este módulo. ⏎  ⏎ Tempo medio de bloqu	cargou	?
+137	REFLEXIVOS	CAT1	cárgase	bloqueada a aplicación. ⏎  ⏎ Este tipo de módulo [[cárgase]] ao empregar IME de terceiros. ⏎  ⏎ Est	carga	?
+138	REFLEXIVOS	CAT1	cárgase	regar IME de terceiros. ⏎  ⏎ Este tipo de módulo [[cárgase]] ao abrir a caixa de diálogo de fic	carga	?
+139	REFLEXIVOS	CAT1	se cargou	Este módulo non bloqueou a aplicación porque [[se cargou]] no fondo. ⏎  ⏎ Este módulo non está as	cargou	?
+140	REFLEXIVOS	CAT1	se cargou	e todo con este navegador. ⏎  ⏎ Aviso: O PDF non [[se cargou]] completamente para imprimirse. ⏎  ⏎ At	cargou	?
+141	REFLEXIVOS	CAT1	se carga	s persoas non poden ver a imaxe ou cando non [[se carga]]. ⏎  ⏎ Tenta escribir 1-2 frases que de	carga	?
+142	REFLEXIVOS	CAT1	séntase	os ou marcas de auga. ⏎  ⏎ Por exemplo, «Un mozo [[séntase]] á mesa para comer» ⏎  ⏎ Esquina superi	senta	TP
+143	REFLEXIVOS	CAT1	se carga	e non poden ver a imaxe ou cando a imaxe non [[se carga]]. ⏎  ⏎ Mostrar o editor de texto altern	carga	?
+144	SEMICOLON_COLON_SPACING	TYPOGRAPHY	:config	default-brower-agent.enabled» na páxina about[[:config]] ou a configuración de política de 	: config	FP
+145	SEMICOLON_COLON_SPACING	TYPOGRAPHY	:»	Por motivos de seguridade, os URL «javascript[[:»]] ou «data:» non se poden cargar des	: »	FP
+146	SEMICOLON_COLON_SPACING	TYPOGRAPHY	:»	 de seguridade, os URL «javascript:» ou «data[[:»]] non se poden cargar desde a xanela	: »	FP
+147	SEMICOLON_COLON_SPACING	TYPOGRAPHY	:addons	uea o acceso ao xestor de complementos (about[[:addons]]). ⏎  ⏎ Bloquea o acceso á páxina about	: addons	FP
+148	SEMICOLON_COLON_SPACING	TYPOGRAPHY	:config	out:addons). ⏎  ⏎ Bloquea o acceso á páxina about[[:config]]. ⏎  ⏎ Bloquea o acceso á páxina about:	: config	FP
+149	SEMICOLON_COLON_SPACING	TYPOGRAPHY	:profiles	bout:config. ⏎  ⏎ Bloquea o acceso á páxina about[[:profiles]]. ⏎  ⏎ Bloquea o acceso á páxina about:	: profiles	FP
+150	SEMICOLON_COLON_SPACING	TYPOGRAPHY	:support	ut:profiles. ⏎  ⏎ Bloquea o acceso á páxina about[[:support]]. ⏎  ⏎ Permítelle crear marcadores na b	: support	FP
+151	SEMICOLON_COLON_SPACING	TYPOGRAPHY	:support	 o botón de Refrescar Firefox na páxina about[[:support]]. ⏎  ⏎ Desactiva a función para reinici	: support	FP
+152	SEMICOLON_COLON_SPACING	TYPOGRAPHY	::	 conexións ao servidor local, 127.0.0.1/8, e [[::]]1 nunca son intermediadas. ⏎  ⏎ URL da 	: :	FP
+153	SEMICOLON_COLON_SPACING	TYPOGRAPHY	:'	eral sen pechar: ⏎  ⏎ Erro na análise de XPath: '[[:']] inesperado: ⏎  ⏎ Erro na análise de XP	: '	FP
+154	SPACE_BEFORE_PUNCTUATION	TYPOGRAPHY	táctil .	 barra de ferramentas… ⏎  ⏎ Personalizar a barra [[táctil .]].. ⏎  ⏎ Agochar botón ao estar baleiro ⏎ 	táctil.	TP
+155	SPACE_BEFORE_PUNCTUATION	TYPOGRAPHY	Firefox .	 a ligazón por correo… ⏎  ⏎ Conectarse de novo a [[Firefox .]].. ⏎  ⏎ Seleccione os datos que quere i	Firefox.	TP
+156	SPACE_BEFORE_PUNCTUATION	TYPOGRAPHY	e :	As conexións ao servidor local, 127.0.0.1/8, [[e :]]:1 nunca son intermediadas. ⏎  ⏎ URL da	e:	FP
+157	SPACE_BEFORE_PUNCTUATION	TYPOGRAPHY	sincronizar .	os os seus dispositivos. ⏎  ⏎ Inicie sesión para [[sincronizar .]].. ⏎  ⏎ Cambiar a foto do perfil ⏎  ⏎ Fotog	sincronizar.	TP
+158	SPACE_BEFORE_PUNCTUATION	TYPOGRAPHY	arquivo .	no ⏎  ⏎ Seleccione o ficheiro manifest.json ou o [[arquivo .]]xpi / .zip ⏎  ⏎ Empurrón do Traballador	arquivo.	FP
+159	SPACE_BEFORE_PUNCTUATION	TYPOGRAPHY	inicio .	 limpar a caché de inicio ⏎  ⏎ Borrar a caché de [[inicio .]].. ⏎  ⏎ Reiniciar o Firefox para limpar	inicio.	TP
+160	SPACE_BEFORE_PUNCTUATION	TYPOGRAPHY	ficheiro .	nformación do sistema ⏎  ⏎ Abrir localización do [[ficheiro .]].. ⏎  ⏎ Actualmente bloqueado. Faga cli	ficheiro.	TP
+161	SPACE_BEFORE_PUNCTUATION	TYPOGRAPHY	sistema .	 da páxina ⏎  ⏎ Imprimir empregando o diálogo do [[sistema .]].. ⏎  ⏎ A escala debe ser un número ent	sistema.	TP
+162	UNPAIRED_BRACKETS	PUNCTUATION	’	calidade do vídeo, precisa instalar Microsoft[[’]]s Media Feature Pack. ⏎  ⏎ Para reprodu		FP
+163	UNPAIRED_BRACKETS	PUNCTUATION	(	 á barra de ferramentas ou ao menú adicional [[(]]»). ⏎  ⏎ Usar o táctil no modo tableta ⏎ 		FP
+164	UNPAIRED_BRACKETS	PUNCTUATION	)	 barra de ferramentas ou ao menú adicional (»[[)]]. ⏎  ⏎ Usar o táctil no modo tableta ⏎  ⏎ A		FP
+165	UNPAIRED_BRACKETS	PUNCTUATION	(	non está na caché) ⏎  ⏎ Quitar do menú adicional [[(]]») ⏎  ⏎ Engadir á barra de ferramentas ⏎ 		FP
+166	UNPAIRED_BRACKETS	PUNCTUATION	)	n está na caché) ⏎  ⏎ Quitar do menú adicional (»[[)]] ⏎  ⏎ Engadir á barra de ferramentas ⏎  ⏎ E		FP
+167	UNPAIRED_BRACKETS	PUNCTUATION	(	ra de ferramentas ⏎  ⏎ Engadir ao menú adicional [[(]]») ⏎  ⏎ Eliminouse o seu historial rece		FP
+168	UNPAIRED_BRACKETS	PUNCTUATION	)	 de ferramentas ⏎  ⏎ Engadir ao menú adicional (»[[)]] ⏎  ⏎ Eliminouse o seu historial recent		FP
+169	UNPAIRED_BRACKETS	PUNCTUATION	(	extracción de texto ⏎  ⏎ Fixar ao menú adicional [[(]]») ⏎  ⏎ Mostrar o panel cando comece a 		FP
+170	UNPAIRED_BRACKETS	PUNCTUATION	)	tracción de texto ⏎  ⏎ Fixar ao menú adicional (»[[)]] ⏎  ⏎ Mostrar o panel cando comece a de		FP
+171	UNPAIRED_BRACKETS	PUNCTUATION	'	ecida. ⏎  ⏎ Erro na análise de XPath: esperábase [[']])': ⏎  ⏎ Erro na análise de XPath: eixo		FP
+172	UNPAIRED_BRACKETS	PUNCTUATION	]	type: ⏎  ⏎ Erro na análise de XPath: Esperábase '[[]]]': ⏎  ⏎ Erro na análise de XPath: Nome 		FP
+173	UNPAIRED_BRACKETS	PUNCTUATION	'	':' inesperado: ⏎  ⏎ Erro na análise de XPath: '![[']] inesperado, a negación é not(): ⏎  ⏎ E		FP
+174	UPPERCASE_SENTENCE_START	CASING	console	 console.error) por un script nesta páxina. ⏎  ⏎ [[console]].clear() evitouse debido a «Rexistr	Console	FP
+175	UPPERCASE_SENTENCE_START	CASING	mostrar	a información almacenada do método de pago. ⏎  ⏎ [[mostrar]] a información almacenada do método	Mostrar	?
+176	UPPERCASE_SENTENCE_START	CASING	información	ripts de extensións ou fontes de confianza. ⏎  ⏎ [[información]] financeira e de pago ⏎  ⏎ datos técnic	Información	?
+177	UPPERCASE_SENTENCE_START	CASING	erro	ro E/S durante a autorización de seguranza. ⏎  ⏎ [[erro]] da biblioteca de seguranza. ⏎  ⏎ bibli	Erro	?
+178	UPPERCASE_SENTENCE_START	CASING	biblioteca	eguranza. ⏎  ⏎ erro da biblioteca de seguranza. ⏎  ⏎ [[biblioteca]] de seguranza: recibíronse datos in	Biblioteca	?
+179	UPPERCASE_SENTENCE_START	CASING	biblioteca	e seguranza: recibíronse datos incorrectos. ⏎  ⏎ [[biblioteca]] de seguranza: erro de lonxitude de	Biblioteca	?
+180	UPPERCASE_SENTENCE_START	CASING	a	a de seguranza: erro de lonxitude de saída. ⏎  ⏎ [[a]] biblioteca de seguranza experiment	A	?
+181	UPPERCASE_SENTENCE_START	CASING	biblioteca	perimentou un erro de lonxitude de entrada. ⏎  ⏎ [[biblioteca]] de seguranza: argumentos non válid	Biblioteca	?
+182	UPPERCASE_SENTENCE_START	CASING	biblioteca	oteca de seguranza: argumentos non válidos. ⏎  ⏎ [[biblioteca]] de seguranza: algoritmo non válido	Biblioteca	?
+183	UPPERCASE_SENTENCE_START	CASING	biblioteca	lioteca de seguranza: algoritmo non válido. ⏎  ⏎ [[biblioteca]] de seguranza: AVA non válido. ⏎  ⏎ Cad	Biblioteca	?
+184	UPPERCASE_SENTENCE_START	CASING	biblioteca	 ⏎  ⏎ Cadea de tempo formatada incorrectamente. ⏎  ⏎ [[biblioteca]] de seguranza: mensaxe DER codifica	Biblioteca	?
+185	UPPERCASE_SENTENCE_START	CASING	biblioteca	introducido incorrectamente. Tente de novo. ⏎  ⏎ [[biblioteca]] de seguranza: sen nodelock. ⏎  ⏎ bibli	Biblioteca	?
+186	UPPERCASE_SENTENCE_START	CASING	biblioteca	vo. ⏎  ⏎ biblioteca de seguranza: sen nodelock. ⏎  ⏎ [[biblioteca]] de seguranza: base de datos incorr	Biblioteca	?
+187	UPPERCASE_SENTENCE_START	CASING	biblioteca	eca de seguranza: base de datos incorrecta. ⏎  ⏎ [[biblioteca]] de seguranza: erro de atribución d	Biblioteca	?
+188	UPPERCASE_SENTENCE_START	CASING	biblioteca	tio. ⏎  ⏎ O novo KRL ten un formato non válido. ⏎  ⏎ [[biblioteca]] de seguranza: datos aleatorios nec	Biblioteca	?
+189	UPPERCASE_SENTENCE_START	CASING	biblioteca	 de seguranza: datos aleatorios necesarios. ⏎  ⏎ [[biblioteca]] de seguranza: ningún módulo de seg	Biblioteca	?
+190	UPPERCASE_SENTENCE_START	CASING	biblioteca	 ou necesita ser iniciado ou foi eliminado. ⏎  ⏎ [[biblioteca]] de seguranza: base de datos só de 	Biblioteca	?
+191	UPPERCASE_SENTENCE_START	CASING	erro	alcume. ⏎  ⏎ Xa hai unha chave co mesmo alcume. ⏎  ⏎ [[erro]] ao crear o obxecto seguro ⏎  ⏎ erro ao	Erro	?
+192	WHITESPACE_RULE	TYPOGRAPHY	  	protocolos externos que poidan ser empregados[[  ]]das orixes listadas sen lle pregunt	 	TP
+193	WHITESPACE_RULE	TYPOGRAPHY	  	l ⏎  ⏎ Aplicar o avatar de martelo ⏎  ⏎ Firefox segue[[  ]]bloqueando os rastrexadores nas xan	 	TP
+194	WHITESPACE_RULE	TYPOGRAPHY	  	ador (a través de Ferramentas > Web Developer[[  ]]> Caixa de ferramentas do navegador	 	TP
+195	WHITESPACE_RULE	TYPOGRAPHY	  	ado como revogado. ⏎  ⏎ O elemento do mesmo nivel[[  ]]de SSL rexeitou o seu certificado c	 	TP
+196	WHITESPACE_RULE	TYPOGRAPHY	  	nseguiu descomprimir correctamente o rexistro[[  ]]SSL recibido. ⏎  ⏎ O elemento do mesmo 	 	TP
+197	WHITESPACE_RULE	TYPOGRAPHY	  	o mesmo nivel de SSL rexeitou unha mensaxe de[[  ]]estabelecemento de comunicación co 	 	TP
+198	WHITESPACE_RULE	TYPOGRAPHY	  	ivel de SSL non conseguiu obter unha resposta[[  ]]OCSP para os seus certificados. ⏎  ⏎ O 	 	TP
+199	WHITESPACE_RULE	TYPOGRAPHY	  	Tente de novo. ⏎  ⏎ Desactiváronse as fontes web:[[  ]]foi imposíbel usar as fontes incrus	 	TP
+200	WORD_REPETITION	REPETITIONS	ao ao	só actualizacións manuais e non notificarlle [[ao ao]] usuario sobre as actualizacións. ⏎  ⏎ 	ao	TP

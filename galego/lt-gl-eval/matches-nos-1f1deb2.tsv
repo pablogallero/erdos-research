@@ -1,0 +1,142 @@
+n	rule	category	flagged	context	suggestions	label
+1	APOCOPES	CAT2	santo	. ⏎  ⏎ O Graal convértese así definitivamente no [[santo]] Graal, reliquia da Paixón e vaso m	san	FP
+2	BINOMIAL_GENRE_LOWER	CASING	homo economicus	te. ⏎  ⏎ O galeguismo xuvenil de Xaime Isla. ⏎  ⏎ O "[[homo economicus]]" é un profeta extraviado, como di 	Homo economicus	FP
+3	CARA	CAT2	cara	emoria. ⏎  ⏎ Dalí saímos, xa en orde de combate, [[cara]] ás liñas inimigas. ⏎  ⏎ Daquela recoll	cara a	FP
+4	CARA	CAT2	cara	tempo. ⏎  ⏎ Míraa, suxéitalle as mans, tira dela [[cara]] a si e xuntan os corpos. ⏎  ⏎ Na actua	cara á	FP
+5	CARA	CAT2	cara	e. ⏎  ⏎ Pero eu non quería tantas! ⏎  ⏎ Pero miremos [[cara]] outras como Segovia, Salamanca ou 	cara a	?
+6	CLITICS_01	CAT1	Nos traballamos	rais a división de competencias está clara. ⏎  ⏎ [[Nos traballamos]] nas frontes de converxencia. ⏎  ⏎ Nota	Traballámonos | Traballámosnos	TP
+7	DASH_ENUMERATION_SPACE_RULE	TYPOGRAPHY	-Cala	s. ⏎  ⏎ A soldada ha de ser por mes ou por ano? ⏎  ⏎ [[-Cala]] e fai o que che ordenan, díxolle C	— Cala	ST
+8	DASH_ENUMERATION_SPACE_RULE	TYPOGRAPHY	-Non	nsinareivos. ⏎  ⏎ Levámoste á casa? -sei ir eu. ⏎  ⏎ [[-Non]] vas chegar, así que te levo. ⏎  ⏎ No "	— Non	ST
+9	DASH_RULE	TYPOGRAPHY	-	s. ⏎  ⏎ A soldada ha de ser por mes ou por ano? ⏎  ⏎ [[-]]Cala e fai o que che ordenan, díxol	—	ST
+10	DASH_RULE	TYPOGRAPHY	-	nsinareivos. ⏎  ⏎ Levámoste á casa? -sei ir eu. ⏎  ⏎ [[-]]Non vas chegar, así que te levo. ⏎  ⏎ N	—	ST
+11	EN_DE_SEGUIDA	CAT7	de seguida	anos é fiarse de Pedro Sánchez. ⏎  ⏎ Así foi que [[de seguida]] nos puxemos a xantar como si nada 	deseguida	?
+12	ERRO_DE_CONCORDNCIA_DO_GÉNERO_MASCULINO_O	CAT0	O chá	tuamente". ⏎  ⏎ Unha innovación que contamos en '[[O chá]] galego chega ao mercado'. ⏎  ⏎ Unha mo	A chá | O chan | O chao	?
+13	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	actitude verbo	pecto á hora solar. ⏎  ⏎ Comprendo moi ben a túa [[actitude verbo]] da publicación dos Farrapos. ⏎  ⏎ Con 	(actitude) verbo | actitude (verbo)	FP
+14	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	librería Couceiro	bre a anterior, cretos. ⏎  ⏎ Contas correntes da [[librería Couceiro]]. ⏎  ⏎ Contra fraquezas de vaidade, oll	(librería) Couceiro | librería (Couceiro)	FP
+15	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	condicións os	onsecuentes coa liberdade artística. ⏎  ⏎ En que [[condicións os]] poñerá a dispor dos lectores? ⏎  ⏎ En 	(condicións) os | condicións as	FP
+16	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	actualidade teléfonos	 tira dela cara a si e xuntan os corpos. ⏎  ⏎ Na [[actualidade teléfonos]], xogos, ordenadores... ⏎  ⏎ Na correla	(actualidade) teléfonos | actualidade (teléfonos)	FP
+17	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	liberalismo provincialista fronte	inzamento da tenda vai cinguido ó do bar. ⏎  ⏎ O [[liberalismo provincialista fronte]] ao progresismo. ⏎  ⏎ O libro é, así, u	(liberalismo) provincialista fronte | liberalismo provincialista (fronte)	FP
+18	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	edicións musicais etcétera	tico. ⏎  ⏎ Organización do traballo intelectual, [[edicións musicais etcétera]]. ⏎  ⏎ Os antecedentes e factores desen	(edicións) musicais etcétera | edicións musicais (etcétera)	FP
+19	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	saudade os	 coas esixencias da gramática. ⏎  ⏎ Rememoro con [[saudade os]] paseos que faciamos polos arredore	(saudade) os | saudade a	FP
+20	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	días numerosas	de normalización lingüística percorren estes [[días numerosas]] vilas de toda Galicia. ⏎  ⏎ As circuns	(días) numerosas | días numerosos	FP
+21	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	xacementos industrias	. ⏎  ⏎ Asociados con Homo aparecen en diferentes [[xacementos industrias]] de seixos unifaciais e bifaciais. ⏎ 	(xacementos) industrias | xacementos (industrias)	FP
+22	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	tempo mamá	edición en marzo do ano seguinte. ⏎  ⏎ Chegará a [[tempo mamá]] Raquel para salvalos coa súa maxia	(tempo) mamá | tempo (mamá)	FP
+23	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	música italiano	ticas. ⏎  ⏎ Compositor, teórico e historiador da [[música italiano]]. ⏎  ⏎ Compuxo pezas baseadas en temas 	músico italiano | música italiana	FP
+24	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	arte alemán	e ioduro de prata. ⏎  ⏎ Crítico e historiador da [[arte alemán]]. ⏎  ⏎ Cultivou a literatura desde moi 	(arte) alemán | arte alemá	FP
+25	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	da poeta	s. ⏎  ⏎ Este encontro cultural arredor da figura [[da poeta]]. ⏎  ⏎ Este itinerario foi deseñado pol	da poetisa	FP
+26	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	polo boca	tar "As criadas". ⏎  ⏎ Logo fomos reunindo xente [[polo boca]] a boca. ⏎  ⏎ Loitou contra Inglaterra,	polo (boca)	FP
+27	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	medida os	cas. ⏎  ⏎ No entanto, a asociación sufriu en boa [[medida os]] conflitos no seo do folclore. ⏎  ⏎ No 	(medida) os | medida a	FP
+28	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	creatividade numerosos	órmula de voluntario desacato instalan a súa [[creatividade numerosos]] artistas. ⏎  ⏎ Tamén podes consultar o	(creatividade) numerosos | creatividade numerosa	FP
+29	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	festival Guerrilla	as palabras presentan desde a organización o [[festival Guerrilla]]. ⏎  ⏎ Con presión alta e tentando ter 	(festival) Guerrilla | festival (Guerrilla)	FP
+30	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	momento chave	a cantos debates nos convoquen. ⏎  ⏎ Estamos nun [[momento chave]] para atallar a nosa saúde física e	(momento) chave | momento (chave)	FP
+31	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	anos luz	empre desfrutou. ⏎  ⏎ Está en realidade a certos [[anos luz]] de o ser aínda. ⏎  ⏎ Está sendo pura c	(anos) luz | anos (luz)	FP
+32	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	O chá	tuamente". ⏎  ⏎ Unha innovación que contamos en '[[O chá]] galego chega ao mercado'. ⏎  ⏎ Unha mo	A chá | O chan | O chao	?
+33	GENERAL_GENDER_AGREEMENT_ERRORS	CAT0	chá galego	amente". ⏎  ⏎ Unha innovación que contamos en 'O [[chá galego]] chega ao mercado'. ⏎  ⏎ Unha mostra de	chan galego | chao galego | chans galego	?
+34	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	meses verán	 ⏎  ⏎ Non ter présa por publicar. ⏎  ⏎ Nos vindeiros [[meses verán]] a luz novas publicacións na colecc	mes verán | meses veráns	FP
+35	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	sen datas	Non vas chegar, así que te levo. ⏎  ⏎ No "Diario [[sen datas]]" falo deles, rapidamente, claro. ⏎  ⏎ 	sen data | sens datas	FP
+36	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	completas figura	rios dos proxectos de edición das súas obras [[completas figura]] ese título. ⏎  ⏎ Encántame o que acaba	completa figura | completas figuras	FP
+37	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	tempo tanto dirixentes	activamente a cooperación local. ⏎  ⏎ Foron a un [[tempo tanto dirixentes]] como auxiliares administrativos. ⏎  ⏎ 	tempo tanto dirixente | tempos tanto dirixentes	FP
+38	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	parisienses convidada	ovela con frecuencia os cenáculos literarios [[parisienses convidada]] polos irmáns Goncourt. ⏎  ⏎ Na primeir	parisiense convidada | parisienses convidadas	FP
+39	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	fan traballos	 ⏎  ⏎ Non é a primeira vez que sobre o galego se [[fan traballos]] deste tipo. ⏎  ⏎ Non é doado superar i	fan traballo | fans traballos	FP
+40	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	pouco científicos	co en querer desfacerse de Risco con métodos [[pouco científicos]]. ⏎  ⏎ Non é, no entanto, que non puide	pouco científico | poucos científicos	FP
+41	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	do sete	a. ⏎  ⏎ Pregúntome por que esa simetría numérica [[do sete]]. ⏎  ⏎ Pretendelo é falso e malévolo. ⏎  ⏎ 	do (sete) | dos sete	FP
+42	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	cobre os	e están desaloxando moita xente e que a auga [[cobre os]] coches aparcados. ⏎  ⏎ Que idioma fala	cobre o | cobres os	FP
+43	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	sen datas	odo iso está explicado, un pouco, no "Diario [[sen datas]]". ⏎  ⏎ Todo na mesma parroquia, a pouc	sen data | sens datas	FP
+44	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	renovables pasa	sesións do seu pai en Grecia. ⏎  ⏎ Coas enerxías [[renovables pasa]] o mesmo, non vale todo a calquera 	renovable pasa | renovables pasas	FP
+45	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	persoais porta	o daguerrotipos e calotipos. ⏎  ⏎ Como atributos [[persoais porta]] un botafumeiro e a máscara dos com	persoal porta | persoais portas	FP
+46	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	Triángulo isósceles	 acuáticos. ⏎  ⏎ Da súa obra destacan "Lendas", "[[Triángulo isósceles]]" e "A alba do cachemarín". ⏎  ⏎ Da súa	Triángulo isóscele | Triángulos isósceles	FP
+47	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	doce lar	 ⏎ Editou numerosos catálogos e as obras "Lar, [[doce lar]]", "Benidorm" e "Lembranza de Marro	(doce) lar | doce lares	FP
+48	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	lendas figura	rácter de publicación carlista. ⏎  ⏎ En diversas [[lendas figura]] o seu nome entre os dos Sete Sabio	lenda figura | lendas figuras	FP
+49	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	O principais	doneidade do momento para esta dedicatoria. ⏎  ⏎ [[O principais]] problema do ano é, para el, a prec	O principal | Os principais	TP
+50	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	grupos báltico	e "Matria" este Nadal. ⏎  ⏎ O resto comprende os [[grupos báltico]], celta, albanés e grego. ⏎  ⏎ O retrat	grupo báltico | grupos bálticos	FP
+51	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	climáticos oceánico	a. ⏎  ⏎ O territorio repártese entre os dominios [[climáticos oceánico]] húmido e oceánico de transición. ⏎  ⏎ 	climático oceánico | climáticos oceánicos	FP
+52	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	o nerviosos	ida pode gañar", engadiu. ⏎  ⏎ "A mellor proba é [[o nerviosos]] que se poñen os partidos da oposic	o nervioso | os nerviosos	?
+53	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	Mesmo impedimentos	de todo", explica a allaricense Rosa Vila. ⏎  ⏎ "[[Mesmo impedimentos]] para que algunhas persoas poidan e	Mesmo impedimento | Mesmos impedimentos	FP
+54	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	actuación musicais	rerá un xantar compartido, tamén animado por [[actuación musicais]]. ⏎  ⏎ A cousa é ver como se utiliza. ⏎  ⏎ 	actuación musical | actuacións musicais	TP
+55	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	humana extraordinarias	e todo, aínda ten un pulso e unha vitalidade [[humana extraordinarias]]. ⏎  ⏎ A poesía pode servir para afront	humana extraordinaria | humanas extraordinarias	FP
+56	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	sen Palabras	Desconecta, Sons no Retablo, Pianos e Música [[sen Palabras]]. ⏎  ⏎ Lidia Senra e Ana Seijas, esta s	sen palabra | sens Palabras	FP
+57	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	semanas estase	áficos, gastronómicos e industriais. ⏎  ⏎ Nestas [[semanas estase]] a traballar nun documental no que 	semana estase | semanas estases	FP
+58	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	romarías era	 pasado, unha frase habitual nas liortas das [[romarías era]] Quen ma empata? ⏎  ⏎ No resto dos caso	romaría era | romarías eras	FP
+59	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	á novas	nas minas. ⏎  ⏎ Os maiores non llos transmitiron [[á novas]] xeracións. ⏎  ⏎ Os miñatos tamén poden	á nova | ás novas	TP
+60	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	o sete	 ⏎  ⏎ Outro dos clásicos adaptábel ao interior é [[o sete]] e medio. ⏎  ⏎ Outros países do mundo ─	o (sete) | os sete	FP
+61	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	tomas conciencia	. ⏎  ⏎ Porque cando sentes vergoña de algo é que [[tomas conciencia]] dese estado de inxustiza. ⏎  ⏎ Porque 	toma conciencia | tomas conciencias	FP
+62	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	futbolistas franquía	ase incorporando o resto do persoal. ⏎  ⏎ Poucos [[futbolistas franquía]] hai como Aspas. ⏎  ⏎ Precariedade, exc	futbolista franquía | futbolistas franquías	FP
+63	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	o fas	 de viño, segundo conta a tradición. ⏎  ⏎ Se non [[o fas]], acúrtase a túa posibilidade de co	o fa | os fas	FP
+64	GENERAL_NUMBER_AGREEMENT_ERRORS	CAT0	sen redeiras	Día das Letras Galegas para Lorca? ⏎  ⏎ Un barco [[sen redeiras]], non sei como farán para ir ao mar	sen redeira | sens redeiras	FP
+65	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	seus días anoitecer	sa do Libro de Vigo. ⏎  ⏎ Onde un loitador ve os [[seus días anoitecer]] mentres rebole na memoria. ⏎  ⏎ Os lib	seus días anoiteceren	?
+66	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	os adultos perdemos	 mesa de braseiro de Ramón Piñeiro. ⏎  ⏎ Por que [[os adultos perdemos]] polo camiño a capacidade de decidi	os adultos perda | os adultos perdas | os adultos perde	FP
+67	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	teu chándal has	gráficas, formadas por debuxos e textos. ⏎  ⏎ Co [[teu chándal has]] estar cómoda. ⏎  ⏎ Coas técnicas narra	teu chándal habades | teu chándal habamos | teu chándal haban	FP
+68	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	seus colaboradores atopamos	ueza do léxico e a súa exactitude. ⏎  ⏎ Entre os [[seus colaboradores atopamos]] facilmente a Eduardo Chao. ⏎  ⏎ Entrev	seus colaboradores atopa | seus colaboradores atopaba | seus colaboradores atopabas	FP
+69	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	Ese ano chegaran	 ⏎  ⏎ Escribo para O Liberal e para O Progreso. ⏎  ⏎ [[Ese ano chegaran]] máis de trinta convois aos lugares	Ese ano chegara	FP
+70	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	meus textos hai	rte nun estadio previo á vida na terra. ⏎  ⏎ Nos [[meus textos hai]] só comas e puntos. ⏎  ⏎ Nos últimos an	meus textos haben | meus textos han	FP
+71	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	a utilidade humana deses	os un. ⏎  ⏎ O que eu vendo son soños, reivindico [[a utilidade humana deses]] soños. ⏎  ⏎ O que non posúen é o monop	a utilidade humana dabades | a utilidade humana dabamos | a utilidade humana daban	FP
+72	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	Os historiadores deberiamos	to fai que se faga tamén un moi bo público. ⏎  ⏎ [[Os historiadores deberiamos]] repensar a nosa relación con ela. ⏎ 	Os historiadores deba | Os historiadores debas | Os historiadores debe	FP
+73	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	as cousas hai	ólidos e renovados achados literarios. ⏎  ⏎ Pero [[as cousas hai]] que velas no seu contexto. ⏎  ⏎ Pero c	as cousas haben | as cousas han	FP
+74	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	esa idade asumes	 este período moi activamente. ⏎  ⏎ Supoño que a [[esa idade asumes]] os cambios con moitísima rapidez. ⏎ 	esa idade asumades | esa idade asumamos | esa idade asuman	FP
+75	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	propia distribución non incumprirían	 idílicas. ⏎  ⏎ As edicións autofinanciadas e de [[propia distribución non incumprirían]] as bases. ⏎  ⏎ As exportacións son cas	propia distribución non incumpriría	FP
+76	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	El Progreso	vale todo a calquera prezo. ⏎  ⏎ Colaborador de "[[El Progreso]]", escribiu diversos artigos sobre 	El progresa	FP
+77	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	a organización entendían	ionadas. ⏎  ⏎ Con todo, era un esforzo que desde [[a organización entendían]] como inevitable. ⏎  ⏎ Concello da prov	a organización entendía	FP
+78	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	seus artigos reflicte	rtirán cara ó laboratorio. ⏎  ⏎ En case todos os [[seus artigos reflicte]] o seu carácter de publicación carl	seus artigos reflicten	FP
+79	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	súa memoria comezan	e verticalmente en tres corpos. ⏎  ⏎ Os actos na [[súa memoria comezan]] este domingo coa celebración dunha	súa memoria comeza	FP
+80	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	estes días é	zal. ⏎  ⏎ Outro festival que vén de abrir cartel [[estes días é]] o "Vive Nigrán". ⏎  ⏎ Outros picos des	estes días son	FP
+81	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	nós son	no", salientou, "case polas orellas". ⏎  ⏎ "Para [[nós son]] familia", reafirmou. ⏎  ⏎ "Por favor, 	nós somos	FP
+82	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	seu futuro comezaron	 galegas. ⏎  ⏎ A partir de aí os rumores sobre o [[seu futuro comezaron]] a voar. ⏎  ⏎ A patronal aceptaría agor	seu futuro comezou	FP
+83	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	elas dependerá	on sabían as palabras dos heroes. ⏎  ⏎ Acceder a [[elas dependerá]] dos anos que teñas cotizados. ⏎  ⏎ Aco	elas dependerán	FP
+84	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	súa situación foron	 ⏎ As faixas con que informaban a cidadanía da [[súa situación foron]] retiradas pola policía. ⏎  ⏎ As grande	súa situación foi	FP
+85	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	a Administración poden	vanzar en organización neste sentido. ⏎  ⏎ Desde [[a Administración poden]] darse pasos. ⏎  ⏎ Desde aquela, houbo 	a Administración poda | a Administración pode | a Administración poida	FP
+86	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	as rapazas estiveramos	aba con todo. ⏎  ⏎ E a segunda cousa, quería que [[as rapazas estiveramos]] representadas. ⏎  ⏎ E agora estamos ga	as rapazas estaba | as rapazas estabas | as rapazas estarei	FP
+87	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	eles é	 posuímos todas e todos é a paisaxe. ⏎  ⏎ E para [[eles é]] importante demostrar que Bélxica e	eles son	FP
+88	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	Este ano quero	n e, porén, ofrecen unha maior resistencia. ⏎  ⏎ [[Este ano quero]] pasar por fin dos catro metros. ⏎  ⏎ E	Este ano queirades | Este ano queiramos | Este ano queiran	FP
+89	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	ela descubrimos	 ⏎  ⏎ Falamos coa Granxa O Cancelo. ⏎  ⏎ Falando con [[ela descubrimos]] unha persoa que nos chamou moito a	ela descobre | ela descubre | ela descubriu	FP
+90	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	as oligarquías perdeu	cendo preguntas. ⏎  ⏎ Hoxe a Grecia das elites e [[as oligarquías perdeu]]. ⏎  ⏎ Hoxe o novo deseño de Nós non de	as oligarquías perderon	FP
+91	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	Nós non debe	s oligarquías perdeu. ⏎  ⏎ Hoxe o novo deseño de [[Nós non debe]] repetir as formas. ⏎  ⏎ Iago Gordillo 	Nós non debemos	FP
+92	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	elas hai	ron para sacarme do medio. ⏎  ⏎ Mais tamén entre [[elas hai]] diferenzas. ⏎  ⏎ Mais un xuíz declarou	elas haben | elas han	FP
+93	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	Os traballos podería	 que o paro tivo un seguimento maioritario. ⏎  ⏎ [[Os traballos podería]] estenderse durante a noite co fin 	Os traballos poderían	TP
+94	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	nós é	 ⏎  ⏎ Para min é un compromiso individual. ⏎  ⏎ Para [[nós é]] outro motivo de orgullo ese caráct	nós somos	FP
+95	GENERAL_VERB_AGREEMENT_ERRORS	CAT0	mesmos cursos hai	rase do "bombo con pratos". ⏎  ⏎ Xa pasou nestes [[mesmos cursos hai]] tres anos, explican as alumnas afe	mesmos cursos haben | mesmos cursos han	FP
+96	GL_BARBARISM_REPLACE	STYLE	ceo	adas da clase traballadora se reflectisen no [[ceo]]. ⏎  ⏎ Como se proxectan os seus membro	director executivo	FP
+97	GL_BARBARISM_REPLACE	STYLE	ballet	mella que funcionan. ⏎  ⏎ Bailarín e director de [[ballet]]. ⏎  ⏎ Barros compaxinou a docencia coa	balé	ST
+98	GL_CAST_WORDS	MISC	vertido	da así foi de magnitude superior ó caudal do [[vertido]]. ⏎  ⏎ Aínda na quinta feira, o estadou	vertedura	?
+99	GL_REDUNDANCY_REPLACE	REDUNDANCY	países do mundo	ptábel ao interior é o sete e medio. ⏎  ⏎ Outros [[países do mundo]] ─aínda que moi humildemente─ xa o 	países	ST
+100	GL_REDUNDANCY_REPLACE	REDUNDANCY	máis probábel	xa en castelán. ⏎  ⏎ Segundo fontes sindicais "o [[máis probábel]]" é que sexan apercibidas cunha san	probábel	ST
+101	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	Victoria	lvarez, alcalde de Vigo. ⏎  ⏎ Comeza o ano María [[Victoria]] Moreno. ⏎  ⏎ Como pensou Xavier Alcalá	Vitoria	FP
+102	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	voltar	e ordenan, díxolle Carmiña. ⏎  ⏎ Dixen que había [[voltar]] -falou el. ⏎  ⏎ E xaxuaba -atreveuse a	volver	?
+103	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	Victoria	rede o teu potencial de supervivencia, María [[Victoria]]. ⏎  ⏎ De que nos están a falar ambas a	Vitoria	FP
+104	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	resume	es. ⏎  ⏎ Estas son as súas palabras: ⏎  ⏎ Este anaco [[resume]] a situación que vivía Casares na s	resumo	FP
+105	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	Grial	n xestións sobre a posibilidade de publicar "[[Grial]]". ⏎  ⏎ Foi ao cuarto de vestirse. ⏎  ⏎ Foi	Graal	FP
+106	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	Isla	vitablemente. ⏎  ⏎ O galeguismo xuvenil de Xaime [[Isla]]. ⏎  ⏎ O "homo economicus" é un profeta	Illa	FP
+107	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	cuchara	. ⏎  ⏎ Un día chegou de volta e empezou a dicir "[[cuchara]]" en lugar de "culler". ⏎  ⏎ Un estoupi	culler	FP
+108	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	resume	rmativa previa existente, sinala. ⏎  ⏎ Ao final, [[resume]], "trátase de aproveitar a diferenz	resumo	FP
+109	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	Pepita	zamentos internacionais. ⏎  ⏎ Agripina, Morocha, [[Pepita]], Aurora, Teri, Perigrina e Carme s	Pebida | Carabuña	FP
+110	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	Iglesias	pois, a man esquerda guía o volante. ⏎  ⏎ Arturo [[Iglesias]] resume o seu propósito como autor 	Igrexas	FP
+111	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	resume	an esquerda guía o volante. ⏎  ⏎ Arturo Iglesias [[resume]] o seu propósito como autor de "Sab	resumo	FP
+112	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	resume	da que non se note. ⏎  ⏎ Innovación e tradición, [[resume]] o cartel do evento. ⏎  ⏎ Intentemos, a	resumo	FP
+113	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	Romero	cardo Vales, sentado, segundo pola dereita. ⏎  ⏎ [[Romero]] Taboada estivo media hora na auga.	Romeu	FP
+114	GL_WIKIPEDIA_COMMON_ERRORS	WIKIPEDIA	Iglesias	ndo de festival en festival. ⏎  ⏎ Vicente Bóveda [[Iglesias]] será sempre para nos Vitín. ⏎  ⏎ Vinte	Igrexas	FP
+115	GL_WORDINESS_REPLACE	REDUNDANCY	a cor azul	O xurado tamén valorou a ironía. ⏎  ⏎ A que sabe [[a cor azul]]? ⏎  ⏎ A súa viaxe máis recente foi a Á	azul	ST
+116	GL_WORDINESS_REPLACE	REDUNDANCY	en si	scura". ⏎  ⏎ E fermoso polo conto, pola historia [[en si]]. ⏎  ⏎ E non só iso, senón que hai docu	EVITAR	FP
+117	GL_WORDINESS_REPLACE	REDUNDANCY	en si	 están a ser máis demandados que os contidos [[en si]]. ⏎  ⏎ Estiven en Trasalba pasando un p	EVITAR	FP
+118	GL_WORDINESS_REPLACE	REDUNDANCY	en si mesma	ro na Arxentina. ⏎  ⏎ María Mariño é un misterio [[en si mesma]]. ⏎  ⏎ Medraba eu infinitamente pola co	EVITAR	FP
+119	GL_WORDINESS_REPLACE	REDUNDANCY	Na maioría dos casos	 toda verificación, empírica ou científica. ⏎  ⏎ [[Na maioría dos casos]], frecuentaron as salas dos museos 	Xeralmente	ST
+120	GL_WORDINESS_REPLACE	REDUNDANCY	en si	que lle pete. ⏎  ⏎ Que dese modo o fixese non é, [[en si]], nin bo nin malo. ⏎  ⏎ Que están desal	EVITAR	FP
+121	GL_WORDINESS_REPLACE	REDUNDANCY	A realidade	, predominando os cítricos e as hortalizas. ⏎  ⏎ [[A realidade]] e o xeito no que falta a xente non	EVITAR	FP
+122	GL_WORDINESS_REPLACE	REDUNDANCY	referencia a	nternacional da música galega? ⏎  ⏎ Aquí temos a [[referencia a]] un castro, Berisamo, e a tres xera	sobre | sobre a	ST
+123	GL_WORDINESS_REPLACE	REDUNDANCY	a realidade	de Carballo Calero e un poema propio. ⏎  ⏎ Cal é [[a realidade]] legal destes tesouros? ⏎  ⏎ Calquera d	EVITAR	FP
+124	GL_WORDINESS_REPLACE	REDUNDANCY	actualmente	eridional do arquipélago. ⏎  ⏎ Illas Atlánticas: [[actualmente]] en proceso para converse Parque Na	agora	ST
+125	GL_WORDINESS_REPLACE	REDUNDANCY	ao mesmo tempo que	ón de actos do Seminario de Mondoñedo. ⏎  ⏎ Saíu [[ao mesmo tempo que]] "Nova Galicia". ⏎  ⏎ Se desexas máis i	mentres	ST
+126	GL_WORDINESS_REPLACE	REDUNDANCY	Todos estes	 que unha imaxe vale máis que mil palabras. ⏎  ⏎ [[Todos estes]] datos pódense consultar neste docu	Estes	ST
+127	GL_WORDINESS_REPLACE	REDUNDANCY	neste momento	ores. ⏎  ⏎ É ironía e é xenreira non contida. ⏎  ⏎ É [[neste momento]] cando o escenógrafo se pon a traba	agora	ST
+128	GL_WORDINESS_REPLACE	REDUNDANCY	actualmente	á lugar no antigo Paraninfo da Universidade, [[actualmente]] Auditorio municipal do Areal. ⏎  ⏎ A p	agora	ST
+129	GL_WORDINESS_REPLACE	REDUNDANCY	A realidade	 aprobación? ⏎  ⏎ A quen consultou para facelo? ⏎  ⏎ [[A realidade]] coruñesa reprodúcese, en maior ou 	EVITAR	FP
+130	GL_WORDINESS_REPLACE	REDUNDANCY	Actualmente	 cotizados. ⏎  ⏎ Aconteceu en Aranda del Duero. ⏎  ⏎ [[Actualmente]] hai tres localidades coas máximas 	Agora	ST
+131	GL_WORDINESS_REPLACE	REDUNDANCY	a realidade	icía. ⏎  ⏎ As grandes declaracións non modifican [[a realidade]], recalca Manuel González Moreira. ⏎ 	EVITAR	FP
+132	GL_WORDINESS_REPLACE	REDUNDANCY	exactamente o mesmo	e dixo o que cumpría dicir. ⏎  ⏎ E hoxe acontece [[exactamente o mesmo]]. ⏎  ⏎ E iso non ten porque suceder nec	o mesmo	ST
+133	GL_WORDINESS_REPLACE	REDUNDANCY	en si mesmo	a, co seu acordeón. ⏎  ⏎ Manuel Pablo volve crer [[en si mesmo]]. ⏎  ⏎ Mariano Carrero Moure, psicólogo	EVITAR	FP
+134	GL_WORDINESS_REPLACE	REDUNDANCY	Neste momento	. ⏎  ⏎ Neste caso, o resultado foi o contrario. ⏎  ⏎ [[Neste momento]], eu teño tres proxectos distintos 	Agora	ST
+135	GL_WORDINESS_REPLACE	REDUNDANCY	claramente	mpo. ⏎  ⏎ Os cogomelos agardan por ti! ⏎  ⏎ Os datos [[claramente]] están descabalgados. ⏎  ⏎ Os despexos 	ARTICULAR	FP
+136	GL_WORDINESS_REPLACE	REDUNDANCY	en si mesmo	e dentro de cada unha delas houbese un disco [[en si mesmo]]. ⏎  ⏎ É desproporcionado, discriminato	EVITAR	FP
+137	PRON_NOS	CAT1	Nos	rais a división de competencias está clara. ⏎  ⏎ [[Nos]] traballamos nas frontes de converx	Nós	TP
+138	RACHA	CAT4	racha	o, podes facelo nesta ligazón. ⏎  ⏎ Se esa cadea [[racha]], esta queda contaminada e as evide	refacho	FP
+139	REFLEXIVOS	CAT1	se sente	 ⏎  ⏎ Xénero no que, non obstante, o autor seica [[se sente]] ben a gusto. ⏎  ⏎ É incuestionable e n	sente	?
+140	REFLEXIVOS	CAT1	se incremente	tos concellos. ⏎  ⏎ Posteriormente, a medida que [[se incremente]] a produción, iríase incorporando o	incremente	?
+141	UNPAIRED_BRACKETS	PUNCTUATION	'	go". ⏎  ⏎ Puxémoslle como subtítulo o expresivo, [[']]Só lles falta falar!'. ⏎  ⏎ Que misteri		FP

@@ -3026,3 +3026,13 @@ Unbounded exponents are excluded by the near-equality bound documented in `regio
 by `OddWeirdCoprimeThree.lean`. Conclusion: odd weird with `3 ∤ n` ⇒ ω ≥ 8. This matches Kawane (229) and shu195, so the side numbers of the preprint check out. Draft §6 is updated.
 **Failed:** greedy pseudoperfect test fails for 94 of the 229 numbers. Fix: subset-sum on the excess σ(n) − 2n (greedy, then DFS), which proves all of them. A recursive DFS overflowed the Python stack, so the DFS is iterative.
 **Not done:** a Lean certificate (the 229 witnesses would be easy, but completeness of the enumeration would not). Not worth it while the main claim is unread.
+
+## Session 177 (2026-12-09 05:03 – ~05:35 UTC): new line evaluated, Galician in LanguageTool (no owf read)
+
+**No `read`** (last at 01:06; next ≈ 07:10 UTC or later). #309 (Kawane) is still open: zenodo.org returns 000. #288 (Palomar) is Pablo's.
+**Decision:** with the ω = 6 note on hold until Kawane is read, I evaluated the non-math candidate from session 154. Its blocker (no Java/Maven) is gone:
+Maven Central and the Temurin GitHub releases are reachable now (the JVM needs a localhost relay, because it does not use the sandbox proxy).
+**Done:** `galego/lt-gl-eval/` measures the false alarms of LanguageTool 6.8 gl on two corpora presumed correct (Firefox gl, 2790 segments; nos_gl_CC0, 3000 edited
+sentences; ≈ 29 k words each). Results: 75 % and 95 % false alarms among the clear-cut matches. The GENERAL_*_AGREEMENT rules dominate, and there are two
+trivial bugs (`ceo` = sky flagged as CEO; `EVITAR` placeholders shown as suggestions). It reproduces from an empty directory in ≈ 5 min. Evaluation and
+alternatives: `notes/galego-languagetool.md`. **Card #313**: Pablo has to choose a/b/c (PRs from his account / patches he sends / stop). No Lean changes.
