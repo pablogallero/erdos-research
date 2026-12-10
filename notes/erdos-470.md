@@ -3173,3 +3173,11 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
 - Non-vacuity: `scripts/kawane_v3_check/stability_instances.py 20000 3`: 58 instances, 0 mismatches against brute force for p^k N, k ≤ 3.
 - Kawane lemmas now in Lean from their hypotheses: (1) chain part, (2) single ray, (3) arithmetic, (4) all e₆. Left on paper: (5), hole bookkeeping, multi-ray combination, their C++ run.
 
+
+## Session 188 (2026-12-10 08:27 – ~09:00 UTC): Lean, Kawane Lemma (5) (dual bounds + sliver pruning) (no owf read)
+
+- **No `read`** (last at 04:51; next ≥ 11:00 UTC). Cards #329 / #313 still unanswered; #288 is Pablo's submit. Not blockers.
+- **Lean:** `ErdosResearch/KawaneDualBound.lean` (Extra, ≈ 38 s; standard axioms, no sorry, checker OK, `lake build ErdosResearchExtra` OK): `I(n) < I_ub`, ceiling and abundance pruning,
+  sixth-prime sliver ends, and the link to their `certify_concrete_base` (cutoff `D q ≥ 2m`, `p_hi = ⌊(σ−1)/D⌋`, and the single e₆ ≥ 2 candidate `⌈σ/D⌉`, unique because the window has length 1), and `bridge_iff_code` (their Lemma (2) bridge test ⇔ our `Bridge`).
+  Details: `notes/kawane-v3-review.md` (session 188). Sanity: `scripts/kawane_v3_check/dual_bound_instances.py 20000 400`: 0 mismatches.
+- All five Kawane lemmas are now Lean-checked from their hypotheses. The Kawane line is **saturated** on our side: what is left (Pareto leaf enumeration, bookkeeping, their run) needs their code run (#329).

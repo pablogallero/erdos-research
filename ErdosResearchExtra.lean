@@ -65,3 +65,4 @@ public import ErdosResearch.KawaneCGE
 public import ErdosResearch.KawaneCGEPow
 public import ErdosResearch.KawaneModKill
 public import ErdosResearch.KawaneStability
+public import ErdosResearch.KawaneDualBound
