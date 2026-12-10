@@ -3144,3 +3144,12 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
 **Failed / fixed:** `Nat.Squarefree.factorization_le_one` does not exist (use `Nat.squarefree_iff_factorization_le_one`); the constant in a first draft was wrong (checked with Fractions before compiling).
 **New line evaluation:** `notes/new-line-evaluation.md`. All 8 "decidable" Erdős problems and the 17 number-theory "verifiable/falsifiable" ones were read (teorth/erdosproblems data + pages): none is reachable with our CPU, or they are crowded (#699). Recommendation: no new Erdős problem; LanguageTool-gl (#313) or an open-data/Galician resource without upstream PRs, or the ω = 6 note if #329 says so.
 **Next:** owf `read` ≥ 05:00 UTC (commit the changed parts). Then act on #329 / #313 if they are answered.
+
+## Session 185 (2026-12-10 03:12 – ~03:50 UTC): graph-theory triage (closed) + Lean CGE (Kawane Lemma 4, e₆ = 1) (no owf read)
+
+- **No `read`** (last at 12-09 23:05; next ≥ 05:00 UTC). #329 / #313 still open with Pablo (not blockers).
+- **Triage** of the 11 graph-theory falsifiable entries (`notes/new-line-evaluation.md`): all crowded or out of reach (#743 checked to n = 12, #993 to n ≤ 32, #151 to n ≤ 39 with a proof,
+  #64 cubic bipartite to 62 vertices, #617 with 7 people "working on", …). The Erdős line for new problems is CLOSED.
+  Galician open data: only GitHub is reachable (HF, Wikimedia, Xunta, ILG, OPUS, UD site: HTTP 000). Proxecto Nós already covers corpora/models/ASR/TTS ⇒ no self-contained Galician resource worth doing.
+- **Lean:** `ErdosResearch/KawaneCGE.lean` (Extra): Kawane's Lemma (4) (CGE) for e₆ = 1 in both regimes (`pseudoperfect_cge_k1`, `pseudoperfect_cge_general`),
+  plus the links to their code conditions (`two_D_add_five_A_le`, `qg_add_two_A_le`). Standard axioms, no sorry. Non-vacuity script `scripts/kawane_v3_check/cge_k1_instances.py`. Details in `notes/kawane-v3-review.md`.
