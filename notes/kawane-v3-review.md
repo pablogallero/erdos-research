@@ -175,3 +175,23 @@ which is what makes our run valuable as a cross-check if theirs is correct.
   0 mismatches against brute-force subset sums of p^k N for k ≤ 2. `20000 3` (≈ 8 min): **58 instances, 0 mismatches** (k ≤ 3).
 - **Still on paper only:** Lemma (5), the hole bookkeeping, multi-ray combination, and their C++ / its run.
 
+
+## Session 188 (2026-12-10): Lemma (5) (dual bounds, ceiling/abundance pruning, sixth-prime slivers) in Lean
+
+- `ErdosResearch/KawaneDualBound.lean` (Extra; standard axioms, no sorry; ≈ 34 s), with `I(n) = Nat.abundancyIndex n = σ(n)/n`:
+  - `abundancyIndex_mul` (multiplicative on coprime factors), `abundancyIndex_prime_pow_lt` (`I(p^e) < p/(p−1)`),
+    `abundancyIndex_le/lt_prod_primeFactors` (`I(b) ≤ ∏_{p∣b} p/(p−1)`, strict if `b ≠ 1`), `abundancyIndex_mul_le/lt_ub` (`I(ab) < I(a)·∏_{p∣b} p/(p−1)`, i.e. `I(n) < I_ub`).
+  - `deficient_of_ub_le_two` (ceiling pruning `I_ub ≤ 2` is sound), `not_deficient_of_lo` / `abundant_of_lo` (abundance pruning `I_lo ≥ 2`: every other box element is a proper
+    multiple of a non-deficient number, hence abundant and not primitive; `I_lo ≤ I(n)` is Mathlib's `abundancyIndex_le_of_dvd`).
+  - Slivers: `abundancyIndex_mul_prime_anti` + `not_deficient_mul_prime_of_le` ("certified `m·P_lo` kills every prime `q ≤ P_lo`"), `deficient_mul_prime_pow_of_ge`
+    (`I(m)·Q/(Q−1) ≤ 2`, `q ≥ Q` ⇒ `m q^e` deficient for all `e`).
+- **Link to their code (`certify_concrete_base`, l.744–860), new reading this session:** with `σ = σ(m)`, `D = 2m − σ`: l.748 returns when `D·q_min ≥ 2m`
+  (`deficient_mul_prime_pow_of_code`); `p_hi = ⌊(σ−1)/D⌋` bounds the e₆ = 1 loop (`not_abundant_mul_prime_of_code`: `σ ≤ qD` ⇒ `m q` not abundant). For e₆ ≥ 2 they try **only one prime**,
+  `p2u = ⌈σ/D⌉`. At first sight this looks like a gap (several primes between `σ/D` and `2m/D`?), but it is not: `2m/D − σ/D = 1`, so the window `σ ≤ qD < 2m = σ + D` holds for at most one `q`
+  (`eq_of_window`), and that `q` is `p2u` exactly as the code computes it (`eq_ceil_of_window`, including the `D ∣ σ` case). Primes `q ≤ p_hi` with e₆ ≥ 2 are multiples of the abundant `m q`.
+- Sanity / non-vacuity: `scripts/kawane_v3_check/dual_bound_instances.py 20000 400` (≈ 4.6 min with owf running): ≈ 750 k instances of (a)/(b), 537 window cases (`m q` not abundant but `m q^e`
+  abundant for some e ≤ 6), **0 mismatches**.
+- **Bridge test (Lemma 2) = our `Bridge`, now in Lean:** `bridge_filter_eq` (the proper divisors of `p m0` below `m0 = p^e u` are those of `m0` plus `p^(e+1) d'`, `d' ∣ u`, `p d' < u`;
+  disjoint when `p ∤ u`) and `bridge_iff_code` (`Bridge A p (p^e u)` ⇔ `m0 + 2A ≤ s(m0) + p·∑ p^e d' + 1`, i.e. their `p·∑_{d'<u/p} p^e d' ≥ D(m0) + 2A − 1`). This replaces the session 187 paper check.
+- **Not formalised:** the Pareto/Dickson leaf enumeration inside a sliver (`find_minA_fixed`; audited on paper in session 182), the hole bookkeeping, multi-ray combination, their C++ run.
+  With this, **all five Kawane lemmas (and the bridge test) have their mathematical content checked in Lean from their stated hypotheses**; what is left is bookkeeping and the implementation/run.
