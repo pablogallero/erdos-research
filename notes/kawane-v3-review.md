@@ -120,3 +120,18 @@ which is what makes our run valuable as a cross-check if theirs is correct.
   `deficient_of_squarefree_of_odd_of_not_three_dvd`, `nine_le_card_of_squarefree_abundant`; standard axioms, no sorry). The 1 + 169 enumeration is not in Lean.
   ⇒ **their claim holds.** Its first half (squarefree ⇒ ω ≥ 9, with 101 053 625 squarefree OPAN(7)) is AHMP 2019 and is not re-checked: too heavy for the CPU owf needs.
 - Pablo decides on card #329 whether to reproduce their ω = 6 run in a networkless Job, and whether our note stays worth writing.
+
+## Session 185 (2026-12-10): CGE regime k = 1 (e₆ = 1) proved in Lean
+
+- `ErdosResearch/KawaneCGE.lean` (Extra; standard axioms, no sorry):
+  - `pseudoperfect_cge_k1`: m deficient (s = s(m) < m, D = m − s ≥ 2), core `[A, s − A]` ⊆ SS(proper divisors of m) (`SymInterval`), q prime with q ∤ m,
+    q ≥ D + 2A, m ≥ 2D + 5A, mq abundant and δ(mq) = s(mq) − mq in the central gap `(s − A, m + A)` ⇒ **mq is pseudoperfect**
+    (δ − q ∈ [A, s − A]; star-loop certificate with digits δ − q and 1, `StarDigits.pseudoperfect_of_digits`, e = 1).
+  - `two_D_add_five_A_le`: `p·D < 2m` (from `D(m) < 2m/p₆`) and their code condition `5A ≤ m(1 − 4/p)` (as `5Ap + 4m ≤ mp`) ⇒ `2D + 5A ≤ m`.
+  - `pseudoperfect_cge_general` (**general-k regime**): subset sums of the proper divisors of m with gaps ≤ g on [0, s], core [A, s − A], q ≥ 3 prime, q ∤ m,
+    `q g + 2A ≤ s + 1`, mq abundant and δ > s − A ⇒ mq pseudoperfect (k = first subset sum with qk ≥ δ − s + A, `first_shift`). The upper end δ < m + A is NOT needed here.
+  - `qg_add_two_A_le`: `q < D + 2A` and their `(gmax + 2)(D + 2A) ≤ m + 1` ⇒ `q g + 2A ≤ s + 1`.
+- Not vacuous: `scripts/kawane_v3_check/cge_k1_instances.py 300000` finds 3 k = 1 instances with m < 300 000 (e.g. m = 35595, q = 659, A = 3, δ = 35550)
+  and general-regime instances already at m = 315 (q = 11, A = 3, g = 2).
+- So **Lemma (4) for e₆ = 1 is now Lean-checked in both regimes** (from the hypotheses as stated; whether their code computes A, gmax and the conditions correctly is not).
+- **Still on paper only:** the e₆ ≥ 2 variant (`D(m p₆^{e₆−1})`), lemmas (1)–(3), (5), and of course their C++.

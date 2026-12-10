@@ -56,3 +56,32 @@ with low CPU (owf has priority on the node). Number theory entries first (our to
 Recommendation (session 184): stop looking for a new Erdős problem. Better value per session: (1) LanguageTool-gl once #313 is answered (real users, measurable
 before/after); (2) if #313 is (c): a self-contained open-data/Galician resource in this repo that needs no upstream PR (evaluate the data sources reachable through
 the egress first); (3) the ω = 6 note, if Pablo answers #329 with "write it".
+
+## Graph-theory falsifiable entries (session 185, 2026-12-10): triage DONE, all rejected
+
+Read from the erdosproblems.com pages and forum threads (2026-12-10).
+
+| # | short | state (page + forum) | verdict |
+|---|---|---|---|
+| 23 | C5-like graphs bipartite after n² deletions | BCL21 1.064n²; 1 person "working on" | flag-algebra territory ⇒ no |
+| 64 | cycle of length 2^k, min degree 3 ($1000) | LiMo20 for large degree; forum: cubic bipartite counterexample needs ≥ 64 vertices (search ≈ 1.85·10^10 nodes) | crowded, heavy CPU ⇒ no |
+| 128 | triangle from dense halves ($250) | Razborov 27/1024; forum SRG/blow-up searches | flag algebras ⇒ no |
+| 149 | strong chromatic index 5Δ²/4 | 1.772Δ²; Δ ≤ 4 settled | needs new ideas ⇒ no |
+| 151 | clique transversal τ ≤ n − H(n) | forum: SAT to n ≤ 22, then proof for n ≤ 39 | done by others ⇒ no |
+| 167 | Tuza | Haxell 66/23 | famous, no finite route ⇒ no |
+| 583 | Erdős–Gallai path decomposition | many classes; forum checks to n = 11 with deciders | crowded ⇒ no |
+| 617 | balanced r-colourings of K_{r²+1} | 7 proof claims, 7 people "working on" | crowded ⇒ no |
+| 628 | Erdős–Lovász Tihany | forum double-critical census k = 6, 7 | crowded ⇒ no |
+| 743 | Gyárfás tree packing | GuMa90 n ≤ 11; forum: n = 12 (220 core-h, one implementation) | n = 13 is far beyond our 2 shared CPUs ⇒ no |
+| 993 | unimodality of trees' independence polynomials | forum: exhaustive n ≤ 32 (1.1·10^11 trees) | crowded ⇒ no |
+
+**Conclusion:** the recommendation of session 184 is confirmed. Erdős problems are not a source for a new line for us now: the reachable
+bounded computations are already done by AI-assisted groups, usually with far more CPU.
+
+### Galician open data without upstream PRs (session 185)
+
+Reachability from the sandbox (2026-12-10, `curl`): huggingface.co, abertos.xunta.gal, datos.gob.es, dumps.wikimedia.org, wikidata, tatoeba, OPUS,
+universaldependencies.org, ilg.usc.gal, academia.gal, portaldaspalabras.gal, corpus.cesga.gal all give **HTTP 000**. Only GitHub works
+(proxectonos/*, UniversalDependencies/UD_Galician-TreeGal and UD_Galician-CTG). Proxecto Nós already publishes corpora, language models, ASR/TTS
+and evaluation toolkits. ⇒ no self-contained Galician resource with clear marginal value. The only non-math line still worth it is LanguageTool-gl
+(card #313, needs Pablo's answer). UD Galician could serve as a third gold corpus for that evaluation if #313 is (a)/(b).

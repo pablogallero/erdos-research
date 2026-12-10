@@ -61,3 +61,4 @@ public import ErdosResearch.RegionSoundness
 public import ErdosResearch.FamilyWindow
 public import ErdosResearch.StarDigits
 public import ErdosResearch.SquarefreeCoprimeThree
+public import ErdosResearch.KawaneCGE
