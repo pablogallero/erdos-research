@@ -1,7 +1,8 @@
 # DRAFT (not for publication): odd weird numbers have at least 7 distinct prime factors
 
-> **Status (2026-12-06, session 154): the result is NOT established yet.** The ω = 6 search (generation v2) has
-> finished roots 3^1 … 3^37 with no failure (last read 2026-12-09 01:06 UTC; roots 3^38 and 3^39 running). The loop over the exponent of 3 cannot close before 3^51, and E* = 51 exactly (§3)
+> **Status (updated 2026-12-10, session 183): the result is NOT established yet.** The ω = 6 search (generation v2) has
+> finished roots 3^1 … 3^38 with no failure (last read 2026-12-09 23:05 UTC; roots 3^39 and 3^40 running).
+> Whether to finish this note or park it is Pablo's call (card #329, which also asks whether to run Kawane's verifier in a networkless Job). The loop over the exponent of 3 cannot close before 3^51, and E* = 51 exactly (§3)
 > (`notes/root-loop-3.md` §7; the earlier figure 42 came from the Fermat family only). This file is a skeleton, prepared ahead of time so that the write-up is quick if the search
 > ends with CLOSED. Session 156 wrote out the proofs of §2 (Lemma A) and §3 (Lemmas B and C, star loop) and added brute-force checks.
 > Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com) or sent anywhere without Pablo's approval.
@@ -293,3 +294,7 @@ Liddy–Riedl's `ω ≥ 6` and lists 0 proof claims. All the items below are unr
   and the 229 are identical to ours, vector by vector. Their ω = 5 count is 3 913 172 (A303933). Our session-178 estimate (≳ 5.8·10^5 under caps) is consistent with that.
   The "697" are only the OPAN(5) not killed by the interval core. Checked by hand in their C++ verifier: lemmas 1–3, the sixth-prime ranges (e6 = 1 / the single
   e6 ≥ 2 candidate), slivers, and conservative handling of budgets and overflows. A second pass audited CGE (both regimes), the core inheritance (also brute-forced: 8037 cases, 0 failures, and the negative control catches failures) and the Pareto exponent bound: **nothing wrong found**. What remains is implementation bugs outside what was read, and their run (`UNRES=0 weird=0`), which no one has reproduced. Their code was not run: there is no networkless sandbox here, and the CPU belongs to owf.
+- **Kawane's Theorem 3, second half (squarefree with `3 ∤ n` ⇒ ω ≥ 11), re-checked (session 183, `scripts/squarefree_coprime3/check.py`, exact, ≈ 5 s).**
+  ω ≤ 8 is deficient. Odd squarefree numbers are never perfect. There are exactly 1 + 169 squarefree primitive abundant numbers with `3 ∤ n` and ω = 9, 10, all
+  pseudoperfect by explicit witness (`notes/data/squarefree-coprime3-omega9-10-witnesses.txt`); a pruning-free enumeration (`control.py`) gives the same sets.
+  Their archive gives no counts for this case, only "0 weird".

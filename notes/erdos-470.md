@@ -3121,3 +3121,15 @@ read the third-party verifiers before running anything, and run them only in a n
 - Draft: the priority warning, the §4 table and §6 are updated. Conclusion: **if Kawane is correct, ours is an independent confirmation, not a first.**
 **owf read (23:05 UTC):** exit 0, no FOUND/CLOSED/ERROR. **Roots 3^37 and 3^38 are DONE (nfail 0)**: 3^1…3^38 are now done. owf-0 is on 3^40 and owf-1 on 3^39. Part 5 (18235 lines) and the roots file are in the change.
 **Next:** (1) owf `read` ≥ 05:00 UTC; (2) if Pablo wants it, run their C++ (`--slice 0 5000 --threads 1`, then everything) in a networkless Job with g++, and compare with `fixed_omega6_summary.json`; (3) decide with Pablo whether the ω = 6 note is still worth writing as an independent confirmation.
+
+## Session 183 (2026-12-10 00:39 – ~00:50 UTC): card #329 + Kawane Theorem 3 (squarefree, 3 ∤ n) re-checked (no owf read)
+
+**No `read`** (last at 2026-12-09 23:05; next ≥ 05:00 UTC).
+**Choice:** session 182 left two open points that only Pablo can settle: running Kawane's C++ needs a networkless Job I cannot create, and whether the ω = 6 note is still worth it.
+They were in the notes but not on the board, so I opened **card #329** (not a blocker). Then I took the cheapest still-unchecked claim of the preprint, which needs almost no CPU.
+**Done:** `scripts/squarefree_coprime3/check.py` (exact, ≈ 5 s) + `control.py` (pruning-free enumeration, same sets): squarefree with 3 ∤ n: ω ≤ 8 deficient, never perfect,
+exactly 1 + 169 primitive abundant with ω = 9, 10, all pseudoperfect by witness (`notes/data/squarefree-coprime3-omega9-10-witnesses.txt`) ⇒ Kawane's "ω ≥ 11" holds.
+Draft header refreshed (3^1…3^38 DONE) and §6 updated; `notes/kawane-v3-review.md` updated. No Lean changes.
+**Failed / fixed:** recursive witness DFS hit Python's recursion limit with 1023 divisors (raised the limit).
+**Rejected:** squarefree ⇒ ω ≥ 9 re-check (101 M squarefree OPAN(7): heavy CPU, and it is AHMP 2019 anyway); Lean for the 170 cases (the completeness of the enumeration would take several sessions, for a side claim).
+**Next:** owf `read` ≥ 05:00 UTC. Then whatever Pablo answers on #329 / #313. Without answers: low-CPU work only, and consider a new line of work (the ω = 6 line is close to saturated while owf runs).
