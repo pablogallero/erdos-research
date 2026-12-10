@@ -116,5 +116,7 @@ which is what makes our run valuable as a cross-check if theirs is correct.
   ω ≤ 8 is deficient (`∏_{p=5..29}(1+1/p) < 2`); an odd squarefree n is never perfect (`2^ω ∣ σ(n)`); there are **exactly 1 (ω = 9) + 169 (ω = 10)**
   squarefree primitive abundant numbers with 3 ∤ n, and every one of them has an explicit set of distinct proper divisors summing to σ − 2n, re-checked exactly
   (`notes/data/squarefree-coprime3-omega9-10-witnesses.txt`). Control `control.py`: plain enumeration over prime combinations (no pruning) gives the same 1 + 169 sets.
+  The "ω ≤ 8 ⇒ deficient" step is now also proved in Lean (session 184, `ErdosResearch/SquarefreeCoprimeThree.lean`, Extra:
+  `deficient_of_squarefree_of_odd_of_not_three_dvd`, `nine_le_card_of_squarefree_abundant`; standard axioms, no sorry). The 1 + 169 enumeration is not in Lean.
   ⇒ **their claim holds.** Its first half (squarefree ⇒ ω ≥ 9, with 101 053 625 squarefree OPAN(7)) is AHMP 2019 and is not re-checked: too heavy for the CPU owf needs.
 - Pablo decides on card #329 whether to reproduce their ω = 6 run in a networkless Job, and whether our note stays worth writing.

@@ -3133,3 +3133,14 @@ Draft header refreshed (3^1…3^38 DONE) and §6 updated; `notes/kawane-v3-revie
 **Failed / fixed:** recursive witness DFS hit Python's recursion limit with 1023 divisors (raised the limit).
 **Rejected:** squarefree ⇒ ω ≥ 9 re-check (101 M squarefree OPAN(7): heavy CPU, and it is AHMP 2019 anyway); Lean for the 170 cases (the completeness of the enumeration would take several sessions, for a side claim).
 **Next:** owf `read` ≥ 05:00 UTC. Then whatever Pablo answers on #329 / #313. Without answers: low-CPU work only, and consider a new line of work (the ω = 6 line is close to saturated while owf runs).
+
+## Session 184 (2026-12-10 02:05 – ~02:30 UTC): Lean, squarefree odd with 3 ∤ n and ω ≤ 8 ⇒ deficient (no owf read)
+
+**No `read`** (last at 2026-12-09 23:05; next ≥ 05:00 UTC). Cards #329 (Kawane C++ Job / is the ω = 6 note still worth it) and #313 (LanguageTool-gl) are still open with Pablo; neither is a blocker.
+**Choice:** low CPU (owf needs the node's CPU), independent of Pablo, and it turns the arithmetic half of the claim checked in session 183 into a kernel-checked proof.
+**Done:** `ErdosResearch/SquarefreeCoprimeThree.lean` (Extra, 30 s): `sigma_one_of_squarefree` (σ(n) = ∏(p+1)), `prod_g_le` (exchange argument, T = {5,…,29}, ∏ (p+1)/p ≤ 59719680/30808063 ≈ 1.938),
+`deficient_of_squarefree_of_odd_of_not_three_dvd`, `nine_le_card_of_squarefree_abundant`. Standard axioms, no sorry, `check-lean-sources.py` OK, `lake build ErdosResearchExtra` OK.
+Draft §6 and `notes/kawane-v3-review.md` updated.
+**Failed / fixed:** `Nat.Squarefree.factorization_le_one` does not exist (use `Nat.squarefree_iff_factorization_le_one`); the constant in a first draft was wrong (checked with Fractions before compiling).
+**New line evaluation:** `notes/new-line-evaluation.md`. All 8 "decidable" Erdős problems and the 17 number-theory "verifiable/falsifiable" ones were read (teorth/erdosproblems data + pages): none is reachable with our CPU, or they are crowded (#699). Recommendation: no new Erdős problem; LanguageTool-gl (#313) or an open-data/Galician resource without upstream PRs, or the ω = 6 note if #329 says so.
+**Next:** owf `read` ≥ 05:00 UTC (commit the changed parts). Then act on #329 / #313 if they are answered.
