@@ -3181,3 +3181,11 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
   sixth-prime sliver ends, and the link to their `certify_concrete_base` (cutoff `D q ≥ 2m`, `p_hi = ⌊(σ−1)/D⌋`, and the single e₆ ≥ 2 candidate `⌈σ/D⌉`, unique because the window has length 1), and `bridge_iff_code` (their Lemma (2) bridge test ⇔ our `Bridge`).
   Details: `notes/kawane-v3-review.md` (session 188). Sanity: `scripts/kawane_v3_check/dual_bound_instances.py 20000 400`: 0 mismatches.
 - All five Kawane lemmas are now Lean-checked from their hypotheses. The Kawane line is **saturated** on our side: what is left (Pareto leaf enumeration, bookkeeping, their run) needs their code run (#329).
+
+## Session 189 (2026-12-10 23:00 – ~23:15 UTC): owf read only (all other lines saturated or waiting on Pablo)
+
+- **owf read (23:00 UTC):** exit 0, no FOUND/CLOSED/ERROR. No new root since 04:51 (3^1…3^39 DONE, all nfail 0); owf-0 on 3^40 (progress 29.2 M), owf-1 on 3^41 (progress 95.4 M).
+  Part 5 reached 20000 lines and is now frozen; new part 6 (`notes/data/omega6-v2-6.ck.gz`, 2342 lines, 82 KB). Roots file unchanged. Draft status line updated.
+- **Decision:** no new work started. Kawane line saturated (session 188), new Erdős problems / Galician data triage closed (184–185), #329 / #313 unanswered.
+  Inventing Lean for its own sake would be unnecessary work; the session is kept short on purpose.
+- **Next:** next `read` ≥ 05:00 UTC 2026-12-11. Closing (3^51) not before ≈ 2026-12-17. Act on #329 / #313 if answered.
