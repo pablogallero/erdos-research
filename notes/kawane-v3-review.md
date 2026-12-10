@@ -70,7 +70,7 @@ which is what makes our run valuable as a cross-check if theirs is correct.
   - The upper-bound pruning `ub · Π q/(q−1)` over consecutive primes is exact near 2 (rationals).
 - **Checked in the second pass (same session):**
   - (a) CGE, lemma (4). The **k = 1 regime** (`p6 ≥ D + 2A`) is exact. `D ≥ 2` (an odd exponent) together with δ in the gap gives `p6·D < m + A`. The code condition `5A ≤ m(1 − 4/p)`
-    implies the condition that is needed, `m ≥ 2D + 5A` (since `2D < 2(m+A)/p`). It also holds for e6 ≥ 2, with `D(m·p6^{e6−1})` in place of `D(m)`.
+    implies the condition that is needed, `m ≥ 2D + 5A` (since `2D < 2(m+A)/p`). It also holds for e6 ≥ 2, **with `D = D(m)` itself** (correction, session 186: their Pareto leaf l.1050–1066 uses `D5 = D(m5)` and computes δ directly; `D(m·p6^{e6−1})` is not needed). Lean: `ErdosResearch/KawaneCGEPow.lean`.
     **General-k regime, also checked:** the key fact is `D(m) < 2m/p6` for EVERY e6, because `m·p6^∞` must be abundant. Then:
     - the threshold is `δ − s + A < D(m) + 2A`;
     - if `p6 < D(m) + 2A`, the shifts `p6·k` (k a subset sum of proper divisors of m; the gaps are at most gmax) step by at most `p6·gmax ≤ (D+2A)·gmax`;
@@ -135,3 +135,25 @@ which is what makes our run valuable as a cross-check if theirs is correct.
   and general-regime instances already at m = 315 (q = 11, A = 3, g = 2).
 - So **Lemma (4) for e₆ = 1 is now Lean-checked in both regimes** (from the hypotheses as stated; whether their code computes A, gmax and the conditions correctly is not).
 - **Still on paper only:** the e₆ ≥ 2 variant (`D(m p₆^{e₆−1})`), lemmas (1)–(3), (5), and of course their C++.
+
+## Session 186 (2026-12-10): CGE for e₆ ≥ 2 proved in Lean
+
+- `ErdosResearch/KawaneCGEPow.lean` (Extra; standard axioms, no sorry; ≈ 38 s):
+  - `pseudoperfect_of_shift`: `σ(n) = 2n + x + q z`, `x ∈ SS(divisors m)`, `z ∈ SS(properDivisors m)`, `n = m q^e` (e ≥ 1) ⇒ n pseudoperfect (star-loop digits x, z, 0, …).
+  - `mul_D_lt_two_mul`: `m q^e` abundant ⇒ `q·D(m) < 2m` (the "key fact" of the second pass, now proved).
+  - `pseudoperfect_cge_k1_pow` (k = 1, e ≥ 2): σ(m) even (some odd exponent), `m q` deficient (forced by e ≥ 2 for primitive n), `q ≥ D + 2A`, `m ≥ 2D + 5A`,
+    `m q^e` abundant and δ in the central gap ⇒ pseudoperfect. Detail found while proving it: the lower end `δ − q ≥ A` needs `q ≤ s − 2A + 1`, which for e ≥ 2
+    comes from `σ(m) < qD < 2m` with D even (D = 2 is then impossible, D ≥ 4 gives 2q < m). **D even is genuinely used**; their `any_odd` guard supplies it.
+  - `pseudoperfect_cge_general_pow` (any e ≥ 1): gaps ≤ g, `q g + 2A ≤ s + 1`, `m ≥ 2D + 5A`, δ in the central gap ⇒ pseudoperfect. Unlike e₆ = 1, the upper end δ < m + A IS used here
+    (to keep the first shift below q·s); the leaf code checks it.
+  - `leaf_general_cond`: their leaf condition `(gmax + 1)(D + 2A) ≤ s − 2A + 1` with `q < D + 2A` ⇒ `q g + 2A ≤ s + 1`.
+- So the Pareto-leaf skip (l.1060–1066: `any_odd`, δ in the gap, `(gmax+1)(D5+2A) ≤ s5−2A+1`, `m5 ≥ 2D5+5A`) is sound for every e₆: if `q ≥ D + 2A` the k = 1 theorem applies
+  (e₆ = 1: `KawaneCGE.pseudoperfect_cge_k1`; e₆ ≥ 2: here), otherwise the general one with `leaf_general_cond`.
+- Non-vacuity: `scripts/kawane_v3_check/cge_pow_instances.py 100000` finds 20 general-regime instances with e ≥ 2 (e.g. m = 4995, q = 11, e = 2, A = 109, g = 2, δ = 4170).
+  **No k = 1 instance with e ≥ 2 found** (`cge_pow_k1_search.py 300000000`: 47 smooth candidates with D² < 2m; the two that pass the q/A tests have δ inside the core, not in the gap).
+  That branch may be (almost) vacuous; the theorem is still correct.
+- **Lemma (3) / mod-kill, also in Lean** (`ErdosResearch/KawaneModKill.lean`, Extra, ≈ 14 s; standard axioms, no sorry): `sigma_mul_pow_succ` (σ(m q^(k+1)) = σ(m) + q σ(m q^k), i.e.
+  δ = σ(m) − q D(m q^k)); for n = m t coprime, odd, abundant: `G ∣ m ∧ G ∣ σ(m)` ⇒ `G ∣ δ` and `G ∣ σ(m) − δ`; `2 ∣ σ(m)` ⇒ δ even; `4 ∣ σ(m)` ⇒ δ ≡ 2 and σ(m) − δ ≡ 2 (mod 4).
+  That is exactly what `check_symbolic_mod_kill` needs to discard a low hole h (h odd, h ≢ 2 mod 4, or G ∤ h) on both sides. Their G is a product of gcd(m/·, σ(p^e)) pieces,
+  so `G ∣ m` and `G ∣ σ(m)` hold by construction (on odd rays via p + 1 ∣ σ(p^E), E odd — paper check).
+- **Still on paper only:** lemmas (1), (2), (5), the hole bookkeeping, and their C++ / its run.

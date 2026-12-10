@@ -62,3 +62,5 @@ public import ErdosResearch.FamilyWindow
 public import ErdosResearch.StarDigits
 public import ErdosResearch.SquarefreeCoprimeThree
 public import ErdosResearch.KawaneCGE
+public import ErdosResearch.KawaneCGEPow
+public import ErdosResearch.KawaneModKill

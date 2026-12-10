@@ -82,3 +82,5 @@ Sums: everything 1804 s; default build without OddWeirdPlans **1333 s**; the mod
 - Session 181 (2026-12-09): `ErdosResearch/StarDigits.lean` (Extra) builds in ≈ 32 s; `ErdosResearchExtra` link 12 s. Default build unchanged.
 - Session 184 (2026-12-10): `ErdosResearch/SquarefreeCoprimeThree.lean` (Extra) builds in ≈ 30 s (`lake env lean` ≈ 10 s user); `ErdosResearchExtra` link 13 s. Default build unchanged.
 - Session 185 (2026-12-10): `ErdosResearch/KawaneCGE.lean` (Extra) `lake env lean` ≈ 24 s (≈ 6 s user); `lake build ErdosResearchExtra` 2 min 7 s wall, link 14 s. Default build unchanged.
+- Session 186 (2026-12-10): `ErdosResearch/KawaneCGEPow.lean` (Extra) builds in ≈ 38 s (`lake env lean` 45 s wall, ≈ 13 s user); `ErdosResearchExtra` link 12 s. Default build unchanged.
+- Session 186: `ErdosResearch/KawaneModKill.lean` (Extra) builds in ≈ 14 s. Default build unchanged.

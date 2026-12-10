@@ -3153,3 +3153,13 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
   Galician open data: only GitHub is reachable (HF, Wikimedia, Xunta, ILG, OPUS, UD site: HTTP 000). Proxecto Nós already covers corpora/models/ASR/TTS ⇒ no self-contained Galician resource worth doing.
 - **Lean:** `ErdosResearch/KawaneCGE.lean` (Extra): Kawane's Lemma (4) (CGE) for e₆ = 1 in both regimes (`pseudoperfect_cge_k1`, `pseudoperfect_cge_general`),
   plus the links to their code conditions (`two_D_add_five_A_le`, `qg_add_two_A_le`). Standard axioms, no sorry. Non-vacuity script `scripts/kawane_v3_check/cge_k1_instances.py`. Details in `notes/kawane-v3-review.md`.
+
+## Session 186 (2026-12-10 04:50 – ~05:30 UTC): owf read (3^39 DONE) + Lean CGE for e₆ ≥ 2 (Kawane Lemma 4)
+
+- **owf read (04:51):** exit 0, no FOUND/CLOSED/ERROR, **3^39 DONE** (nfail 0, skip 171) ⇒ roots 3^1…3^39 done. owf-0 on 3^40 (10 M nodes), owf-1 on 3^41 (7 M).
+  Part 5 = 19885 lines (640 KB), in the change with the roots file. Next `read` ≥ 11:00 UTC.
+- **Lean:** `ErdosResearch/KawaneCGEPow.lean` (Extra, ≈ 38 s): CGE for every e₆ ≥ 1 with `D = D(m)` (as in their Pareto-leaf code; the review's "D(m p₆^{e₆−1})" was a slip, corrected),
+  incl. the proved fact `q D(m) < 2m` from abundance, and the k = 1 branch for e₆ ≥ 2 (needs D even, i.e. `any_odd`). Standard axioms, no sorry, checker OK, Extra build OK.
+  Non-vacuity: general regime yes (20 instances, m < 10^5); k = 1 with e₆ ≥ 2: none found (maybe vacuous). Details: `notes/kawane-v3-review.md` (session 186).
+- Also `ErdosResearch/KawaneModKill.lean` (Extra, ≈ 14 s): Lemma (3) identity + the mod-kill guarantees (G ∣ δ, δ even, δ ≡ 2 mod 4, and the same for σ(m) − δ).
+- Kawane Lemma (4) is now Lean-checked from its hypotheses for all e₆, and Lemma (3)'s arithmetic too. Left on paper: lemmas (1), (2), (5) and the C++ run (#329, Pablo).
