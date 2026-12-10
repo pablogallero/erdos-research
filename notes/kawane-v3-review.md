@@ -157,3 +157,21 @@ which is what makes our run valuable as a cross-check if theirs is correct.
   That is exactly what `check_symbolic_mod_kill` needs to discard a low hole h (h odd, h ≢ 2 mod 4, or G ∤ h) on both sides. Their G is a product of gcd(m/·, σ(p^e)) pieces,
   so `G ∣ m` and `G ∣ σ(m)` hold by construction (on odd rays via p + 1 ∣ σ(p^E), E odd — paper check).
 - **Still on paper only:** lemmas (1), (2), (5), the hole bookkeeping, and their C++ / its run.
+
+## Session 187 (2026-12-10): Lemmas (1) (chain part) and (2) (infinite-exponent stability) proved in Lean
+
+- `ErdosResearch/KawaneStability.lean` (Extra; standard axioms, no sorry; ≈ 33 s). Definitions: `Dense K A N` (every proper divisor `d ≥ K` has `d + 2A − 1 ≤ ∑_{w ∣ N, w < d} w`),
+  `Bridge A p N` (`N + 2A − 1 ≤ ∑_{w ∣ pN, w < N} w`), `HighPow K p N` (every `y ∣ N` with `p y ∤ N` is `≥ K`; true for `N = p^e u` with `K ≤ p^e`: `highPow_of_pow`, no `p ∤ u` needed).
+  - `symInterval_of_dense` (Lemma 1, chain part): the small-divisor interval `[A, S_K − A]` plus `Dense` ⇒ `SymInterval N.properDivisors A`, i.e. `[A, s(N) − A]`.
+  - `dense_mul`, `bridge_mul`, `highPow_mul`, `dense_pow_mul` (Lemma 2): all three scale from `N` to `p N`, hence to `p^k N` for every k. Key step `sum_filter_mul_ge`
+    (divisors of pM below pd ⊇ p·(those of M below d) ∪ {1}) and `scale_arith` (needs **A ≥ 1**; Kawane has A ≥ 3).
+  - `filter_lt_pow_mul`: the proper divisors `< K` of `p^k N` are those of `N`, so the small core is checked once.
+  - `symInterval_pow_mul'`: core of `p^e u` (small interval + Dense + Bridge, `K ≤ p^e`) ⇒ `[A, s(p^(e+k) u) − A]` covered for all k.
+  - Their bridge test `p·∑_{d' ∣ u, d' < u/p} p^e d' ≥ D(m0) + 2A − 1` is equivalent to our `Bridge` (the divisors of `p m0` below `m0` are those of `m0` plus `p^(e+1) d'`, d' < u/p;
+    paper check, not in Lean). The bridge also scales (`bridge_mul`), as the paper says ("the inequality bridges m0").
+  - Single ray only: the paper's "simultaneously for all E_i ≥ e_i" (several rays) follows by applying the theorem one prime at a time, since `Dense`/`Bridge` for the
+    other prime are again needed at the new base — that bookkeeping is on paper. Not formalised: the low holes `H_low`, the upper band `[m + A, σ(m) − A]`, Lemma (5).
+- Non-vacuity / sanity: `scripts/kawane_v3_check/stability_instances.py` (K = p^e for the smallest prime p, minimal A ≥ 1): `3000 2` gives 7 instances (e.g. 315 = 3²·35, K = 9, A = 3),
+  0 mismatches against brute-force subset sums of p^k N for k ≤ 2. `20000 3` (≈ 8 min): **58 instances, 0 mismatches** (k ≤ 3).
+- **Still on paper only:** Lemma (5), the hole bookkeeping, multi-ray combination, and their C++ / its run.
+
