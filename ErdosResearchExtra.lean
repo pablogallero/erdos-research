@@ -64,3 +64,4 @@ public import ErdosResearch.SquarefreeCoprimeThree
 public import ErdosResearch.KawaneCGE
 public import ErdosResearch.KawaneCGEPow
 public import ErdosResearch.KawaneModKill
+public import ErdosResearch.KawaneStability

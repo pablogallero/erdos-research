@@ -3163,3 +3163,13 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
   Non-vacuity: general regime yes (20 instances, m < 10^5); k = 1 with e₆ ≥ 2: none found (maybe vacuous). Details: `notes/kawane-v3-review.md` (session 186).
 - Also `ErdosResearch/KawaneModKill.lean` (Extra, ≈ 14 s): Lemma (3) identity + the mod-kill guarantees (G ∣ δ, δ even, δ ≡ 2 mod 4, and the same for σ(m) − δ).
 - Kawane Lemma (4) is now Lean-checked from its hypotheses for all e₆, and Lemma (3)'s arithmetic too. Left on paper: lemmas (1), (2), (5) and the C++ run (#329, Pablo).
+
+## Session 187 (2026-12-10 07:00 – ~07:40 UTC): Lean, Kawane Lemmas (1) (chain part) and (2) (stability) (no owf read)
+
+- **No `read`** (last at 04:51; next ≥ 11:00 UTC). Cards #329 (Kawane Job / ω = 6 note) and #313 (LanguageTool-gl) are still unanswered; #288 is Pablo's submit. Not blockers.
+- **Lean:** `ErdosResearch/KawaneStability.lean` (Extra, ≈ 33 s; standard axioms, no sorry, checker OK, `lake build ErdosResearchExtra` OK): `symInterval_of_dense` (Lemma 1, chain part:
+  small-divisor interval + inductive condition ⇒ `[A, s − A]`), `dense_pow_mul` (Lemma 2: `Dense`, `Bridge`, `HighPow` scale from N to p^k N; needs A ≥ 1), `filter_lt_pow_mul`
+  (the divisors < K are unchanged along the ray), `symInterval_pow_mul'` (all together). Details: `notes/kawane-v3-review.md` (session 187).
+- Non-vacuity: `scripts/kawane_v3_check/stability_instances.py 20000 3`: 58 instances, 0 mismatches against brute force for p^k N, k ≤ 3.
+- Kawane lemmas now in Lean from their hypotheses: (1) chain part, (2) single ray, (3) arithmetic, (4) all e₆. Left on paper: (5), hole bookkeeping, multi-ray combination, their C++ run.
+
