@@ -108,3 +108,13 @@ which is what makes our run valuable as a cross-check if theirs is correct.
 - owf continues as it is: low cost, and it is the independent cross-check. It does not justify more resources. A **discrepancy** (FOUND) would be the important result.
 - Next step: reproduce their run (point 2), in a networkless Job with g++. A slice first, then all of it, compared against `fixed_omega6_summary.json`. That is Pablo's call (CPU and sandbox).
   The audit on paper has nothing left that is cheap.
+
+## Session 183 (2026-12-10): Theorem 3, squarefree with 3 ∤ n ⇒ ω ≥ 11, checked independently
+
+- Their archive states only "omega_7_to_8_abundant_count 0, omega_9_weird 0, omega_10_weird 0" (`part1_odd_weird_omega7_and_controls.json`), with no counts and no witnesses.
+- Our own exact check `scripts/squarefree_coprime3/check.py` (Fractions and integers only, ≈ 5 s, no code shared with theirs):
+  ω ≤ 8 is deficient (`∏_{p=5..29}(1+1/p) < 2`); an odd squarefree n is never perfect (`2^ω ∣ σ(n)`); there are **exactly 1 (ω = 9) + 169 (ω = 10)**
+  squarefree primitive abundant numbers with 3 ∤ n, and every one of them has an explicit set of distinct proper divisors summing to σ − 2n, re-checked exactly
+  (`notes/data/squarefree-coprime3-omega9-10-witnesses.txt`). Control `control.py`: plain enumeration over prime combinations (no pruning) gives the same 1 + 169 sets.
+  ⇒ **their claim holds.** Its first half (squarefree ⇒ ω ≥ 9, with 101 053 625 squarefree OPAN(7)) is AHMP 2019 and is not re-checked: too heavy for the CPU owf needs.
+- Pablo decides on card #329 whether to reproduce their ω = 6 run in a networkless Job, and whether our note stays worth writing.
