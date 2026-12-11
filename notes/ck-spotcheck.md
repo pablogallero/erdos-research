@@ -75,3 +75,15 @@ The run was cut by its 20-minute timeout (owf holds the CPUs; the run got 6.5 CP
   **14 667 numbers, all pseudoperfect by a re-checked witness, 0 UNKNOWN, 0 FAIL.** Roots covered by non-empty slices: 3^1…3^27 (before, only up to 3^15).
 - **Still open:** 73 lines not reached (timeout); roots 3^28+ still give empty EMAX ≤ 2 slices in this sample. Next: (1) finish the 73 lines (`relist` on the unfinished ones);
   (2) stratified sample by root with j ≥ 3 lines from 3^28+ (look for non-empty slices; EMAX 3 for the last prime only, if cheap); (3) on CLOSED, a run on the final checkpoint.
+
+## Session 191 (2026-12-11 04:07–05:40 UTC): the 73 unreached lines + stratified sample of roots 3^28+
+
+- **Rest of the session-189 sample:** the 73 lines that session 190 did not reach were resolved against the parts (all uniquely; prefix match of the old 120-character lines)
+  and re-run with `relist`, EMAX 2, budget 1e5 (40 min). **All 73 done:** 66 OK, 7 TOO_BIG; 15 non-empty slices, **6 848 numbers, all pseudoperfect by a re-checked witness, 0 UNKNOWN, 0 FAIL**.
+  Non-empty slices now include roots 3^29, 3^33, 3^37. Output `notes/data/ck-spotcheck-s191-rest.txt`.
+  ⇒ The whole seed-190 sample (225 lines) is finished: 15 TOO_BIG in total (8 + 7), 0 FAIL; 39 non-empty slices with 14 667 + 6 848 = **21 515 numbers**, all pseudoperfect.
+- **Stratified sample (roots 3^28…3^41, 8 random lines per root, seed 191; input `notes/data/ck-spotcheck-strat-in.txt`):** EMAX 2, budget 1e5, 44-min timeout. 103/112 lines reached
+  (roots 3^28…3^39 complete, 7/8 of 3^40, 3^41 not reached): **103 OK, 0 TOO_BIG, 0 FAIL, 0 UNKNOWN**; 6 non-empty slices (roots 3^32, 3^33 ×2, 3^34, 3^37 ×2), **193 numbers, all pseudoperfect**.
+  Output `notes/data/ck-spotcheck-s191-strat.txt`. As expected, deep lines are mostly empty at EMAX ≤ 2 (97/103), so the check there is thin, but not vacuous.
+- **Next:** (1) on CLOSED, run the tool on a fresh sample of the final checkpoint (incl. roots 3^40…3^51) and cite it in §5; (2) optional: the 7 + 8 TOO_BIG lines with a larger budget (low priority).
+  The spot-check line is otherwise saturated until owf closes.

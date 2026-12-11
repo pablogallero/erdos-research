@@ -3204,3 +3204,11 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
   roots 3^1…3^27. Output `notes/data/ck-spotcheck-s191.txt`. Details in `notes/ck-spotcheck.md`. Draft §5 updated.
 - **Failed:** the first re-run used the wrong file glob (part 1 missing ⇒ different sample, killed). The relist of the old output failed because that output cut lines at 120 characters (now fixed).
 - **Next:** finish the 73 lines, then stratified sampling for roots 3^28+. owf `read` ≥ 05:00 UTC.
+
+## Session 191 (2026-12-11 04:07 – ~05:40 UTC): owf read + spot-check finished and stratified sample
+
+- **owf read (05:00):** exit 0, no FOUND/CLOSED/ERROR; 3^1…3^39 DONE (nfail 0), owf-0 on 3^40, owf-1 on 3^41; part 6 grew (122467 lines total), changed part in the change; roots file unchanged. Next `read` ≥ 11:00 UTC.
+- **Done:** the 73 unreached lines of the seed-190 sample (66 OK, 7 TOO_BIG, 6 848 numbers all pp, 0 FAIL) ⇒ sample finished (21 515 numbers, 0 FAIL); stratified sample of roots 3^28…3^40
+  (103 lines, all OK, 193 numbers all pp, 0 FAIL). Details `notes/ck-spotcheck.md`; draft §5 updated. No .lean changed.
+- **Failed:** nothing; the stratified run hit its timeout at 103/112 lines (3^41 not reached).
+- **Next:** read ≥ 11:00. Spot-check saturated until CLOSED (then rerun on the final checkpoint). Act on #329 / #313 if answered. Otherwise a new low-CPU line with an explicit options comparison (as in session 189).
