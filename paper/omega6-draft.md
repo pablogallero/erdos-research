@@ -229,7 +229,7 @@ As of the read on 2026-12-09 at 23:05 UTC, roots 39 and 40 are in progress. The 
 - Liddy & Riedl 2018 (ω ≥ 6; Univ. of Akron honors project, not read: source not reachable).
 - Amato–Hasler–Melfi–Parton, JNT 2019 (odd primitive abundant numbers by Ω).
 - Zenodo preprint doi 10.5281/zenodo.24589880 (2026-11-27), "Unconditional 43-Smooth Exclusion … Odd Weird Numbers
-  (Erdős #470)". **Must be read and compared** (Zenodo is not reachable from the egress; ask Pablo). Also the 2026 Zenodo
+  (Erdős #470)". **Read and reproduced in session 192** (from its GitHub source; see the Epiqplayz item below and `notes/smooth43-review.md`). Also the 2026 Zenodo
   "complete proof" deposit listed by OpenAlex (not refereed; erdosproblems still lists #470 as open).
 - Before writing: search arXiv, zbMATH and erdosproblems #470 again for "ω ≥ 7" / "seven distinct prime factors" / odd weird.
 
@@ -249,6 +249,11 @@ Liddy–Riedl's `ω ≥ 6` and lists 0 proof claims. All the items below are unr
 - **Epiqplayz/erdos-470-odd-weird-smoothness** (the GitHub source of the Zenodo "43-smooth" record 10.5281/zenodo.24589880; OpenAlex
   types it as software, author "Nawaf"): no odd weird number is 43-smooth. Python certificates plus a partial Lean formalisation. Card #273
   can be closed or narrowed, since the content is readable on GitHub.
+  **Read and reproduced in session 192 (`notes/smooth43-review.md`).** The method (a cone partition of the exponent space per prime support, with pseudoperfect witnesses,
+  a "multi-jump" lemma and a split rule) is sound on paper. Our own re-implementation from the paper's description (`scripts/smooth43_check/cone_check.py`, exact arithmetic, own
+  witness search; the negative control with the prime 2 finds 70) finds no weird leaf. For P = 29, 31, 37 it gives exactly their witness vectors (578, 1 479, 3 573).
+  All 30 368 witnesses of their P = 43 certificate pass our arithmetic re-check; our own P = 43 run agrees on every support of size ≤ 8 (sizes 9–13 not re-run yet). It is unrelated to `ω` (it covers every `ω`, but only primes ≤ 43); a primitive odd weird
+  number has `I(n) < 96/47`. Cite it as a computational result checked independently (by us), not in Lean.
 - Zenodo series of 2026-11-30 / 12-01 (AI pipeline, "not formalized in Lean"): 10.5281/zenodo.24698767, 24701728, 24701742 (prime cutoff
   for odd weird multiples of 1155), 24701772, 24706035, 24721867 (weird numbers `2^k pq`, Erdős #470(ii)). These are not about `ω`.
 - arXiv:2607.25278 (Hisamoto, weird numbers with high abundancy index); arXiv:2611.32068 (Gaber, ℓ-abundant numbers). Not about `ω`.

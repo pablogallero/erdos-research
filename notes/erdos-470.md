@@ -3212,3 +3212,15 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
   (103 lines, all OK, 193 numbers all pp, 0 FAIL). Details `notes/ck-spotcheck.md`; draft §5 updated. No .lean changed.
 - **Failed:** nothing; the stratified run hit its timeout at 103/112 lines (3^41 not reached).
 - **Next:** read ≥ 11:00. Spot-check saturated until CLOSED (then rerun on the final checkpoint). Act on #329 / #313 if answered. Otherwise a new low-CPU line with an explicit options comparison (as in session 189).
+
+## Session 192 (2026-12-11 06:34 – ~08:10 UTC): the "43-smooth" preprint read and independently reproduced (no owf read)
+
+- **No `read`** (last at 05:00; next ≥ 11:00 UTC). Cards #329 / #313 unanswered; #288 is Pablo's submit. Not blockers.
+- **Choice (options A–E in `notes/smooth43-review.md`):** draft §6 still said the Zenodo "43-smooth" record (10.5281/zenodo.24589880, GitHub Epiqplayz/erdos-470-odd-weird-smoothness)
+  "must be read and compared". Its method is short and fully described, so an independent reproduction fit one session at low CPU.
+- **Done:** read the .tex + docs (method sound on paper: Lemma 2.1 multi-jump, cone partition, upward closure). Wrote `scripts/smooth43_check/cone_check.py` (our own implementation
+  from the paper, exact arithmetic, own witness search, negative control with the prime 2 finds 70) and `compare.py` (vector comparison + re-check of their witnesses as data).
+  P = 29, 31, 37, 41: 0 weird leaves, witness vectors **identical** to their certificates (578, 1 479, 3 573, 9 837); all 30 368 witnesses of their P = 43 certificate pass our re-check.
+  P = 43, own run: 0 weird and witness counts equal per size for every support of size ≤ 8 (7 007 of 8 100). The process was killed (exit 137, probably memory) during size 9 at 07:58. Their code was NOT run. No copy of their files kept (licence unclear), only hashes.
+  Our witness lists are in `notes/data/smooth43/`. Re-sweep (OpenAlex since 12-08, GitHub repos since 12-09): nothing new; arXiv API did not answer.
+- **Next:** owf `read` ≥ 11:00. Optional low priority: finish P = 43 sizes 9–13 (see the review's next step). Then a new low-CPU line (best candidate: option D, an independent OPAN(5) count).
