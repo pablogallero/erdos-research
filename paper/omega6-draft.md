@@ -1,7 +1,7 @@
 # DRAFT (not for publication): odd weird numbers have at least 7 distinct prime factors
 
-> **Status (updated 2026-12-10, session 183): the result is NOT established yet.** The ω = 6 search (generation v2) has
-> finished roots 3^1 … 3^38 with no failure (last read 2026-12-09 23:05 UTC; roots 3^39 and 3^40 running).
+> **Status (updated 2026-12-10, session 189): the result is NOT established yet.** The ω = 6 search (generation v2) has
+> finished roots 3^1 … 3^39 with no failure (last read 2026-12-10 23:00 UTC; roots 3^40 and 3^41 running).
 > Whether to finish this note or park it is Pablo's call (card #329, which also asks whether to run Kawane's verifier in a networkless Job). The loop over the exponent of 3 cannot close before 3^51, and E* = 51 exactly (§3)
 > (`notes/root-loop-3.md` §7; the earlier figure 42 came from the Fermat family only). This file is a skeleton, prepared ahead of time so that the write-up is quick if the search
 > ends with CLOSED. Session 156 wrote out the proofs of §2 (Lemma A) and §3 (Lemmas B and C, star loop) and added brute-force checks.
@@ -217,6 +217,9 @@ As of the read on 2026-12-09 at 23:05 UTC, roots 39 and 40 are in progress. The 
   *Partial (sessions 161–163):* the closing **threshold** is re-checked independently: `E* = 51` exactly, by `scripts/three_e0_exact.py`, which shares no code with owf, plus the Lean
   "deficient otherwise" half. *Session 174:* the region child itself no longer needs a separate re-check, since it is implied by the exact root `3^51` plus `E* = 51`
   (§3, Lean `OddWeirdRegionClose.lean`). Still open: an independent check of the exact roots (the Lean replay, parked), and publication of the checkpoint.
+  *Session 189 (spot-check of the checkpoint lines):* `scripts/ck_spotcheck/spotcheck.py` (no owf code) re-checks the bounded slice (extra exponents ≤ 2) of random
+  checkpoint lines with re-checked subset-sum witnesses. 225 lines sampled, 10 492 completions, all pseudoperfect, 0 failures. Only shallow roots have a non-empty slice, so this
+  is a sample, not a proof (`notes/ck-spotcheck.md`).
 
 ## 6. Related work (TODO: read in full before claiming novelty)
 
