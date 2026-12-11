@@ -3235,3 +3235,14 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
 - **Failed:** the first background run was stopped by the 30-min background-task limit and then sat on support #551 (458 s) with only per-size checkpoints, so its size-9 progress was lost
   (≈ 25 min); fixed with the mid-size checkpoint. The supports without 3 are the slow ones.
 - **Next:** resume the same command (2–4 sessions at ≈ 1/3 core). Then draft §6 final wording. owf `read` ≥ 16:00.
+
+## Session 194 (2026-12-11 11:30 – ~13:05 UTC): 43-smooth P = 43, memory cause fixed, size 9 advanced (no owf read)
+
+- **No `read`** (last at 10:02; **next ≥ 16:00 UTC**). #329 / #313 unanswered, #288 is Pablo's. Not blockers.
+- **Choice:** continue the session-193 plan (finish the P = 43 reproduction for draft §6; low CPU, resumable). No better line appeared since session 192's comparison.
+- **Done:** cause of the memory kills found: leaves with > 4·10^6 divisors ≤ E on support #569. `cone_check.py`: divisor cap + meet-in-the-middle greedy + hybrid exact-DFS fallback,
+  UNKNOWNs kept in the checkpoint, `--trust-ckpt`, `--only=k:i`, plus a new `verify_witnesses.py`. Tests: P = 31 identical, MITM = plain greedy on 300 samples, the 7 greedy failures solved by the hybrid. Details and final state:
+  `notes/smooth43-review.md` (session 194).
+- **Failed:** the full witness re-check on resume took > 15 min (hence `--trust-ckpt` + separate verifier); support #569 still exceeded 6 GB (Python keeps the freed memory) ⇒ `B UNKNOWN-MEMORY`, to be re-run alone with `--only=9:569 --divcap=1e6`.
+- **State:** P = 43 checkpoint at `# at 10 263` (sizes ≤ 9 done except #569 recorded as B UNKNOWN-MEMORY), 27 066 witnesses, 0 weird, 0 UNKNOWN leaves. Verifier: W lines 0–9 999 of the session-193 checkpoint OK.
+- **Next:** finish sizes 10–13 (≈ 1 session), re-run #569 alone (`--only=9:569 --divcap=1e6`), then verify all W lines, then the draft §6 wording. owf `read` ≥ 16:00 UTC.
