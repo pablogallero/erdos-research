@@ -219,7 +219,8 @@ As of the read on 2026-12-09 at 23:05 UTC, roots 39 and 40 are in progress. The 
   (§3, Lean `OddWeirdRegionClose.lean`). Still open: an independent check of the exact roots (the Lean replay, parked), and publication of the checkpoint.
   *Session 189 (spot-check of the checkpoint lines):* `scripts/ck_spotcheck/spotcheck.py` (no owf code) re-checks the bounded slice (extra exponents ≤ 2) of random
   checkpoint lines with re-checked subset-sum witnesses. 225 lines sampled, 10 492 completions, all pseudoperfect, 0 failures. Only shallow roots have a non-empty slice, so this
-  is a sample, not a proof (`notes/ck-spotcheck.md`).
+  is a sample, not a proof (`notes/ck-spotcheck.md`). *Session 190:* with a direct q-window for the last prime, 152 of the same lines re-run: 24 non-empty slices,
+  14 667 completions (roots 3^1…3^27), all pseudoperfect, 0 failures.
 
 ## 6. Related work (TODO: read in full before claiming novelty)
 

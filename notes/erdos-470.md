@@ -3194,3 +3194,13 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
 - **Failed / limits:** the 20-minute run timed out after 225 of 300 lines (owf has the CPUs). The deep roots (3^35+) have empty slices at EMAX ≤ 2, so the sample checks only shallow roots.
   The last-prime loop steps q, which makes half the lines TOO_BIG.
 - **Next:** speed up the last-prime step (q-window from σ/D) and sample stratified by root. Next `read` ≥ 05:00 UTC 2026-12-11. Closing (3^51) not before ≈ 2026-12-17. Act on #329 / #313 if answered.
+
+## Session 190 (2026-12-11 01:56 – ~03:25 UTC): spot-check tool, last-prime q-window (no owf read)
+
+- **No `read`** (last at 12-10 23:00; next ≥ 05:00 UTC 12-11). Cards #329 / #313 unanswered; #288 is Pablo's submit.
+- **Done:** `scripts/ck_spotcheck/spotcheck.py` computes the window of the last prime by binary search (monotone g_e(q) = σ(q^e)/q^e) and no longer steps q. It also has a `relist` mode
+  and prints full lines. Old and new code give the same counts on every known line, the calibration gives 14172, and the controls still flag 70 and 836.
+  The re-run of the session-189 lines (152 of 225 reached in 40 min) gave 69 of 77 TOO_BIG lines resolved, 24 non-empty slices, **14 667 numbers, all pseudoperfect, 0 FAIL, 0 UNKNOWN**,
+  roots 3^1…3^27. Output `notes/data/ck-spotcheck-s191.txt`. Details in `notes/ck-spotcheck.md`. Draft §5 updated.
+- **Failed:** the first re-run used the wrong file glob (part 1 missing ⇒ different sample, killed). The relist of the old output failed because that output cut lines at 120 characters (now fixed).
+- **Next:** finish the 73 lines, then stratified sampling for roots 3^28+. owf `read` ≥ 05:00 UTC.

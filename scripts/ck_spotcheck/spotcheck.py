@@ -17,6 +17,7 @@ nothing with owf:
     UNKNOWN (inconclusive), never as a pass.
 Lines whose enumeration exceeds the node budget are reported as TOO_BIG and are not counted.
 Usage: python3 -I spotcheck.py line "([], 1, 1, 6, 3)" EMAX NODEBUDGET   (calibration)
+       python3 -I spotcheck.py relist OUT.txt EMAX NODEBUDGET   (re-check the lines listed in an earlier output)
        python3 -I spotcheck.py SEED NLINES EMAX NODEBUDGET CK.gz [CK.gz ...]
 Output: one summary line per sampled line + totals. Exit 1 if a FAIL (non-pseudoperfect primitive
 non-deficient completion, i.e. an odd weird number or a bug) is found.
@@ -117,7 +118,7 @@ def witness(fac, budget):
     return out
 
 
-def check_line(f, j, q0, emax, node_budget, wit_budget, stats):
+def check_line(f, j, q0, emax, node_budget, wit_budget, stats, window=True):
     """Enumerate completions; returns 'OK', 'TOO_BIG' or raises on FAIL."""
     nodes = [0]
     found = []
@@ -137,6 +138,9 @@ def check_line(f, j, q0, emax, node_budget, wit_budget, stats):
                     return
             found.append(list(fac))
             return
+        if r == 1 and window:
+            last_prime_window(fac, A, qmin)
+            return
         # bound: every later factor sigma(q^e)/q^e < q/(q-1) <= qmin/(qmin-1)
         q = qmin
         while True:
@@ -150,6 +154,44 @@ def check_line(f, j, q0, emax, node_budget, wit_budget, stats):
                         break
                     rec(fac + [(q, e)], B, r - 1, q + 2)
             q += 2
+
+    def first_q(pred, lo):
+        # smallest q >= lo with pred(q), pred monotone (False...False True...True); pred(huge) is True
+        hi = max(lo, 3)
+        while not pred(hi):
+            hi *= 2
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if pred(mid):
+                hi = mid
+            else:
+                lo = mid + 1
+        return lo
+
+    def last_prime_window(fac, A, qmin):
+        # Last prime q (e = 1..emax). g_e(q) = sigma(q^e)/q^e is strictly decreasing in q, so:
+        #   non-deficient:  A g_e(q) >= 2           <=>  q <= qhi (qhi + 1 = first q with A g_e(q) < 2)
+        #   n/p deficient:  A_p g_e(q) < 2  (p | M) <=>  q >= first q with that property
+        #   n/q deficient:  A g_{e-1}(q) < 2        <=>  q >= first q with that property
+        # Only odd primes in [max(lower bounds, qmin), qhi] are tested; the primitivity test of rec() is re-run on
+        # every leaf anyway, so the window only skips q that would be rejected.
+        for e in range(1, emax + 1):
+            g = lambda q, e=e: Fraction(sig_pp(q, e), q ** e)
+            qhi = first_q(lambda q: A * g(q) < 2, 3) - 1
+            lo = qmin
+            for i, (p, ep) in enumerate(fac):
+                Ap = A * Fraction(sig_pp(p, ep - 1) * p, sig_pp(p, ep))
+                lo = max(lo, first_q(lambda q: Ap * g(q) < 2, 3))
+            if e > 1:
+                lo = max(lo, first_q(lambda q: A * Fraction(sig_pp(q, e - 1), q ** (e - 1)) < 2, 3))
+            q = lo if lo % 2 else lo + 1
+            while q <= qhi:
+                nodes[0] += 1
+                if nodes[0] > node_budget:
+                    raise TimeoutError
+                if is_prime(q) and all(q != p for p, _ in fac):
+                    rec(fac + [(q, e)], A * g(q), 0, q + 2)
+                q += 2
 
     A0 = Fraction(sigma(f), value(f))
     if A0 >= 2:
@@ -180,14 +222,19 @@ def main():
         r = check_line(f, j, q0, int(sys.argv[3]), int(sys.argv[4]), 200000, stats)
         print(r, {k: v for k, v in stats.items() if k != 'unknown_list'}, flush=True)
         sys.exit(1 if stats['fail'] else 0)
-    seed, nlines, emax, node_budget = map(int, sys.argv[1:5])
-    files = sys.argv[5:]
-    lines = []
-    for fn in files:
-        with gzip.open(fn, 'rt') as fh:
-            lines += [l.strip() for l in fh if l.strip()]
-    rng = random.Random(seed)
-    sample = rng.sample(lines, min(nlines, len(lines)))
+    if sys.argv[1] == 'relist':  # re-check the lines of an earlier output: relist OUT.txt EMAX NODEBUDGET
+        lines = [l[l.index('(['):].strip() for l in open(sys.argv[2]) if l.startswith(('OK ', 'TOO_BIG '))]
+        emax, node_budget = int(sys.argv[3]), int(sys.argv[4])
+        sample = lines
+    else:
+        seed, nlines, emax, node_budget = map(int, sys.argv[1:5])
+        files = sys.argv[5:]
+        lines = []
+        for fn in files:
+            with gzip.open(fn, 'rt') as fh:
+                lines += [l.strip() for l in fh if l.strip()]
+        rng = random.Random(seed)
+        sample = rng.sample(lines, min(nlines, len(lines)))
     stats = dict(pp=0, unknown=0, fail=0, leaves=0, nonprim=0, prefix_abundant=0, unknown_list=[])
     res = dict(OK=0, TOO_BIG=0)
     for l in sample:
@@ -196,7 +243,7 @@ def main():
         r, cnt = check_line(f, j, q0, emax, node_budget, 200000, stats)
         res[r] += 1
         print(r, cnt, 'pp=%d unknown=%d fail=%d' % tuple(stats[k] - b for k, b in zip(('pp', 'unknown', 'fail'), before)),
-              l[:120], flush=True)
+              l, flush=True)
     print('TOTAL lines', len(lines), 'sampled', len(sample), res,
           {k: v for k, v in stats.items() if k != 'unknown_list'}, flush=True)
     for fac in stats['unknown_list'][:20]:
