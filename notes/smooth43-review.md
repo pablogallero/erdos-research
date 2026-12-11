@@ -81,3 +81,26 @@ test, so either rebuild it, which takes ≈ 10 min, or save it); check memory (t
   3, so most contain 3 and should be mostly covered, but the no-3 ones will again be slow). Estimate: 2–4 more sessions at this CPU share. Witness counts per size can be compared with theirs only by
   re-downloading their P = 43 certificate (we keep no copy); the claim that matters (0 weird) needs no comparison.
 - **Resume:** same command (it continues from the checkpoint). Do not delete `notes/data/smooth43/ours-P43-ckpt.txt.gz`.
+
+## Session 194 (2026-12-11 11:30 – ~13:05 UTC): memory cause found, divisor cap + meet-in-the-middle fallback, size 9 advanced
+
+- **Cause of the memory blow-up:** support #569 (5,7,11,17,23,29,31,41,43) has leaves such as 5^12·7^10·11^8·17^4·23^5·29^2·31^3·41·43^4 with **more than
+  4·10^6 divisors ≤ E = σ − 2n**; `witness()` built them all (plus the suffix sums). Python then keeps the freed memory (RSS stayed at 6 GB).
+- **Changes to `cone_check.py`:** `DIVCAP` (default 4e6, `--divcap=N`): above it, `mitm_greedy` is tried. It is the same plain greedy as the fast path, but each step finds the
+  largest unused proper divisor ≤ remainder by meet-in-the-middle (two sorted half-lists + bisect), so the full list is never built. If the greedy fails, a hybrid is tried:
+  greedy steps until the divisors ≤ remainder are ≤ DIVCAP, then the exact DFS (`subset_dfs`, factored out of `witness()`). Every result is re-checked (distinct proper divisors, sum E).
+  Still failing ⇒ UNKNOWN, logged, and kept in the checkpoint as a `B` line. Checkpoints are still written with UNKNOWNs; only WEIRD stops them. An UNKNOWN leaf leaves only that leaf open
+  (its cone consists of multiples of it), so it can soundly be settled later. `--trust-ckpt`: on resume, only non-deficiency of the loaded witnesses is checked (the full re-check of 21 154 witnesses took
+  > 15 min, longer than a useful chunk). New `verify_witnesses.py FILE START END` re-checks them separately, chunked (negative control `3·5·7` ⇒ BAD). `--only=k:i` re-runs one support.
+- **Tests:** P = 31 full run gives a witness set identical to `ours-P31.txt.gz`. `mitm_greedy` = plain greedy on 300 random P = 43 witnesses (identical lists). The 7 leaves where the
+  greedy failed are all solved by the hybrid (10–20 s each).
+- **Run:** support #569 still hit the 6 GB cap (`MemoryError` ⇒ recorded as `B UNKNOWN-MEMORY (5, 7, 11, 17, 23, 29, 31, 41, 43)` in the checkpoint; its BIG leaves themselves were all solved, 0 UNKNOWN
+  leaves). The run went on past it. See the progress line below for where the chunk stopped.
+- **State at the end of session 194 (12:58 UTC):** checkpoint `# done 9`, `# at 10 263` (sizes ≤ 9 done except the recorded #569; 263/286 supports of size 10 done), 27 066 witnesses,
+  **0 weird, 0 UNKNOWN leaves**, 1 `B UNKNOWN-MEMORY` support (#569 of size 9). After #569 the size-9 tail went much faster than feared. The slow supports (60–570 s) are again those without 3.
+  RSS fell back below 1 GB after #569.
+- **Witness re-check (`verify_witnesses.py` on the session-193 checkpoint, 21 154 W lines):** lines 0–9 999 OK (0 bad). The chunks 10 000–21 153 did not finish (CPU shared with owf and the run).
+- **Next (resume):** (1) `timeout ≤1680 nice -n 5 python3 scripts/smooth43_check/cone_check.py 43 --list --ckpt=/work/repo/notes/data/smooth43/ours-P43-ckpt.txt.gz --resume --trust-ckpt --memgb=6`
+  until `# done 13`: 23 supports of size 10 + 78 + 13 + 1 left, probably 1 session. (2) Support #569 alone, with nothing else running: `... --resume --trust-ckpt --only=9:569 --divcap=1e6 --memgb=6`,
+  save its output in `notes/data/smooth43/p43-only-9-569.txt`, and if it is clean drop the `B` line (documented). (3) `verify_witnesses.py` on ALL W lines of the final checkpoint (chunks of 5 000,
+  ≥ 10 000 for the old part). Only then can the claim "0 weird for P = 43" go into draft §6.
