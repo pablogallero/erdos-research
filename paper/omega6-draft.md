@@ -217,6 +217,9 @@ As of the read on 2026-12-09 at 23:05 UTC, roots 39 and 40 are in progress. The 
   *Partial (sessions 161–163):* the closing **threshold** is re-checked independently: `E* = 51` exactly, by `scripts/three_e0_exact.py`, which shares no code with owf, plus the Lean
   "deficient otherwise" half. *Session 174:* the region child itself no longer needs a separate re-check, since it is implied by the exact root `3^51` plus `E* = 51`
   (§3, Lean `OddWeirdRegionClose.lean`). Still open: an independent check of the exact roots (the Lean replay, parked), and publication of the checkpoint.
+  *Session 189 (spot-check of the checkpoint lines):* `scripts/ck_spotcheck/spotcheck.py` (no owf code) re-checks the bounded slice (extra exponents ≤ 2) of random
+  checkpoint lines with re-checked subset-sum witnesses. 225 lines sampled, 10 492 completions, all pseudoperfect, 0 failures. Only shallow roots have a non-empty slice, so this
+  is a sample, not a proof (`notes/ck-spotcheck.md`).
 
 ## 6. Related work (TODO: read in full before claiming novelty)
 

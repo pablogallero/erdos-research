@@ -1,0 +1,63 @@
+# Independent spot-check of the ω = 6 checkpoint (session 189b, 2026-12-11)
+
+## Why this, and what was weighed (written before coding)
+
+The ω = 6 draft (`paper/omega6-draft.md` §5) has one open TODO that we can act on without Pablo: *"independent re-check … publication
+of the checkpoint so that any subtree can be re-verified"*. So far nothing re-checks the checkpoint **lines** themselves. The C and Python owf versions run the
+same algorithm. EMAX = 1/2 (sessions 157–160) re-derive the bounded slice from the root, but never look at the file that will be published.
+This is the main open weakness of our main result.
+
+Alternatives weighed in this session (none reuses the triage that sessions 184–185 already closed):
+
+| option | impact | chance of success | cost (CPU / quota / Pablo) | verdict |
+|---|---|---|---|---|
+| **A. Independent spot-check tool for the published checkpoint lines** (this note) | directly strengthens the only result we may publish; it is also the tool a referee or reader would need | high (bounded, exact, calibratable) | low CPU (nice, ≤ 20 min), no Pablo | **chosen** |
+| B. Kawane multi-ray / hole bookkeeping in Lean | small: all 5 lemmas are already Lean-checked (188); the rest only matters if their C++ run is reproduced (#329) | medium | 1–2 sessions | dropped: diminishing returns |
+| C. EMAX = 3 slice from the root | medium | high | ≥ 9 CPU-h (session 164), competes with owf for the 2 CPUs | dropped (CPU) |
+| D. OEIS-style data set (odd primitive abundant numbers by ω, with witnesses) | small: AHMP 2019 covers the counts; submitting needs Pablo | high | low, but publishing is his call | dropped |
+| E. Park the research line until owf closes (≈ 12-17) | saves quota | — | — | rejected: the task says not to run empty sessions |
+
+## What a checkpoint line claims (from `scripts/odd_weird_family.py`, `search`/`search1`/`family`)
+
+A line `repr((f, un, ud, j, q0))` is written only when `search1` returned True for that subtree. Take M = ∏ p^e over f, with the exponents **exactly**
+as written. In both line types (region bound `q/(q−1)` and exact ratio), True can only come from these cases: M abundant; the bound `un/ud` excluding
+every completion; `family` checking every `Mq` / `Mq^e`; or the bound in recursion. So the line implies:
+*every odd n = M·r, where r is a product of exactly j further distinct primes ≥ q0 and n is primitive non-deficient, is pseudoperfect.*
+The region line claims more than this (larger exponents of its last prime), and this tool does not check that extra part.
+
+## Tool: `scripts/ck_spotcheck/spotcheck.py` (shares no code with owf)
+
+- It enumerates the completions with every extra exponent ≤ EMAX. Pruning uses exact Fractions: every proper partial product must be deficient,
+  and `A·(q/(q−1))^r > 2` must hold.
+- Primitive non-deficient means σ(n) ≥ 2n and n/p deficient for every p | n.
+- Pseudoperfect: a DFS over the proper divisors (in decreasing order, with suffix-sum pruning) looks for a subset summing to σ(n) − 2n. Each witness is then **re-checked**
+  (distinct, proper, exact sum). If the DFS runs out of budget the result is UNKNOWN, never a pass. If the enumeration runs out of budget the line is TOO_BIG and is not counted.
+- `python3 -I spotcheck.py SEED NLINES EMAX NODEBUDGET parts…` samples lines. `… line "(f, un, ud, j, q0)" EMAX BUDGET` checks a single subtree.
+
+## Checks of the tool
+
+- **Calibration:** `line "([], 1, 1, 6, 3)" 1 1e8` gives **14172** completions, all pseudoperfect by witness. This is the squarefree ω = 6 count of session 157
+  (and of shu195/odd-weird-sqfree-bound). Time: 4 s.
+- **Negative controls:** `line "([(2,1)],1,1,2,3)" 1` gives FAIL on 70 = 2·5·7, and `line "([(2,2)],1,1,2,3)" 1` gives FAIL on 836 = 4·11·19. Both are weird numbers, so the tool does detect
+  non-pseudoperfect primitive abundant numbers (exit code 1).
+
+## Run (2026-12-11 00:25–00:45 UTC, seed 190, 300 lines out of all 6 parts, EMAX = 2, node budget 1e5)
+
+The run was cut by its 20-minute timeout (owf holds the CPUs; the run got 6.5 CPU-min). **225 lines** were processed. Raw output: `notes/data/ck-spotcheck-s190.txt`.
+- 105 OK: 99 have an empty EMAX ≤ 2 slice (nothing to check), and **6 lines have completions: 10 492 numbers in total, all pseudoperfect by a re-checked witness.**
+  Those 6 were re-run in `line` mode for the counts: 15 + 1 + 302 + 10007 + 1 + 166, 0 UNKNOWN, 0 FAIL.
+- 120 TOO_BIG (enumeration over 1e5 nodes).
+- **0 FAIL.** No line of the sample is contradicted.
+
+## Limits (honest)
+
+- This is a sample of a bounded slice, not a proof. Most deep lines (3^35+) have an empty slice at EMAX ≤ 2, because the remaining primes need high exponents
+  to reach abundancy 2. So for those the check is vacuous, and the 10 492 checked numbers all come from shallow roots (3^1…3^15).
+- Half the sampled lines are TOO_BIG at 1e5 nodes. The enumeration of the last prime is linear in q, up to 2/(2−A), which is huge for prefixes with A close to 2.
+
+## Next step
+
+1. Make TOO_BIG lines cheaper. For the last prime, solve for the q-window directly (as in `family`: q ≤ σ/D for e = 1) instead of stepping q. Or select lines
+   whose slice is non-empty but small (estimate first). One session, low CPU.
+2. Stratified sampling by root 3^k, so that deep roots are covered by lines whose slice is non-empty (e.g. j = 3 with a small last prime).
+3. When owf closes, run the tool on the final checkpoint and cite the run in §5 of the draft, next to the publication of the checkpoint.

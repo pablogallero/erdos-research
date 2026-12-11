@@ -3182,10 +3182,15 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
   Details: `notes/kawane-v3-review.md` (session 188). Sanity: `scripts/kawane_v3_check/dual_bound_instances.py 20000 400`: 0 mismatches.
 - All five Kawane lemmas are now Lean-checked from their hypotheses. The Kawane line is **saturated** on our side: what is left (Pareto leaf enumeration, bookkeeping, their run) needs their code run (#329).
 
-## Session 189 (2026-12-10 23:00 – ~23:15 UTC): owf read only (all other lines saturated or waiting on Pablo)
+## Session 189 (2026-12-10 23:00 – 2026-12-11 ~01:00 UTC): owf read + independent spot-check of the checkpoint lines
 
 - **owf read (23:00 UTC):** exit 0, no FOUND/CLOSED/ERROR. No new root since 04:51 (3^1…3^39 DONE, all nfail 0); owf-0 on 3^40 (progress 29.2 M), owf-1 on 3^41 (progress 95.4 M).
-  Part 5 reached 20000 lines and is now frozen; new part 6 (`notes/data/omega6-v2-6.ck.gz`, 2342 lines, 82 KB). Roots file unchanged. Draft status line updated.
-- **Decision:** no new work started. Kawane line saturated (session 188), new Erdős problems / Galician data triage closed (184–185), #329 / #313 unanswered.
-  Inventing Lean for its own sake would be unnecessary work; the session is kept short on purpose.
-- **Next:** next `read` ≥ 05:00 UTC 2026-12-11. Closing (3^51) not before ≈ 2026-12-17. Act on #329 / #313 if answered.
+  Part 5 reached 20000 lines and is now frozen; new part 6 (`notes/data/omega6-v2-6.ck.gz`) is in the change. Roots file unchanged. Draft status line updated.
+- **Review of the first iteration:** "owf read only" was rejected (empty session). The session then went on with a new piece of work, chosen after an explicit comparison
+  (options A–E in `notes/ck-spotcheck.md`).
+- **Done:** `scripts/ck_spotcheck/spotcheck.py`, an independent tool (no owf code) that re-checks the bounded slice (extra exponents ≤ EMAX) of random checkpoint lines,
+  with re-checked subset-sum witnesses. Calibrated: 14172 for squarefree ω = 6. Negative controls flag 70 and 836. Sample (seed 190, EMAX 2): 225 lines, 6 with completions
+  (**10 492 numbers, all pseudoperfect, 0 UNKNOWN, 0 FAIL**), 99 empty slices, 120 TOO_BIG. Output `notes/data/ck-spotcheck-s190.txt`. Draft §5 TODO updated.
+- **Failed / limits:** the 20-minute run timed out after 225 of 300 lines (owf has the CPUs). The deep roots (3^35+) have empty slices at EMAX ≤ 2, so the sample checks only shallow roots.
+  The last-prime loop steps q, which makes half the lines TOO_BIG.
+- **Next:** speed up the last-prime step (q-window from σ/D) and sample stratified by root. Next `read` ≥ 05:00 UTC 2026-12-11. Closing (3^51) not before ≈ 2026-12-17. Act on #329 / #313 if answered.
