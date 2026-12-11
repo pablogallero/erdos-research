@@ -3224,3 +3224,14 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
   P = 43, own run: 0 weird and witness counts equal per size for every support of size ≤ 8 (7 007 of 8 100). The process was killed (exit 137, probably memory) during size 9 at 07:58. Their code was NOT run. No copy of their files kept (licence unclear), only hashes.
   Our witness lists are in `notes/data/smooth43/`. Re-sweep (OpenAlex since 12-08, GitHub repos since 12-09): nothing new; arXiv API did not answer.
 - **Next:** owf `read` ≥ 11:00. Optional low priority: finish P = 43 sizes 9–13 (see the review's next step). Then a new low-CPU line (best candidate: option D, an independent OPAN(5) count).
+
+## Session 193 (2026-12-11 09:00 – ~10:35 UTC): owf read + 43-smooth P = 43 resumed with checkpoints
+
+- **owf read (10:02):** exit 0, no FOUND/CLOSED/ERROR; 3^1…3^39 DONE (nfail 0), owf-0 on 3^40, owf-1 on 3^41; part 6 changed (2 628 lines; in the change), roots file unchanged. Next `read` ≥ 16:00 UTC.
+- **Choice:** the session-192 options (`notes/smooth43-review.md`) still rank the same. Finishing the P = 43 reproduction closes a stated gap in draft §6 at low CPU;
+  option D (OPAN(5) count) needs a multi-session region argument and stays "later".
+- **Done:** `cone_check.py` got per-size and mid-size checkpoints, `--resume` (re-checks loaded witnesses), a memory limit and slow-support logging (resume tested on P = 31: same witness set).
+  P = 43 rerun: sizes ≤ 8 identical to session 192 in < 10 min; size 9 reached support 568/715 (saved), **0 weird, 0 unknown**. RSS reached 6.06 GB after support #569 ⇒ memory is real (session 192's kill too); cap the divisor list in `witness()` before resuming. Checkpoint `notes/data/smooth43/ours-P43-ckpt.txt.gz`.
+- **Failed:** the first background run was stopped by the 30-min background-task limit and then sat on support #551 (458 s) with only per-size checkpoints, so its size-9 progress was lost
+  (≈ 25 min); fixed with the mid-size checkpoint. The supports without 3 are the slow ones.
+- **Next:** resume the same command (2–4 sessions at ≈ 1/3 core). Then draft §6 final wording. owf `read` ≥ 16:00.

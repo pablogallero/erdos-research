@@ -62,3 +62,22 @@ Our node counts differ from theirs (e.g. 2 200 vs 1 428 for P = 29): we count ev
 Finish P = 43 in a later session (low priority): add a `--from-size k` option and checkpoint the witness list per support size (the witness list of sizes ≤ 8 is needed for the covered
 test, so either rebuild it, which takes ≈ 10 min, or save it); check memory (the size-9 supports have the largest divisor sets: generate divisors ≤ A only, done, but the
 `cur` list is copied per support). Do not spend more than one session on it.
+
+## Session 193 (2026-12-11 09:00 – ~10:35 UTC): P = 43 resumed with checkpoints (unfinished, resumable)
+
+- `cone_check.py` gained `--ckpt=FILE.gz` (witness list rewritten after every support size, and every 2 min within sizes ≥ 9 with a
+  `# at k i` line = first i supports of size k done), `--resume` (reloads it and **re-checks every loaded witness as pseudoperfect**, so a bad
+  checkpoint cannot hide a weird number; then skips the done supports), `--memgb=G` (address-space limit, MemoryError ⇒ UNKNOWN), and a
+  log line for supports that take > 60 s. Resume tested on P = 31 (from the end of size 5 and from support 50 of size 6): witness set
+  identical to a full run.
+- Run: `nice python3 scripts/smooth43_check/cone_check.py 43 --list --ckpt=notes/data/smooth43/ours-P43-ckpt.txt.gz --resume --memgb=6`.
+  Sizes ≤ 8 redone in < 10 min (same counts as session 192: 8, 192, 1 004, 2 896, 6 164, 12 764 cumulative), RSS ≤ 400 MB. **But memory is real:**
+  after support #569 (5,7,11,17,23,29,31,41,43) (628 s) RSS was **6 058 MB** (at the 6 GB cap) ⇒ the exit 137 of session 192 was memory. Suspect: `witness()` on a
+  leaf with a huge divisor list (`ds` + `suf` + DFS) or the cone recursion. Fix before resuming: cap the divisor count (fall back to UNKNOWN, reported) and log it. Effective CPU ≈ 1/3 core (owf has the CPUs).
+- Size 9 (715 supports): the supports that contain 3 are almost all covered; the ones without 3 are slow (#551 (5,7,11,13,29,31,37,41,43)
+  took 458 s; #536, #565–#568 60–180 s each). **0 weird, 0 unknown so far.** State at the end of the session: see the `# at` line of the
+  checkpoint (`# at 9 568`: supports 1–568 of 715 of size 9 done, 21 154 witnesses cumulative; theirs: 30 368 in total over all sizes).
+- Remaining: ≈ 145 supports of size 9 (the slow tail: no 3) + 378 of sizes 10–13 (a support of size ≥ 10 out of 13 primes misses at most
+  3, so most contain 3 and should be mostly covered, but the no-3 ones will again be slow). Estimate: 2–4 more sessions at this CPU share. Witness counts per size can be compared with theirs only by
+  re-downloading their P = 43 certificate (we keep no copy); the claim that matters (0 weird) needs no comparison.
+- **Resume:** same command (it continues from the checkpoint). Do not delete `notes/data/smooth43/ours-P43-ckpt.txt.gz`.

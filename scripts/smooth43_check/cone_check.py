@@ -20,9 +20,16 @@ Procedure on a cone C(e, F) = {f : f_p = e_p (p in F), f_p >= e_p (p in U = S \\
                    then split on p = argmin (e_q, q) into C(e, F+p) and C(e+1_p, F).
 Supports are processed by size, then lexicographically, and witnesses are shared across supports.
 
-Usage: cone_check.py P [WITNESS_BUDGET] [NODE_BUDGET] [--list] [--with2]
+Usage: cone_check.py P [WITNESS_BUDGET] [NODE_BUDGET] [--list] [--with2] [--ckpt=FILE.gz] [--resume] [--memgb=G]
 Output: per-P summary line, and the list of witnesses if --list is given.
+--ckpt=FILE.gz (session 193): after every support size k, rewrite FILE.gz with all witnesses found so far and a
+  header line "# done k". --resume reloads it and continues with size k+1 (the stats of the earlier sizes are not kept;
+  the witnesses are re-checked as pseudoperfect on load, so a corrupted checkpoint cannot hide a weird number).
+--memgb=G: address-space limit; on MemoryError the current support is reported as UNKNOWN instead of a silent kill.
 """
+import gzip
+import os
+import resource
 import sys
 from fractions import Fraction
 from itertools import combinations
@@ -206,15 +213,84 @@ def main():
     primes = odd_primes_upto(P)
     if '--with2' in sys.argv:  # negative control only: even numbers, must report weird ones (e.g. 70 = 2*5*7)
         primes = [2] + primes
+    opt = {a.split('=', 1)[0]: a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--') and '=' in a}
+    if '--memgb' in opt:
+        lim = int(float(opt['--memgb']) * 2 ** 30)
+        resource.setrlimit(resource.RLIMIT_AS, (lim, lim))
+    ckpt = opt.get('--ckpt')
     R = Run(wbudget, nbudget)
     nsupp = 0
-    for k in range(3, len(primes) + 1):
+    kstart = 3
+    iskip = 0  # supports of size kstart already done (mid-size checkpoint)
+    if ckpt and '--resume' in sys.argv and os.path.exists(ckpt):
+        with gzip.open(ckpt, 'rt') as f:
+            for line in f:
+                if line.startswith('# done '):
+                    kstart = int(line.split()[2]) + 1
+                elif line.startswith('# at '):
+                    iskip = int(line.split()[3])
+                elif line.startswith('W '):
+                    w = {int(t.split('^')[0]): int(t.split('^')[1]) for t in line.split()[1:]}
+                    S = sorted(w)
+                    assert witness(S, w, wbudget) not in (None, 'UNKNOWN') and sigma(S, w) >= 2 * value(S, w), line
+                    R.W.append(w)
+        nsupp = sum(1 for k in range(3, kstart) for _ in combinations(primes, k))
+        nsupp += iskip
+        print(f"# resumed: sizes < {kstart} done (+{iskip} of size {kstart}), {len(R.W)} witnesses re-checked",
+              file=sys.stderr, flush=True)
+
+    def save(kdone, at=None):
+        tmp = ckpt + '.tmp'
+        with gzip.open(tmp, 'wt') as f:
+            f.write(f"# done {kdone}\n")
+            if at is not None:
+                f.write(f"# at {kdone + 1} {at}\n")
+            for w in R.W:
+                f.write('W ' + ' '.join(f"{p}^{a}" for p, a in sorted(w.items())) + '\n')
+        os.replace(tmp, ckpt)
+
+    def rss_mb():
+        try:
+            with open('/proc/self/status') as f:
+                for line in f:
+                    if line.startswith('VmRSS'):
+                        return int(line.split()[1]) // 1024
+        except OSError:
+            pass
+        return -1
+
+    import time
+    tsave = time.time()
+    for k in range(kstart, len(primes) + 1):
+        nk = 0
         for S in combinations(primes, k):
+            if k == kstart and nk < iskip:
+                nk += 1
+                continue
             nsupp += 1
+            nk += 1
             R.cur = [w for w in R.W if set(w) <= set(S)]
-            R.cone(list(S), {p: 1 for p in S}, frozenset())
+            t0 = time.time()
+            try:
+                R.cone(list(S), {p: 1 for p in S}, frozenset())
+            except MemoryError:
+                R.cur = []
+                R.stats['unknown'] += 1
+                R.bad.append(('UNKNOWN-MEMORY', S))
+                print(f"# MemoryError on support {S}", file=sys.stderr, flush=True)
+            if time.time() - t0 > 60:
+                print(f"#   slow support #{nk} {S}: {time.time() - t0:.0f}s, witnesses={len(R.W)}", file=sys.stderr, flush=True)
+            if ckpt and not R.bad and k >= 9 and time.time() - tsave > 120:
+                save(k - 1, nk)  # supports 0..nk-1 of size k are done
+                tsave = time.time()
+            if k >= 9 and nk % 25 == 0:
+                print(f"#   |S|={k}: {nk} supports, witnesses={len(R.W)} rss={rss_mb()}MB", file=sys.stderr, flush=True)
         # partial progress (all supports of size <= k done), so that a timed-out run still says how far it got
-        print(f"# done |S|<={k}: supports={nsupp} witnesses={len(R.W)} bad={len(R.bad)}", file=sys.stderr, flush=True)
+        print(f"# done |S|<={k}: supports={nsupp} witnesses={len(R.W)} bad={len(R.bad)} rss={rss_mb()}MB",
+              file=sys.stderr, flush=True)
+        if ckpt and not R.bad:
+            save(k)
+            tsave = time.time()
     st = R.stats
     print(f"P={P} primes={len(primes)} supports={nsupp} " + ' '.join(f"{k}={v}" for k, v in st.items()))
     for b in R.bad:
