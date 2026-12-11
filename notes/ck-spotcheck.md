@@ -61,3 +61,17 @@ The run was cut by its 20-minute timeout (owf holds the CPUs; the run got 6.5 CP
    whose slice is non-empty but small (estimate first). One session, low CPU.
 2. Stratified sampling by root 3^k, so that deep roots are covered by lines whose slice is non-empty (e.g. j = 3 with a small last prime).
 3. When owf closes, run the tool on the final checkpoint and cite the run in §5 of the draft, next to the publication of the checkpoint.
+
+## Session 190 (2026-12-11 01:56–03:20 UTC): last-prime q-window + re-run of the same lines
+
+- **Change:** for the last prime the enumeration no longer steps q from q0. For each exponent e ≤ EMAX, g_e(q) = σ(q^e)/q^e is strictly decreasing, so binary search gives
+  the window directly: q ≤ qhi (A·g_e(q) ≥ 2), q ≥ first q with A_p·g_e(q) < 2 for every p | M (n/p deficient), and for e ≥ 2 q ≥ first q with A·g_{e−1}(q) < 2 (n/q deficient).
+  Only odd primes in that window are tested. The primitivity test on the leaves is unchanged, so the window only skips q values that would be rejected. Also new: `relist OUT.txt EMAX BUDGET`
+  (re-check the lines of an earlier output), full lines in the output (the old one cut them at 120 characters; the 225 old lines were resolved uniquely against the parts).
+- **Equivalence check (old stepping vs window, `check_line(..., window=False/True)`):** same counts on the 6 non-empty lines of session 189, EMAX 1 and 2 (15, 1, 302/3, 10007/2087, 1, 166/127), and
+  calibration 14172 (EMAX 1). Negative controls still FAIL on 70 and 836 (exit 1).
+- **Run:** `relist` on the 225 lines of session 189, EMAX 2, budget 1e5, 40-min timeout (owf has the CPUs): **152 lines** done. Output `notes/data/ck-spotcheck-s191.txt`.
+  Of those 152: 75 were already OK and still are (same counts); **69 of 77 old TOO_BIG lines are now OK**; 8 are still TOO_BIG. 24 lines have non-empty slices:
+  **14 667 numbers, all pseudoperfect by a re-checked witness, 0 UNKNOWN, 0 FAIL.** Roots covered by non-empty slices: 3^1…3^27 (before, only up to 3^15).
+- **Still open:** 73 lines not reached (timeout); roots 3^28+ still give empty EMAX ≤ 2 slices in this sample. Next: (1) finish the 73 lines (`relist` on the unfinished ones);
+  (2) stratified sample by root with j ≥ 3 lines from 3^28+ (look for non-empty slices; EMAX 3 for the last prime only, if cheap); (3) on CLOSED, a run on the final checkpoint.
