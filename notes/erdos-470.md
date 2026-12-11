@@ -3246,3 +3246,10 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
 - **Failed:** the full witness re-check on resume took > 15 min (hence `--trust-ckpt` + separate verifier); support #569 still exceeded 6 GB (Python keeps the freed memory) ⇒ `B UNKNOWN-MEMORY`, to be re-run alone with `--only=9:569 --divcap=1e6`.
 - **State:** P = 43 checkpoint at `# at 10 263` (sizes ≤ 9 done except #569 recorded as B UNKNOWN-MEMORY), 27 066 witnesses, 0 weird, 0 UNKNOWN leaves. Verifier: W lines 0–9 999 of the session-193 checkpoint OK.
 - **Next:** finish sizes 10–13 (≈ 1 session), re-run #569 alone (`--only=9:569 --divcap=1e6`), then verify all W lines, then the draft §6 wording. owf `read` ≥ 16:00 UTC.
+
+## Session 195 (2026-12-11 14:00 – ~15:30 UTC): 43-smooth P = 43 full pass done (no owf read)
+
+- **No `read`** (last at 10:02; next ≥ 16:00 UTC). #329 / #313 unanswered, #288 is Pablo's.
+- **Done:** P = 43 checkpoint finished (`# done 13`, 8 100 supports, 28 063 witnesses, weird 0). Support 9:569 re-run alone with `--divcap=1e6`: clean (343 witnesses, 0 weird/unknown; `notes/data/smooth43/p43-only-9-569.txt`).
+- **Failed:** a second support, 11:77, hit the memory cap in the full pass. Run alone, it did not finish in 40 min, and `--only` has no checkpoint, so nothing was saved. Draft §6 updated: one support is open, and the witness re-check is pending.
+- **Next:** checkpoint for `--only` (or split 11:77), then `verify_witnesses.py` on all W lines, then the draft §6 wording. Details: `notes/smooth43-review.md` (s195).

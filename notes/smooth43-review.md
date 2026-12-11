@@ -104,3 +104,18 @@ test, so either rebuild it, which takes ≈ 10 min, or save it); check memory (t
   until `# done 13`: 23 supports of size 10 + 78 + 13 + 1 left, probably 1 session. (2) Support #569 alone, with nothing else running: `... --resume --trust-ckpt --only=9:569 --divcap=1e6 --memgb=6`,
   save its output in `notes/data/smooth43/p43-only-9-569.txt`, and if it is clean drop the `B` line (documented). (3) `verify_witnesses.py` on ALL W lines of the final checkpoint (chunks of 5 000,
   ≥ 10 000 for the old part). Only then can the claim "0 weird for P = 43" go into draft §6.
+
+## Session 195 (2026-12-11 14:00 – ~15:30 UTC): P = 43 full pass finished; #569 closed; one support (11:77) still open
+
+- **Full pass (14:00–14:19 UTC):** resumed with `--resume --trust-ckpt --memgb=6`. Sizes 10–13 finished in about 20 min. Checkpoint `notes/data/smooth43/ours-P43-ckpt.txt.gz` is now at `# done 13`: 8 100 supports,
+  28 063 witnesses, **weird = 0**, unknown = 2, both `B UNKNOWN-MEMORY` supports: 9:569 `(5,7,11,17,23,29,31,41,43)` and the new 11:77 `(5,11,13,17,19,23,29,31,37,41,43)`.
+  The second one ran 399 s and then hit the 6 GB cap (MemoryError). Summary line: `P=43 primes=13 supports=8100 nodes=10781 covered=3415 witness=997 deficient=23 jump1=313 multijump=2016 split=4329 weird=0 unknown=2 maxexp=10`.
+- **9:569 alone** (`--only=9:569 --divcap=1e6`, 14:30–14:40): **625 s, RSS 1.26 GB, 343 new witnesses, bad = [], weird = 0, unknown = 0**, maxexp 13; 120 BIG leaves were all solved by the MITM greedy.
+  Output (summary + its 343 W lines): `notes/data/smooth43/p43-only-9-569.txt`. The `B` line for 9:569 is still in the checkpoint file (`--only` does not write the checkpoint). Read it as superseded by
+  that output. Its 343 witnesses are not yet re-checked by `verify_witnesses.py`; the checker re-checks each witness when it finds it, but the separate re-check is still to do.
+- **11:77 alone** (`--only=11:77 --divcap=1e6`, `timeout 2400`, 14:40–15:20): **not finished** in 40 min. There were 298 BIG leaves, all solved (MITM greedy/hybrid OK) and there was no UNKNOWN/MemoryError, but `--only` prints
+  only at the end, so the timeout lost everything. Lesson: `--only` needs its own checkpoint (or a longer, uninterrupted run).
+- **Status of the claim:** our own P = 43 run has 0 weird on every support except 11:77 (open, no UNKNOWN so far). The draft §6 still must NOT say "reproduced for P = 43" until 11:77 closes and
+  `verify_witnesses.py` passes on all W lines (checkpoint + p43-only-9-569).
+- **Next:** (1) add a checkpoint to `--only` (save W lines + `# at` progress of the top-level cone; or run 11:77 split into its first-level children); or run it with `timeout` close to the
+  background limit as the first thing in a session (≥ 40 min needed). (2) `verify_witnesses.py` in chunks of 5 000 on all W lines. (3) Draft §6 wording.
