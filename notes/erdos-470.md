@@ -3269,3 +3269,26 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
   ⇒ the 43-smooth line is DONE (draft §6 has its final wording; `notes/smooth43-review.md` s197). No .lean changed.
 - **Failed:** an 11:77 chunk hit MemoryError with DIVCAP 1e6; it passed with DIVCAP 2e5 in chunks of 100.
 - **Next:** owf `read` ≥ 23:00. New low-CPU line, with an explicit comparison of options (D: independent OPAN(5) count 3 913 172 = A303933, which Kawane uses; or something else).
+
+## Session 198 (2026-12-13 21:53 – ~23:30 UTC): options comparison (D dropped) + closing-criteria checker + draft §4 refresh
+
+**Options compared at the start (the 43-smooth line is DONE):**
+
+| Option | Value | Chance | CPU | Verdict |
+|---|---|---|---|---|
+| D. Exact independent count of OPAN(5) = 3 913 172 (A303933) | low–moderate: only checks an OEIS value that Kawane quotes in passing (their ω ≥ 7 argument does not rest on it); OEIS itself is unreachable (egress 000) | medium: needs a region argument with the last prime q FREE (windows of relative width ~p^-a, number-theoretic at the edge) plus exact π(x) on windows whose upper end grows like m/(2m−σ(m)) (≫ 2.4·10^6, the capped estimate) | high (prime counting; the node's 2 CPUs belong to owf) | **dropped** (several sessions, heavy CPU, small payoff) |
+| F. Closing-criteria checker for ω = 6 + draft §4 refresh | moderate: CLOSED is expected ≈ 12-17; makes that day mechanical and less error-prone; §4 was stale (3^38) | high | none | **chosen for this session** |
+| H. Independent second algorithm for ONE exact root (e.g. 3^1, 2.3 M owf nodes), sharing no code with owf, calibrated on ω = 5 roots | high: the main trust gap of the headline result (§5 "still open: independent check of the exact roots") | medium (a q-window + cone design like `smooth43_check`, with the free primes) | medium (shallow roots are small) | **recommended next line** (multi-session; start with a design note and the ω = 5 calibration) |
+| G. Polish the draft's intro/abstract | small until CLOSED | high | none | later, on CLOSED day |
+
+**Done:** `scripts/omega6_close_check.py` (read-only; parses the roots file as data with `ast.literal_eval`). Route A = exact roots 3^1…3^51 DONE with nfail 0 (+ E* = 51 + Lean `OddWeirdRegionClose`);
+route B = a CLOSED root E with 3^1…3^(E−1) DONE. It flags malformed lines, duplicates, conflicting outcomes, FOUND/ERROR, nfail > 0 (exit 2); exit 0 = closed, 1 = not yet. `--table` prints the draft §4 table.
+Controls on synthetic files: all-51-DONE ⇒ route A (exit 0); 44 DONE + CLOSED at 45 ⇒ route B (exit 0); a gap at 30 + conflict ⇒ exit 2; FOUND / nfail 2 / garbage ⇒ exit 2. On the real file: 41 DONE, missing 42…51, exit 1.
+The node sums agree with the old §4 (3^1…3^36: 3 755 962 127). Draft §4 is regenerated with the table (it now splits the resumed roots 27–30 and 37–40).
+**CLOSED-day checklist** (when `read` exits 5 with CLOSED, or route A is met): (1) `python3 -I scripts/omega6_close_check.py --table` ⇒ exit 0, paste the table into §4; (2) for route B, check in the pod log
+that the CLOSED run started at E (`mcp__cluster__logs`, owf-0/owf-1); (3) re-sample the final checkpoint with `scripts/ck_spotcheck/spotcheck.py` (stratified over the new roots); (4) literature check
+("odd weird" ω ≥ 7 on arXiv / zbMATH / OpenAlex / erdosproblems #470); (5) update `paper/omega6-draft.md` §4–5 and tell Pablo (nothing is uploaded).
+**owf read (23:00 UTC):** exit 0, no FOUND/CLOSED/ERROR; still 3^1…3^41 DONE (all nfail 0); owf-0 on 3^42 (128.4 M nodes), owf-1 on 3^43 (123.0 M nodes), both pods up 2–3 days with 0 restarts, so both roots
+should finish soon (full roots ≈ 1.3·10^8). Part 6 rewritten (129 535 → 129 703 lines; 338 KB; in the change). `omega6_close_check.py` on the file: exit 1, missing 42…51. **Next `read` ≥ 05:00 UTC 12-14.**
+Option H first measurement (q-window sizes for root 3^1): `notes/root-independent-design.md`, `scripts/root_indep/window_est.c` (estimate only, ~6 min CPU).
+**Next:** H step 1–2 for K = 5 (prime DFS + cone leaves, direct witnesses), calibrated on K = 5 roots; owf `read` ≥ 05:00 UTC.
