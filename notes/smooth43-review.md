@@ -131,3 +131,14 @@ test, so either rebuild it, which takes ≈ 10 min, or save it); check memory (t
   on a BIG leaf (default DIVCAP 4e6) ⇒ `verify_witnesses.py` now honours `DIVCAP=…` in the environment (e.g. `DIVCAP=1e6`); the retry with `DIVCAP=1e6`, `ulimit -v 5000000` passed 17 500–21 499 ⇒ **W lines 0–21 499 OK, 0 bad**.
 - **Remaining:** re-check checkpoint W lines 21 500–28 062, plus `p43-only-9-569.txt` (343) and `p43-only-11-77.txt` (1 962), with `DIVCAP=1e6`, `ulimit -v 5000000`, chunks of ≤ 2 500 (BIG leaves are slow).
   After that, draft §6 can say "independently re-verified" and the 43-smooth line is finished.
+
+## Session 197 (2026-12-13 19:38 – ~21:10 UTC): witness re-check COMPLETE + P = 43 vector comparison ⇒ 43-smooth line DONE
+
+- **`verify_witnesses.py` finished** (ledger `notes/data/smooth43/verify-ledger.txt`, `s197` lines): checkpoint W lines 21 500–28 062 (`DIVCAP=1e6`, `ulimit -v 5000000`, chunks of 1 500, about 10 min each),
+  `p43-only-9-569.txt` 343/343, `p43-only-11-77.txt` 1 962/1 962. ⇒ **all 30 368 witnesses of our P = 43 run were re-checked in a fresh process, 0 bad** (0–9 999 in s194, 10 000–21 499 in s196, the rest in s197).
+- Failed and fixed: the first 11:77 chunk (0..1000, `DIVCAP=1e6`) died with MemoryError in `subset_dfs` (suffix sums; freed memory piles up inside one Python process on these 11-prime leaves).
+  Redone with `DIVCAP=2e5` in chunks of 100 (a new process each time): ≈ 20 s per chunk, all OK. Lesson: for large supports, use small chunks and a low DIVCAP.
+- **Vector comparison P = 43:** their `cert_p43_tighten.json` was re-downloaded from raw.githubusercontent at HEAD 5491247139 (SHA-256 763911fd…, the same as in s192), only to /tmp, and deleted afterwards.
+  `compare.py` on our W lines (checkpoint + both `p43-only-*`) gives `theirs=30368 ours=30368 common=30368 only_theirs=0 only_ours=0 their_witness_errors=0`.
+  ⇒ for P = 29, 31, 37, 41 and 43 our independent implementation reproduces their certificate **exactly**. Their code was still not run.
+- **43-smooth line: DONE.** Draft §6 has its final wording. Nothing else is pending here (optional only: the Lean side, which they do not have either; not planned).
