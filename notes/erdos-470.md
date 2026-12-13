@@ -3253,3 +3253,11 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
 - **Done:** P = 43 checkpoint finished (`# done 13`, 8 100 supports, 28 063 witnesses, weird 0). Support 9:569 re-run alone with `--divcap=1e6`: clean (343 witnesses, 0 weird/unknown; `notes/data/smooth43/p43-only-9-569.txt`).
 - **Failed:** a second support, 11:77, hit the memory cap in the full pass. Run alone, it did not finish in 40 min, and `--only` has no checkpoint, so nothing was saved. Draft §6 updated: one support is open, and the witness re-check is pending.
 - **Next:** checkpoint for `--only` (or split 11:77), then `verify_witnesses.py` on all W lines, then the draft §6 wording. Details: `notes/smooth43-review.md` (s195).
+
+## Session 196 (2026-12-13 17:09 – ~18:45 UTC): owf read + 43-smooth support 11:77 closed (P = 43: 0 weird on all supports)
+
+- **owf read (17:10):** exit 0, no FOUND/CLOSED/ERROR; roots 3^1…3^41 DONE (all nfail 0; 3^40 at 12-12 04:43, 3^41 at 12-12 13:00); owf-0 on 3^42, owf-1 on 3^43. Part 6 rewritten (129 535 lines in total; in the change), roots file updated. **Next `read` ≥ 23:00 UTC 12-13.**
+- **Done:** `cone_check.py --only-log` (resumable `--only`); 11:77 alone finished: 3 966 s, 1 962 witnesses, 0 weird, 0 unknown (`notes/data/smooth43/p43-only-11-77.txt`) ⇒ our own P = 43 pass is complete, 0 weird.
+  Witness re-check advanced (ledger `notes/data/smooth43/verify-ledger.txt`; W lines 0–21 499 OK). Draft §6 updated.
+- **Failed:** a verifier chunk (17 500–22 499) under a 3 GB ulimit died with MemoryError (a BIG leaf) ⇒ `verify_witnesses.py` now takes `DIVCAP` from the environment.
+- **Next:** finish the witness re-check (rest of the checkpoint + the two `p43-only-*` files), then the final draft §6 wording. After that, option D (OPAN(5) count) or another low-CPU line. Details: `notes/smooth43-review.md` (s196).

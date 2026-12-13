@@ -29,6 +29,8 @@ Output: per-P summary line, and the list of witnesses if --list is given.
   in the checkpoint as a 'B' line. Checkpoints are still written with UNKNOWNs (only a WEIRD leaf stops them).
 --trust-ckpt (session 194): on --resume, check only non-deficiency of the loaded witnesses (the full re-check of 21 000+
   witnesses took > 15 min); the witness lists must then be re-checked separately with verify_witnesses.py.
+--only-log=FILE (session 196): with --only, append every new witness to FILE at once and reload FILE on restart
+  (those leaves are then 'covered'), so a timed-out --only run resumes instead of starting over.
 --only=k:i (session 194): with --resume, re-run only support number i (1-based) of size k against the loaded witnesses,
   print its new witnesses; used for supports recorded as 'B UNKNOWN-MEMORY'.
 --memgb=G: address-space limit; on MemoryError the current support is reported as UNKNOWN instead of a silent kill.
@@ -205,6 +207,7 @@ class Run:
         self.stats = dict(nodes=0, covered=0, witness=0, deficient=0, jump1=0, multijump=0, split=0,
                           weird=0, unknown=0, maxexp=0)
         self.bad = []
+        self.log = None      # --only-log: file object; every new witness is appended + flushed at once
 
     def weird(self):
         return any(b[0] == 'WEIRD' for b in self.bad)
@@ -232,6 +235,9 @@ class Run:
             self.stats['witness'] += 1
             self.W.append(dict(e))
             self.cur.append(dict(e))
+            if self.log is not None:
+                self.log.write('W ' + ' '.join(f"{p}^{a}" for p, a in sorted(e.items())) + '\n')
+                self.log.flush()
 
     def cone(self, S, e, F):
         self.stats['nodes'] += 1
@@ -355,8 +361,22 @@ def main():
         S = list(combinations(primes, k))[i - 1]
         R.bad = []
         R.stats['unknown'] = 0
-        R.cur = [w for w in R.W if set(w) <= set(S)]
         nw = len(R.W)
+        olog = opt.get('--only-log')  # session 196: resumable --only (witnesses appended as found, reloaded on restart)
+        if olog:
+            nold = 0
+            if os.path.exists(olog):
+                with open(olog) as f:
+                    for line in f:
+                        if line.startswith('W ') and line.endswith('\n'):  # a torn last line is ignored
+                            w = {int(t.split('^')[0]): int(t.split('^')[1]) for t in line.split()[1:]}
+                            assert set(w) <= set(S) and sigma(sorted(w), w) >= 2 * value(sorted(w), w), line
+                            R.W.append(w)
+                            nold += 1
+            print(f"# --only-log: {nold} witnesses reloaded from {olog} (re-check them with verify_witnesses.py)",
+                  file=sys.stderr, flush=True)
+            R.log = open(olog, 'a')
+        R.cur = [w for w in R.W if set(w) <= set(S)]
         t0 = time.time()
         try:
             R.cone(list(S), {p: 1 for p in S}, frozenset())

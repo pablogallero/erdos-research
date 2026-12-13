@@ -8,7 +8,11 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cone_check  # noqa: E402
 from cone_check import witness, sigma, value  # noqa: E402
+
+if os.environ.get('DIVCAP'):  # session 196: lower divisor cap (meet-in-the-middle fallback) to bound memory
+    cone_check.DIVCAP = int(float(os.environ['DIVCAP']))
 
 
 def main():
