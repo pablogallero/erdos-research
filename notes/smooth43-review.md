@@ -119,3 +119,15 @@ test, so either rebuild it, which takes ≈ 10 min, or save it); check memory (t
   `verify_witnesses.py` passes on all W lines (checkpoint + p43-only-9-569).
 - **Next:** (1) add a checkpoint to `--only` (save W lines + `# at` progress of the top-level cone; or run 11:77 split into its first-level children); or run it with `timeout` close to the
   background limit as the first thing in a session (≥ 40 min needed). (2) `verify_witnesses.py` in chunks of 5 000 on all W lines. (3) Draft §6 wording.
+
+## Session 196 (2026-12-13 17:09 – ~18:45 UTC): support 11:77 closed ⇒ our P = 43 pass is complete (0 weird)
+
+- `cone_check.py --only-log=FILE` (new): with `--only`, every new witness is appended to FILE and flushed as soon as it is found. A restart reloads FILE (only complete lines; support and non-deficiency asserted), so those leaves count as
+  covered and a timed-out `--only` run resumes instead of starting over. It was not needed in the end: the run finished in one go.
+- **11:77 `(5,11,13,17,19,23,29,31,37,41,43)` alone** (`--resume --trust-ckpt --only=11:77 --divcap=1e6 --memgb=6 --only-log=…`, 17:10–18:16 UTC, with no other cone run but a verifier chunk in parallel):
+  **3 966 s, RSS 881 MB, 1 962 new witnesses, bad = [], weird = 0, unknown = 0**, maxexp 12. Output (summary + W lines; identical to the log): `notes/data/smooth43/p43-only-11-77.txt`.
+- ⇒ **Our own P = 43 run: 0 weird on all 8 100 supports.** The two `B UNKNOWN-MEMORY` lines in the checkpoint (9:569, 11:77) are superseded by `p43-only-9-569.txt` and `p43-only-11-77.txt`.
+- **Witness re-check (`verify_witnesses.py`)**, ledger `notes/data/smooth43/verify-ledger.txt`: checkpoint W lines 0–17 499 OK (0–9 999 in s194, 10 000–17 499 in s196). The chunk 17 500–22 499 under `ulimit -v 3 GB` died with MemoryError
+  on a BIG leaf (default DIVCAP 4e6) ⇒ `verify_witnesses.py` now honours `DIVCAP=…` in the environment (e.g. `DIVCAP=1e6`); the retry with `DIVCAP=1e6`, `ulimit -v 5000000` passed 17 500–21 499 ⇒ **W lines 0–21 499 OK, 0 bad**.
+- **Remaining:** re-check checkpoint W lines 21 500–28 062, plus `p43-only-9-569.txt` (343) and `p43-only-11-77.txt` (1 962), with `DIVCAP=1e6`, `ulimit -v 5000000`, chunks of ≤ 2 500 (BIG leaves are slow).
+  After that, draft §6 can say "independently re-verified" and the 43-smooth line is finished.
