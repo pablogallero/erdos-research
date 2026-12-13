@@ -3261,3 +3261,11 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
   Witness re-check advanced (ledger `notes/data/smooth43/verify-ledger.txt`; W lines 0–21 499 OK). Draft §6 updated.
 - **Failed:** a verifier chunk (17 500–22 499) under a 3 GB ulimit died with MemoryError (a BIG leaf) ⇒ `verify_witnesses.py` now takes `DIVCAP` from the environment.
 - **Next:** finish the witness re-check (rest of the checkpoint + the two `p43-only-*` files), then the final draft §6 wording. After that, option D (OPAN(5) count) or another low-CPU line. Details: `notes/smooth43-review.md` (s196).
+
+## Session 197 (2026-12-13 19:38 – ~21:10 UTC): 43-smooth witness re-check complete + P = 43 certificate identical (no owf read)
+
+- **No `read`** (last one 17:10; **next ≥ 23:00 UTC 12-13**).
+- **Done:** `verify_witnesses.py` re-checked all 30 368 witnesses of our P = 43 run, 0 bad (ledger). `compare.py` against their P = 43 certificate gives identical sets (30 368 common, 0 on one side only, 0 errors in theirs).
+  ⇒ the 43-smooth line is DONE (draft §6 has its final wording; `notes/smooth43-review.md` s197). No .lean changed.
+- **Failed:** an 11:77 chunk hit MemoryError with DIVCAP 1e6; it passed with DIVCAP 2e5 in chunks of 100.
+- **Next:** owf `read` ≥ 23:00. New low-CPU line, with an explicit comparison of options (D: independent OPAN(5) count 3 913 172 = A303933, which Kawane uses; or something else).

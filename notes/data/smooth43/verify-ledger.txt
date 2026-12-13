@@ -5,3 +5,31 @@ s196 verify notes/data/smooth43/ours-P43-ckpt.txt.gz lines 12500..17500 of 28063
 s196 lines 17500..22500 (ulimit -v 3 GB, default DIVCAP 4e6): FAILED with MemoryError (a BIG leaf); not verified, retry with DIVCAP 1e6
 s196 (DIVCAP 1e6) verify notes/data/smooth43/ours-P43-ckpt.txt.gz lines 17500..20000 of 28063: ok=2500 bad=0
 s196 (DIVCAP 1e6) verify notes/data/smooth43/ours-P43-ckpt.txt.gz lines 20000..21500 of 28063: ok=1500 bad=0
+s197 (DIVCAP 1e6, ulimit -v 5000000) verify notes/data/smooth43/ours-P43-ckpt.txt.gz lines 21500..23000 of 28063: ok=1500 bad=0
+s197 (DIVCAP 1e6, ulimit -v 5000000) verify notes/data/smooth43/ours-P43-ckpt.txt.gz lines 23000..24500 of 28063: ok=1500 bad=0
+s197 (DIVCAP 1e6, ulimit -v 5000000) verify notes/data/smooth43/ours-P43-ckpt.txt.gz lines 24500..26000 of 28063: ok=1500 bad=0
+s197 (DIVCAP 1e6, ulimit -v 5000000) verify notes/data/smooth43/ours-P43-ckpt.txt.gz lines 26000..27500 of 28063: ok=1500 bad=0
+s197 (DIVCAP 1e6, ulimit -v 5000000) verify notes/data/smooth43/ours-P43-ckpt.txt.gz lines 27500..28063 of 28063: ok=563 bad=0
+s197 (DIVCAP 1e6, ulimit -v 5000000) verify notes/data/smooth43/p43-only-9-569.txt lines 0..343 of 343: ok=343 bad=0
+s197 11-77 run 1 (DIVCAP 1e6, chunk 0..1000): FAILED with MemoryError in subset_dfs suffix sums (memory piles up in one process); not counted, redone below
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 0..100 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 100..200 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 200..300 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 300..400 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 400..500 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 500..600 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 600..700 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 700..800 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 800..900 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 900..1000 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 1000..1100 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 1100..1200 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 1200..1300 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 1300..1400 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 1400..1500 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 1500..1600 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 1600..1700 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 1700..1800 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 1800..1900 of 1962: ok=100 bad=0
+s197 (DIVCAP 2e5, ulimit -v 5000000, chunks of 100) verify notes/data/smooth43/p43-only-11-77.txt lines 1900..1962 of 1962: ok=62 bad=0
+s197 TOTAL: checkpoint W lines 0..28062 (28 063) + p43-only-9-569 (343) + p43-only-11-77 (1 962) = 30 368 witnesses re-checked, bad=0
