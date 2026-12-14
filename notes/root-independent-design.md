@@ -180,3 +180,20 @@ so p6 windows reach ≈ 10^7–1.2·10^8 (largest window ends met by the estimat
 as a background job with an explicit timeout (STOP ≈ 35 min before the deadline), then `check_cover.py … --list-gaps`. A TIMEOUT item: re-plan only that item with `plan_splits.py CHUNK --target=50000`
 (for a range item, plan the chunk and keep only the sub-ranges inside it). An exit 1/2 line stops the loop: look at it first. When `check_cover.py` exits 0: root 3^1 is done ⇒ brute-force comparison
 (`brute_pnd` ≤ 5·10^7 + `compare_brute.py`, lists regenerated in /tmp/ri) and a paragraph for draft §3.
+
+## Session 205 (2026-12-14 14:57 – ~16:30 UTC): plan loop + brute-force comparison of root 3^1 (≤ 5·10^7) + checker hardening
+
+**Plan loop** (`run_plan.sh`, timeout 900, STOP 16:10; then a short second run 16:12–16:24, timeout 300): 36 + 6 items, **3 677 536 + 636 161 = 4 313 697 numbers, 0 weird, 0 unknown, no TIMEOUT**; all (5,7,41,281) p6 ranges up to 82 085 024 (rate ≈ 1.1–1.6 ms per number with owf on
+both CPUs; estimates within ≈ 0.2 % on every range). Plus the three small plan items (5,7,37,41) 47, (5,7,37,43) 29 563, (5,7,37,47) 1 134 (run by hand, for the brute comparison).
+**Root 3^1 ledger: 10 615 931 numbers in 528 items (435 whole chunks + 93 ranges), 0 weird, 0 unknown.** `check_cover.py`: no overlap, 2 gaps = the rest of the plan:
+(5,7,37) p5 ∈ [53, 1301) and (5,7,41,281) p6 ∈ [82 085 039, 116 915 173). **Plan left: 291 items, est. 11.44 M numbers** (≈ 4–5 CPU-h at today's rate).
+**Brute-force comparison (done early, no need to wait for the end of the root):** `brute_pnd 50000000 6 1` (20 s) gives 1 116 numbers; new `brute_items.py BRUTE LEDGER` maps each to its ledger item
+(13 items: (5,7,13) 404, (5,11) 257, (5,7,17) 213, (5,7,19) 88, (5,7,23) 43, (5,13) 39, (5,7,29) 30–405 27, (5,7,31) 32–622 26, (7) 7, (5,7,37,41) 6, (5,7,37,43) 3, (5,7,41,43) 2, (5,7,37,47) 1;
+negative test: a truncated ledger ⇒ exit 1 with the missing numbers). The 10 older items were re-run with `run_chunk.sh`: **every sha equals its ledger sha** (chunk 7: no sha in the ledger, count 121 equal).
+`compare_brute.py 50000000` on the concatenated 13 lists: **enum ≤ B 1 116 = brute 1 116, 0 mismatches.** A bigger bound (5·10^8: ≈ 3.3 GB, and many more items to regenerate) is left for when owf has closed.
+**Checker review (`check_cover.py`):** read it again: the window replay uses enum_root's own `split_below`/`threshold`/`rho_nd`; holes are walked prime by prime; duplicated range lines show as OVERLAP. One blind spot:
+an item whose next prime lies beyond the exact window end W(C) was counted but never checked. Now reported as `OUTSIDE WINDOW` and fails the check (negative test: a fake (5,7,107) ⇒ "window end of 5,7 is 106").
+The real ledger has none.
+**Next:** same command as s204 (the plan file is unchanged; `run_plan.sh` skips done items): `timeout <until STOP> sh scripts/root_indep/run_plan.sh notes/data/root-indep/K6-E1-plan-s204.txt
+notes/data/root-indep/K6-E1-chunks.txt $(date -d '<STOP> UTC' +%s) 900` in the background, STOP ≈ 35 min before the deadline; then `check_cover.py … --list-gaps`. Order: the rest of (5,7,41,281) (16 items, ≈ 1.9 M),
+then (5,7,37,p5) from p5 = 1297 down. When `check_cover.py` exits 0: update the draft §5 bullet (root 3^1 complete) and re-run `brute_items.py` (should stay 1 116 / 0 / 0).

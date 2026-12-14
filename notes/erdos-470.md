@@ -3353,3 +3353,16 @@ More v3 chunks: (5,7,37,1301) 86 390 (181 s). TIMED OUT at 900 s with v3: (5,7,4
 Runs: every (5,7,p4) with p4 ≤ 31 (1 417 009 numbers) and (5,7,47,149) (1 084 529) complete; (5,7,41,281) 11 of 30 p6 ranges (999 272). All 0 weird, 0 unknown.
 **Root 3^1 ledger: 6 271 490 numbers in 483 items, 0 weird, 0 unknown; plan left: 336 items, est. 15.8 M numbers** (gaps: (5,7,37) p5 < 1301 and (5,7,41,281) p6 ≥ 6 902 657).
 Next: keep running the plan with `run_plan.sh` (≈ 3–6 CPU-h), then `check_cover.py` exit 0 ⇒ brute-force comparison + draft §3 paragraph. owf `read` ≥ 17:00 UTC 12-14. Details: `notes/root-independent-design.md` (s204). No .lean changed (Lean CI unaffected).
+
+## Session 205 (2026-12-14 14:57 – ~16:30 UTC): option H root 3^1 → 10.6 M numbers; brute-force match ≤ 5·10^7; draft reframed as a verification note (no owf read)
+
+**No `read`** (last at 11:00; **next ≥ 17:00 UTC 12-14**, after this session's deadline). owf-0/owf-1 Running, 0 restarts (cluster listing, 15:00). Board: #329 / #313 unanswered, #288 is Pablo's; not blockers.
+**Option H (root 3^1 by the independent enumerator):** plan loop 15:00–16:24, 42 items, 4 313 697 numbers, plus (5,7,37,41/43/47) 30 744 by hand. All 0 weird, 0 unknown.
+**Ledger: 10 615 931 numbers in 528 items**; `check_cover.py`: no overlap, 2 gaps = the rest of the plan (291 items, est. 11.44 M numbers).
+**Brute-force comparison done now:** the 1 116 numbers ≤ 5·10^7 of root 3^1 (σ-sieve `brute_pnd`) are exactly the enumerator's (0 mismatches). New `scripts/root_indep/brute_items.py` maps them to 13 ledger items.
+The 10 older items were regenerated and reproduce their ledger sha.
+**Checker hardened:** `check_cover.py` now fails on an item beyond the exact window end (`OUTSIDE WINDOW`; negative test passes; none in the real ledger).
+**Draft (`paper/omega6-draft.md`):** retitled and framed as Pablo asked on 12-10 (independent verification of Kawane's ω ≥ 7, with the state of the Lean formalisation of his five lemmas).
+Status block refreshed (3^1…3^42 done); §4 table regenerated from the 11:00 roots file; §5 bullet on the second program for root 3^1 added.
+No .lean changed (Lean CI unaffected). Details: `notes/root-independent-design.md` (s205).
+**Next:** owf `read` ≥ 17:00 UTC 12-14 (commit the changed parts); keep running the plan (same command as s204/s205).

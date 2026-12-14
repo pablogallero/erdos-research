@@ -11,6 +11,7 @@ can follow C are those below the exact window end W(C): the largest p with rho_l
 st that enum_root.prime_dfs reaches at node C before choosing p (its DFS is replayed from the root along C's primes, with the
 prefix branching of split_below at every level, exactly, no sampling), r = free primes left. Ranges are compared to [C_last + 1, W(C)] as intervals; only the primes outside the ranges
 are walked one by one. Gaps and overlaps are printed; the exit code is 0 only if the cover is complete and disjoint.
+Session 205: an item whose next prime lies beyond W(C) (never reached by the root's DFS) is reported as OUTSIDE WINDOW and also fails the check.
 
 Usage: check_cover.py LEDGER [K=6] [E=1] [--list-gaps]
 """
@@ -96,7 +97,7 @@ def window_end_path(c, K, E):
 class Cover:
     def __init__(self, whole, ranges, K, E):
         self.whole, self.ranges, self.K, self.E = whole, ranges, K, E
-        self.gaps, self.overlaps = [], []
+        self.gaps, self.overlaps, self.outside = [], [], []
         self.items = list(whole) + list(ranges)
         self.prefixes = {d[:k] for d in self.items for k in range(len(d) + 1)}
 
@@ -126,6 +127,9 @@ class Cover:
         if cur <= W:
             holes.append((cur, W + 1))
         kids = sorted({d[len(c)] for d in self.prefixes if len(d) > len(c) and d[:len(c)] == c})
+        for q in kids:  # session 205: an item the root's DFS can never reach would be counted but never checked
+            if q > W:
+                self.outside.append((c, q, W))
         for q in kids:  # children chunks inside a range overlap it
             if any(a <= q < b for a, b, _ in rs):
                 self.overlaps.append((c, c + (q,)))
@@ -168,7 +172,9 @@ def main():
             print('GAP', ','.join(map(str, g[0])), g[1])
     for o in C.overlaps[:20]:
         print('OVERLAP', o)
-    complete = ok and not C.gaps and not C.overlaps and not bad
+    for c, q, W in C.outside[:20]:
+        print('OUTSIDE WINDOW', ','.join(map(str, c + (q,))), f'(window end of {",".join(map(str, c)) or "root"} is {W})')
+    complete = ok and not C.gaps and not C.overlaps and not C.outside and not bad
     print('COVER COMPLETE AND DISJOINT' if complete else 'NOT COMPLETE')
     sys.exit(0 if complete else 1)
 
