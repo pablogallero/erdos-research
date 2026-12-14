@@ -424,3 +424,7 @@ chunk=5,7,37,1307 range=20000,100000 exit=0 secs=323 sha=53135cffad2097c8  primi
 chunk=5,7,37,1307 range=100000,1000000000000 exit=0 secs=464 sha=4fedd2ead72c4dc8  primitive non-deficient 17062, weird 0, unknown 0
 chunk=5,7,37,1303 range=1305,20000 exit=0 secs=52 sha=485a07dee0a6f9aa  primitive non-deficient 4427, weird 0, unknown 0
 chunk=5,7,37,1303 range=20000,100000 exit=0 secs=318 sha=61ec458582cc7b27  primitive non-deficient 17210, weird 0, unknown 0
+# session 203: lines below were produced by enum_root.py v3 (per-coordinate threshold point + mitm/hybrid witness); v3 reproduces the v2 sha of every re-run line (K5 E=1,2; chunks 5,13 / 5,7,83 / 5,7,37,1307 5000-20000 and 20000-100000)
+chunk=5,7,37,1303 range=100000,1000000000000 exit=0 secs=106 sha=2667627c4e8fca5a  primitive non-deficient 40368, weird 0, unknown 0
+chunk=5,7,41,283 exit=0 secs=402 sha=5b916174f1d42d3d  primitive non-deficient 215714, weird 0, unknown 0
+chunk=5,7,37,1301 exit=0 secs=181 sha=733db8bffc471f5f  primitive non-deficient 86390, weird 0, unknown 0
