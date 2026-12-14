@@ -146,3 +146,37 @@ to finish root 3^1 in a few sessions on the spare CPU, and faster once owf close
 the union must cover [p5+2, ∞)); (5,7,37,p5) for p5 ≤ 1289 (≈ 190 primes); (5,7,p4) for p4 ∈ {11,…,31}.
 **Next session, first:** estimate the remaining size before feeding chunks (e.g. enumeration-only counts with the witness search off, on a few sampled p5 of p4 = 37 and one p4 ≤ 31), then decide: finish root 3^1
 (likely only realistic once owf closes and both CPUs are free) or reduce the claim to "root 3^1 for p4 ≥ 37" and say so in draft §3. Do not just keep feeding chunks blindly.
+
+## Session 204 (2026-12-14 12:35–~14:20 UTC): remaining size measured ⇒ finish root 3^1; planner + exact cover checker
+
+**Estimate first (as s203 asked).** `enum_root.py --count-only` only halves the cost ((5,7,37,1301): 90 s vs 181 s), too slow to size the rest.
+New `scripts/root_indep/estimate_size.py`: the same tree as `prime_dfs` (same prefix branching, windows and `cone()`), but a prime window with more than 600 primes is cut into
+factor-2 log bins, 4 random primes per bin are expanded and scaled by the bin's prime count (sieve, or ∫dt/ln t for long bins); cones are counted exactly (Knuth-style tree-size estimate).
+1–50 s per chunk. **Calibration (estimate vs actual):** (5,7,43) 622 896 / 620 655; (5,7,41,283) 224 888 / 215 714; (5,7,37,1301) 86 425 / 86 390; (5,7,37,1307) ranges within 25 %;
+and afterwards, on this session's runs: (5,7,11) 14 182 / 14 184, (5,7,13) 4 576 / 4 628, (5,7,19) 41 903 / 42 601, (5,7,23) 107 650 / 106 108, (5,7,17) 199 695 / 199 649,
+(5,7,29) 507 k / 510 600, (5,7,31) 540 k / 539 039; p6-range items mostly within 2 %.
+**Remaining at the start of s204: ≈ 19.4 M numbers** (done: 2.77 M): (5,7,37,p5 ≤ 1297) 9.7 M; (5,7,41,281) 7.2 M; (5,7,47,149) 1.07 M; (5,7,p4 ≤ 31) 1.41 M. Root 3^1 ≈ 22 M primitive non-deficient
+numbers in all (owf's `n` = 2.3 M for this root counts something else: its families/star loop compress many numbers).
+**Why the cost is so uneven:** it concentrates where ρ_lim of the 5-prime prefix is just above 2. For p4 = 37, p5 = 1301 is the last with ρ_lim(3,5^∞,7^∞,37^∞,p5^∞) < 2
+(1295·1301 = 1 684 795 < 2·842 400); just below (1297, 1291, 1289, 1277, …, 1171) the prefix must be branched with a large threshold N and some branches have ρ very close to 2,
+so p6 windows reach ≈ 10^7–1.2·10^8 (largest window ends met by the estimator: 1.17·10^8 for (5,7,41,281), 1.3·10^7 for (5,7,47,149), 9.7·10^6 for (5,7,37,1291)). Biggest p5 of p4 = 37: 1291 ≈ 1.2 M, 1277 ≈ 1.0 M, 1289 ≈ 0.9 M, 1171 ≈ 0.7 M.
+**Decision: finish root 3^1 (do not reduce the claim).** ≈ 17.9 M numbers left after this session's p4 ≤ 31 runs, at the measured 0.5–1.2 ms per number ⇒ ≈ 3–6 CPU-h on one niced CPU: 2–4 sessions now, fewer once owf closes.
+**New tools (all in `scripts/root_indep/`):**
+- `plan_splits.py CHUNK… --target=150000`: one item per chunk if its estimate ≤ target, else p-ranges of the next prime cut at geometric midpoints; a narrow range (< 64) that is still too big becomes one chunk per prime.
+  The plan of everything left is `notes/data/root-indep/K6-E1-plan-s204.txt` (388 items, est. 18.9 M at planning time; ranges end at 10^12 > every window end).
+- `run_plan.sh PLAN LEDGER STOP_EPOCH [TIMEOUT]`: runs the plan items not yet in the ledger (resumable), appends exit=0 lines to the ledger at once, stops on exit 1/2 (weird/unknown), no item starts after STOP.
+- `check_cover.py LEDGER [--list-gaps]`: **exact** completeness check of the ledger: from the root down, every prime that can follow a non-item node must be covered exactly once (by a range item or a child node).
+  "Can follow" = below the exact window end, obtained by replaying `prime_dfs` from the root along the node's primes (all prefix branching, no sampling). Exit 0 only if complete, disjoint and every line is exit=0 with 0 weird / 0 unknown.
+  Negative tests: a removed line ⇒ that gap; a duplicated line ⇒ BAD LINE DUPLICATE; the top range of (5,7,37,1307) cut to 150 000 ⇒ gap [150001, 153871); overlapping ranges ⇒ OVERLAP. **Ledger ∪ plan ⇒ COVER COMPLETE AND DISJOINT.**
+- `enum_root.py`: `--count-only`; `--last-range` now walks only [LO, HI) (v3 called is_prime on the whole window, up to 10^8, for every range item). Same outputs: re-run range lines reproduce their ledger sha
+  ((5,7,37,1307) 1309–2000 / 2000–5000 / 5000–20000, (5,7,37,1303) 1305–20000), (5,7,47,67) 68–200 / 1000–10^8 give the s201 counts 36 / 2 548; 44 s → 6 s on 5000–20000.
+- Chunk (5,19) was missing from the ledger (empty: 5/3·19/18·23/22·(29/28)² < 2); added, so the checker's root-level cover is complete.
+**Runs (all 0 weird, 0 unknown):** (5,7,p4) for p4 ∈ {11, 13, 17, 19, 23} as whole chunks and p4 ∈ {29, 31} through the plan ⇒ **every (5,7,p4) with p4 ≤ 31 done: 1 417 009 numbers.** Then plan items from 13:23 to the STOP at 13:58 (see the end of this entry).
+**Plan loop 13:23–13:58 (`run_plan.sh`, timeout 900, 22 items, all 0 weird / 0 unknown):** (5,7,47,149) **complete**: 11 p6 ranges, 1 084 529 numbers (est. 1.07 M);
+(5,7,41,281): 11 of its 30 p6 ranges (p6 < 6 902 642), 999 272 numbers. Typical cost 0.6–1.5 ms per number; estimates were within ≈ 1 % on every range item but one (−9 %).
+**Root 3^1 ledger at the end of s204: 6 271 490 numbers in 483 items (432 whole chunks + 51 ranges), 0 weird, 0 unknown.** `check_cover.py`: 2 gaps left, exactly the rest of the plan:
+(5,7,37) p5 ∈ [41, 1301) and (5,7,41,281) p6 ∈ [6 902 657, 116 915 173) (exact window end). **Plan left: 336 items, est. 15.8 M numbers (≈ 3–6 CPU-h).**
+**Next session:** `timeout <until STOP> sh scripts/root_indep/run_plan.sh notes/data/root-indep/K6-E1-plan-s204.txt notes/data/root-indep/K6-E1-chunks.txt $(date -d '<STOP> UTC' +%s) 900`
+as a background job with an explicit timeout (STOP ≈ 35 min before the deadline), then `check_cover.py … --list-gaps`. A TIMEOUT item: re-plan only that item with `plan_splits.py CHUNK --target=50000`
+(for a range item, plan the chunk and keep only the sub-ranges inside it). An exit 1/2 line stops the loop: look at it first. When `check_cover.py` exits 0: root 3^1 is done ⇒ brute-force comparison
+(`brute_pnd` ≤ 5·10^7 + `compare_brute.py`, lists regenerated in /tmp/ri) and a paragraph for draft §3.

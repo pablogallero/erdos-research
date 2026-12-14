@@ -3342,3 +3342,14 @@ C port NOT done: new unchecked code; v3 is fast enough. Details and the soundnes
 **Ledger total correction:** the s201/s202 totals left out 271 140 numbers (the first groups). The correct total at the end of s202 was 2 428 408 in 422 lines.
 More v3 chunks: (5,7,37,1301) 86 390 (181 s). TIMED OUT at 900 s with v3: (5,7,41,281), (5,7,47,149), (5,7,37,1297), (5,7,37,1291) ⇒ p6 splits.
 **Root 3^1 ledger at the end of s203: 2 770 880 numbers in 425 lines, 0 weird, 0 unknown.** Next: estimate the remaining size first (enumeration-only counts on sampled p5), then decide whether to finish root 3^1 or reduce the claim.
+
+## Session 204 (2026-12-14 12:35 – ~14:20 UTC): option H sized (≈ 22 M numbers in root 3^1) ⇒ finish it; planner + exact cover checker (no owf read)
+
+**No `read`** (last at 11:00; **next ≥ 17:00 UTC 12-14**). #329 / #313 unanswered, #288 is Pablo's. Not blockers.
+**Decision (as s203 asked: estimate before feeding chunks):** a sampling estimator (`scripts/root_indep/estimate_size.py`, calibrated within a few % on finished chunks) shows ≈ 19.4 M numbers left at the start
+(root 3^1 ≈ 22 M in all), concentrated where ρ_lim of the 5-prime prefix is just above 2 ((5,7,41,281) ≈ 7.2 M; (5,7,37,p5) for p5 ∈ [1100, 1297] ≈ 7 M). At 0.5–1.5 ms per number that is ≈ 3–7 CPU-h ⇒ **finish root 3^1** (no reduced claim).
+**Done:** plan of every remaining item (`notes/data/root-indep/K6-E1-plan-s204.txt`, 388 items ≤ 150 k est.), resumable runner `run_plan.sh`, and an **exact** completeness checker `check_cover.py`
+(replays the enumerator's prime windows from the root; negative tests pass; ledger ∪ plan = complete and disjoint). `enum_root.py --last-range` now walks only its range (same outputs, sha re-checked). Missing empty chunk (5,19) added.
+Runs: every (5,7,p4) with p4 ≤ 31 (1 417 009 numbers) and (5,7,47,149) (1 084 529) complete; (5,7,41,281) 11 of 30 p6 ranges (999 272). All 0 weird, 0 unknown.
+**Root 3^1 ledger: 6 271 490 numbers in 483 items, 0 weird, 0 unknown; plan left: 336 items, est. 15.8 M numbers** (gaps: (5,7,37) p5 < 1301 and (5,7,41,281) p6 ≥ 6 902 657).
+Next: keep running the plan with `run_plan.sh` (≈ 3–6 CPU-h), then `check_cover.py` exit 0 ⇒ brute-force comparison + draft §3 paragraph. owf `read` ≥ 17:00 UTC 12-14. Details: `notes/root-independent-design.md` (s204). No .lean changed (Lean CI unaffected).

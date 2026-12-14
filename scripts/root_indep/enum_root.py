@@ -30,6 +30,9 @@ Exit code 0 = no weird and no UNKNOWN, 1 = weird found, 2 = UNKNOWN / EDGE.
 Session 203 (v3, after profiling): per-coordinate threshold point (12x fewer points), cached factors, incremental
 primitivity test, and the mitm/hybrid greedy before witness() (same verdicts). 6-10x faster than v2 on heavy chunks;
 the sorted outputs reproduce the v2 ledger sha on every re-run chunk.
+Session 204: --last-range walks only [LO, HI) of the window (v3 tested every odd p of the whole window and filtered; same
+primes reach the DFS, re-run range lines reproduce their ledger sha); --count-only prints the size only (no witness search,
+never a ledger line). Sizing / planning / completeness: estimate_size.py, plan_splits.py, run_plan.sh, check_cover.py.
 """
 import os
 import sys
@@ -187,7 +190,12 @@ class Run:
         if p % 2 == 0:
             p += 1
         first = p
-        while num * p ** r > 2 * den * (p - 1) ** r:
+        hi = None
+        if self.last_range is not None and len(st) == len(self.chunk) + 1:
+            # s204: walk only [LO, HI) of the window (v3 tested is_prime on the whole window and filtered afterwards;
+            # same primes reach prime_dfs, so the same outputs, but a range item no longer pays for the full window)
+            p, hi = max(p, self.last_range[0] | 1), self.last_range[1]
+        while num * p ** r > 2 * den * (p - 1) ** r and (hi is None or p < hi):
             if is_prime(p) and (len(st) > len(self.chunk) or p == self.chunk[len(st) - 1]) and (
                     self.last_range is None or len(st) != len(self.chunk) + 1
                     or self.last_range[0] <= p < self.last_range[1]):
@@ -243,6 +251,11 @@ def main():
     chunk = tuple(int(x) for x in opts['chunk'].split(',')) if 'chunk' in opts else ()
     lr = tuple(int(x) for x in opts['last-range'].split(',')) if 'last-range' in opts else None
     R = Run(K, E, int(opts.get('base', 3)), int(opts.get('budget', 10 ** 6)), chunk, lr)
+    if 'count-only' in opts:  # session 204: size estimate only (no witness search); NEVER a ledger line
+        R.prime_dfs(((R.base, E),))
+        print(f"COUNT-ONLY K={K} base={R.base}^{E} chunk={','.join(map(str, chunk)) or '-'}"
+              f"{'' if lr is None else f' last-range={lr[0]},{lr[1]}'}: primitive non-deficient {len(R.found)}, stats {R.stats}", flush=True)
+        sys.exit(0)
     res = R.run()
     weird = [n for n, v in res.items() if v == 'WEIRD']
     unk = [n for n, v in res.items() if v == 'UNKNOWN']
