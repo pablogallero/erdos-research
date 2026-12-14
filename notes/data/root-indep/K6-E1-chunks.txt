@@ -428,3 +428,63 @@ chunk=5,7,37,1303 range=20000,100000 exit=0 secs=318 sha=61ec458582cc7b27  primi
 chunk=5,7,37,1303 range=100000,1000000000000 exit=0 secs=106 sha=2667627c4e8fca5a  primitive non-deficient 40368, weird 0, unknown 0
 chunk=5,7,41,283 exit=0 secs=402 sha=5b916174f1d42d3d  primitive non-deficient 215714, weird 0, unknown 0
 chunk=5,7,37,1301 exit=0 secs=181 sha=733db8bffc471f5f  primitive non-deficient 86390, weird 0, unknown 0
+# session 204: chunk 5,19 (p2=5, p3=19) added for completeness of the cover (empty, as the p4 window shows: 5/3*19/18*23/22*(29/28)^2 < 2)
+chunk=5,19 exit=0 secs=1 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0, unknown 0
+# session 204: enum_root.py v3 + --last-range walks only [LO,HI) (same outputs: re-run range lines reproduce their sha); items sized with estimate_size.py / plan_splits.py
+chunk=5,7,11 exit=0 secs=6 sha=a0ba275f8b986f97  primitive non-deficient 14184, weird 0, unknown 0
+chunk=5,7,13 exit=0 secs=4 sha=1e9a1d26e0ac7f87  primitive non-deficient 4628, weird 0, unknown 0
+chunk=5,7,19 exit=0 secs=38 sha=d3f18b79aba8064b  primitive non-deficient 42601, weird 0, unknown 0
+chunk=5,7,23 exit=0 secs=77 sha=21cc0fea57d02b35  primitive non-deficient 106108, weird 0, unknown 0
+chunk=5,7,17 exit=0 secs=202 sha=3fe90d3c97166131  primitive non-deficient 199649, weird 0, unknown 0
+chunk=5,7,31 range=32,622 exit=0 secs=198 sha=1fea37c5af82ee67  primitive non-deficient 100102, weird 0, unknown 0
+chunk=5,7,31 range=622,901 exit=0 secs=0 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0, unknown 0
+chunk=5,7,31 range=901,988 exit=0 secs=1 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0, unknown 0
+chunk=5,7,31 range=988,1034 exit=0 secs=1 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0, unknown 0
+chunk=5,7,31,1039 exit=0 secs=1 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0, unknown 0
+chunk=5,7,31,1049 exit=0 secs=0 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0, unknown 0
+chunk=5,7,31,1051 exit=0 secs=1 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0, unknown 0
+chunk=5,7,31,1061 range=1062,69698 exit=0 secs=7 sha=f1bb40110a41e236  primitive non-deficient 6733, weird 0, unknown 0
+chunk=5,7,31,1061 range=69698,564638 exit=0 secs=41 sha=22f8408fa8fcdcc2  primitive non-deficient 39508, weird 0, unknown 0
+chunk=5,7,31,1061 range=564638,1607109 exit=0 secs=108 sha=84467e3d0fe783c2  primitive non-deficient 75236, weird 0, unknown 0
+chunk=5,7,31,1061 range=1607109,2711335 exit=0 secs=124 sha=64ebbd4adff0e0d4  primitive non-deficient 75757, weird 0, unknown 0
+chunk=5,7,31,1061 range=2711335,1000000000000 exit=0 secs=148 sha=bf488083224d13cb  primitive non-deficient 123347, weird 0, unknown 0
+chunk=5,7,31,1063 exit=0 secs=33 sha=343e950220db5b94  primitive non-deficient 41485, weird 0, unknown 0
+chunk=5,7,31,1069 exit=0 secs=10 sha=6025fadbc0c464bf  primitive non-deficient 12612, weird 0, unknown 0
+chunk=5,7,31 range=1084,1306 exit=0 secs=18 sha=ffec366faeb326a7  primitive non-deficient 46435, weird 0, unknown 0
+chunk=5,7,31 range=1306,2743 exit=0 secs=5 sha=25ba08466e9d46a3  primitive non-deficient 17824, weird 0, unknown 0
+chunk=5,7,31 range=2743,12098 exit=0 secs=1 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0, unknown 0
+chunk=5,7,31 range=12098,1000000000000 exit=0 secs=0 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0, unknown 0
+chunk=5,7,29 range=30,405 exit=0 secs=17 sha=280d8d331d6ed144  primitive non-deficient 41161, weird 0, unknown 0
+chunk=5,7,29 range=405,776 exit=0 secs=60 sha=1c14c0c42ae4a085  primitive non-deficient 112773, weird 0, unknown 0
+chunk=5,7,29 range=776,841 exit=0 secs=32 sha=80edb51344b8172c  primitive non-deficient 60817, weird 0, unknown 0
+chunk=5,7,29,853 exit=0 secs=36 sha=20439b12053f4568  primitive non-deficient 78701, weird 0, unknown 0
+chunk=5,7,29,857 exit=0 secs=20 sha=b63d0e33e67f78a6  primitive non-deficient 27294, weird 0, unknown 0
+chunk=5,7,29,859 exit=0 secs=11 sha=27972bb33bc20d67  primitive non-deficient 16005, weird 0, unknown 0
+chunk=5,7,29,863 exit=0 secs=31 sha=4266d0324eee283e  primitive non-deficient 52198, weird 0, unknown 0
+chunk=5,7,29 range=876,913 exit=0 secs=58 sha=dded1635f7b12373  primitive non-deficient 59123, weird 0, unknown 0
+chunk=5,7,29 range=913,1075 exit=0 secs=43 sha=f0ea24ee3f3071ee  primitive non-deficient 41818, weird 0, unknown 0
+chunk=5,7,29 range=1075,1490 exit=0 secs=15 sha=be17d55b307489aa  primitive non-deficient 18047, weird 0, unknown 0
+chunk=5,7,29 range=1490,5484 exit=0 secs=2 sha=0c13af6f8158a1b3  primitive non-deficient 2663, weird 0, unknown 0
+chunk=5,7,29 range=5484,1000000000000 exit=0 secs=0 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0, unknown 0
+chunk=5,7,47,149 range=150,44877 exit=0 secs=18 sha=cf163e7b5c678177  primitive non-deficient 15854, weird 0, unknown 0
+chunk=5,7,47,149 range=44877,776240 exit=0 secs=132 sha=4e7a23c82cd9cc49  primitive non-deficient 132756, weird 0, unknown 0
+chunk=5,7,47,149 range=776240,1583030 exit=0 secs=60 sha=471775e2359c7f4b  primitive non-deficient 57772, weird 0, unknown 0
+chunk=5,7,47,149 range=1583030,2260662 exit=0 secs=92 sha=8d65ca642e7e246f  primitive non-deficient 85196, weird 0, unknown 0
+chunk=5,7,47,149 range=2260662,3228364 exit=0 secs=137 sha=40d921b719b3fd3e  primitive non-deficient 130618, weird 0, unknown 0
+chunk=5,7,47,149 range=3228364,4610299 exit=0 secs=107 sha=2cd61d1e05778321  primitive non-deficient 110240, weird 0, unknown 0
+chunk=5,7,47,149 range=4610299,6583787 exit=0 secs=142 sha=0dcfa43f231d6a0d  primitive non-deficient 127013, weird 0, unknown 0
+chunk=5,7,47,149 range=6583787,7867723 exit=0 secs=124 sha=1675d9e66c51799d  primitive non-deficient 81317, weird 0, unknown 0
+chunk=5,7,47,149 range=7867723,9402047 exit=0 secs=139 sha=5c3182f0e5e5fb19  primitive non-deficient 96072, weird 0, unknown 0
+chunk=5,7,47,149 range=9402047,11235586 exit=0 secs=174 sha=2ab0f6ad43fd840a  primitive non-deficient 113524, weird 0, unknown 0
+chunk=5,7,47,149 range=11235586,1000000000000 exit=0 secs=228 sha=a10350eb8d1cc219  primitive non-deficient 134167, weird 0, unknown 0
+chunk=5,7,41,281 range=282,181576 exit=0 secs=39 sha=0c996769d4484415  primitive non-deficient 51101, weird 0, unknown 0
+chunk=5,7,41,281 range=181576,407530 exit=0 secs=45 sha=6d591177c9864878  primitive non-deficient 57732, weird 0, unknown 0
+chunk=5,7,41,281 range=407530,914663 exit=0 secs=82 sha=9e51a47b04d27184  primitive non-deficient 113784, weird 0, unknown 0
+chunk=5,7,41,281 range=914663,1370288 exit=0 secs=72 sha=0c22b9accfacb1a0  primitive non-deficient 97938, weird 0, unknown 0
+chunk=5,7,41,281 range=1370288,2052876 exit=0 secs=113 sha=3c10892e2b318dcf  primitive non-deficient 142761, weird 0, unknown 0
+chunk=5,7,41,281 range=2052876,2512685 exit=0 secs=68 sha=11b34379116700c7  primitive non-deficient 94083, weird 0, unknown 0
+chunk=5,7,41,281 range=2512685,3075485 exit=0 secs=61 sha=35f8caef2d3ff8b3  primitive non-deficient 81585, weird 0, unknown 0
+chunk=5,7,41,281 range=3075485,3764342 exit=0 secs=67 sha=bb0ed005c1334b38  primitive non-deficient 91580, weird 0, unknown 0
+chunk=5,7,41,281 range=3764342,4607492 exit=0 secs=97 sha=a14b3b3f564a9777  primitive non-deficient 110574, weird 0, unknown 0
+chunk=5,7,41,281 range=4607492,5639491 exit=0 secs=61 sha=9eb128f60974508e  primitive non-deficient 77405, weird 0, unknown 0
+chunk=5,7,41,281 range=5639491,6902642 exit=0 secs=60 sha=55a525a689907dc9  primitive non-deficient 80729, weird 0, unknown 0
