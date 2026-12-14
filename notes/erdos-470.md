@@ -3317,3 +3317,9 @@ compare the outcome with owf's root 3^1 (DONE, nfail 0). Note: this program list
 Ledger total for root 3^1: 1 155 074 numbers in 93 chunks, 0 weird. New helper `scripts/root_indep/run_chunk.sh` (one ledger line per chunk). Details: `notes/root-independent-design.md` (s200). No .lean changed.
 **Failed:** (5,7,47,149) did not finish in ≈ 20 min; the background job was killed by the 30-min default limit of the tool (not by our timeout). Cost per sub-chunk is very uneven (53·109, 47·149).
 **Next:** (5,7,47,149) by p6; then (5,7,p4) for p4 = 43, 41, …, 11, split by p5; then brute-force comparison. owf `read` ≥ 05:00.
+
+## Session 201 (2026-12-14 04:41 – ~06:15 UTC): owf read + option H, K = 6 root 3^1 continued
+
+**owf read (05:00):** exit 0, no FOUND/CLOSED/ERROR; 3^1…3^41 DONE (nfail 0); owf-0 on 3^42 (133 M nodes), owf-1 on 3^43 (128 M). Part 6 changed (129 858 lines in total; in the change). Next `read` ≥ 11:00 UTC 12-14.
+**Option H:** `enum_root.py --last-range` (validated by an exact split of a known chunk). (5,7,43) complete; (5,7,41) complete except p5 = 281, 283 (timeouts); (5,7,37) p5 ≥ 1429 done.
+Root 3^1 ledger: 2 006 850 numbers, 0 weird, 0 unknown. Details: `notes/root-independent-design.md` (s201). No .lean changed.

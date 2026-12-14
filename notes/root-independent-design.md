@@ -91,3 +91,17 @@ Ledger `notes/data/root-indep/K6-E1-chunks.txt` (new helper `scripts/root_indep/
 `for p in …; do sh scripts/root_indep/run_chunk.sh 6 1 5,7,P4,$p 1500 >> notes/data/root-indep/K6-E1-chunks.txt; done`, p5 bound from ρ_lim(3,5,7,p4)·(p/(p−1))^2 > 2 with exact Fractions).
 Background jobs are killed after 30 min unless given a longer `timeout`; set it explicitly. Root 3^1 may need 2–4 more sessions on the shared CPUs.
 After that: brute-force comparison (`brute_pnd 50000000 6 1` + `compare_brute.py`) on the /tmp lists (regenerate them; they are not in the repo).
+
+## Session 201 (2026-12-14 04:41–~06:15 UTC): K = 6 root 3^1, p4 = 43 and 41 done (except 2), p4 = 37 started
+
+- New option `enum_root.py --last-range=LO,HI`: the free prime right after the chunk is restricted to [LO, HI) (one more condition in the prime DFS; default unchanged).
+  `run_chunk.sh` takes it as an optional 5th argument (ledger line gets `range=LO,HI`). **Validated:** (5,7,47,67) split into p6 ranges 68–200 / 200–1000 / 1000–10^8
+  gives 36 + 141 + 2 548 = 2 725 numbers and the union's sha = 7905bd7b61462cfd = the unsplit ledger line.
+- p5 bounds checked with exact Fractions (= the float ones): p4 = 47: 53…293; 43: 47…431 (69); 41: 43…571 (92); 37: 41…2591 (365).
+- (5,7,43): **all 69 p5 chunks done**, 620 655 numbers, 0 weird, 0 unknown (slowest: p5 = 193, 332 s; 181, 248 s).
+- (5,7,41): 90 of 92 done (384 215 numbers, 0 weird); **(5,7,41,283) and (5,7,41,281) TIMED OUT at 600 s** ⇒ split by p6 with `--last-range`.
+- (5,7,37): p5 = 2591 down to 1429 done (152 chunks, 118 046 numbers, 0 weird); **open: p5 ∈ [41, 1427]** (213 primes; cost grows as p5 drops).
+- Ledger total for root 3^1: **2 006 850 primitive non-deficient numbers in 390 chunk lines, 0 weird, 0 unknown.**
+**Open for root 3^1:** (5,7,47,149), (5,7,41,283), (5,7,41,281) [p6 splits, e.g. `run_chunk.sh 6 1 5,7,47,149 600 151,200`, then 200,400 / 400,1000 / 1000,10^9; check the
+p6 bound in the code: the union of ranges must cover [p5+2, ∞)]; (5,7,37,p5) for p5 ≤ 1427; (5,7,p4) for p4 ∈ {11,…,31}. Then the brute-force comparison.
+Loop helper used (not in the repo, trivial): for each p5 (largest first) `run_chunk.sh 6 1 5,7,P4,P5 600`, append exit=0 lines to the ledger, log TIMEOUT lines; stop starting new ones 35 min before the session ends.
