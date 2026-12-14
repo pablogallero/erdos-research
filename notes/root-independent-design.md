@@ -197,3 +197,11 @@ The real ledger has none.
 **Next:** same command as s204 (the plan file is unchanged; `run_plan.sh` skips done items): `timeout <until STOP> sh scripts/root_indep/run_plan.sh notes/data/root-indep/K6-E1-plan-s204.txt
 notes/data/root-indep/K6-E1-chunks.txt $(date -d '<STOP> UTC' +%s) 900` in the background, STOP ≈ 35 min before the deadline; then `check_cover.py … --list-gaps`. Order: the rest of (5,7,41,281) (16 items, ≈ 1.9 M),
 then (5,7,37,p5) from p5 = 1297 down. When `check_cover.py` exits 0: update the draft §5 bullet (root 3^1 complete) and re-run `brute_items.py` (should stay 1 116 / 0 / 0).
+
+### Session 206 (2026-12-14 18:11–19:35 UTC)
+
+Plan loop (same command, STOP 19:30): 31 items, 3 394 219 numbers, all exit 0, 0 weird, 0 unknown, no TIMEOUT. The estimates are within a few % (one item of (5,7,37,1297) came out 34 % over: 85 317 numbers against 63 639).
+Speed: ≈ 1 ms per number on (5,7,41,281), and ≈ 2–3 ms per number on (5,7,37,p5).
+(5,7,41,281) is now complete, and so are (5,7,37,1297) and (5,7,37,1291). **Ledger: 14 010 150 numbers in 559 items, 0 weird.** `check_cover.py`: 0 overlaps, and 1 gap = (5,7,37) with p5 ∈ [53, 1291).
+That gap is exactly the rest of the plan: 260 items, est. 8.07 M numbers ⇒ ≈ 5–6 h of loop at the current rate, so 3–4 sessions.
+**Next:** the same `run_plan.sh` command (it continues with (5,7,37,1289) and then goes down).

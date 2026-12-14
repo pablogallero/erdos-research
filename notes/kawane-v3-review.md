@@ -195,3 +195,25 @@ which is what makes our run valuable as a cross-check if theirs is correct.
   disjoint when `p ∤ u`) and `bridge_iff_code` (`Bridge A p (p^e u)` ⇔ `m0 + 2A ≤ s(m0) + p·∑ p^e d' + 1`, i.e. their `p·∑_{d'<u/p} p^e d' ≥ D(m0) + 2A − 1`). This replaces the session 187 paper check.
 - **Not formalised:** the Pareto/Dickson leaf enumeration inside a sliver (`find_minA_fixed`; audited on paper in session 182), the hole bookkeeping, multi-ray combination, their C++ run.
   With this, **all five Kawane lemmas (and the bridge test) have their mathematical content checked in Lean from their stated hypotheses**; what is left is bookkeeping and the implementation/run.
+
+## Session 206 (2026-12-14): networkless Job for their C++ verifier, prepared (not run)
+
+- Pablo's task of 2026-12-10, point 2, says: "ejecuta su verificador C++ completo en un Job (sin red)". That answered card #329 (now closed). Sessions have no kubectl, and the cluster tools are read-only,
+  so **only Pablo can build and apply the Job**: card **#395**.
+- `deploy/kawane/Dockerfile`: the build stage reassembles the zip from `notes/data/kawane-v3/*.part0{0,1,2}`, checks the SHA-256 printed in the PDF (c636…88a), extracts only
+  `scripts/verify_part1_opan6_full.cpp` + `fixed_omega6_summary.json` and **compiles** with `g++ -O3 -std=c++17 -fopenmp` (their README command). Nothing of theirs runs at build time, when there is network.
+  The runtime image (debian slim + libgomp1) carries the binary, the sha256 of source and binary, and the summary. Portability: `unsigned __int128` and `__builtin_clzll/ctzll`, both fine on aarch64 GCC.
+  It was not compiled here: this sandbox has gcc but no `cc1plus`, so no C++.
+- `deploy/kawane/job.yaml`: an Indexed Job in `pgal`, with 11 slices of 5000 depth-4 tasks (`--slice i·5000 5000`; the last one has 1 564 tasks), `parallelism 1`, `--threads 1`.
+  The network is closed by the namespace's `default-deny`: the only egress allowed is `allow-dns` to kube-dns. On top of that it has `dnsPolicy: None` (nameserver 127.0.0.1),
+  no service-account token, no service links, no volumes, a read-only root filesystem and no capabilities.
+  It uses `podFailurePolicy` FailIndex on exit codes 1/2/3: these are deterministic results (weird/UNRES/invariant, usage, overflow), so a retry would only repeat them. A crash gets one retry.
+  There is no TTL, so the pod logs stay readable.
+  CPU: the request is 250m against owf's 2 × 500m ⇒ while owf runs, the Job slows it by about 20 %. Pablo chooses between now and after CLOSED (then `KV_THREADS=2`).
+- `scripts/kawane_v3_check/sum_slices.py LOG…`: parses each slice log as data (Built-line invariants; the last `[progress]` line, which has every counter, cross-checked against `FINAL`; `EXIT=0`).
+  It checks exact cover of [0, 51 564) without overlap, sums the counters and compares them with `fixed_omega6_summary.json`, read from the zip after the SHA-256 check.
+  It covers 14 counters: d4_total/full, d5_total, d5_mod, d5_cwin, slivers, Pareto, concrete checks, UNRES, weird and the d4-loop audits.
+  Exit codes: 0 = reproduced, 1 = incomplete, 2 = problem. Tested on synthetic logs: full cover gives 0; a missing slice gives 1; weird = 1, a counter mismatch, an overlap and EXIT=3 each give 2.
+  The counters are additive over tasks: each task runs `process_depth4_sub` on its own, so the sum over the slices equals the full run.
+- **When the Job exists:** copy each pod log (`mcp__cluster__logs`, pod `kawane-verify-<i>-*`, ~7 lines) to `notes/data/kawane-v3/run/slice-NN.log` and run `sum_slices.py`.
+  Exit 0 ⇒ their run is reproduced (point (2) of "What remains unverified" above) ⇒ update draft §5/§6 and the status block. Exit 2 ⇒ look at it before anything else and tell Pablo.
