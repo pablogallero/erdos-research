@@ -3308,3 +3308,12 @@ cone visits. v2 (integer pairs + a disjoint "first coordinate below N" split) is
 OPAN(5) = 3 913 172 (A303933; this is option D, almost for free). If a root exceeds 25 min, use `--chunk=p2` (the runner would need a chunk loop). (2) K = 6 root 3^1 (owf: 2.3 M nodes) by chunks: done this session 11, 7, (5,17), (5,13), (5,11), (5,7,p4 ≥ 67): 271 140 numbers, 0 weird (ledger `notes/data/root-indep/K6-E1-chunks.txt`); OPEN (5,7,p4) for p4 ≤ 61;
 compare the outcome with owf's root 3^1 (DONE, nfail 0). Note: this program lists ALL primitive non-deficient numbers of a root, so for K = 6 the counts may be large: measure chunk 11 first.
 (3) owf `read` ≥ 05:00.
+
+## Session 200 (2026-12-14 02:22 – ~03:55 UTC): option H, K = 6 root 3^1: chunk (5,7) mostly done (no owf read)
+
+**No `read`** (last at 23:00 12-13; **next ≥ 05:00 UTC 12-14**, after this session's deadline). #329 / #313 unanswered, #288 is Pablo's. Not blockers.
+**Decision:** continue H step (1) from s199 (independent confirmation of owf root 3^1). It is low-risk, uses little memory, runs niced next to owf, and each chunk is a checkpoint.
+**Done:** chunks (5,7,61) 151 642 and (5,7,59) 347 789 numbers; (5,7,53) split by p5 (31 sub-chunks, all done, 276 973); (5,7,47) split by p5 (46 of 47 done, 107 530). All 0 weird, 0 unknown.
+Ledger total for root 3^1: 1 155 074 numbers in 93 chunks, 0 weird. New helper `scripts/root_indep/run_chunk.sh` (one ledger line per chunk). Details: `notes/root-independent-design.md` (s200). No .lean changed.
+**Failed:** (5,7,47,149) did not finish in ≈ 20 min; the background job was killed by the 30-min default limit of the tool (not by our timeout). Cost per sub-chunk is very uneven (53·109, 47·149).
+**Next:** (5,7,47,149) by p6; then (5,7,p4) for p4 = 43, 41, …, 11, split by p5; then brute-force comparison. owf `read` ≥ 05:00.
