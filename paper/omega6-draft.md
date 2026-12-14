@@ -1,8 +1,13 @@
-# DRAFT (not for publication): odd weird numbers have at least 7 distinct prime factors
+# DRAFT (not for publication): an independent verification, by exact search, of Kawane's bound ω ≥ 7 for odd weird numbers
 
-> **Status (updated 2026-12-10, session 189): the result is NOT established yet.** The ω = 6 search (generation v2) has
-> finished roots 3^1 … 3^39 with no failure (last read 2026-12-10 23:00 UTC; roots 3^40 and 3^41 running).
-> Whether to finish this note or park it is Pablo's call (card #329, which also asks whether to run Kawane's verifier in a networkless Job). The loop over the exponent of 3 cannot close before 3^51, and E* = 51 exactly (§3)
+> **Framing (Pablo, 2026-12-10; applied in session 205):** this is a **verification note** of Kawane's claim (Zenodo, 2026, §6), by an exact search with a
+> different method, plus the state of the Lean formalisation of Kawane's five lemmas (all five have their mathematical content Lean-checked from their stated
+> hypotheses, sessions 185–188: `ErdosResearch/KawaneCGE.lean`, `KawaneCGEPow.lean`, `KawaneModKill.lean`, `KawaneStability.lean`, `KawaneDualBound.lean`; not formalised:
+> their hole bookkeeping, multi-ray combination, Pareto leaf enumeration, their C++ and its run). It is **not** a new result. The headings below still use the older wording.
+>
+> **Status (updated 2026-12-14, session 205): our search is NOT finished.** The ω = 6 search (generation v2) has
+> finished roots 3^1 … 3^42 with no failure (last read 2026-12-14 11:00 UTC; roots 3^43 and 3^44 running; closing needs 3^1 … 3^51, see §4).
+> Running Kawane's own C++ verifier needs a networkless Job, which only Pablo can create (card #329). The loop over the exponent of 3 cannot close before 3^51, and E* = 51 exactly (§3)
 > (`notes/root-loop-3.md` §7; the earlier figure 42 came from the Fermat family only). This file is a skeleton, prepared ahead of time so that the write-up is quick if the search
 > ends with CLOSED. Session 156 wrote out the proofs of §2 (Lemma A) and §3 (Lemmas B and C, star loop) and added brute-force checks.
 > Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com) or sent anywhere without Pablo's approval.
@@ -17,7 +22,7 @@
 
 ## 1. Statement (conditional on the search closing)
 
-**Claim.** Every odd weird number `n` has `ω(n) ≥ 7`.
+**Claim (first claimed by Kawane, 2026, §6; this note re-checks it independently once our search closes).** Every odd weird number `n` has `ω(n) ≥ 7`.
 
 A number is *weird* if it is abundant (`σ(n) ≥ 2n`) and not pseudoperfect, which is Mathlib's `Nat.Weird`. Erdős Problem
 #470(i) (Guy B2, $10) asks whether odd weird numbers exist. The previously known bound is `ω ≥ 6` (Liddy–Riedl 2018).
@@ -190,10 +195,10 @@ route A = exact roots 3^1 … 3^51 all DONE with nfail 0; route B = a CLOSED roo
 | 3^27 … 3^30 | DONE (resumed, `skip` > 0) | 129 112 335 | 0 |
 | 3^31 … 3^36 | DONE | 830 000 734 | 0 |
 | 3^37 … 3^40 | DONE (resumed, `skip` > 0) | 34 936 432 | 0 |
-| 3^41 | DONE | 139 807 766 | 0 |
+| 3^41 … 3^42 | DONE | 275 755 755 | 0 |
 
 Resumed roots (after a worker restart) have node counts that cover only the resumed part.
-As of the read on 2026-12-13 at 23:00 UTC, roots 42 and 43 are in progress (≈ 1.2–1.3·10^8 nodes each); neither route is met yet (missing exact roots: 42 … 51).
+As of the read on 2026-12-14 at 11:00 UTC (table regenerated in session 205), roots 43 and 44 are in progress; neither route is met yet (missing exact roots: 43 … 51).
 
 ## 5. Trust and verification (what is checked how; be explicit in the paper)
 
@@ -215,6 +220,13 @@ As of the read on 2026-12-13 at 23:00 UTC, roots 42 and 43 are in progress (≈ 
   numbers, all pseudoperfect by a witness, none perfect. The heaviest chunk, 3²·7²·11²·13² (37 444 278 numbers, abundancy of the prefix 1.99991, q6 up to
   9.7·10^7), was run by `scripts/emax2_tail.c`, a C port of the last two levels. The port was calibrated against the Python script on five chunks with equal counts. It does not cover the region test. EMAX = 3 was not run: a calibrated leaf-count estimate (`scripts/emax_leaf_estimate.py`, session 164) gives ≥ 5.7·10^8 numbers
   (lower bound, the estimate itself did not finish), i.e. ≥ 9 CPU-hours of the C port.
+- Independent second program for a whole exact root (sessions 198–205, `scripts/root_indep/`, no owf code; notes `notes/root-independent-design.md`):
+  `enum_root.py K E` lists **every** odd primitive non-deficient `n` with `ω(n) = K` and `v₃(n) = E` (Dickson cones, exact integers) and gives each one a re-checked
+  subset-sum witness. Calibrated on K = 3 (8) and K = 4 (576, = Liddy–Riedl), K = 5 roots 3^1…3^6, a base-2 negative control (finds 70) and brute force.
+  **Root 3^1 of K = 6 (≈ 22 M numbers) is in progress:** 10 615 931 numbers done at the end of session 205, all pseudoperfect, 0 unknown; completeness is checked exactly by
+  `check_cover.py` (replays the enumerator's prime windows from the root; today 2 known gaps = the rest of the plan, ≈ 11.4 M numbers). The 1 116 numbers ≤ 5·10^7 of this root
+  found by a σ-sieve brute force (`brute_pnd.c`) are exactly the enumerator's numbers ≤ 5·10^7 (session 205). Only root 3^1 is in reach (deeper roots are ≈ 50× bigger),
+  so this is an independent cross-check of one root, not of the search.
 - Computer only: ω = 5 (matches Liddy–Riedl) and ω = 6 (C program). `validate-owf.sh` checks that the C program and a
   Python version of the **same algorithm** give identical counters and byte-identical checkpoints for ω = 4 and ω = 5,
   and that resuming works across them. That tests the implementation, not the algorithm: it is not an independent check.
