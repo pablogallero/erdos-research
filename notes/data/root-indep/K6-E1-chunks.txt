@@ -406,3 +406,21 @@ chunk=5,7,37,1447 exit=0 secs=40 sha=a1556ca32f276ab2  primitive non-deficient 2
 chunk=5,7,37,1439 exit=0 secs=41 sha=803f2e2a6343db7c  primitive non-deficient 3078, weird 0, unknown 0
 chunk=5,7,37,1433 exit=0 secs=42 sha=1e63496b95600d31  primitive non-deficient 3239, weird 0, unknown 0
 chunk=5,7,37,1429 exit=0 secs=46 sha=f365cd4dc4635bd3  primitive non-deficient 3349, weird 0, unknown 0
+chunk=5,7,37,1427 exit=0 secs=49 sha=601d508933dc758f  primitive non-deficient 3351, weird 0, unknown 0
+chunk=5,7,37,1423 exit=0 secs=48 sha=db6cd8ecc4d10a2b  primitive non-deficient 3416, weird 0, unknown 0
+chunk=5,7,37,1409 exit=0 secs=57 sha=ae2738ccee6661b6  primitive non-deficient 3908, weird 0, unknown 0
+chunk=5,7,37,1399 exit=0 secs=61 sha=e53d97ee7967d453  primitive non-deficient 4256, weird 0, unknown 0
+chunk=5,7,37,1381 exit=0 secs=82 sha=2a11aa78e425dfd0  primitive non-deficient 5238, weird 0, unknown 0
+chunk=5,7,37,1373 exit=0 secs=88 sha=77e62259584343a6  primitive non-deficient 5804, weird 0, unknown 0
+chunk=5,7,37,1367 exit=0 secs=90 sha=9005665592236f3e  primitive non-deficient 6268, weird 0, unknown 0
+chunk=5,7,37,1361 exit=0 secs=105 sha=fb5e48c593e005cf  primitive non-deficient 6813, weird 0, unknown 0
+chunk=5,7,37,1327 exit=0 secs=253 sha=fdb7f842d6f21ba9  primitive non-deficient 14049, weird 0, unknown 0
+chunk=5,7,37,1321 exit=0 secs=325 sha=33337c352c673274  primitive non-deficient 17384, weird 0, unknown 0
+chunk=5,7,37,1319 exit=0 secs=363 sha=a02b8d52874c681b  primitive non-deficient 18896, weird 0, unknown 0
+chunk=5,7,37,1307 range=1309,2000 exit=0 secs=2 sha=e55459b73414c271  primitive non-deficient 194, weird 0, unknown 0
+chunk=5,7,37,1307 range=2000,5000 exit=0 secs=7 sha=94aefc2821778611  primitive non-deficient 536, weird 0, unknown 0
+chunk=5,7,37,1307 range=5000,20000 exit=0 secs=44 sha=c6ee2a82891e4b7a  primitive non-deficient 3581, weird 0, unknown 0
+chunk=5,7,37,1307 range=20000,100000 exit=0 secs=323 sha=53135cffad2097c8  primitive non-deficient 18025, weird 0, unknown 0
+chunk=5,7,37,1307 range=100000,1000000000000 exit=0 secs=464 sha=4fedd2ead72c4dc8  primitive non-deficient 17062, weird 0, unknown 0
+chunk=5,7,37,1303 range=1305,20000 exit=0 secs=52 sha=485a07dee0a6f9aa  primitive non-deficient 4427, weird 0, unknown 0
+chunk=5,7,37,1303 range=20000,100000 exit=0 secs=318 sha=61ec458582cc7b27  primitive non-deficient 17210, weird 0, unknown 0
