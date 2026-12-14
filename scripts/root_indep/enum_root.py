@@ -21,7 +21,9 @@ Method (Dickson's finiteness argument made into an algorithm; exact integer arit
     or some inf coordinate equals a value v < N: recurse. Finite points are tested directly
     (non-deficient and n/p deficient for every p | n). Results are deduplicated.
 
-Usage: enum_root.py K E [--base=3] [--budget=1000000] [--list] [--chunk=p2[,p3...]]
+Usage: enum_root.py K E [--base=3] [--budget=1000000] [--list] [--chunk=p2[,p3...]] [--last-range=LO,HI]
+--last-range (session 201): the free prime right after the chunk is restricted to LO <= p < HI (splits a slow chunk
+into disjoint ranges of its next prime; the union over a cover of [chunk's last prime + 1, inf) is the whole chunk).
 Exit code 0 = no weird and no UNKNOWN, 1 = weird found, 2 = UNKNOWN / EDGE.
 """
 import os
@@ -103,8 +105,9 @@ def split_below(st, N):
 
 
 class Run:
-    def __init__(self, K, E, base, budget, chunk=()):
+    def __init__(self, K, E, base, budget, chunk=(), last_range=None):
         self.K, self.E, self.base, self.budget = K, E, base, budget
+        self.last_range = last_range  # session 201: (LO, HI) for the prime at position len(chunk) + 1, or None
         self.chunk = chunk  # session 199: fixes the first len(chunk) free primes (p_2, p_3, ...) to split a root into chunks
         self.found = {}  # n -> state
         self.stats = {'prefix_branch': 0, 'cones': 0, 'points': 0, 'maxwin': 0, 'edge': 0, 'dup': 0}
@@ -133,7 +136,9 @@ class Run:
             p += 1
         first = p
         while num * p ** r > 2 * den * (p - 1) ** r:
-            if is_prime(p) and (len(st) > len(self.chunk) or p == self.chunk[len(st) - 1]):
+            if is_prime(p) and (len(st) > len(self.chunk) or p == self.chunk[len(st) - 1]) and (
+                    self.last_range is None or len(st) != len(self.chunk) + 1
+                    or self.last_range[0] <= p < self.last_range[1]):
                 self.prime_dfs(st + ((p, -1),))
             p += 2
         self.stats['maxwin'] = max(self.stats['maxwin'], p - first)
@@ -180,14 +185,15 @@ def main():
     opts = dict(a[2:].split('=', 1) if '=' in a else (a[2:], '1') for a in sys.argv[1:] if a.startswith('--'))
     K, E = int(args[0]), int(args[1])
     chunk = tuple(int(x) for x in opts['chunk'].split(',')) if 'chunk' in opts else ()
-    R = Run(K, E, int(opts.get('base', 3)), int(opts.get('budget', 10 ** 6)), chunk)
+    lr = tuple(int(x) for x in opts['last-range'].split(',')) if 'last-range' in opts else None
+    R = Run(K, E, int(opts.get('base', 3)), int(opts.get('budget', 10 ** 6)), chunk, lr)
     res = R.run()
     weird = [n for n, v in res.items() if v == 'WEIRD']
     unk = [n for n, v in res.items() if v == 'UNKNOWN']
     if 'list' in opts:
         for n, v in res.items():
             print(n, v, ' '.join(f"{p}^{a}" for p, a in R.found[n]))
-    print(f"K={K} base={R.base}^{E} chunk={','.join(map(str, chunk)) or '-'}: primitive non-deficient {len(res)}, weird {len(weird)} {weird[:10]}, "
+    print(f"K={K} base={R.base}^{E} chunk={','.join(map(str, chunk)) or '-'}{'' if lr is None else f' last-range={lr[0]},{lr[1]}'}: primitive non-deficient {len(res)}, weird {len(weird)} {weird[:10]}, "
           f"unknown {len(unk)}, stats {R.stats}", flush=True)
     sys.exit(1 if weird else (2 if unk or R.stats['edge'] else 0))
 
