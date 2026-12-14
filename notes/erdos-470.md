@@ -3292,3 +3292,19 @@ that the CLOSED run started at E (`mcp__cluster__logs`, owf-0/owf-1); (3) re-sam
 should finish soon (full roots ≈ 1.3·10^8). Part 6 rewritten (129 535 → 129 703 lines; 338 KB; in the change). `omega6_close_check.py` on the file: exit 1, missing 42…51. **Next `read` ≥ 05:00 UTC 12-14.**
 Option H first measurement (q-window sizes for root 3^1): `notes/root-independent-design.md`, `scripts/root_indep/window_est.c` (estimate only, ~6 min CPU).
 **Next:** H step 1–2 for K = 5 (prime DFS + cone leaves, direct witnesses), calibrated on K = 5 roots; owf `read` ≥ 05:00 UTC.
+
+## Session 199 (2026-12-14 00:00 – ~01:40 UTC): option H steps 1–2: independent root enumerator, calibrated (no owf read)
+
+**No `read`** (last at 23:00; **next ≥ 05:00 UTC 12-14**). #329 / #313 unanswered, #288 is Pablo's. Not blockers.
+**Decision:** continue H (recommended in s198). Instead of the planned q-window + Lemma B design, I first tried the simplest sound algorithm (Dickson's argument with "unbounded" exponents, exact integers),
+because it shares nothing with owf and is easy to argue. It turned out to be fast enough for K = 5, so the q-window machinery is not needed yet.
+**Done:** `scripts/root_indep/enum_root.py` (algorithm and soundness in its docstring; witness search reused from `smooth43_check/cone_check.py`), `brute_pnd.c` (σ sieve brute force), `compare_brute.py`,
+`run_roots.sh` (resumable per-root runner ⇒ ledgers `notes/data/root-indep/K{3,4,5}-roots.txt`, one line per root with count/weird/unknown/sha of the list).
+Calibration: negative control (base 2) finds 70; K = 3 total 8 and K = 4 total 576 (= Liddy–Riedl); brute force ≤ 5·10^7 matches every K = 4 root and K = 5 roots 3^1…3^6 exactly.
+K = 5 roots 3^1…3^6: 1 511 / 45 822 / 93 110 / 57 853 / 113 854 / 310 856 primitive non-deficient numbers, **all pseudoperfect (0 weird, 0 unknown)**. Details: `notes/root-independent-design.md` (s199).
+**Failed:** v1 (Fractions + overlapping Dickson branches) was too slow: K = 5 root 3^3 timed out after 20 min and the output was lost (it only prints at the end). Profiling showed 80 % of the time in Fractions and 75× redundant
+cone visits. v2 (integer pairs + a disjoint "first coordinate below N" split) is 11–16× faster with identical outputs. Root 3^6 already takes 504 s (with owf on both CPUs).
+**Next:** (1) `sh scripts/root_indep/run_roots.sh 5 7 30 1500` (resumable; ≤ 25 min per root; stop near the session deadline). Once roots 3^1…3^E with 0 from some E on are done, compare the K = 5 total with
+OPAN(5) = 3 913 172 (A303933; this is option D, almost for free). If a root exceeds 25 min, use `--chunk=p2` (the runner would need a chunk loop). (2) K = 6 root 3^1 (owf: 2.3 M nodes) by chunks: done this session 11, 7, (5,17), (5,13), (5,11), (5,7,p4 ≥ 67): 271 140 numbers, 0 weird (ledger `notes/data/root-indep/K6-E1-chunks.txt`); OPEN (5,7,p4) for p4 ≤ 61;
+compare the outcome with owf's root 3^1 (DONE, nfail 0). Note: this program lists ALL primitive non-deficient numbers of a root, so for K = 6 the counts may be large: measure chunk 11 first.
+(3) owf `read` ≥ 05:00.

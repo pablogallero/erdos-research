@@ -1,0 +1,14 @@
+E=1 exit=0 secs=1 sha=b535d4a73f363876  primitive non-deficient 13, weird 0 [], unknown 0
+E=2 exit=0 secs=0 sha=ea8f22c93fc6454b  primitive non-deficient 89, weird 0 [], unknown 0
+E=3 exit=0 secs=1 sha=5383ecec743c1f0c  primitive non-deficient 136, weird 0 [], unknown 0
+E=4 exit=0 secs=0 sha=c4f3fabf7cf47976  primitive non-deficient 126, weird 0 [], unknown 0
+E=5 exit=0 secs=1 sha=9cd46540dbd9a7a7  primitive non-deficient 78, weird 0 [], unknown 0
+E=6 exit=0 secs=0 sha=3f3c8d7beb4baccb  primitive non-deficient 56, weird 0 [], unknown 0
+E=7 exit=0 secs=1 sha=1fac2fd300b41179  primitive non-deficient 41, weird 0 [], unknown 0
+E=8 exit=0 secs=0 sha=9e19c5385aaaab9c  primitive non-deficient 18, weird 0 [], unknown 0
+E=9 exit=0 secs=1 sha=2367c37d3e36af39  primitive non-deficient 13, weird 0 [], unknown 0
+E=10 exit=0 secs=0 sha=9e388065f792fb36  primitive non-deficient 5, weird 0 [], unknown 0
+E=11 exit=0 secs=1 sha=424998ac88f491b9  primitive non-deficient 1, weird 0 [], unknown 0
+E=12 exit=0 secs=0 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0 [], unknown 0
+E=13 exit=0 secs=1 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0 [], unknown 0
+E=14 exit=0 secs=0 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0 [], unknown 0
