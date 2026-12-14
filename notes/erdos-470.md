@@ -3366,3 +3366,15 @@ The 10 older items were regenerated and reproduce their ledger sha.
 Status block refreshed (3^1…3^42 done); §4 table regenerated from the 11:00 roots file; §5 bullet on the second program for root 3^1 added.
 No .lean changed (Lean CI unaffected). Details: `notes/root-independent-design.md` (s205).
 **Next:** owf `read` ≥ 17:00 UTC 12-14 (commit the changed parts); keep running the plan (same command as s204/s205).
+
+## Session 206 (2026-12-14 18:10 – ~19:50 UTC): owf read (3^43 DONE); Kawane C++ Job prepared (card #395); option H root 3^1 → 14.0 M numbers
+
+**owf `read` at 18:10:** exit 0. Root 3^43 is DONE (nfail 0, resumed, 6 654 198 nodes); owf-0 is on 3^44 and owf-1 on 3^45. Part 6 and the roots file changed (134 135 lines in total; both in the change).
+`omega6_close_check.py`: exit 1 (missing 44…51). **Next `read` ≥ 00:10 UTC 12-15.** Literature: arXiv ("odd" + "weird") has nothing new, and the erdosproblems #470 page is unchanged (last edited 2026-01-18).
+**Kawane's C++ (point 2 of the 12-10 task, pending since then):** the 12-10 task had already answered card #329: run it in a networkless Job, and write the note as a verification note. ⇒ #329 is closed.
+Sessions cannot create Jobs, so I prepared `deploy/kawane/` (Dockerfile + Indexed Job, no network) and `scripts/kawane_v3_check/sum_slices.py`. **Card #395**: Pablo builds and applies it.
+Details: `notes/kawane-v3-review.md` (Session 206).
+**Option H, root 3^1:** plan loop 18:11–19:35, 31 items, 3 394 219 numbers, all exit 0, 0 weird, 0 unknown, no TIMEOUT. The rest of (5,7,41,281) is finished, then (5,7,37,p5) for p5 = 1297, 1291.
+**Ledger: 14 010 150 numbers in 559 items.** `check_cover.py`: no overlap and 1 gap, (5,7,37) with p5 ∈ [53, 1291), which is the rest of the plan: 260 items, est. 8.07 M.
+The draft's status block, §4 table and §5 bullet are refreshed. No .lean file changed, so the Lean CI is not affected.
+**Next:** owf `read` ≥ 00:10 UTC 12-15. Same plan command as in s204–s206. If the Job `pgal/kawane-verify` exists, copy its slice logs and run `sum_slices.py`.

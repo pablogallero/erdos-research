@@ -1,0 +1,80 @@
+# Networkless replay of Kawane's C++ verifier (Erdős #470, ω = 6; Zenodo 24995153 v3). Session 206, notes/kawane-v3-review.md.
+# Pablo (2026-12-10): "Ejecuta su verificador C++ completo en un Job (sin red)". Only Pablo/pgal can build and apply this:
+#   1. docker build -f deploy/kawane/Dockerfile -t erdos-kawane-verify:<git-sha> .   (arm64, like deploy/owf)
+#   2. replace ${IMAGE} below and: kubectl apply -f deploy/kawane/job.yaml
+# No network: namespace pgal has default-deny (Ingress+Egress) and only allow-dns adds egress (to kube-dns);
+# this pod also has dnsPolicy None, no service-account token, no service links and no volumes.
+# The verifier opens no files, sockets or subprocesses (read in full in session 182); its output goes only to the pod log.
+# 11 indexed slices of 5000 depth-4 tasks (51 564 in total), one at a time: a lost pod costs one slice, not the whole run.
+# PGAL reads each slice's log (mcp__cluster__logs, pods kawane-verify-<index>-*) and sums them with
+#   python3 -I scripts/kawane_v3_check/sum_slices.py notes/data/kawane-v3/run/slice-*.log
+# CPU: the node has 2 CPUs and owf uses both until it closes (≈ 2026-12-17). While owf runs, this Job only gets
+# the share of its 250m request (owf requests 2 × 500m), so it slows owf by about 20 %. KV_THREADS=2 only after owf ends.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kawane-verify
+  namespace: pgal
+  labels:
+    app: kawane-verify
+spec:
+  completionMode: Indexed
+  completions: 11
+  parallelism: 1
+  backoffLimitPerIndex: 1           # one retry for a crash (e.g. eviction); see podFailurePolicy for real results
+  maxFailedIndexes: 11              # a failed slice does not stop the others
+  podFailurePolicy:
+    rules:
+      # exit 1 = weird/UNRES/cap/invariant failure, 2 = usage, 3 = FATAL overflow: deterministic, a retry would repeat it
+      - action: FailIndex
+        onExitCodes:
+          containerName: kawane
+          operator: In
+          values: [1, 2, 3]
+  # no ttlSecondsAfterFinished: the pod logs must stay readable until PGAL has copied them into the repo
+  template:
+    metadata:
+      labels:
+        app: kawane-verify
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      dnsPolicy: None
+      dnsConfig:
+        nameservers: ["127.0.0.1"]
+      securityContext:
+        runAsUser: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: kawane
+          image: ${IMAGE}
+          imagePullPolicy: Never
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              cat /usr/local/bin/kawane-verify.sha256
+              S=$((JOB_COMPLETION_INDEX * 5000))
+              echo "SLICE index=$JOB_COMPLETION_INDEX start=$S count=5000 threads=$KV_THREADS"
+              /usr/local/bin/kawane-verify --slice "$S" 5000 --threads "$KV_THREADS"
+              rc=$?
+              echo "EXIT=$rc"
+              exit $rc
+          env:
+            - name: KV_THREADS
+              value: "1"
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 4Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
