@@ -1,0 +1,9 @@
+E=1 exit=0 secs=0 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0 [], unknown 0
+E=2 exit=0 secs=0 sha=6b4a180760d8f0eb  primitive non-deficient 2, weird 0 [], unknown 0
+E=3 exit=0 secs=1 sha=58398558db32de6d  primitive non-deficient 3, weird 0 [], unknown 0
+E=4 exit=0 secs=0 sha=d5ff67d3338cf2c7  primitive non-deficient 2, weird 0 [], unknown 0
+E=5 exit=0 secs=1 sha=9abcfac35dd81a1d  primitive non-deficient 1, weird 0 [], unknown 0
+E=6 exit=0 secs=0 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0 [], unknown 0
+E=7 exit=0 secs=0 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0 [], unknown 0
+E=8 exit=0 secs=1 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0 [], unknown 0
+E=9 exit=0 secs=0 sha=e3b0c44298fc1c14  primitive non-deficient 0, weird 0 [], unknown 0

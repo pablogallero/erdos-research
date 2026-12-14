@@ -1,0 +1,6 @@
+E=1 exit=0 secs=2 sha=01dfe73f853f46b6  primitive non-deficient 1511, weird 0 [], unknown 0
+E=2 exit=0 secs=31 sha=f4865bfb88c7bc87  primitive non-deficient 45822, weird 0 [], unknown 0
+E=3 exit=0 secs=100 sha=c1d6e851e7121290  primitive non-deficient 93110, weird 0 [], unknown 0
+E=4 exit=0 secs=40 sha=3914062f15d2b442  primitive non-deficient 57853, weird 0 [], unknown 0
+E=5 exit=0 secs=177 sha=ae27f5f1dc03af5b  primitive non-deficient 113854, weird 0 [], unknown 0
+E=6 exit=0 secs=504 sha=c03a9e4ba010c49a  primitive non-deficient 310856, weird 0 [], unknown 0

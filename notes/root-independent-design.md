@@ -54,3 +54,27 @@ Prefix exponents ≤ CAP, q-exponent b ≤ BMAX; "PRIM=1" adds the primitivity b
 root 3^1 needed only 2.3 M nodes. ≈ 98 % of the windows are narrower than 10 (direct per-prime witnesses are cheap there), but a few hundred are 10^4–10^7 wide:
 for those, Lemma B with an interval description of the subset sums is needed (testing every prime would be 10^5–10^6 witnesses each). **Next step for H:** implement step 1–2
 (prime DFS + cone leaves, reusing `cone_check.py` functions) for K = 5 first, with direct witnesses only, and calibrate on the K = 5 roots before touching K = 6.
+
+## Session 199 (2026-12-14 00:00–01:40 UTC): steps 1–2 implemented as a plain Dickson enumeration, calibrated on K = 3, 4, 5
+
+**Program:** `scripts/root_indep/enum_root.py K E [--base=3] [--chunk=p2[,p3]] [--list]` (exact integers, no owf code; the only shared code is the witness search of
+`scripts/smooth43_check/cone_check.py`, itself checked against a third party in sessions 192–197). It does not use the planned q-window/Lemma B machinery: every free prime starts with an
+"unbounded" exponent (bounded by its supremum p/(p−1)); primes are bounded by `ρ_lim(prefix)·(p/(p−1))^r > 2`; a prefix or full cone with `ρ_lim > 2` is split by Dickson's argument
+(minimal N with all unbounded exponents := N non-deficient ⇒ either n is exactly that point, or the FIRST unbounded coordinate below N takes a value in [L, N−1] and the earlier ones get the lower bound N:
+a disjoint cover, checked by a `dup` counter = 0). Each primitive non-deficient number found is checked directly (n/p deficient for all p) and given a re-checked subset-sum witness.
+Soundness argument is in the module docstring. v1 (Fractions + overlapping branches) was 11× slower; v2 gives identical outputs.
+
+**Calibration (all passed):**
+- Negative control `--base=2`, K = 3: finds 70 WEIRD (plus 550, 650 pp).
+- K = 3, roots 3^1…3^8: 0+2+3+2+1 = **8** = Liddy–Riedl's count of odd primitive abundant numbers with ω = 3 (945, 1575, 2205, 7425, 78975, 131625, 342225, 570375).
+- K = 4, roots 3^1…3^16: 13+89+136+126+78+56+41+18+13+5+1 = **576** = Liddy–Riedl / our session 8 count; 0 from 3^12 on.
+- Brute force `scripts/root_indep/brute_pnd.c` (σ sieve, all odd n ≤ 5·10^7; 27 s): ω = 3: 8, ω = 4: 291, ω = 5: 3 043. `scripts/root_indep/compare_brute.py` ⇒ 0 mismatches for every K = 4 root and for the K = 5 roots listed below.
+- No weird and no UNKNOWN in any K = 3/4/5 root run.
+- K = 5 roots 3^1…3^6 (ledger `notes/data/root-indep/K5-roots.txt`): 1 511 / 45 822 / 93 110 / 57 853 / 113 854 / 310 856, all pseudoperfect. Run times 2 / 31 / 100 / 40 / 177 / 504 s (owf on both CPUs).
+  Total OPAN(5) = 3 913 172 (A303933) is the end check once all K = 5 roots with non-zero count are done (`run_roots.sh 5 7 30 1500`).
+
+**K = 6, root 3^1 (owf: DONE, nfail 0)**, by chunks (ledger `notes/data/root-indep/K6-E1-chunks.txt`). p2 ∈ {5, 7, 11} (4/3·(p/(p−1))^5 > 2); for p2 = 5, p3 ∈ {7, 11, 13, 17}; for (5, 7), p4 ≤ 103.
+Done: 11 (0), 7 (121), (5,17) (35), (5,13) (4 578), (5,11) (239 636, 445 s): 0 weird, 0 unknown; the 296 brute-force numbers ≤ 5·10^7 of the (5, 11/13/17) chunks are matched exactly.
+Chunk (5,7) timed out at 1200 s; split by p4: p4 = 67…103 done (26 770 numbers, 0 weird, ≤ 43 s each); p4 = 61 timed out at 90 s. **Open: (5,7,p4) for p4 ∈ {11,…,61}** (14 chunks, timeout ≤ 1500 each; split by p5 if needed).
+What this checks: the full list of primitive non-deficient numbers of the root, each with its own witness. That is a stronger, different decomposition than owf's (owf prunes whole subtrees with Lemma B / region tests
+instead of listing every number). Agreement on "0 weird" for a root = independent confirmation of that root.

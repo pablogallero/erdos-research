@@ -1,0 +1,17 @@
+# K=6 root 3^1 by chunk (enum_root.py --chunk); sha = sha256 of the sorted --list numbers (first 16 hex)
+chunk=11 secs=0 primitive non-deficient 0, weird 0, unknown 0
+chunk=7 secs=0 primitive non-deficient 121, weird 0, unknown 0
+chunk=5,17 secs=1 sha=ad733aa9191e6ca5  primitive non-deficient 35, weird 0, unknown 0
+chunk=5,13 secs=4 sha=989afec831613b3b  primitive non-deficient 4578, weird 0, unknown 0
+chunk=5,11 secs=445 sha=8f360ca3fef75ceb  primitive non-deficient 239636, weird 0, unknown 0
+chunk=5,7 TIMEOUT at 1200 s (session 199): split by p4 (11 <= p4 <= 103)
+chunk=5,7,103 secs=0 sha=9ed8524d6eebe46c  primitive non-deficient 13, weird 0, unknown 0
+chunk=5,7,101 secs=0 sha=7ecf1f8321c16c54  primitive non-deficient 23, weird 0, unknown 0
+chunk=5,7,97 secs=0 sha=ffc4b36b9308f891  primitive non-deficient 29, weird 0, unknown 0
+chunk=5,7,89 secs=1 sha=df9234f5b3375826  primitive non-deficient 135, weird 0, unknown 0
+chunk=5,7,83 secs=1 sha=5d0384aa17b40cc3  primitive non-deficient 281, weird 0, unknown 0
+chunk=5,7,79 secs=2 sha=949f68fad7b44002  primitive non-deficient 476, weird 0, unknown 0
+chunk=5,7,73 secs=6 sha=e04f5923174fb66e  primitive non-deficient 1047, weird 0, unknown 0
+chunk=5,7,71 secs=23 sha=6bb60eb44cdc64ca  primitive non-deficient 3462, weird 0, unknown 0
+chunk=5,7,67 secs=43 sha=6f9aeeb3ff63ebab  primitive non-deficient 21304, weird 0, unknown 0
+chunk=5,7,61 TIMEOUT at 90 s (session 199); still open: p4 in {11,13,17,19,23,29,31,37,41,43,47,53,59,61}
