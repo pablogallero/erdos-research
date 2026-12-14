@@ -78,3 +78,16 @@ Done: 11 (0), 7 (121), (5,17) (35), (5,13) (4 578), (5,11) (239 636, 445 s): 0 w
 Chunk (5,7) timed out at 1200 s; split by p4: p4 = 67…103 done (26 770 numbers, 0 weird, ≤ 43 s each); p4 = 61 timed out at 90 s. **Open: (5,7,p4) for p4 ∈ {11,…,61}** (14 chunks, timeout ≤ 1500 each; split by p5 if needed).
 What this checks: the full list of primitive non-deficient numbers of the root, each with its own witness. That is a stronger, different decomposition than owf's (owf prunes whole subtrees with Lemma B / region tests
 instead of listing every number). Agreement on "0 weird" for a root = independent confirmation of that root.
+
+## Session 200 (2026-12-14 02:22–~03:55 UTC): K = 6 root 3^1, chunk (5,7) mostly done
+
+Ledger `notes/data/root-indep/K6-E1-chunks.txt` (new helper `scripts/root_indep/run_chunk.sh K E CHUNK TIMEOUT` prints one ledger line; lists stay in /tmp/ri).
+- (5,7,61): 151 642 numbers, 353 s; (5,7,59): 347 789, 714 s. 0 weird, 0 unknown.
+- (5,7,53) split by p5 (prime DFS bound ρ_lim(3,5,7,53)·(p/(p−1))^2 > 2 ⇒ 59 ≤ p5 ≤ 211, 31 chunks): all done, 276 973 numbers in total, 0 weird, 0 unknown.
+  Cost is very uneven: (5,7,53,109) alone took 593 s (202 568 numbers); every other p5 took ≤ 41 s.
+- (5,7,47) split by p5 (53 ≤ p5 ≤ 293, 47 chunks): **46 of 47 done** (107 530 numbers, 0 weird, 0 unknown; the slowest was 151 at 221 s). (5,7,47,149) ran ≈ 20 min and was killed by the background-job limit. A p6 split has 9 557 values (151 ≤ p6 ≲ 10^5) ⇒ add a range option (`--last-range=LO,HI` on the next prime) to `enum_root.py` and split it into a few p6 ranges, or profile first.
+- Ledger total so far for root 3^1: 1 155 074 primitive non-deficient numbers in 93 chunks, **0 weird, 0 unknown**.
+**Open for root 3^1:** (5,7,47,149) (split by p6), plus (5,7,p4) for p4 ∈ {11,…,43} (11 chunks, heavier as p4 gets smaller: split by p5 from the start, largest p5 first,
+`for p in …; do sh scripts/root_indep/run_chunk.sh 6 1 5,7,P4,$p 1500 >> notes/data/root-indep/K6-E1-chunks.txt; done`, p5 bound from ρ_lim(3,5,7,p4)·(p/(p−1))^2 > 2 with exact Fractions).
+Background jobs are killed after 30 min unless given a longer `timeout`; set it explicitly. Root 3^1 may need 2–4 more sessions on the shared CPUs.
+After that: brute-force comparison (`brute_pnd 50000000 6 1` + `compare_brute.py`) on the /tmp lists (regenerate them; they are not in the repo).
