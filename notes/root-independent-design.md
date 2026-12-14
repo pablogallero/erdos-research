@@ -105,3 +105,19 @@ After that: brute-force comparison (`brute_pnd 50000000 6 1` + `compare_brute.py
 **Open for root 3^1:** (5,7,47,149), (5,7,41,283), (5,7,41,281) [p6 splits, e.g. `run_chunk.sh 6 1 5,7,47,149 600 151,200`, then 200,400 / 400,1000 / 1000,10^9; check the
 p6 bound in the code: the union of ranges must cover [p5+2, ∞)]; (5,7,37,p5) for p5 ≤ 1427; (5,7,p4) for p4 ∈ {11,…,31}. Then the brute-force comparison.
 Loop helper used (not in the repo, trivial): for each p5 (largest first) `run_chunk.sh 6 1 5,7,P4,P5 600`, append exit=0 lines to the ledger, log TIMEOUT lines; stop starting new ones 35 min before the session ends.
+
+## Session 202 (2026-12-14 07:05–~08:40 UTC): K = 6 root 3^1, (5,7,37) continued
+
+- Loop over (5,7,37,p5), largest first, timeout 600: p5 = 1427 … 1319 done (11 chunks, 89 383 numbers, 0 weird). Cost rises sharply below p5 ≈ 1330
+  (1361: 105 s; 1327: 253 s; 1319: 363 s) and **(5,7,37,1307) TIMED OUT at 600 s** ⇒ loop stopped (each further p5 would time out too).
+- (5,7,37,1307) split by p6 with `--last-range`: 1309–2000 (194, 2 s), 2000–5000 (536, 7 s), 5000–20000 (3 581, 44 s), 20000–100000 (18 025, 323 s); all 0 weird.
+  Range 100000–10^12 (the tail; the DFS loop is bounded by the abundancy condition, so HI = 10^12 covers it): see the s202 entry in `notes/erdos-470.md` / progreso.
+- Lesson: for p4 = 37 and p5 ≤ 1307, run each p5 split into p6 ranges from the start (most of the cost is p6 ≥ 2·10^4).
+- Tail (5,7,37,1307) range 100000–10^12: 17 062 numbers, 464 s, 0 weird ⇒ **(5,7,37,1307) complete: 39 398 numbers.**
+- (5,7,37,1303): ranges 1305–20000 (4 427, 52 s) and 20000–100000 (17 210, 318 s) done; **range 100000–10^12 TIMED OUT at 600 s** ⇒ open (split further, e.g. 10^5–3·10^5 / 3·10^5–10^12, timeout 900).
+- Ledger total for root 3^1 at the end of s202: **2 157 268 primitive non-deficient numbers in 408 lines, 0 weird, 0 unknown.**
+**Open for root 3^1:** (5,7,47,149), (5,7,41,283), (5,7,41,281) [p6 splits]; (5,7,37,1303) range ≥ 10^5; (5,7,37,p5) for p5 ≤ 1301 (≈ 200 primes, each with p6 splits:
+1..2·10^4 / 2·10^4..10^5 / 10^5..3·10^5 / 3·10^5..10^12, timeout 900; ≈ 15–25 min per p5 and growing ⇒ ≥ 50 CPU-h for p4 = 37 alone); (5,7,p4) for p4 ∈ {11,…,31}.
+**Cost reassessment:** at this rate root 3^1 alone needs on the order of 10^2 CPU-h (p4 < 37 will be even denser). That is too much for a session's spare CPU (owf has the 2 CPUs).
+Next session should first profile `enum_root.py` on (5,7,37,1303, ≥10^5) (where the time goes: the witness search vs the prime DFS) or port the hot loop to C,
+before spending more sessions on chunks, and write that decision down.

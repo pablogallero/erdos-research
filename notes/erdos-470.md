@@ -3323,3 +3323,10 @@ Ledger total for root 3^1: 1 155 074 numbers in 93 chunks, 0 weird. New helper `
 **owf read (05:00):** exit 0, no FOUND/CLOSED/ERROR; 3^1…3^41 DONE (nfail 0); owf-0 on 3^42 (133 M nodes), owf-1 on 3^43 (128 M). Part 6 changed (129 858 lines in total; in the change). Next `read` ≥ 11:00 UTC 12-14.
 **Option H:** `enum_root.py --last-range` (validated by an exact split of a known chunk). (5,7,43) complete; (5,7,41) complete except p5 = 281, 283 (timeouts); (5,7,37) p5 ≥ 1429 done.
 Root 3^1 ledger: 2 006 850 numbers, 0 weird, 0 unknown. Details: `notes/root-independent-design.md` (s201). No .lean changed.
+
+## Session 202 (2026-12-14 07:05 – ~08:40 UTC): option H, K = 6 root 3^1, (5,7,37) continued (no owf read)
+
+**No `read`** (last at 05:00; next ≥ 11:00 UTC 12-14). (5,7,37,p5) for p5 = 1427…1319 done (11 chunks); (5,7,37,1307) done via 5 p6 ranges (39 398 numbers);
+(5,7,37,1303) ranges < 10^5 done, range ≥ 10^5 TIMED OUT (open). All 0 weird, 0 unknown. Cost explodes below p5 ≈ 1330 ⇒ p6 splits from now on.
+Details: `notes/root-independent-design.md` (s202). No .lean changed.
+Root 3^1 ledger: 2 157 268 numbers, 408 lines, 0 weird, 0 unknown. Cost reassessment: ≳ 10^2 CPU-h remain for root 3^1 with the Python code ⇒ profile / port to C first.
