@@ -121,3 +121,28 @@ Loop helper used (not in the repo, trivial): for each p5 (largest first) `run_ch
 **Cost reassessment:** at this rate root 3^1 alone needs on the order of 10^2 CPU-h (p4 < 37 will be even denser). That is too much for a session's spare CPU (owf has the 2 CPUs).
 Next session should first profile `enum_root.py` on (5,7,37,1303, ≥10^5) (where the time goes: the witness search vs the prime DFS) or port the hot loop to C,
 before spending more sessions on chunks, and write that decision down.
+
+## Session 203 (2026-12-14 10:10–~11:50 UTC): profiled, v3 is 6–10× faster (same outputs); decision: keep option H, in Python
+
+**Profile (cProfile, 240 s of (5,7,37,1303) p6 ≥ 10^5 with v2):** the time was all in the cone enumeration, not in the prime window or the witness search: 3 897 cones ⇒ 2.35 M points
+tested ⇒ 11 171 numbers found; `rho_nd` (big-int `p**(a+1)` recomputed every call) was 45 % of it. Cause: the threshold point put EVERY unbounded coordinate at the same N ≥ max(lower bounds), so
+each level branched on N − L values for every coordinate. Once that was fixed, the witness search (`cone_check.witness`: builds and sorts all ≈ 3 200 divisors ≤ E per number) was 70 % of the run.
+**v3 changes (`scripts/root_indep/enum_root.py`; soundness argument in the docstring):**
+1. Threshold point = each unbounded coordinate set to max(L_i, N) (N minimal, found by doubling + bisection). The argument is unchanged: a cone point with every unbounded coordinate ≥ max(L_i, N) is a multiple of that
+   point, which is non-deficient. The `split_below` cover stays disjoint (the first coordinate with value in [L_i, N−1]; earlier ones get the lower bound max(L_j, N)). New N ≤ old N ⇒ never more branches. Points tested: 598 182 → 50 880 on (5,7,37,1307) 5000–20000.
+2. Cached per-coordinate factors; incremental primitivity test (ρ(n/p) changes one factor; no full recomputation).
+3. `witness_fast`: `cone_check.mitm_greedy` (the same plain greedy as `witness()`'s fast path, by bisection over two half-prime divisor lists; **identical witness lists on 8 159 test numbers**, 0 differences),
+   then the hybrid greedy (exact DFS once ≤ 300 divisors remain), then `witness()` itself. Every witness is re-checked by an assert; a weird or UNKNOWN verdict can only come from `witness()`.
+**Validation:** v3's sorted outputs have the same sha as the v2 ledger lines for K = 5 E = 1, 2; chunks (5,13), (5,7,83), (5,7,37,1307) ranges 5000–20000 and 20000–100000; the negative control base 2 still finds 70 weird.
+**Speed:** (5,7,37,1307) 5000–20000: 43 s → 7 s; 20000–100000: 323 s → 35 s (9×). (5,7,37,1303) p6 ≥ 10^5, which TIMED OUT at 600 s with v2, took 106 s (40 368 numbers, 0 weird).
+**Ledger total correction:** session 201's total left out the first groups (chunks 11, 7, (5,17), (5,13), (5,11) and (5,7,p4) for p4 = 67…103: 271 140 numbers). Summing the group totals
+(each one matches its session's note) gives, at the end of s202, **2 428 408 numbers in 422 lines** (not 2 157 268 in 408).
+**Decision (written down, as s202 asked):** keep option H in Python with v3. No C port: a C/GMP port of the cone recursion + witness search would mean new unchecked code. v3 reuses the checked `cone_check` witness functions and is fast enough
+to finish root 3^1 in a few sessions on the spare CPU, and faster once owf closes (≈ 12-17) and its 2 CPUs are free.
+**Session 203 chunks (v3, timeout 900, loop stopped at 11:30):** (5,7,37,1303) p6 ≥ 10^5: 40 368 (106 s); (5,7,41,283): 215 714 (402 s); (5,7,37,1301): 86 390 (181 s); all 0 weird, 0 unknown.
+**TIMED OUT at 900 s even with v3:** (5,7,41,281), (5,7,47,149), (5,7,37,1297), (5,7,37,1291). Cost per p5 is still very uneven (1301: 181 s; 1297: > 900 s).
+**Ledger total for root 3^1 at the end of s203: 2 770 880 numbers in 425 lines, 0 weird, 0 unknown.**
+**Open for root 3^1:** the 4 timed-out chunks above, split by p6 from the start (`run_chunk.sh 6 1 CHUNK 900 LO,HI` with ranges p5+2…2000 / 2000…20000 / 20000…10^5 / 10^5…3·10^5 / 3·10^5…10^12;
+the union must cover [p5+2, ∞)); (5,7,37,p5) for p5 ≤ 1289 (≈ 190 primes); (5,7,p4) for p4 ∈ {11,…,31}.
+**Next session, first:** estimate the remaining size before feeding chunks (e.g. enumeration-only counts with the witness search off, on a few sampled p5 of p4 = 37 and one p4 ≤ 31), then decide: finish root 3^1
+(likely only realistic once owf closes and both CPUs are free) or reduce the claim to "root 3^1 for p4 ≥ 37" and say so in draft §3. Do not just keep feeding chunks blindly.

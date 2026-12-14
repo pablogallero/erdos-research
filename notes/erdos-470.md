@@ -3330,3 +3330,15 @@ Root 3^1 ledger: 2 006 850 numbers, 0 weird, 0 unknown. Details: `notes/root-ind
 (5,7,37,1303) ranges < 10^5 done, range ≥ 10^5 TIMED OUT (open). All 0 weird, 0 unknown. Cost explodes below p5 ≈ 1330 ⇒ p6 splits from now on.
 Details: `notes/root-independent-design.md` (s202). No .lean changed.
 Root 3^1 ledger: 2 157 268 numbers, 408 lines, 0 weird, 0 unknown. Cost reassessment: ≳ 10^2 CPU-h remain for root 3^1 with the Python code ⇒ profile / port to C first.
+
+## Session 203 (2026-12-14 10:10 – ~11:50 UTC): owf read + option H profiled, enumerator v3 (6–10× faster, same outputs)
+
+**owf read (11:00):** exit 0, no FOUND/CLOSED/ERROR; **3^1…3^42 DONE** (3^42 at 08:01, nfail 0); owf-0 on 3^44, owf-1 on 3^43 (pods redeployed ≈ 09:00, 0 restarts; counters restart, the run resumes from CKFILE).
+Part 6 + roots file changed (131 728 lines in total; in the change). `omega6_close_check.py`: exit 1 (missing 43…51). **Next `read` ≥ 17:00 UTC 12-14.** #329 / #313 unanswered, #288 is Pablo's. Not blockers.
+**Decision:** do what s202 asked before feeding more chunks: profile first. Result: v2 lost its time in the cone enumeration (a too-high threshold point ⇒ 12× too many points) and then in
+the witness search (all divisors ≤ E built and sorted). v3 fixes both without new search code (reuses `cone_check.mitm_greedy`, identical witnesses on 8 159 numbers) and reproduces the v2 ledger sha on every re-run chunk.
+C port NOT done: new unchecked code; v3 is fast enough. Details and the soundness argument: `notes/root-independent-design.md` (s203).
+**Root 3^1 progress with v3:** (5,7,37,1303) p6 ≥ 10^5 (v2 TIMEOUT) done in 106 s; (5,7,41,283) (v2 TIMEOUT) done in 402 s (215 714 numbers). (5,7,41,281) TIMED OUT at 900 s ⇒ p6 split. All 0 weird, 0 unknown.
+**Ledger total correction:** the s201/s202 totals left out 271 140 numbers (the first groups). The correct total at the end of s202 was 2 428 408 in 422 lines.
+More v3 chunks: (5,7,37,1301) 86 390 (181 s). TIMED OUT at 900 s with v3: (5,7,41,281), (5,7,47,149), (5,7,37,1297), (5,7,37,1291) ⇒ p6 splits.
+**Root 3^1 ledger at the end of s203: 2 770 880 numbers in 425 lines, 0 weird, 0 unknown.** Next: estimate the remaining size first (enumeration-only counts on sampled p5), then decide whether to finish root 3^1 or reduce the claim.

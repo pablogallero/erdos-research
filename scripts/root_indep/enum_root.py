@@ -11,29 +11,60 @@ Method (Dickson's finiteness argument made into an algorithm; exact integer arit
     Every real number in a state has every exponent finite, so rho(n) < rho_lim(state) strictly whenever the state
     has an inf coordinate, and rho(n) <= rho_lim always.
   * Prefix with r > 0 slots left: if rho_lim(prefix) > 2 and the prefix has inf coordinates, let N be minimal with
-    rho(prefix with all inf coordinates := N) >= 2. Any primitive n extends a proper divisor = the prefix with its actual
-    exponents, which must be deficient, so some inf coordinate is < N: branch on (coordinate, value < N).
+    rho(prefix with every inf coordinate := max(its lower bound, N)) >= 2 (v2: := N >= every lower bound; v3 of
+    session 203 takes the max per coordinate, a smaller N and fewer branches, same argument). Any primitive n extends a
+    proper divisor = the prefix with its actual exponents, which must be deficient, so some inf coordinate is
+    < max(L, N), i.e. in [L, N-1]: branch on (first such coordinate, value).
     If the prefix is all finite and rho >= 2: pruned (a proper divisor is non-deficient). rho_lim == 2 with inf: EDGE (abort).
   * Next prime p with r slots left (p included): need rho_lim(prefix) * (p/(p-1))^r > 2 (the remaining factors are
     < p/(p-1) each), which bounds p.
-  * Full prime set ("cone"): if rho_lim <= 2 with an inf coordinate, nothing. Otherwise N as above: either all inf
-    coordinates are >= N, then the point with all of them = N divides n and is non-deficient, so n IS that point;
-    or some inf coordinate equals a value v < N: recurse. Finite points are tested directly
+  * Full prime set ("cone"): if rho_lim <= 2 with an inf coordinate, nothing. Otherwise N as above: either every inf
+    coordinate is >= max(L, N), then the point with each of them = max(L, N) divides n and is non-deficient, so n IS
+    that point; or some inf coordinate equals a value v in [L, N-1]: recurse. Finite points are tested directly
     (non-deficient and n/p deficient for every p | n). Results are deduplicated.
 
 Usage: enum_root.py K E [--base=3] [--budget=1000000] [--list] [--chunk=p2[,p3...]] [--last-range=LO,HI]
 --last-range (session 201): the free prime right after the chunk is restricted to LO <= p < HI (splits a slow chunk
 into disjoint ranges of its next prime; the union over a cover of [chunk's last prime + 1, inf) is the whole chunk).
 Exit code 0 = no weird and no UNKNOWN, 1 = weird found, 2 = UNKNOWN / EDGE.
+Session 203 (v3, after profiling): per-coordinate threshold point (12x fewer points), cached factors, incremental
+primitivity test, and the mitm/hybrid greedy before witness() (same verdicts). 6-10x faster than v2 on heavy chunks;
+the sorted outputs reproduce the v2 ledger sha on every re-run chunk.
 """
 import os
 import sys
 
 sys.dont_write_bytecode = True  # no __pycache__ in the repo
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'smooth43_check'))
-from cone_check import witness  # noqa: E402  (independent of owf; checked in sessions 192-197)
+import cone_check  # noqa: E402
+from cone_check import witness, mitm_greedy, value, sigma  # noqa: E402  (independent of owf; checked in sessions 192-197)
 
 sys.setrecursionlimit(10000)
+
+TAIL = 300  # session 203: hybrid greedy finishes with an exact DFS once <= TAIL divisors <= the bound remain
+
+
+def witness_fast(S, e, budget):
+    """Session 203 (v3): same verdicts as cone_check.witness, about 5x faster. witness() builds and sorts every divisor
+    <= E (profiled: 70 % of the run time). Its fast path is the plain greedy (largest unused proper divisor <= remainder);
+    mitm_greedy runs that same greedy by bisection over two half-prime divisor lists (checked in s203: identical witness
+    lists on 8 159 numbers). If it fails (about 1 in 5), the hybrid greedy (exact DFS on the last <= TAIL divisors) is
+    tried; both return only witnesses re-checked by mitm_greedy's assert. Only if both fail is witness() called, so a
+    weird or UNKNOWN verdict always comes from witness() itself."""
+    n = value(S, e)
+    E = sigma(S, e) - 2 * n
+    if E > 0:
+        w = mitm_greedy(S, e, n, E)
+        if w is None:
+            old = cone_check.DIVCAP  # mitm_greedy reads the module global as its hybrid threshold
+            cone_check.DIVCAP = TAIL
+            try:
+                w = mitm_greedy(S, e, n, E, hybrid=True, budget=10 ** 5)
+            finally:
+                cone_check.DIVCAP = old
+        if w is not None:
+            return w
+    return witness(S, e, budget)
 
 
 def is_prime(n):
@@ -61,15 +92,24 @@ def is_prime(n):
 
 # Session 199 (v2): a coordinate is (p, a) with a >= 0 a fixed exponent, or a < 0 meaning "exponent >= -a, unbounded"
 # (its rho is bounded by the supremum p/(p-1)). Exact integer pairs (num, den) instead of Fractions (profiled: 80 % of the time).
+# Session 203 (v3): the per-coordinate factors are cached (profiled: rho_nd recomputing p**(a+1) was 45 % of the time).
+_FAC = {}
+
+
+def fac(p, a):
+    r = _FAC.get((p, a))
+    if r is None:
+        r = (p, p - 1) if a < 0 else (p ** (a + 1) - 1, (p - 1) * p ** a)
+        _FAC[(p, a)] = r
+    return r
+
+
 def rho_nd(st):
     num = den = 1
     for p, a in st:
-        if a < 0:
-            num *= p
-            den *= p - 1
-        else:
-            num *= p ** (a + 1) - 1
-            den *= (p - 1) * p ** a
+        x, y = fac(p, a)
+        num *= x
+        den *= y
     return num, den
 
 
@@ -79,28 +119,40 @@ def nondef(st):
 
 
 def setall(st, N):
-    return tuple((p, N if a < 0 else a) for p, a in st)
+    """Session 203 (v3): unbounded coordinate with lower bound L := max(L, N) (v2 used N >= every L for all of them).
+    This point lies in the cone and is coordinatewise <= every cone point whose unbounded coordinates are all >= max(L, N)."""
+    return tuple((p, max(-a, N) if a < 0 else a) for p, a in st)
 
 
 def threshold(st, cap=10 ** 6):
-    """Minimal N >= every lower bound with rho(st, unbounded := N) >= 2 (rho_lim(st) > 2 assumed)."""
-    N = max([-a for _, a in st if a < 0] + [1])
-    while not nondef(setall(st, N)):
-        N += 1
-        if N > cap:
+    """Minimal N >= 1 with rho(setall(st, N)) >= 2 (rho_lim(st) > 2 assumed; rho(setall(st, N)) is non-decreasing in N).
+    v3: N may be below some lower bounds (those coordinates then stay at their bound). Doubling + bisection."""
+    if nondef(setall(st, 1)):
+        return 1
+    lo, hi = 1, 2  # invariant: setall(st, lo) deficient
+    while not nondef(setall(st, hi)):
+        lo, hi = hi, 2 * hi
+        if hi > 2 * cap:
             raise RuntimeError(f"threshold > {cap}: {st}")
-    return N
+    while hi - lo > 1:  # setall(st, lo) deficient, setall(st, hi) non-deficient
+        mid = (lo + hi) // 2
+        if nondef(setall(st, mid)):
+            hi = mid
+        else:
+            lo = mid
+    return hi
 
 
 def split_below(st, N):
-    """Disjoint cover of {actual exponents in the cone, NOT all unbounded ones >= N}: the first unbounded coordinate
-    (in order) whose value is < N takes each value v in [L, N-1]; the earlier unbounded ones get lower bound N."""
+    """Disjoint cover of {actual exponents in the cone, NOT all unbounded ones >= max(L, N)}: the first unbounded
+    coordinate (in order) whose value is < max(L, N) (i.e. in [L, N-1]) takes each such value v; the earlier unbounded
+    ones get lower bound max(L, N). Every branch fixes one more coordinate, so the recursion terminates."""
     out, cur = [], list(st)
     for i, (p, a) in enumerate(st):
         if a < 0:
             for v in range(-a, N):
                 out.append(tuple(cur[:i]) + ((p, v),) + st[i + 1:])
-            cur[i] = (p, -N)
+            cur[i] = (p, -max(-a, N))
     return out
 
 
@@ -157,11 +209,15 @@ class Run:
 
     def point(self, st):
         self.stats['points'] += 1
-        if not nondef(st):
+        num, den = rho_nd(st)
+        if num < 2 * den:
             return
-        for i, (p, a) in enumerate(st):  # primitive: n/p deficient for every p | n
-            if a >= 1 and nondef(st[:i] + ((p, a - 1),) + st[i + 1:]):
-                return
+        for p, a in st:  # primitive: n/p deficient for every p | n
+            if a >= 1:  # s203: rho(n/p) = rho(n) * fac(p, a-1) / fac(p, a), one factor changed (no full recomputation)
+                x1, y1 = fac(p, a)
+                x0, y0 = fac(p, a - 1)
+                if num * x0 * y1 >= 2 * den * y0 * x1:
+                    return
         n = 1
         for p, a in st:
             n *= p ** a
@@ -175,7 +231,7 @@ class Run:
         for n, st in sorted(self.found.items()):
             S = [p for p, _ in st]
             e = dict(st)
-            w = witness(S, e, self.budget)
+            w = witness_fast(S, e, self.budget)
             res[n] = 'UNKNOWN' if w == 'UNKNOWN' else ('WEIRD' if w is None else 'pp')
         return res
 
