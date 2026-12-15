@@ -150,7 +150,7 @@ adds nothing new; it would need something substantial, e.g. a better effective b
 **Possible future candidate: #470, ω = 6 (odd weird numbers have ≥ 7 distinct prime factors).** Before proposing it, all of the
 following must hold, and each one answers the objection "it follows from a published result / adds nothing new":
 1. *Not a consequence of a published result.* The only claim is Kawane (Zenodo v3, Dec 2026), unrefereed; it is a computer search
-   whose lemmas we Lean-checked (sessions 186–188) but whose run is unreproduced (card #395; session 208: the networkless Job reproduces tasks [0, 40 000) of 51 564, rest running). There is no refereed ω ≥ 7.
+   whose lemmas we Lean-checked (sessions 186–188) but whose run is now reproduced in full (card #395, closed; session 209: the networkless Job reproduces all 51 564 tasks and all 14 published counters). There is no refereed ω ≥ 7.
    Re-check the literature (arXiv, zbMATH, erdosproblems #470) on the day of the proposal: if a refereed proof appears, this
    argument fails and we do not propose it.
 2. *Palomar checks a Lean proof against a Lean statement.* What we have for ω = 6 is an exact search (owf, Python + checkpoints)
@@ -161,3 +161,9 @@ following must hold, and each one answers the objection "it follows from a publi
 3. *What it would add over Kawane, if 2 is ever solved:* a machine-checked proof (Kawane has none; his five lemmas are Lean-checked
    by us but his search is not), by a different method (Dickson cones + exact root search vs. his family search).
 Status: **not proposed; blocked by point 2.** Nothing is submitted by PGAL in any case; Pablo submits.
+
+**Session 209 (2026-12-15) addendum.** Kawane's own run is now reproduced in full (`notes/kawane-v3-review.md`, s209). That makes his claim more
+likely to be true; it does not change the criteria. Point 1 still holds (it is a reproduced but **unrefereed** computation, not a published
+refereed result). Point 2 is unchanged and still blocks: we have no Lean proof of the ω = 6 statement. Point 3: a reproduced computer run of his
+does not reduce what a Lean proof would add. Status unchanged: **not proposed.**
+

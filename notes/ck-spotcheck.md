@@ -87,3 +87,13 @@ The run was cut by its 20-minute timeout (owf holds the CPUs; the run got 6.5 CP
   Output `notes/data/ck-spotcheck-s191-strat.txt`. As expected, deep lines are mostly empty at EMAX ≤ 2 (97/103), so the check there is thin, but not vacuous.
 - **Next:** (1) on CLOSED, run the tool on a fresh sample of the final checkpoint (incl. roots 3^40…3^51) and cite it in §5; (2) optional: the 7 + 8 TOO_BIG lines with a larger budget (low priority).
   The spot-check line is otherwise saturated until owf closes.
+
+## Session 209 (2026-12-15 03:44–04:02 UTC): stratified sample extended to roots 3^40…3^43
+
+- Input `notes/data/ck-spotcheck-s209-strat-in.txt`: the 9 lines of the s191 stratified input that s191 did not reach (1 of 3^40, 8 of 3^41), then 8 random lines with j ≥ 3 for each of 3^42 and 3^43
+  (`random.Random(209)`, over all parts `notes/data/omega6-v2*.ck.gz`, 134 779 lines as of 2026-12-15 00:10). Note: part 1 is `omega6-v2.ck.gz` (no hyphen); a glob `omega6-v2-*` misses its 40 000 lines.
+- Run: `spotcheck.py relist notes/data/ck-spotcheck-s209-strat-in.txt 2 100000` (EMAX 2, budget 1e5), 18 min, nice'd. **25 lines: 24 OK (3^41, 3^42, 3^43: 8/8 each), 1 TOO_BIG
+  (the 3^40 line `([(3, 40), (5, 5), (17, 15)], …)`, 9 min: this is where s191's run stopped), 0 FAIL, 0 UNKNOWN**; 1 non-empty slice (3^41, `(5, 3), (17, 10)`): 1 completion, pseudoperfect by a re-checked witness.
+  Output `notes/data/ck-spotcheck-s209-strat.txt`.
+- Total stratified sample now: roots 3^28…3^43, 128 lines (8 per root; 103 in s191 + 25 here), 1 TOO_BIG; 7 non-empty slices; 194 completions, all pseudoperfect. On CLOSED day only 3^44…3^51 remain (same recipe; put the
+  heavy 3^40 line last or leave it out).

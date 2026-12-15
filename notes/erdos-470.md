@@ -3288,6 +3288,7 @@ The node sums agree with the old §4 (3^1…3^36: 3 755 962 127). Draft §4 is r
 **CLOSED-day checklist** (when `read` exits 5 with CLOSED, or route A is met): (1) `python3 -I scripts/omega6_close_check.py --table` ⇒ exit 0, paste the table into §4; (2) for route B, check in the pod log
 that the CLOSED run started at E (`mcp__cluster__logs`, owf-0/owf-1); (3) re-sample the final checkpoint with `scripts/ck_spotcheck/spotcheck.py` (stratified over the new roots); (4) literature check
 ("odd weird" ω ≥ 7 on arXiv / zbMATH / OpenAlex / erdosproblems #470); (5) update `paper/omega6-draft.md` §4–5 and tell Pablo (nothing is uploaded).
+*(Session 209: step (5) now also means filling every **[CLOSED: …]** placeholder of the clean text `paper/omega6-verification.md` — abstract, §3 checkpoint size, §4 table + dates/CPU time, §5.4 re-sample — and removing its "State on" line.)*
 **owf read (23:00 UTC):** exit 0, no FOUND/CLOSED/ERROR; still 3^1…3^41 DONE (all nfail 0); owf-0 on 3^42 (128.4 M nodes), owf-1 on 3^43 (123.0 M nodes), both pods up 2–3 days with 0 restarts, so both roots
 should finish soon (full roots ≈ 1.3·10^8). Part 6 rewritten (129 535 → 129 703 lines; 338 KB; in the change). `omega6_close_check.py` on the file: exit 1, missing 42…51. **Next `read` ≥ 05:00 UTC 12-14.**
 Option H first measurement (q-window sizes for root 3^1): `notes/root-independent-design.md`, `scripts/root_indep/window_est.c` (estimate only, ~6 min CPU).
@@ -3409,3 +3410,31 @@ Draft evidence table + §6 sentence and `notes/kawane-v3-review.md` updated. Sti
 still use the old wording). Outline: abstract; 1 statement + priority (Kawane); 2 our method (reduction, exact roots 3^k, region closure, E* = 51); 3 independent checks (option H root 3^1, EMAX ≤ 2, E* exact,
 checkpoint spot-checks, Kawane's run reproduced); 4 Lean status (our pieces + Kawane's five lemmas, what is not formalised); 5 results table (filled on CLOSED day); 6 limitations; 7 related work.
 Placeholders for the final numbers, so that CLOSED day is only filling in the table. (The Lean second choice, the Pareto exponent bound, was done in this session: `KawanePareto.lean`.)
+
+## Session 209 (2026-12-15 03:11 – ~04:30 UTC): Kawane's C++ run REPRODUCED IN FULL; clean verification note; Pareto enumerator re-checked and tested
+
+**Decision:** the three pending Kawane slices (8–10) had finished (pods Succeeded), so step 1 was to collect them (task point 2). Then came the main line left by s208: the clean text of the
+verification note (task point 4). With the remaining time I did not take the Lean recursion of `find_minA_fixed`, which would take more than a session. Instead: re-check its pruning on paper, plus a
+cheap differential test of the Pareto enumerator, the last unformalised piece of Kawane's closure.
+**Kawane Job (task point 2): DONE.** Job `kawane-verify` Complete (11/11, no failed index; 01:07:13–02:58:13 UTC). Slices 8/9/10: 4 392 s / 1 161 s / 180 s, each EXIT=0 weird=0 UNRES=0, same source and binary hashes.
+Logs copied verbatim to `notes/data/kawane-v3/run/slice-08/09/10.log`. `sum_slices.py` ⇒ **exit 0: 51 564/51 564 tasks, all 14 counters equal `fixed_omega6_summary.json`**
+(d5_total 4 225 650, Pareto 11 711 133, concrete 455 252, …). Card #395 closed (done) with the result. Draft status/abstract/table/§5/§6, `notes/kawane-v3-review.md` (Session 209) and `notes/palomar.md` (addendum: changes nothing) updated.
+**Verification note:** new `paper/omega6-verification.md` = clean text (no session notes): abstract, statement, reduction (Lemma A), our method (Lemmas B, C, windows, star loop, Lemma D + E* = 51),
+results table with [CLOSED] placeholders, independent checks (Kawane re-run, option H, EMAX ≤ 2, checkpoint sample, Kawane data), Lean table, comparison, limitations, data, references.
+Facts re-checked while writing: node total of roots 3^1…3^43 = 4 073 308 512 (`omega6_close_check.py --table`); the base-2 control of option H finds the weird number 70 (not "70 weird numbers"); references checked on
+OpenAlex (Benkoski–Erdős Math. Comp. 28 (1974) 617–623; Amato et al. JNT 201 (2019) 436–459; Fang 2022 title; Kawane's first name Reid). Liddy–Riedl's title is not verified: marked as such.
+`paper/omega6-draft.md` stays as the working log (header points to the clean file).
+**Literature (OpenAlex, 2026 "odd weird numbers"):** one new item, Tušar (Zenodo 2026-12-10, doi 10.5281/zenodo.25050351): only σ(n) = 2n + 5 (excess five), so not a general ω bound. Recorded in draft §6 and cited in the clean note. arXiv API: timeout.
+**Kawane `find_minA_fixed` (cpp l. 921–991, 1109):** I re-derived the s182 argument. The "partial ≥ 2" cut + `!sf → return` would be a gap, but Pareto is only entered with `ub_rat < 2`, and `ub_rat` is the
+product of the per-prime sup abundancies (checked at every place it is built: l. 1254 and the depth-4/5 products), so the cut never fires. Induction sketch for "`sb` is the min" in `notes/kawane-v3-review.md`.
+**Differential test** `scripts/kawane_v3_check/pareto_port_check.py` (exact-rational port of `min_e_for_A`/`find_minA_fixed`/`enum_pareto` vs brute force over the family; 2 negative controls):
+mixed 300 instances (seed 209): **300/300 pass, 5 820 419 abundant members covered, 382 leaves (max 9 per family, ray exponents up to 18); control 1 caught 11/11, control 2 caught 7/7.**
+rich 200 instances (seed 2093; 2–3 rays, ub > 1.995, largest p6): **200/200 pass, 3 650 219 abundant members covered, 312 leaves (58 families with ≥ 2 leaves, max 9); control 1 caught 21/21, control 2 caught 11/11.**
+Runtime ≈ 5 + 5 min nice'd (light). Command: `python3 -I scripts/kawane_v3_check/pareto_port_check.py 300 209` and `… 200 2093 rich` (exit 0 each). Limits: small primes (≤ 283 in the support, p6 < 4000), caps on the brute force, and it is a
+port (an error in the C++ that the port does not copy would not be seen; the port was written from the code line by line, and the C++ run itself is reproduced).
+**Spot-check of roots 3^40…3^43 (CLOSED-day work done ahead):** `spotcheck.py relist notes/data/ck-spotcheck-s209-strat-in.txt 2 100000` (the 9 lines s191 did not reach + 8 random j ≥ 3 lines of each of 3^42, 3^43, seed 209):
+25 lines, **24 OK (3^41, 3^42, 3^43: 8/8 each) + 1 TOO_BIG (the 3^40 line s191 had stuck on, 9 min), 0 FAIL, 0 UNKNOWN**; 1 non-empty slice (3^41), 1 number, pseudoperfect by a re-checked witness. Output `notes/data/ck-spotcheck-s209-strat.txt`.
+Also fixed: the checkpoint glob is `notes/data/omega6-v2*.ck.gz` (part 1 = `omega6-v2.ck.gz`, no hyphen; `omega6-v2-*` misses 40 000 lines).
+No .lean file changed (no Lean build needed). **No owf read** (last 00:10; next ≥ 06:10 UTC 12-15).
+**Next:** (1) owf `read` ≥ 06:10 UTC (commit the changed parts + roots file). (2) CLOSED day (≈ 12-17): fill the [CLOSED] placeholders in `paper/omega6-verification.md` (checklist s198), re-sample the final checkpoint,
+literature re-check, tell Pablo. (3) Until then: a Lean model of the `find_minA_fixed` recursion only if it can be done in one session; otherwise a NEW line of work (see `notes/new-line-evaluation.md`).
