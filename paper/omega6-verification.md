@@ -5,7 +5,7 @@
 > (closing check: `python3 -I scripts/omega6_close_check.py --table`). Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com)
 > or sent anywhere without Pablo's approval. Authorship and the wording on AI assistance are Pablo's decision.
 >
-> **State on 2026-12-15 (07:30 UTC):** our search has finished roots `3^1 … 3^43` with no failure; `3^44 … 3^51` are running. Kawane's own verifier has been
+> **State on 2026-12-15 (12:30 UTC):** our search has finished roots `3^1 … 3^43` with no failure; `3^44 … 3^51` are running (expected end ≈ 2026-12-21/23, about one root per day). Kawane's own verifier has been
 > re-run in full (all counters equal to the published ones). Before finishing: re-run the literature check (arXiv, zbMATH, OpenAlex, erdosproblems #470)
 > and re-sample the final checkpoint (§5.4).
 
@@ -201,7 +201,8 @@ the independent programs (`scripts/root_indep/`, `scripts/bounded_exp_omega6_che
 - S. J. Benkoski, P. Erdős, *On weird and pseudoperfect numbers*, Math. Comp. 28 (1974), no. 126, 617–623.
 - R. K. Guy, *Unsolved Problems in Number Theory*, 3rd ed., Springer 2004, problem B2.
 - Erdős Problem #470, erdosproblems.com/470.
-- S. Liddy, J. Riedl, honors project on odd weird numbers (`ω ≥ 6`), University of Akron, 2018 [title and text not seen; cited from erdosproblems.com/470 — check before submission].
+- J. Liddy, J. Riedl, *An algorithm to determine all odd primitive abundant numbers with d prime divisors*, Honors Research Projects 728, University of Akron, 2018, ideaexchange.uakron.edu/honors_research_projects/728
+  [bibliographic data from the erdosproblems.com bibliography (entry LiRi18, fetched 2026-12-15); the text itself is not reachable from here — check before submission].
 - G. Amato, M. F. Hasler, G. Melfi, M. Parton, *Primitive abundant and weird numbers with many prime factors*, J. Number Theory 201 (2019) 436–459.
 - W. Fang, *Searching on the boundary of abundance for odd weird numbers*, arXiv:2207.12906, 2022.
 - R. Kawane, *Unconditional Prime-Factor Lower Bounds for Odd Weird Numbers and Sharp Multi-Band Criteria for Primitive Weird Numbers in Erdős Problem 470*, Zenodo (v3), doi:10.5281/zenodo.24995153, 2026.

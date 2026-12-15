@@ -3548,3 +3548,20 @@ Part 6 → 135 572 lines in total (530 141 bytes, in the change); roots file unc
 (that was a lower bound at ≈ 0.7 d/root). Nothing to change; the CLOSED-day checklist (s198 + s209/s210) is unchanged.
 **Next:** (1) owf `read` ≥ 17:05 UTC 12-15. (2) CLOSED day (≈ 12-21/23): checklist s198 (+ s209/s210). (3) The `3 ∤ n` line is DONE; do not add more to it. A possible but low-priority extension is `3 ∤ n ⇒ ω ≥ 9`.
 It is NOT started: with ω = 8 the prime sets are unbounded (`{5,…,23}` alone already has `∏ p/(p−1) > 2`), so it needs a last-prime search of the size of owf. Before a new line, write the choice in the notes.
+
+## Session 214 (2026-12-15 12:04 – ~13:20 UTC): interim spot-check of 3^44/3^45; deep roots via the `n/3` side of primitivity (sizing)
+
+**Decision (12:05):** no owf read due (last 11:05, next ≥ 17:05). Every Lean line is saturated or closed, #313 is still with Pablo, and the new-line triage is closed. The plan was to bring the CLOSED-day re-checks forward and to
+re-read the clean note as a referee would.
+- **Interim spot-check (seed 214, 8 lines each of 3^44 and 3^45, EMAX 2):** 16/16 OK, 0 FAIL/UNKNOWN/TOO_BIG, but every slice is empty, so the check is thin there (`notes/ck-spotcheck.md`, Session 214).
+- **Referee pass of `paper/omega6-verification.md`:** checked Lemma B's algebra, `q_top`, `323323/165888`, the `E*` equivalence and the §5.4 total (21 709 = 21 515 + 193 + 1). The `E* = 50` witness was re-checked by direct σ
+  (3^50·m deficient, 3^51·m non-deficient, all five primes prime by trial division). **Fixed:** the Liddy–Riedl reference had the wrong initial ("S.") and no title. It now reads "J. Liddy, J. Riedl,
+  *An algorithm to determine all odd primitive abundant numbers with d prime divisors*, Honors Research Projects 728, Univ. of Akron, 2018", from erdosproblems.com's bibliography entry `LiRi18` (`/bibs/LiRi18`);
+  the text itself is still unreachable. The "State on" line now gives the ETA.
+- **New observation (12:20):** a primitive non-deficient `3^E·m` has `n/3` deficient too, so `ρ(m) ∈ [S_E, S_{E−1})`, a window of width ≈ 10^-21 at E = 44. owf does not prune with it: it covers every non-deficient member of a root.
+  A list mode of `three_e0_exact.py` (T = 43) was tried and dropped, because of infinite families such as `5·11·53^e` at every level. Instead, `scripts/root_indep/enum_root.py --upper` cuts with it inside the Dickson enumeration
+  (opt-in, same output by construction, checked equal on K = 4/5/6 roots). First sizing of root 3^44: every finished chunk has **0** primitive non-deficient numbers, but (7,13) alone takes > 1 500 s, and (7,11) and p2 = 5 are still to come (the prime-window walk dominates). So the deep roots
+  cost at least several CPU-hours each with this program ⇒ **parked** (owf finishes them in ≈ 6 days).
+  Details and table: `notes/root-independent-design.md`, Session 214.
+**What it means:** nothing changes for CLOSED (owf runs by itself). Option H for the deep roots would be the only extra, but it is too costly as it stands. Reopen it only with a sharper window method (benchmark: (7,13) > 1 500 s).
+**Next:** (1) owf `read` ≥ 17:05 UTC. (2) CLOSED day: checklist s198 (+ s209/s210) unchanged. (3) A session with nothing on #470 still writes its choice here first (owf has the CPUs).
