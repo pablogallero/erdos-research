@@ -217,3 +217,25 @@ which is what makes our run valuable as a cross-check if theirs is correct.
   The counters are additive over tasks: each task runs `process_depth4_sub` on its own, so the sum over the slices equals the full run.
 - **When the Job exists:** copy each pod log (`mcp__cluster__logs`, pod `kawane-verify-<i>-*`, ~7 lines) to `notes/data/kawane-v3/run/slice-NN.log` and run `sum_slices.py`.
   Exit 0 ⇒ their run is reproduced (point (2) of "What remains unverified" above) ⇒ update draft §5/§6 and the status block. Exit 2 ⇒ look at it before anything else and tell Pablo.
+
+## Session 208 (2026-12-15): their C++ run in the networkless Job — slices 0–7 reproduced, 8–10 running
+
+- Pablo built and applied the Job (card #395): `kawane-verify` in `pgal`, created 2026-12-15 01:07 UTC, image `erdos-kawane-verify:e4bf9eb26680` (= our `deploy/kawane/` at main e4bf9eb).
+  `mcp__cluster__ver jobs kawane-verify` shows our manifest unchanged (Indexed, 11 completions, parallelism 1, `dnsPolicy None`, no token, read-only root, FailIndex on 1/2/3).
+- Every pod log starts with the build-time `sha256sum`: source `e20ba5ba…a50be scripts/verify_part1_opan6_full.cpp` and binary `44d60919…0bb730`. I recomputed the source hash here from the zip
+  parts (zip SHA-256 c636…88a = the one in the PDF): **identical**, so the binary was compiled from exactly the published verifier. `sum_slices.py` now enforces this (source hash = published,
+  all slices the same binary hash; negative tests: a changed source hash, two different binary hashes, a missing binary line ⇒ PROBLEM, exit 2).
+- **Slices 0–7 (tasks [0, 40 000)) finished, each `EXIT=0`, `weird=0`, `UNRES=0`**, `Built 51564 depth-4 tasks` with the expected invariants. Logs copied verbatim to
+  `notes/data/kawane-v3/run/slice-00.log … slice-07.log`. `sum_slices.py` ⇒ exit 1 ("incomplete, no problem so far"): d4_full 33 607 / 42 430, d5_total 2 901 423 / 4 225 650,
+  Pareto 4 932 433 / 11 711 133, concrete checks 32 231 / 455 252, and the audit counter `max_fin_e_d4_loop` = 3 already equals the published 3 (it came from slice 5).
+  Times (1 thread, sharing the node with owf-1 and a PGAL session): 54, 6, 1.5, 8, 74, 14, 600, 128 s.
+- This matches what the 2026-12-09 Claude review saw (0 weird / 0 UNRES in the first 40 000 tasks, run not finished). **The open part is [40 000, 51 564)**: it holds most of the
+  remaining Pareto leaves (≈ 6.8 M) and almost all concrete subset-sum checks (≈ 423 k of 455 k). Slice 8 started at 01:22 UTC and had printed nothing by 01:45
+  (the verifier prints `[progress]` only at the end of a slice, l. 1725 of the .cpp), so expect hours, not minutes.
+- **Next:** when pods `kawane-verify-8/9/10-*` are `Succeeded`, copy their logs to `slice-08/09/10.log` and run `sum_slices.py` (exit 0 ⇒ reproduced: update draft §5/§6 + status block,
+  close #395 with the result; exit 2 ⇒ look first, tell Pablo). If a pod is `Failed` (FailIndex on exit 1/2/3) its log is the result: read it before anything else.
+- **Lean (session 208): the exponent bound of their Pareto step is now formalised**, `ErdosResearch/KawanePareto.lean` (Extra; standard axioms, no sorry). It covers `min_e_for_A` (cpp l. 895–915) and its use in
+  `find_minA_fixed` (l. 962–983). `abundancyIndex_prime_pow_mul_eq`: `I(p^e u) = A_∞ (1 − p^−(e+1))` with `A_∞ = I(u)·p/(p−1)` (p ∤ u). `code_test_iff`: their integer test `(N − 2D)·p^(e+1) > N` (ℕ subtraction) is
+  `A < (A − 2)·p^(e+1)` for `A = N/D`. `two_lt_abundancyIndex_of_code(_of_le)`: `A ≤ A_∞` plus the test at `e` ⇒ `I(p^e' u) > 2` for every `e' ≥ e`. `not_primitive_of_min_e_for_A`: for `e' > e`, `p^e' u` is abundant
+  and has the non-deficient proper divisor `p^e u`, so stopping at `e_hi` loses no primitive candidate. Not formalised: that their `sb` really is the minimum over the completions (the recursion; paper audit s182, point (c)).
+  With this, the closure steps of theirs that are formalised are: Lemmas 1–5 (s185–188) + the Pareto exponent bound; still on paper only: the Dickson/Pareto enumeration itself, the hole bookkeeping, multi-ray combination.
