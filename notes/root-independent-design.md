@@ -264,3 +264,49 @@ If the rest of root 3^44 is also small in output, the full independent check of 
 **Verdict at session end:** (7,13) alone takes more than 25 min, and (7,11) and all of p2 = 5 are still to come. So root 3^44 costs at least several CPU-hours with this program, and eight deep roots cost tens of hours. That is not worth it
 while owf finishes the same roots in ≈ 6 days, and sessions must not take owf's CPUs. **Parked.** Reopen only with a sharper method for the prime windows (e.g. a two-sided window for the next prime in exact prefixes,
 from `S_E ≤ ρ < S_{E−1}`, instead of the walk from `pl` up to the `ρ_lim` end). In that case first time (7,13) again as the benchmark: > 1 500 s today.
+
+### Session 215 (2026-12-15 14:16–15:45 UTC): `--refine`, a two-sided window for the LAST prime (deep roots reopened, partly)
+
+**Profile first** (chunk (7,13) of root 3^44, `--upper`, 19 CPU-s): about 800 five-prime prefixes, 1.3 M primality tests and 232 k cones for the 6th prime, 0 found. The cost was the walk over the last prime's
+window, which is wide (up to 968 176) because the prefix's exponents are still unbounded (`(p, ≥1)`), not because the target is wide: for an *exact* prefix the window of the last prime is
+`(1/(x'−1), 1 + 1/(x−1))` with `x = 2/ρ(M)`, `x' = 2/ρ(M/3)`, i.e. width ≈ 1 on deep roots (`x'/x − 1 ≈ 10^-21`).
+
+**`enum_root.py --upper --refine[=W]`** (opt-in; default W = 4 since 15:11, the tests below used W = 64 unless marked; old ledger lines unaffected): with one slot left, `refine_last` splits the state's unbounded exponents `(p, ≥L)` into `(p, L)` and `(p, ≥L+1)`, kd-tree style
+(always the coordinate with the smallest `p^(L+1)`, i.e. the largest uncertainty of ρ), until the box's two-sided window `last_window` = [lo, hi) is ≤ W wide; then it walks each box's window as before.
+lo = the `--upper` bound of s214 (below it `ρ(base^(E−1)·low)·(q+1)/q ≥ 2`), hi = the walk's own stop (`ρ_lim·q/(q−1) ≤ 2`). Splits are done only while the all-lower-bound box has a window ≤ width/2
+(always on deep roots; on shallow roots it stops at once) and only for L < 400 (finite recursion). Soundness: the boxes partition the state, and each skipped prime fails one of the two inequalities for every member of its box.
+- **First version failed:** splitting only when one step shrinks the window by 10 % stalled (the top of the window needs *every* exponent large at once; no single split shows it): (7,19) 37 849 → 37 233 cones, no gain.
+- **Same output, checked:** identical sets of numbers with and without `--refine` on K = 4 roots 3^1…3^12 (per-root counts add to 576), K = 5 roots 3^1, 3^2, 3^3, 3^22, 3^24 (1 511 / 45 822 / 93 110 / 9 / 2 numbers),
+  K = 6 root 3^44 chunks (7,29), (7,23), (7,19), (7,17), 11, 13; and the ledger sha of K = 6 root 3^1 chunks 5,13 / 5,7,73 / 5,7,53,73 / 5,7,47,167 / 5,7,53,83 (12 063 numbers) are reproduced exactly with `--upper --refine --list`
+  (heavier chunks: see below).
+- **W:** on (7,13) of 3^44, W = 64/16/4/1 took 43/28/22/23 s wall (contended, nice 19) ⇒ default W = 4; the equality set above (K = 4, K = 5, K = 6 chunks) re-checked with W = 4: same sets.
+- **Speed:** K = 5 roots 3^22/3^24: 6.3 → 0.4 CPU-s (15×). K = 6 root 3^44: (7,19) 8.7 → 0.1 s, (7,17) 13.7 → 0.2 s; **(7,13): 20 s wall (was > 1 500 s, unfinished)**; (7,11) 8 s; **whole chunk 7: 29 s wall, 0 numbers** (was > 600 s).
+  Shallow roots gain a little too (K = 5 root 3^3: 10.1 → 7.0 s).
+- **Root 3^44 now:** chunks 7, 11, 13, 17 (and everything above: p2 ≥ 13 cannot reach 4/3) give **0 primitive non-deficient numbers**. **Chunk 5 is NOT done:** > 1 200 s wall (≈ 400 CPU-s at nice 19, owf has the CPUs), unfinished.
+  Profile of chunk 5 with `--refine` (100 s cProfile): the cone recursion is now ≈ 70 % (`rho_nd`/`fac` recomputed per state, `upper_prune`, `threshold`), ≈ 9 cone calls per cone; the r = 1 walk is cheap (≈ 10 primality tests per 5-prefix);
+  96 k five-prefixes in the first 30 CPU-s.
+**Next (deep roots, option H):** chunk 5 of 3^44 needs the cones made cheaper: (a) carry `num/den` incrementally through `cone`/`split_below`/`threshold` instead of `rho_nd` from scratch (est. 2–3×), or (b) a C/GMP port of
+`prime_dfs`+`refine_last`+`cone` (est. 30–50×; validate on the same equality set + ledger sha). Then size chunk 5 by sub-chunks (5,7), (5,11), … with `--count-only --upper --refine`. A full independent check of the deep roots
+3^44…3^51 still competes with owf for CPU: run it at nice 19 now, or with both CPUs after CLOSED (≈ 12-21/23). For ledger lines from `--refine` runs, `check_cover.py` (which replays the plain walk) does not apply: run whole chunks (no `--last-range`).
+
+**Root 3^44 with `--upper --refine` (K = 6; nice 19, contended by owf; count-only unless marked):** the walk visits p2 ∈ {5, 7, 11, 13, 17} (checked by instrumenting `prime_dfs`); chunk 5 visits p3 ∈ {11, 13, …, 61} (p3 = 7 is cut whole: `3^43·5·7` is abundant).
+
+| chunk | primitive non-deficient | wall | note |
+|---|---|---|---|
+| 7 (whole) | 0 | 29 s | W = 64 (was > 600 s unfinished) |
+| 11, 13, 17 | 0 | < 1 s | |
+| (5,11) / (5,13) / (5,23) | 0 / 0 / 0 | 10 / 2 / 44 s | (5,23) with W = 64 |
+| (5,29) … (5,61) (9 sub-chunks) | 0 each | ≤ 5 s each | |
+| **(5,19)** | **1, pseudoperfect** (`--list`, re-checked witness) | 79 s (W = 4; > 300 s unfinished with W = 64) | `3^44·5^15·19^3·97^2·8527^3·2022140209^2` |
+| (5,17) | **not finished** | > 600 s (W = 4, `--list`); > 300 s (W = 64) | 127 p4 states, p4 ∈ {23, …, 761}: split it as `--chunk=5,17,p4` |
+
+The (5,19) number was re-checked by direct σ in a separate script (all six primes prime by trial division; `σ(n) − 2n = 1115089603435959148671228547844049314407171705950 > 0`; `n/p` deficient for every `p`). It is a
+primitive abundant number in root 3^44 that owf must also cover; add it to the CLOSED-day spot-check list (look up its checkpoint subtree: prefix 3^44·5^15·19^3·97^2).
+
+**(5,17) by its 127 p4 states (15:28–15:33, in-process, `--upper --refine` W = 4, 30 CPU-s limit per state, no witness search):** 124 states finished, 3 hit the limit: **p4 = 251 (285 primitive non-deficient numbers found before the limit), p4 = 257 (21 before the limit),
+p4 = 263 (0 before the limit)**. Among the finished states only p4 = 311 has a number (1); the slowest finished ones are p4 = 181/269/271 (5–7 s). **So root 3^44 is NOT nearly empty:** it has ≥ 1 + 285 + 21 + 1 = 308 primitive non-deficient numbers,
+almost all in (5,17,251) and (5,17,257). Their pseudoperfect witnesses have not been searched yet; only the (5,19) number has one.
+**State of root 3^44 at the end of s215:** everything is enumerated except the states p4 = 251, 257, 263 of sub-chunk (5,17). So far: (5,19) has one number (pseudoperfect), p4 = 311 of (5,17) has one (no witness yet), and the three open states have ≥ 306. No weird number has been seen. To finish it, run the 127 sub-chunks `--chunk=5,17,p4` with `--upper --refine --list` (the heavy ones: 251, 257, 263, with long timeouts) (the p4 list comes from
+instrumenting `prime_dfs` at depth 4, as in this session's `/tmp` scripts, which are not kept: rebuild it by patching `Run.prime_dfs` to record `len(st) == 4` states that pass `upper_prune`). Then write a ledger `notes/data/root-indep/K6-E44-chunks.txt`
+with the flags on each line. The count-only lines above are sizing and NOT ledger lines (policy of s204); for the 0-count chunks a `--list` re-run costs the same and gives the ledger line.
+Before deeper roots: (a) the C/GMP port, or (b) accept ≈ 15–30 CPU-min per deep root in Python, if (5,17)-like chunks stay the exception. The deep roots then need E = 45…51 the same way. Region `(3, ≥51)` follows from root 3^51 and E* = 51, as for owf.

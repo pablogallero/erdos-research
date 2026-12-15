@@ -23,7 +23,7 @@ Method (Dickson's finiteness argument made into an algorithm; exact integer arit
     that point; or some inf coordinate equals a value v in [L, N-1]: recurse. Finite points are tested directly
     (non-deficient and n/p deficient for every p | n). Results are deduplicated.
 
-Usage: enum_root.py K E [--base=3] [--budget=1000000] [--list] [--chunk=p2[,p3...]] [--last-range=LO,HI] [--count-only] [--upper]
+Usage: enum_root.py K E [--base=3] [--budget=1000000] [--list] [--chunk=p2[,p3...]] [--last-range=LO,HI] [--count-only] [--upper [--refine[=W]]]
 --last-range (session 201): the free prime right after the chunk is restricted to LO <= p < HI (splits a slow chunk
 into disjoint ranges of its next prime; the union over a cover of [chunk's last prime + 1, inf) is the whole chunk).
 Exit code 0 = no weird and no UNKNOWN, 1 = weird found, 2 = UNKNOWN / EDGE.
@@ -38,6 +38,11 @@ a primitive n has n/base deficient, and every member of a state has rho(n/base) 
 point), so such states are cut, and the next-prime walk starts at the first p whose child is not cut. Same output by
 construction; checked equal with and without it on K = 4 roots 3^6..3^12 (56, 41, 18, 13, 5, 1, 0), K = 5 roots 3^22, 3^24
 (9, 2) and K = 6 root 3^44 chunks 7,19 / 7,23 / 11 (0, 0, 0). It saves 20-50 % here: the window walk dominates.
+Session 215: --refine[=W] (with --upper; W = 4 by default) replaces the walk over the LAST prime's window by a kd-tree
+split of the state's unbounded exponents until each box's two-sided window is <= W wide (refine_last). Same output by
+construction; checked equal (same sets of numbers) with and without it on K = 4 roots 3^1..3^12, K = 5 roots 3^1..3^3,
+3^22, 3^24 and K = 6 root 3^44 chunks (for W = 64 and W = 4), and 7 ledger chunks of K = 6 root 3^1 reproduce their sha
+(W = 64); 15x faster on K = 5 roots 3^22/3^24, 60-90x on K = 6 chunks 7,19 / 7,17 of 3^44 (W = 64; W = 4 about 2x faster still).
 """
 import os
 import sys
@@ -49,6 +54,7 @@ from cone_check import witness, mitm_greedy, value, sigma  # noqa: E402  (indepe
 
 sys.setrecursionlimit(10000)
 
+REFINE_LMAX = 400  # session 215: --refine never splits an exponent lower bound beyond this (finite recursion)
 TAIL = 300  # session 203: hybrid greedy finishes with an exact DFS once <= TAIL divisors <= the bound remain
 
 
@@ -172,6 +178,7 @@ class Run:
         self.found = {}  # n -> state
         self.stats = {'prefix_branch': 0, 'cones': 0, 'points': 0, 'maxwin': 0, 'edge': 0, 'dup': 0}
         self.upper = False  # session 214: --upper prunes states whose members all have n/base non-deficient (same output)
+        self.refine = 0  # session 215: --refine[=W] (needs --upper): split the last prime's state until its window is <= W wide
 
     def upper_prune(self, st):
         """Session 214 (--upper, off by default): every member n of the state has n/base non-deficient, so none is primitive.
@@ -224,6 +231,12 @@ class Run:
                 pl += 1
             if p < pl:
                 p = first = pl
+            if r == 1 and self.refine and has_inf:
+                self.refine_last(st)
+                return
+        self.walk(st, num, den, r, p, first, hi)
+
+    def walk(self, st, num, den, r, p, first, hi):
         while num * p ** r > 2 * den * (p - 1) ** r and (hi is None or p < hi):
             if is_prime(p) and (len(st) > len(self.chunk) or p == self.chunk[len(st) - 1]) and (
                     self.last_range is None or len(st) != len(self.chunk) + 1
@@ -231,6 +244,54 @@ class Run:
                 self.prime_dfs(st + ((p, -1),))
             p += 2
         self.stats['maxwin'] = max(self.stats['maxwin'], p - first)
+
+    def last_window(self, st):
+        """Session 215 (--refine): the window [lo, hi) of the LAST free prime for the state st (one slot left).
+        lo: below it the child st + (p, >=1) is cut by upper_prune (as in prime_dfs, s214); hi: from it on,
+        rho_lim(st) * p/(p-1) <= 2, so every member of the child is deficient (the loop condition of walk(), r = 1)."""
+        p = st[-1][0] + 1
+        if p % 2 == 0:
+            p += 1
+        num, den = rho_nd(st)  # num < 2 den here (a sub-box has rho_lim <= its parent's)
+        # num * p > 2 den (p - 1)  <=>  p * (2 den - num) < 2 den  <=>  p < hi := ceil(2 den / (2 den - num))
+        hi = -(-2 * den // (2 * den - num))
+        nl, dl = rho_nd(((self.base, self.E - 1),) + tuple((q, -a if a < 0 else a) for q, a in st[1:]))
+        if nl >= 2 * dl:
+            return hi, hi, num, den  # the whole box is cut by upper_prune: empty window
+        pl = nl // (2 * dl - nl) + 1
+        if pl % 2 == 0:
+            pl += 1
+        return max(p, pl), hi, num, den
+
+    def refine_last(self, st):
+        """Session 215 (--refine=W, off by default; needs --upper): one slot left. While the two-sided window [lo, hi) of
+        the last prime (last_window) is wider than W, split the unbounded coordinate (p, >=L) with the largest uncertainty
+        of rho (smallest p^(L+1)) into the exact (p, L) and (p, >=L+1), kd-tree style; then walk each box's window.
+        The split is done only while the box with every coordinate at its lower bound has a window <= width/2 (always
+        true on deep roots, where the window of an exact box has width about 1; on shallow roots it stops at once),
+        and only for L < REFINE_LMAX, so the recursion is finite. The boxes partition the state's members, and for
+        each box the primes outside its window give no primitive non-deficient member, so the output is the same as
+        the plain walk; only the work changes (each prime of a wide window used to get its own cone).
+        A first version (split only when one step shrinks the window by 10 %) stalled: the top of the window needs
+        every exponent large at once, which no single split shows."""
+        if self.upper_prune(st):
+            return
+        lo, hi, num, den = self.last_window(st)
+        assert num < 2 * den, st
+        width = hi - lo
+        if width > self.refine:
+            infs = [(p ** (1 - a), i) for i, (p, a) in enumerate(st[1:], 1) if a < 0 and -a < REFINE_LMAX]
+            if infs:
+                l0, h0 = self.last_window(tuple((p, -a if a < 0 else a) for p, a in st))[:2]
+                if h0 - l0 <= width // 2:
+                    i = min(infs)[1]
+                    p, L = st[i][0], -st[i][1]
+                    self.stats['refine'] = self.stats.get('refine', 0) + 1
+                    self.refine_last(st[:i] + ((p, L),) + st[i + 1:])
+                    self.refine_last(st[:i] + ((p, -(L + 1)),) + st[i + 1:])
+                    return
+        if lo < hi:
+            self.walk(st, num, den, 1, lo, lo, None)
 
     def cone(self, st):
         if self.upper_prune(st):
@@ -283,6 +344,9 @@ def main():
     lr = tuple(int(x) for x in opts['last-range'].split(',')) if 'last-range' in opts else None
     R = Run(K, E, int(opts.get('base', 3)), int(opts.get('budget', 10 ** 6)), chunk, lr)
     R.upper = 'upper' in opts
+    if 'refine' in opts:  # session 215; a bare --refine means W = 4 (timed best of 64/16/4/1 on chunk 7,13 of 3^44)
+        R.refine = 4 if '--refine' in sys.argv[1:] else int(opts['refine'])
+        assert R.upper and R.refine >= 1, '--refine needs --upper and W >= 1'
     if 'count-only' in opts:  # session 204: size estimate only (no witness search); NEVER a ledger line
         R.prime_dfs(((R.base, E),))
         print(f"COUNT-ONLY K={K} base={R.base}^{E} chunk={','.join(map(str, chunk)) or '-'}"
