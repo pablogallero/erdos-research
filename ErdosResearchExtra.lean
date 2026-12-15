@@ -67,3 +67,6 @@ public import ErdosResearch.KawaneModKill
 public import ErdosResearch.KawaneStability
 public import ErdosResearch.KawaneDualBound
 public import ErdosResearch.KawanePareto
+public import ErdosResearch.KawaneParetoRec
+public import ErdosResearch.KawaneHoles
+public import ErdosResearch.KawaneMultiRay

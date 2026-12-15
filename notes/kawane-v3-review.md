@@ -276,3 +276,40 @@ which is what makes our run valuable as a cross-check if theirs is correct.
   Rich, 200 families (seed 2093): 200/200 pass, 3 650 219 members covered, 312 leaves (58 families with ≥ 2 leaves); control 1 caught 21/21, control 2 caught 11/11.
   So on these families the enumerator is sound (every abundant member is a multiple of a leaf), and the test is sharp enough to see an `e_hi` one step too low or an `sb` that is not the minimum.
   Limits: small supports (first 60 odd primes), brute-force caps (rays ≤ e_min + 24, e6 ≤ 24), and it tests our port, not their binary (whose run is reproduced, §Session 209).
+
+## Session 210 (2026-12-15): the Pareto recursion (`find_minA_fixed` / `enum_pareto`) in Lean, as an abstract model
+
+- New `ErdosResearch/KawaneParetoRec.lean` (Extra; standard axioms `propext, Classical.choice, Quot.sound`, no sorry). This closes the piece listed as "not formalised" in sessions 188 and 208–209
+  (that `sb` really is the minimum, and that the `e_hi` bounds lose no abundant member).
+- **Model.** A family is a list of positions, each fixed (`e = e0`) or a ray (`e = emin + step·k`). Each has a factor `f e` (= `I(p^e)`) and a limit `L` (= `p/(p−1)`). The sixth prime is the last position, a ray `1 + k`.
+  `F ps cur` is `find_minA_fixed`. At a ray it makes the call at infinity (`cur·L`), which gives `sub`. Then it takes the min over `k ≤ khi` of the calls at `cur·f(emin + step·k)`, where `khi` is the first `k` with `sub/L · f(e_k) > 2`.
+  That test is `min_e_for_A`'s, by `KawanePareto.code_test_iff` + `abundancyIndex_prime_pow_mul_eq`. `E ps cur` is `enum_pareto`, with the same bounds. At the last position the generic ray rule records exactly one leaf,
+  the least `e6` with value > 2: that is the code's `idx == 5`.
+- **Theorems.** `F_spec`: if `F = some v`, then `v` is the value of an abundant member. Every abundant member has value ≥ `v`, and `F` is `some` as soon as one exists (exact minimum).
+  `E_mem`: every leaf is an abundant member. `E_complete`: every abundant member is componentwise ≥ a leaf. `F_eq_none_of_ub` / `E_eq_nil_of_ub`: the pruning `cur·suf_inf ≤ 2 → return` changes nothing.
+  `primePos_good`: real positions satisfy the hypotheses (`0 < f ≤ L`, `f` monotone, `f → L` along each ray with step ≥ 1, via `I(p^e) = L(1 − p^−(e+1))`). `pareto_sound`: in numbers. Over distinct primes, every
+  abundant member `N` has an abundant leaf `l` with `num l ∣ N` (so a pseudoperfect leaf covers `N`).
+- The proof is the s209 induction, now checked. In the case `e > e_hi`, the minimiser `R*` at infinity has `val R* ≤ val R` (minimality). So `(e_hi, R*)` is abundant (`khi_spec`), and `(e_hi, R)` is abundant and below `(e, R)`.
+- **The early cuts are in Lean too (same session).** `Fc` / `Ec` are `F` / `E` with the code's cuts put back: `cur·suf_inf ≤ 2 → return`, `nxt ≥ 2 → return` at a fixed position before p6 (l. 941), the ray loop exit at
+  `nxt ≥ 2` (l. 981 / `break` in `enum_pareto`), and the prefix test at p6 (l. 1039). `Fc` is also used for `khi` inside `Ec`, as the code calls `find_minA_fixed`. `cut_invariant`: if `cur·ub(positions before p6) < 2`, every product compared with 2 is `< 2`,
+  and the invariant passes to the recursive calls. `Fc_eq` / `Ec_eq`: under that entry condition (`ub_rat < 2`, l. 1188), `Fc = F` and `Ec = E`. This settles in Lean the s209 worry (a cut inside the call at infinity,
+  then `!sf → return`, l. 1109). `pareto_sound_code`: `pareto_sound` for the leaves of `Ec`.
+- **Still not modelled:** the ray branch `c_inf ≥ 2` (never taken under the entry condition: `cut_invariant` gives `cur·L < 2`), the 160/200/250 caps and the 500 000 budget (they only cause `UNRES`/`ok_all = false`, and the run had none),
+  and the 768-bit arithmetic (overflow ⇒ FATAL, none in the run). Hole bookkeeping and multi-ray combination also stay outside Lean. The model is of the algorithm, written from the code (and from our line-by-line port), not of their binary,
+  whose run is reproduced (s209).
+- Module: 886 lines, 49 s in `lake build ErdosResearchExtra`, no warnings. `#print axioms` (on a copy of the module): `F_spec, E_mem, E_complete, F/E_eq_*_of_ub, cut_invariant, Fc_eq, Ec_eq, primePos_good, pareto_sound,
+  pareto_sound_code` all depend only on `propext, Classical.choice, Quot.sound`.
+- **Hole bookkeeping, same session:** new `ErdosResearch/KawaneHoles.lean` (Extra, 14 s, standard axioms). `pseudoperfect_of_band`: for `n = m q^e` (`q` prime, `q ∤ m`, `e ≥ 1`) with the interval core `[A, s(m) − A]` of `m`,
+  if `δ = σ(n) − 2n` lies in one of the four bands that `certify_concrete_base` skips (cpp l. 755–830), then `n` is pseudoperfect. The bands are: (1) `[A, s − A]`; (2) `[m + A, σ(m) − A]`; (3) `δ < A`, not a low hole; (4) `σ(m) − A < δ < σ(m)`, with `σ(m) − δ` not a low hole.
+  Each band makes `δ` a subset sum of the divisors of `m`, and then `KawaneCGEPow.pseudoperfect_of_shift` applies with `z = 0`. `subsetSum_properDivisors_mono`: holes inherited from a divisor (`pc.low_holes = pc4.low_holes`, l. 1335) are a superset
+  of the true ones, so reusing them is conservative. Not checked: the code's bitset DP itself (l. 466–527), which is plain subset-sum DP over a prefix of the sorted proper divisors.
+  The Pareto leaf (l. 1050–1058) uses the same four bands, with the symbolic core `pc_sym` and `n = m5·p6^e6`. So `pseudoperfect_of_band` covers that path too: the core at `m5` comes from `KawaneMultiRay.symInterval_rays`, and its holes from
+  `subsetSum_properDivisors_mono`. Its `any_odd` branch is CGE (`KawaneCGEPow`), and its `sig5 ≥ 2·m5 → return` is non-primitivity. (The cited line numbers were re-checked against the hashed .cpp this session.)
+  Sanity check `scripts/kawane_v3_check/holes_band_check.py 10000 200`: all `m ≤ 10^4` (even ones too, because odd `m` cannot fail at this size) and primes `q ≤ 200`, `e ∈ {1, 2}`: 1 047 band hits (332 / 642 / 66 / 7), 0 mismatches against brute-force pseudoperfection.
+  Both mutants are caught (`nohole`: bands 3–4 without the hole test; `widen`: `A − 1`), on 70 = 35·2 (weird).
+- **Multi-ray combination, same session:** new `ErdosResearch/KawaneMultiRay.lean` (Extra, 17 s, standard axioms). `bridge_mul_any` / `highPow_mul_any`: the bridge and `HighPow` of a ray prime `q` persist when ANY prime `r` is multiplied in.
+  The case `r = q` was s187's `bridge_mul` / `highPow_mul`; the s187 gap was the case `r ≠ q`. `inv_mul`: the invariant (small core, `Dense`, and `Bridge` + `HighPow` for every ray prime) passes from `X` to `r X`. `symInterval_rays`: from a verified core at the base,
+  `[A, s − A]` holds for `R·X` for every product `R` of ray primes, i.e. all rays at once and any exponents (Kawane's "simultaneously for all `E_i ≥ e_i`").
+  Sanity check `scripts/kawane_v3_check/multiray_instances.py`: with `20000 3 odd`, 8 odd two-ray instances (A ≥ 3, e.g. 1575 = 3²·5²·7 with rays 3, 5, K = 9, A = 3), checked for all `a, b ≤ 3`; with `20000 2` (all N), 911 instances; 0 mismatches against brute force.
+- With this, **every mathematical step of Kawane's closure that we identified is Lean-checked from its stated hypotheses**: Lemmas 1–5 (s185–188), the Pareto exponent bound (s208), the Pareto recursion with its cuts,
+  the hole bookkeeping and the multi-ray combination (s210). Not in Lean: the code itself (bitset DP, 768-bit arithmetic, caps, the wiring between steps), but its run is reproduced (s209), plus implementation bugs outside what was read.

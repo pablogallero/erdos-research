@@ -3,7 +3,8 @@
 > **Framing (Pablo, 2026-12-10; applied in session 205):** this is a **verification note** of Kawane's claim (Zenodo, 2026, §6), by an exact search with a
 > different method, plus the state of the Lean formalisation of Kawane's five lemmas (all five have their mathematical content Lean-checked from their stated
 > hypotheses, sessions 185–188: `ErdosResearch/KawaneCGE.lean`, `KawaneCGEPow.lean`, `KawaneModKill.lean`, `KawaneStability.lean`, `KawaneDualBound.lean`; not formalised:
-> their hole bookkeeping, multi-ray combination, Pareto leaf enumeration, their C++ and its run). It is **not** a new result. *Session 208:* abstract and evidence table added below and the section headings renamed to the verification wording; the body still carries
+> their hole bookkeeping, multi-ray combination, Pareto leaf enumeration, their C++ and its run; *session 210:* the bookkeeping, multi-ray combination and the Pareto recursion
+> are now Lean-checked too, `KawaneHoles.lean`, `KawaneMultiRay.lean`, `KawaneParetoRec.lean`; their run was reproduced in s209). It is **not** a new result. *Session 208:* abstract and evidence table added below and the section headings renamed to the verification wording; the body still carries
 > session-by-session notes, to be cut when the note is finalised (after CLOSED).
 > *Session 209:* the clean text (no session notes) is now **`paper/omega6-verification.md`**; this file stays as the working log with the full history.
 >
@@ -49,7 +50,7 @@ reduction are formalised in Lean 4 (no `sorry`, standard axioms). The full searc
 | Bounded exponents ≤ 2 | ≈ 44.1 M numbers, all pseudoperfect | `bounded_exp_omega6_check.py` + C port | done |
 | Checkpoint spot-check | sampled checkpoint lines re-solved with witnesses, 0 failures | `scripts/ck_spotcheck/` (no owf code) | sample; redo on the final checkpoint |
 | Kawane's run | `UNRES = 0`, `weird = 0`, counters equal to the published summary | Kawane's C++ (source SHA-256 checked), networkless Job, `sum_slices.py` | done: 51 564 / 51 564 tasks reproduced, all 14 counters equal (2026-12-15) |
-| Kawane's five lemmas | their mathematical content, from their stated hypotheses | Lean (Extra): `KawaneCGE`, `KawaneCGEPow`, `KawaneModKill`, `KawaneStability`, `KawaneDualBound`; the exponent bound of the Pareto step: `KawanePareto` | done; not formalised: bookkeeping, the Pareto leaf enumeration itself (tested instead: exact port vs brute force on 500 families, ≈ 9.5 M members, 2 negative controls caught, `pareto_port_check.py`, s209), the code |
+| Kawane's five lemmas | their mathematical content, from their stated hypotheses | Lean (Extra): `KawaneCGE`, `KawaneCGEPow`, `KawaneModKill`, `KawaneStability`, `KawaneDualBound`; the exponent bound of the Pareto step: `KawanePareto`; the Pareto recursion (abstract model of `find_minA_fixed`/`enum_pareto` with their early cuts, s210): `KawaneParetoRec`; the hole bookkeeping (coverage bands, s210): `KawaneHoles`; multi-ray combination (s210): `KawaneMultiRay` | done; not formalised: the code itself (bitset DP, 768-bit arithmetic, caps, wiring; its run is reproduced) (the enumeration is also tested: exact port vs brute force on 500 families, ≈ 9.5 M members, 2 negative controls caught, `pareto_port_check.py`, s209) |
 
 ## 1. Statement and priority
 

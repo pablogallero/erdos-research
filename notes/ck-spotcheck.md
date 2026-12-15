@@ -97,3 +97,12 @@ The run was cut by its 20-minute timeout (owf holds the CPUs; the run got 6.5 CP
   Output `notes/data/ck-spotcheck-s209-strat.txt`.
 - Total stratified sample now: roots 3^28…3^43, 128 lines (8 per root; 103 in s191 + 25 here), 1 TOO_BIG; 7 non-empty slices; 194 completions, all pseudoperfect. On CLOSED day only 3^44…3^51 remain (same recipe; put the
   heavy 3^40 line last or leave it out).
+
+## Session 210 (2026-12-15): input generator for the CLOSED-day re-sample
+
+- New `scripts/ck_spotcheck/make_strat_input.py SEED NPER JMIN OUT.txt K1,K2,... CK.gz…`. It writes a `relist` input: for each root 3^k in the order given, NPER lines with j ≥ JMIN, drawn with one `random.Random(SEED)`
+  shared across the roots. The header records the per-root candidate counts. Exit 2 if a root has fewer than NPER candidates (it then writes all of them).
+- Validated: `make_strat_input.py 209 8 3 OUT 42,43 notes/data/omega6-v2*.ck.gz` reproduces **exactly** the 16 lines of 3^42/3^43 in `notes/data/ck-spotcheck-s209-strat-in.txt` (candidates 3 297 / 3 368, as in its header).
+  The short-root path was tested too (exit 2).
+- **CLOSED day:** `python3 -I scripts/ck_spotcheck/make_strat_input.py 210 8 3 notes/data/ck-spotcheck-closed-in.txt 44,45,46,47,48,49,50,51 notes/data/omega6-v2*.ck.gz`, then
+  `nice python3 -I scripts/ck_spotcheck/spotcheck.py relist notes/data/ck-spotcheck-closed-in.txt 2 100000 > notes/data/ck-spotcheck-closed.txt` (with `timeout`; ≈ 20 min for 25 lines in s209).
