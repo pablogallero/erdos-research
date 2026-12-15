@@ -228,3 +228,39 @@ the same 13 items whose lists matched brute force number by number in s205.
 with owf. owf's own root 3^1 was DONE with nfail 0 long ago, so this is the independent cross-check of one root that option H was meant to give. Draft §5 bullet updated.
 Limits: one root only (deeper roots are ≈ 50× bigger, not in reach); Python + exact integers, not Lean; the enumerator is ours (not reviewed by anyone else).
 **Option H is finished. Do not rerun.**
+
+### Session 214 (2026-12-15 12:20–13:15 UTC): deep roots — `--upper` and first sizing of root 3^44
+
+**Observation (new in this project; not in earlier notes):** a primitive non-deficient `n = 3^E·m` also has `n/3` deficient, so `E = E0(m)` and `ρ(m) ∈ [S_E, S_{E−1})`, with
+`S_T = 4·3^T/(3^{T+1} − 1)`. For E = 44 this window has width ≈ 10^-21. owf does not use this side: it covers every non-deficient member of a root, including the multiples of root `3^{E−1}`.
+The enumerator here already filtered on it at the end (`point()` checks `n/p` for every `p`, including the base), but did not prune with it.
+
+**Tried first, dropped: a list mode of `three_e0_exact.py`** (T = 43 lists every `m` with `ρ(m) ∈ (4/3, S_43)`, which contains the `m` of every primitive `n` in roots ≥ 44).
+Calibration J = 3, T = 5 aborted at once. The window contains *infinite* families: for example `m = 5·11·53^e` for all e (the limit `ρ(5·11)·53/52 = 1.3343` lies in `(4/3, S_5)`).
+Only finitely many of them give a primitive `n` (`n/53` must stay deficient). The last-prime case can be filtered (E0 must drop at e), but the same happens at every level (`(5,1),(11,≥e)` hit ECAP).
+A general fix needs primitivity-aware region tests at every level, i.e. Dickson cones. That is what `enum_root.py` already does, so the prototype was deleted.
+
+**`enum_root.py --upper` (off by default, so old ledger lines are unaffected):** (a) cut any state whose lower-bound point `p` has `base^(E−1)·p` non-deficient (every member then has `n/3` non-deficient);
+(b) start the next-prime walk at the first `p` whose child is not cut (`p > nl/(2dl − nl)`). Same output by construction. **Checked equal with and without it:** K = 4 roots 3^6…3^12: 56, 41, 18, 13, 5, 1, 0
+(the known per-root counts); K = 5 roots 3^22, 3^24: 9, 2 (same cones and points); K = 6 root 3^44 chunks (7,23), (7,19), 11: 0, 0, 0. Speed-up is only 20–50 %: the cost is the walk over the prime windows, not the cones.
+
+**Root 3^44 (K = 6), `--count-only --upper`, by chunks (nice 19):**
+
+| chunk | primitive non-deficient | time | note |
+|---|---|---|---|
+| 17, 13 | 0 | < 1 s | p2 ≥ 13 cannot reach 4/3 |
+| 11 | 0 | < 1 s | 479 cones |
+| (7,29) / (7,23) | 0 / 0 | < 1 s | |
+| (7,19) | 0 | 29 s (35 s without `--upper`) | 37 849 cones, max window 303 906 |
+| (7,17) | 0 | 40 s | 137 284 cones, max window 383 278 |
+| (7,13) | not finished in 1 500 s | | background run 12:47–13:12 |
+| (7,11) | not finished in 90 s | | |
+| 7 (whole) | not finished in 600 s | | |
+| 5, … | not tried | | the big part, as in root 3^1 |
+
+**Reading:** the deep root looks nearly *empty* of primitive non-deficient numbers (all finished chunks give 0), unlike root 3^1 (22.1 M). The enumeration cost is still large, because the prime windows are walked one by one.
+If the rest of root 3^44 is also small in output, the full independent check of roots 3^44…3^51 is a *walk-cost* problem. A sharper next-prime window would help: the upper end from `ρ_lim`, and a lower end from
+`ρ(low)·(p+1)/p` together with the remaining slots. That could make option H cover the deep roots, the ones owf is still working on.
+**Verdict at session end:** (7,13) alone takes more than 25 min, and (7,11) and all of p2 = 5 are still to come. So root 3^44 costs at least several CPU-hours with this program, and eight deep roots cost tens of hours. That is not worth it
+while owf finishes the same roots in ≈ 6 days, and sessions must not take owf's CPUs. **Parked.** Reopen only with a sharper method for the prime windows (e.g. a two-sided window for the next prime in exact prefixes,
+from `S_E ≤ ρ < S_{E−1}`, instead of the walk from `pl` up to the `ρ_lim` end). In that case first time (7,13) again as the benchmark: > 1 500 s today.

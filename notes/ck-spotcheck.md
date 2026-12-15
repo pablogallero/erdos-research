@@ -106,3 +106,13 @@ The run was cut by its 20-minute timeout (owf holds the CPUs; the run got 6.5 CP
   The short-root path was tested too (exit 2).
 - **CLOSED day:** `python3 -I scripts/ck_spotcheck/make_strat_input.py 210 8 3 notes/data/ck-spotcheck-closed-in.txt 44,45,46,47,48,49,50,51 notes/data/omega6-v2*.ck.gz`, then
   `nice python3 -I scripts/ck_spotcheck/spotcheck.py relist notes/data/ck-spotcheck-closed-in.txt 2 100000 > notes/data/ck-spotcheck-closed.txt` (with `timeout`; ≈ 20 min for 25 lines in s209).
+
+## Session 214 (2026-12-15 12:07–12:19 UTC): interim sample of the roots still running (3^44, 3^45)
+
+- Why now: the partial roots already have thousands of checkpoint lines (j ≥ 3: 2 002 for 3^44, 1 833 for 3^45), so a sample now can catch a problem in the running roots days before CLOSED.
+  A different seed (214) from the CLOSED-day draw (210), so that draw stays fresh.
+- Input `notes/data/ck-spotcheck-s214-strat-in.txt` (`make_strat_input.py 214 8 3 … 44,45 notes/data/omega6-v2*.ck.gz`, over 135 572 lines). Run: `spotcheck.py relist … 2 100000`, nice 19, 12 min.
+- **Result: 16/16 OK (8 per root), 0 TOO_BIG, 0 FAIL, 0 UNKNOWN, but every EMAX ≤ 2 slice is empty** (no primitive non-deficient completion with extra exponents ≤ 2). Output `notes/data/ck-spotcheck-s214-strat.txt`.
+  As for 3^28…3^43, this check is thin on deep roots. A primitive `n = 3^E m` needs `n/3` deficient, so `ρ(m) ∈ [S_E, S_{E−1})`, a window of width ≈ 10^-21 at E = 44. Bounded exponents almost never land there.
+  A full-exponent re-check of deep roots is in `notes/root-independent-design.md` (Session 214).
+- CLOSED day: unchanged (seed 210 over 3^44…3^51).

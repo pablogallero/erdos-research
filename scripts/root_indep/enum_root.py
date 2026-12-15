@@ -23,7 +23,7 @@ Method (Dickson's finiteness argument made into an algorithm; exact integer arit
     that point; or some inf coordinate equals a value v in [L, N-1]: recurse. Finite points are tested directly
     (non-deficient and n/p deficient for every p | n). Results are deduplicated.
 
-Usage: enum_root.py K E [--base=3] [--budget=1000000] [--list] [--chunk=p2[,p3...]] [--last-range=LO,HI]
+Usage: enum_root.py K E [--base=3] [--budget=1000000] [--list] [--chunk=p2[,p3...]] [--last-range=LO,HI] [--count-only] [--upper]
 --last-range (session 201): the free prime right after the chunk is restricted to LO <= p < HI (splits a slow chunk
 into disjoint ranges of its next prime; the union over a cover of [chunk's last prime + 1, inf) is the whole chunk).
 Exit code 0 = no weird and no UNKNOWN, 1 = weird found, 2 = UNKNOWN / EDGE.
@@ -33,6 +33,11 @@ the sorted outputs reproduce the v2 ledger sha on every re-run chunk.
 Session 204: --last-range walks only [LO, HI) of the window (v3 tested every odd p of the whole window and filtered; same
 primes reach the DFS, re-run range lines reproduce their ledger sha); --count-only prints the size only (no witness search,
 never a ledger line). Sizing / planning / completeness: estimate_size.py, plan_splits.py, run_plan.sh, check_cover.py.
+Session 214: --upper (off by default, so old ledger lines are unaffected) adds the other side of primitivity for the base:
+a primitive n has n/base deficient, and every member of a state has rho(n/base) >= rho(base^(E-1) * the state's lower-bound
+point), so such states are cut, and the next-prime walk starts at the first p whose child is not cut. Same output by
+construction; checked equal with and without it on K = 4 roots 3^6..3^12 (56, 41, 18, 13, 5, 1, 0), K = 5 roots 3^22, 3^24
+(9, 2) and K = 6 root 3^44 chunks 7,19 / 7,23 / 11 (0, 0, 0). It saves 20-50 % here: the window walk dominates.
 """
 import os
 import sys
@@ -166,8 +171,23 @@ class Run:
         self.chunk = chunk  # session 199: fixes the first len(chunk) free primes (p_2, p_3, ...) to split a root into chunks
         self.found = {}  # n -> state
         self.stats = {'prefix_branch': 0, 'cones': 0, 'points': 0, 'maxwin': 0, 'edge': 0, 'dup': 0}
+        self.upper = False  # session 214: --upper prunes states whose members all have n/base non-deficient (same output)
+
+    def upper_prune(self, st):
+        """Session 214 (--upper, off by default): every member n of the state has n/base non-deficient, so none is primitive.
+        rho is non-decreasing in each exponent and further primes only raise it, so every member has
+        rho(n/base) >= rho(base^(E-1) * the state's lower-bound point); if that point is non-deficient, prune."""
+        if not self.upper:
+            return False
+        low = ((self.base, self.E - 1),) + tuple((p, -a if a < 0 else a) for p, a in st[1:])
+        if nondef(low):
+            self.stats['upper'] = self.stats.get('upper', 0) + 1
+            return True
+        return False
 
     def prime_dfs(self, st):
+        if self.upper_prune(st):
+            return
         r = self.K - len(st)
         if r == 0:
             self.stats['cones'] += 1
@@ -195,6 +215,15 @@ class Run:
             # s204: walk only [LO, HI) of the window (v3 tested is_prime on the whole window and filtered afterwards;
             # same primes reach prime_dfs, so the same outputs, but a range item no longer pays for the full window)
             p, hi = max(p, self.last_range[0] | 1), self.last_range[1]
+        if self.upper:
+            # s214: a child (st + (p, >=1)) is cut by upper_prune iff rho(base^(E-1) * low point) * (p+1)/p >= 2,
+            # i.e. iff p <= nl / (2 dl - nl) (2 dl > nl, since upper_prune(st) passed). Skip those p: same output.
+            nl, dl = rho_nd(((self.base, self.E - 1),) + tuple((q, -a if a < 0 else a) for q, a in st[1:]))
+            pl = nl // (2 * dl - nl) + 1
+            if pl % 2 == 0:
+                pl += 1
+            if p < pl:
+                p = first = pl
         while num * p ** r > 2 * den * (p - 1) ** r and (hi is None or p < hi):
             if is_prime(p) and (len(st) > len(self.chunk) or p == self.chunk[len(st) - 1]) and (
                     self.last_range is None or len(st) != len(self.chunk) + 1
@@ -204,6 +233,8 @@ class Run:
         self.stats['maxwin'] = max(self.stats['maxwin'], p - first)
 
     def cone(self, st):
+        if self.upper_prune(st):
+            return
         if all(a >= 0 for _, a in st):
             self.point(st)
             return
@@ -251,6 +282,7 @@ def main():
     chunk = tuple(int(x) for x in opts['chunk'].split(',')) if 'chunk' in opts else ()
     lr = tuple(int(x) for x in opts['last-range'].split(',')) if 'last-range' in opts else None
     R = Run(K, E, int(opts.get('base', 3)), int(opts.get('budget', 10 ** 6)), chunk, lr)
+    R.upper = 'upper' in opts
     if 'count-only' in opts:  # session 204: size estimate only (no witness search); NEVER a ledger line
         R.prime_dfs(((R.base, E),))
         print(f"COUNT-ONLY K={K} base={R.base}^{E} chunk={','.join(map(str, chunk)) or '-'}"
