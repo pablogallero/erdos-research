@@ -91,3 +91,6 @@ Sums: everything 1804 s; default build without OddWeirdPlans **1333 s**; the mod
 - Session 210: `ErdosResearch/KawaneHoles.lean` (Extra) builds in 14 s; `lake build ErdosResearchExtra` 1 min 18 s wall.
 - Session 210: `ErdosResearch/KawaneMultiRay.lean` (Extra) builds in 17 s; `lake build ErdosResearchExtra` 1 min 19 s wall.
 - Session 211 (2026-12-15): `ErdosResearch/OwfSearchRules.lean` (Extra) builds in 30 s (`lake env lean` ≈ 35 s wall, ≈ 10 s user); `lake build ErdosResearchExtra` 1 min 34 s wall, link 14 s. Default build unchanged.
+- Session 212 (2026-12-15): `ErdosResearch/CoprimeThreeSevenData.lean` (Extra, generated, 36 KB with the witnesses) builds in 24–46 s; `ErdosResearch/CoprimeThreeSeven.lean` (Extra: `chk_sound`, `chk23` by `decide +kernel` ≈ 9 s CPU,
+  `small_sets`, `primeFactors_of_abundant`, `sigma_powProd`, `witOK_sound`, `wits{q}_ok`) builds in 69–73 s wall (Data 46 s with the witnesses) (≈ 20 s CPU, loaded node); `lake build ErdosResearchExtra` 3 min 47 s wall (9 122 jobs). Default build unchanged.
+  NOT added: `chk37` (≈ 66 s CPU), `chk31` (killed, rc 137), `chk29` (3.9 GB RSS, stopped). These kernel checks are too big for one module; see `notes/erdos-470.md` (Session 212).
