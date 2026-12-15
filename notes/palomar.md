@@ -136,3 +136,28 @@ The fix was merged as **`efe924ffddfd951f674a3e73bff91b8ea88f7509`** (main, 2026
 there contains the three fixes (Wall 1975/1988 kept apart, PR #15 text, and the reflective-search vs. 87360-branch distinction).
 **Pablo only has to submit** `pablogallero/erdos-research` + `efe924ffddfd951f674a3e73bff91b8ea88f7509` + `comparator.json` at Palomar and
 press «Register» (card #288). Any later main commit that leaves the Palomar files unchanged is also fine, as long as both workflows are green on it.
+
+## Session 207 (2026-12-14 23:0x UTC): outcome of the #1052 submission; card #288 closed
+
+**Outcome (Pablo's screenshot, 2026-12-14).** Pablo submitted `efe924f` + `comparator.json` on 2026-12-08. Verification and
+rendering passed, but the automatic review **rejected it on content** and did not offer «Register»: the chosen theorem
+(finiteness of unitary perfect numbers with a fixed number of prime factors) follows directly from Goto's published bound, so it
+adds nothing new; it would need something substantial, e.g. a better effective bound. Card **#288 is closed** (done) with this summary.
+
+**Decision:** no new #1052 submission unless we really have such an improvement (we do not: our explicit bound
+`n ≤ 2^(ω(n)·2^ω(n))` in `notes/erdos-1052.md` is weaker than Goto 2007's `N < 2^{2^k}`, and the ω ≤ 7 classification is Wall 1975/1988 re-proved).
+
+**Possible future candidate: #470, ω = 6 (odd weird numbers have ≥ 7 distinct prime factors).** Before proposing it, all of the
+following must hold, and each one answers the objection "it follows from a published result / adds nothing new":
+1. *Not a consequence of a published result.* The only claim is Kawane (Zenodo v3, Dec 2026), unrefereed; it is a computer search
+   whose lemmas we Lean-checked (sessions 186–188) but whose run is unreproduced (card #395). There is no refereed ω ≥ 7.
+   Re-check the literature (arXiv, zbMATH, erdosproblems #470) on the day of the proposal: if a refereed proof appears, this
+   argument fails and we do not propose it.
+2. *Palomar checks a Lean proof against a Lean statement.* What we have for ω = 6 is an exact search (owf, Python + checkpoints)
+   plus Lean soundness lemmas (`RegionSoundness`, `FamilyWindow`, `StarDigits`, `OddWeirdRegionClose`, …), **not** a Lean proof of
+   the statement. The full Lean replay is parked (session 88: ≥ 500 kernel-h per root). So today **there is nothing to submit**:
+   a submission needs either that replay or a much cheaper certificate format checked by `decide +kernel`. Until then, the honest
+   place for the result is the verification note (`paper/omega6-draft.md`), not Palomar.
+3. *What it would add over Kawane, if 2 is ever solved:* a machine-checked proof (Kawane has none; his five lemmas are Lean-checked
+   by us but his search is not), by a different method (Dickson cones + exact root search vs. his family search).
+Status: **not proposed; blocked by point 2.** Nothing is submitted by PGAL in any case; Pablo submits.

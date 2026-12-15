@@ -3378,3 +3378,14 @@ Details: `notes/kawane-v3-review.md` (Session 206).
 **Ledger: 14 010 150 numbers in 559 items.** `check_cover.py`: no overlap and 1 gap, (5,7,37) with p5 ∈ [53, 1291), which is the rest of the plan: 260 items, est. 8.07 M.
 The draft's status block, §4 table and §5 bullet are refreshed. No .lean file changed, so the Lean CI is not affected.
 **Next:** owf `read` ≥ 00:10 UTC 12-15. Same plan command as in s204–s206. If the Job `pgal/kawane-verify` exists, copy its slice logs and run `sum_slices.py`.
+
+## Session 207 (2026-12-14 23:00 – 2026-12-15 ~00:30 UTC): Palomar outcome recorded (#288 closed); owf read; option H root 3^1 → 18.9 M numbers
+
+**Palomar (#1052):** Pablo's screenshot (12-14): the `efe924f` submission passed verification but the automatic review rejected it on content (it follows from Goto's published bound).
+Card #288 is closed with that summary. `notes/palomar.md` (Session 207) explains why a future ω = 6 submission would only make sense if it is not implied by a refereed result
+(today only Kawane's unrefereed preprint) **and** we have a Lean proof of the statement. We do not have that proof: the full replay is parked, session 88. So nothing goes to Palomar for now.
+**owf `read` at 00:10 UTC 12-15:** exit 0, no new root since 3^43 (3^1…3^43 DONE, nfail 0). owf-0 is on 3^44 and owf-1 on 3^45; both were restarted around 22:38 by deploy 398 and resumed (0 restarts since).
+Part 6 changed (14 779 lines; 134 779 in total; the roots file is unchanged); it is in the change. `omega6_close_check.py`: exit 1 (missing 44…51). **Next `read` ≥ 06:10 UTC 12-15.**
+**Literature:** Zenodo still lists v3 as Kawane's latest version (record 24995153). arXiv ("weird numbers", newest first) has nothing new. The erdosproblems #470 page is unchanged (≥ 6 prime divisors, 0 proof claims). No `kawane-verify` pods (card #395 open).
+**Option H root 3^1:** 54 plan items, 3 995 288 numbers, 0 weird / 0 unknown. A second short loop (00:16–00:28) added 17 items and 903 291 numbers. **Ledger 18 908 729 numbers in 630 items, 0 weird**; check_cover: 0 overlap; the 2 gaps are (5,7,37) p5 ∈ [53,1117) and part of p5 = 1117, which is the rest of the plan (189 items, est. 3.20 M).
+Draft: status block and §5 bullet refreshed. No .lean file changed.

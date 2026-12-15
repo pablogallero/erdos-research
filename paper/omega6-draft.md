@@ -5,8 +5,8 @@
 > hypotheses, sessions 185–188: `ErdosResearch/KawaneCGE.lean`, `KawaneCGEPow.lean`, `KawaneModKill.lean`, `KawaneStability.lean`, `KawaneDualBound.lean`; not formalised:
 > their hole bookkeeping, multi-ray combination, Pareto leaf enumeration, their C++ and its run). It is **not** a new result. The headings below still use the older wording.
 >
-> **Status (updated 2026-12-14, session 206): our search is NOT finished.** The ω = 6 search (generation v2) has
-> finished roots 3^1 … 3^43 with no failure (last read 2026-12-14 18:10 UTC; roots 3^44 and 3^45 running; closing needs 3^1 … 3^51, see §4).
+> **Status (updated 2026-12-15, session 207): our search is NOT finished.** The ω = 6 search (generation v2) has
+> finished roots 3^1 … 3^43 with no failure (last read 2026-12-15 00:10 UTC; roots 3^44 and 3^45 running; closing needs 3^1 … 3^51, see §4).
 > Running Kawane's own C++ verifier needs a networkless Job, which only Pablo can create: it is ready in `deploy/kawane/` (session 206; card #395), not yet run. The loop over the exponent of 3 cannot close before 3^51, and E* = 51 exactly (§3)
 > (`notes/root-loop-3.md` §7; the earlier figure 42 came from the Fermat family only). This file is a skeleton, prepared ahead of time so that the write-up is quick if the search
 > ends with CLOSED. Session 156 wrote out the proofs of §2 (Lemma A) and §3 (Lemmas B and C, star loop) and added brute-force checks.
@@ -224,8 +224,8 @@ As of the read on 2026-12-14 at 18:10 UTC (table regenerated in session 206), ro
 - Independent second program for a whole exact root (sessions 198–205, `scripts/root_indep/`, no owf code; notes `notes/root-independent-design.md`):
   `enum_root.py K E` lists **every** odd primitive non-deficient `n` with `ω(n) = K` and `v₃(n) = E` (Dickson cones, exact integers) and gives each one a re-checked
   subset-sum witness. Calibrated on K = 3 (8) and K = 4 (576, = Liddy–Riedl), K = 5 roots 3^1…3^6, a base-2 negative control (finds 70) and brute force.
-  **Root 3^1 of K = 6 (≈ 22 M numbers) is in progress:** 14 010 150 numbers done at the end of session 206, all pseudoperfect, 0 unknown; completeness is checked exactly by
-  `check_cover.py` (replays the enumerator's prime windows from the root; today 1 known gap = the rest of the plan, (5,7,37,p5) with p5 < 1291, ≈ 8.1 M numbers). The 1 116 numbers ≤ 5·10^7 of this root
+  **Root 3^1 of K = 6 (≈ 22 M numbers) is in progress:** 18 908 729 numbers done at the end of session 207, all pseudoperfect, 0 unknown; completeness is checked exactly by
+  `check_cover.py` (replays the enumerator's prime windows from the root; today 1 known gap = the rest of the plan, (5,7,37,p5) with p5 < 1117 plus part of p5 = 1117, ≈ 3.2 M numbers). The 1 116 numbers ≤ 5·10^7 of this root
   found by a σ-sieve brute force (`brute_pnd.c`) are exactly the enumerator's numbers ≤ 5·10^7 (session 205). Only root 3^1 is in reach (deeper roots are ≈ 50× bigger),
   so this is an independent cross-check of one root, not of the search.
 - Computer only: ω = 5 (matches Liddy–Riedl) and ω = 6 (C program). `validate-owf.sh` checks that the C program and a
