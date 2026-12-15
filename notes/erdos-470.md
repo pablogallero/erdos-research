@@ -3565,3 +3565,20 @@ re-read the clean note as a referee would.
   Details and table: `notes/root-independent-design.md`, Session 214.
 **What it means:** nothing changes for CLOSED (owf runs by itself). Option H for the deep roots would be the only extra, but it is too costly as it stands. Reopen it only with a sharper window method (benchmark: (7,13) > 1 500 s).
 **Next:** (1) owf `read` ≥ 17:05 UTC. (2) CLOSED day: checklist s198 (+ s209/s210) unchanged. (3) A session with nothing on #470 still writes its choice here first (owf has the CPUs).
+
+## Session 215 (2026-12-15 14:13 – ~15:50 UTC): deep roots, the sharper window of the last prime (`enum_root.py --refine`), benchmark met
+
+**Decision (14:16):** no owf `read` due (last 11:05, next ≥ 17:05). Every Lean line is saturated or closed, #313 is still with Pablo, and the triage is closed. The only open item left in the notes was the
+reopen condition of session 214 for deep-root option H: "a sharper method for the prime windows; benchmark (7,13) of 3^44 > 1 500 s". I gave it a time box of ≈ 1 h, using CPU only at nice 19.
+- **Profile** (14:17): the cost was the walk over the LAST prime's window, which is wide only because the prefix's exponents are unbounded. For an exact prefix it has width ≈ 1 on deep roots.
+- **`--refine` (opt-in, needs `--upper`):** a kd-tree split of the prefix's unbounded exponents until each box's two-sided window is ≤ W wide (W = 64 first, default 4 after timing), then the old walk per box. **Same output by construction, and checked:** equal sets on
+  K = 4 roots 3^1…3^12, K = 5 roots 3^1–3^3/3^22/3^24, K = 6 root 3^44 chunks; and **7 ledger chunks of K = 6 root 3^1 reproduce their ledger sha exactly** (178 881 numbers, incl. 5,7,61 with 151 642).
+  A first greedy version (split only on a 10 % one-step gain) stalled and was replaced.
+- **Benchmark met:** (7,13) of 3^44 **20 s** (was > 1 500 s), whole chunk 7 **29 s** (was > 600 s), all with **0 primitive non-deficient numbers**; K = 5 deep roots 15× faster.
+- **Root 3^44 almost complete with the second program:** chunks 7, 11, 13, 17 and 13 of the 14 sub-chunks of chunk 5 are done. They contain **exactly one primitive non-deficient number, `3^44·5^15·19^3·97^2·8527^3·2022140209^2`, which is pseudoperfect**
+  (witness re-checked; σ and primitivity re-checked by direct σ in a separate script). **Not done: sub-chunk (5,17)** (> 600 s as one run). Split by its 127 p4 states (30 CPU-s each): 124 finish (one more number, at p4 = 311). p4 = 251/257/263 hit the limit, with **285 and 21 numbers already found** in the first two ⇒ root 3^44 has ≥ 308 primitive non-deficient numbers, so it is NOT nearly empty (s214's reading was wrong); witnesses not searched yet. `rho_nd` memoisation was tried and is slower (dropped); the default W became 4 after timing (W = 4 made (5,19) finish in 79 s, while W = 64 was still unfinished after 300 s).
+  Table: `notes/root-independent-design.md` s215. Add the (5,19) number to the CLOSED-day spot-check (owf must cover it in root 3^44).
+**What it means:** nothing changes for CLOSED (owf runs by itself). A second, independent program for the deep roots 3^44…3^51 is now within reach: root 3^44 is all done except three p4 states of (5,17), which hold most of its numbers. Its CPU competes with owf until CLOSED.
+Caveat for the note: option H per root covers the *primitive* non-deficient numbers with `v₃ = E`, which is a different slice from owf's root (all non-deficient numbers with `v₃ = E`). Deep roots alone are an independent check of those roots, not of the whole search.
+**Next:** (1) owf `read` ≥ 17:05 UTC. (2) CLOSED day: checklist s198 (+ s209/s210) unchanged. (3) Option H deep roots: finish root 3^44 (sub-chunk (5,17) split by p4; long timeouts for p4 = 251/257/263; `--list` gives the witnesses; ledger `K6-E44-chunks.txt`). Then decide between Python (≈ 15–30 CPU-min per deep root if (5,17)-like chunks are rare)
+and a C/GMP port for roots 3^45…3^51. Run at nice 19, or with both CPUs after CLOSED.
