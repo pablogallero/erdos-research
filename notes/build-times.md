@@ -86,3 +86,4 @@ Sums: everything 1804 s; default build without OddWeirdPlans **1333 s**; the mod
 - Session 186: `ErdosResearch/KawaneModKill.lean` (Extra) builds in ≈ 14 s. Default build unchanged.
 - Session 187 (2026-12-10): `ErdosResearch/KawaneStability.lean` (Extra) builds in ≈ 33 s (`lake env lean` ≈ 31 s wall, ≈ 7 s user); `ErdosResearchExtra` link 18 s. Default build unchanged.
 - Session 188 (2026-12-10): `ErdosResearch/KawaneDualBound.lean` (Extra) builds in ≈ 38 s; `ErdosResearchExtra` link 14 s. Default build unchanged.
+- Session 208 (2026-12-15): `ErdosResearch/KawanePareto.lean` (Extra) builds in 22 s (`lake env lean` ≈ 10 s user); `lake build ErdosResearchExtra` 2 min 27 s wall, link 11 s. Default build unchanged.

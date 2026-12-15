@@ -215,3 +215,16 @@ Plan loop (same command, STOP 00:15): 54 items, (5,7,37,p5) for p5 = 1289 … 11
 Second short loop 00:16–00:28 (STOP 00:28): 17 items, 903 291 numbers, all exit 0, 0 weird, 0 unknown. **Ledger at session end: 18 908 729 numbers in 630 items**; check_cover: 0 overlaps,
 2 gaps = (5,7,37) p5 ∈ [53,1117) and (5,7,37,1117) p6 ∈ [471209, 3532829) = the rest of the plan: **189 items, est. 3.20 M**.
 **Next:** the same `run_plan.sh` command (it continues with (5,7,37,1117) range 471194,1290212); when `check_cover.py` exits 0, re-run `brute_items.py` (expect 1 116 / 0 / 0) and update draft §5.
+
+### Session 208 (2026-12-15 01:25 – 02:01 UTC): **root 3^1 of K = 6 COMPLETE**
+
+Plan loop (same command, STOP 02:40; it ran out of items at 02:01): the last **189 items**, (5,7,37,1117) range 471194,1290212 and then (5,7,37,p5) for p5 = 1109 … 53,
+**3 201 451 numbers** (plan estimate 3 199 396, +0.06 %), all exit 0, 0 weird, 0 unknown, no TIMEOUT; 2 129 s of CPU in total (≈ 0.67 ms per number; largest item (5,7,37,421), 148 624 numbers in 185 s).
+**Ledger: 22 110 180 numbers in 819 finished items (614 whole chunks + 205 ranges), weird 0, unknown 0** (sum over the ledger lines, re-done by a separate script).
+`check_cover.py notes/data/root-indep/K6-E1-chunks.txt --list-gaps` ⇒ **"COVER COMPLETE AND DISJOINT", 0 gaps, 0 overlaps, exit 0.** The s204 size estimate was ≈ 22.1 M.
+Brute force re-done on the final ledger: `brute_pnd 50000000 6 1` (recompiled from `brute_pnd.c`) ⇒ 1 116 numbers; `brute_items.py` ⇒ every one lies in exactly one finished item (1 116 / 0 / 0, exit 0),
+the same 13 items whose lists matched brute force number by number in s205.
+**Result: every odd primitive non-deficient n with ω(n) = 6 and v₃(n) = 1 is pseudoperfect** (22 110 180 numbers, each with a re-checked subset-sum witness), by a program that shares no code
+with owf. owf's own root 3^1 was DONE with nfail 0 long ago, so this is the independent cross-check of one root that option H was meant to give. Draft §5 bullet updated.
+Limits: one root only (deeper roots are ≈ 50× bigger, not in reach); Python + exact integers, not Lean; the enumerator is ours (not reviewed by anyone else).
+**Option H is finished. Do not rerun.**

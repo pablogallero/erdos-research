@@ -3389,3 +3389,23 @@ Part 6 changed (14 779 lines; 134 779 in total; the roots file is unchanged); it
 **Literature:** Zenodo still lists v3 as Kawane's latest version (record 24995153). arXiv ("weird numbers", newest first) has nothing new. The erdosproblems #470 page is unchanged (≥ 6 prime divisors, 0 proof claims). No `kawane-verify` pods (card #395 open).
 **Option H root 3^1:** 54 plan items, 3 995 288 numbers, 0 weird / 0 unknown. A second short loop (00:16–00:28) added 17 items and 903 291 numbers. **Ledger 18 908 729 numbers in 630 items, 0 weird**; check_cover: 0 overlap; the 2 gaps are (5,7,37) p5 ∈ [53,1117) and part of p5 = 1117, which is the rest of the plan (189 items, est. 3.20 M).
 Draft: status block and §5 bullet refreshed. No .lean file changed.
+
+## Session 208 (2026-12-15 01:25 – ~02:20 UTC): Kawane's C++ running in the networkless Job (slices 0–7 reproduced); option H root 3^1 COMPLETE (22 110 180 numbers)
+
+**Kawane Job (task point 2):** Pablo applied `deploy/kawane/` (card #395) at 01:07 UTC; the Job object equals our manifest (image `erdos-kawane-verify:e4bf9eb26680`). Each log prints the build-time hashes;
+the source hash `e20ba5ba…` equals the SHA-256 of `scripts/verify_part1_opan6_full.cpp` inside the published zip (recomputed here) ⇒ the binary comes from exactly their verifier.
+**Slices 0–7 = tasks [0, 40 000): all EXIT=0, weird=0, UNRES=0**, logs in `notes/data/kawane-v3/run/slice-00…07.log`; `sum_slices.py` exit 1 ("incomplete, no problem so far").
+`sum_slices.py` now also checks the source hash and that all slices ran the same binary (negative tests OK). Slices 8–10 = [40 000, 51 564) are where the 12-09 review stopped; they hold ≈ 6.8 M of the
+11.7 M Pareto leaves and ≈ 423 k of the 455 k concrete checks, so they take hours: slice 8 started 01:22 and had printed nothing by 02:05 (output only at the end of a slice).
+Details: `notes/kawane-v3-review.md` (Session 208). Draft status block + §6 sentence and `notes/palomar.md` criterion 1 updated. Card #395: comment with the state (left open until 8–10 are in).
+**Option H (independent 2nd program, root 3^1): COMPLETE.** Last 189 plan items (3 201 451 numbers, estimate +0.06 %), 0 weird / 0 unknown / no TIMEOUT. **Ledger 22 110 180 numbers, 819 items,
+0 weird, 0 unknown; `check_cover.py` ⇒ COVER COMPLETE AND DISJOINT (exit 0); brute force ≤ 5·10^7 re-mapped on the final ledger: 1 116 / 0 / 0.** Draft §5 bullet: root 3^1 complete.
+Details `notes/root-independent-design.md` (Session 208). Do not rerun.
+**No owf read** (last 00:10; next ≥ 06:10 UTC). Note: owf-0 was preempted at 01:24 by this session's pod (`Insufficient cpu`, preemptionPolicy Never ⇒ Pending until the session ends), as for every session; it resumes from its checkpoint.
+**Lean (Extra, new):** `ErdosResearch/KawanePareto.lean` = the exponent bound `e_hi` of Kawane's Pareto step (`min_e_for_A`, cpp l. 895–983): `I(p^e u) = A_∞(1 − p^−(e+1))`, his integer test ⇔ `A < (A−2)p^(e+1)`,
+and then every `p^e' u` with `e' > e_hi` is abundant with a non-deficient proper divisor (`not_primitive_of_min_e_for_A`). Standard axioms, no sorry; module 22 s; `lake build ErdosResearchExtra` OK; check-lean-sources OK.
+Draft evidence table + §6 sentence and `notes/kawane-v3-review.md` updated. Still on paper: that his `sb` is the true minimum over the completions (recursion), the Dickson enumeration, the hole bookkeeping.
+**Next line (decided now that option H is done):** until owf closes (≈ 12-17) the most useful work is the deliverable of task point 4: **turn `paper/omega6-draft.md` into the final verification note** (its headings
+still use the old wording). Outline: abstract; 1 statement + priority (Kawane); 2 our method (reduction, exact roots 3^k, region closure, E* = 51); 3 independent checks (option H root 3^1, EMAX ≤ 2, E* exact,
+checkpoint spot-checks, Kawane's run reproduced); 4 Lean status (our pieces + Kawane's five lemmas, what is not formalised); 5 results table (filled on CLOSED day); 6 limitations; 7 related work.
+Placeholders for the final numbers, so that CLOSED day is only filling in the table. (The Lean second choice, the Pareto exponent bound, was done in this session: `KawanePareto.lean`.)

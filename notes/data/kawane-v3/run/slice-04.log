@@ -1,0 +1,7 @@
+e20ba5ba938b35d0c28dc50c1b7d0f6d54f012bc36390ad7b56a7812846a50be  scripts/verify_part1_opan6_full.cpp
+44d60919a5a3d0802eb91a2cb3e9608c4a28e6035111f2419a1ce68e650bb730  /kawane-verify
+SLICE index=4 start=20000 count=5000 threads=1
+Built 51564 depth-4 tasks in 0.316288s (ub>=2: 1010, eq2_d03=0/0, cap80_d03=0, eq2_d4_alg=0/0, max_fin_e_d03=0)
+[progress] 5000/5000 (slice [20000,25000)) t=73.7111s d4_full=4075 d5_mod=73298 d5_cwin=24877 sliv_empty=116089 sliv_unroll=97388 pareto=243303 conc=14847 UNRES=0 weird=0
+FINAL time=73.7112s weird=0 UNRES=0 d4_total=5000 d4_full=4075 d5_total=173779 eq2_lo_d4_loop=0 cap80_d4_loop=0 max_fin_e_d4_loop=0
+EXIT=0

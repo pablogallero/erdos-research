@@ -150,7 +150,7 @@ adds nothing new; it would need something substantial, e.g. a better effective b
 **Possible future candidate: #470, ω = 6 (odd weird numbers have ≥ 7 distinct prime factors).** Before proposing it, all of the
 following must hold, and each one answers the objection "it follows from a published result / adds nothing new":
 1. *Not a consequence of a published result.* The only claim is Kawane (Zenodo v3, Dec 2026), unrefereed; it is a computer search
-   whose lemmas we Lean-checked (sessions 186–188) but whose run is unreproduced (card #395). There is no refereed ω ≥ 7.
+   whose lemmas we Lean-checked (sessions 186–188) but whose run is unreproduced (card #395; session 208: the networkless Job reproduces tasks [0, 40 000) of 51 564, rest running). There is no refereed ω ≥ 7.
    Re-check the literature (arXiv, zbMATH, erdosproblems #470) on the day of the proposal: if a refereed proof appears, this
    argument fails and we do not propose it.
 2. *Palomar checks a Lean proof against a Lean statement.* What we have for ω = 6 is an exact search (owf, Python + checkpoints)
