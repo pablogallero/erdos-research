@@ -73,3 +73,6 @@ public import ErdosResearch.KawaneMultiRay
 public import ErdosResearch.OwfSearchRules
 public import ErdosResearch.CoprimeThreeSevenData
 public import ErdosResearch.CoprimeThreeSeven
+public import ErdosResearch.CoprimeThreeSevenCert
+public import ErdosResearch.CoprimeThreeSevenCertData
+public import ErdosResearch.CoprimeThreeSevenFinal

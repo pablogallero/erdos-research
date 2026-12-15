@@ -18,9 +18,10 @@ Fix one of the four prime sets `{5, 7, 11, 13, 17, 19, q}` (`q = 23, 29, 31, 37`
 * every member is componentwise `≥` a listed primitive vector (`covers`).
 
 `chk_sound`: if the checker accepts, every exponent vector `a ≥ 1` is non-abundant (`σ ≤ 2·n`, written with
-`sigProd` / `powProd`) or a multiple of a listed primitive number. `chk23`: the checker accepts the set with `q = 23`
-(`decide +kernel`, ≈ 9 s). The sets `q = 29, 31, 37` need a cheaper certificate first (session 212: ≈ 66 s for `q = 37`
-and several GB of kernel memory for `q = 29, 31`; `notes/erdos-470.md`, session 212).
+`sigProd` / `powProd`) or a multiple of a listed primitive number. The checker accepts the set with `q = 23`
+(`decide +kernel`, ≈ 9 s; session 212), but for `q = 29, 31, 37` this fixed-shape tree is too heavy for the kernel (≈ 66 s for
+`q = 37` and several GB of kernel memory for `q = 29, 31`). So all four sets are closed with the smaller interval-split
+certificates of `CoprimeThreeSevenCert` instead (session 213), and the `q = 23` check `chk23` was dropped from this module.
 The data is generated (`ErdosResearch/CoprimeThreeSevenData.lean`, `scripts/coprime3_omega7/gen_lean.py`).
 
 `primeFactors_of_abundant`: an odd abundant `n` with `3 ∤ n` and seven distinct prime factors has prime set
@@ -33,8 +34,7 @@ So every prime is `≤ 37`, and `small_sets` checks the 120 seven-element sets o
 `witOK_sound` + `wits23_ok` … `wits37_ok`: all 229 primitive numbers are pseudoperfect (excess witnesses, `decide +kernel`);
 `prims_eq`: the witness list and the coverage data list the same vectors.
 
-Still to do (part 2): a cheaper certificate for `q = 29, 31, 37`, `n` as `powProd` over the four sets, and the assembly
-`odd weird ∧ 3 ∤ n ⇒ ω ≥ 8`.
+The assembly `odd weird ∧ 3 ∤ n ⇒ ω ≥ 8` is `CoprimeThreeSevenFinal.eight_le_card_primeFactors_of_odd_weird`.
 -/
 
 namespace Erdos470Research.CoprimeThreeSeven
@@ -229,8 +229,6 @@ theorem chk_sound (prims : List ℕ) :
             _ = 2 * D * (p ^ a0 * powProd rest as) := by ring
         · right
           exact ⟨m, hm, by rw [← mul_assoc]; exact hmd⟩
-
-theorem chk23 : chk primsN23 pos23 1 1 1 = true := by decide +kernel
 
 /-! ### The prime set -/
 

@@ -138,6 +138,8 @@ were re-solved by code independent of the search, for the completions with extra
 
 **5.5 Agreement with Kawane's data.** All of Kawane's published witnesses (8 + 576 + 697 + 6 004) check out under our code: primitive, the stated `ω`, and exact subset sums.
 The 229 odd primitive abundant numbers with `3 ∤ n` and `ω = 7` are identical to the ones our exact GMP enumeration finds. That enumeration's exponent cut-off is justified by a lemma checked in Lean (`region_flag`).
+The consequence that an odd weird number with `3 ∤ n` has `ω ≥ 8` is now proved in Lean end to end, without any program in the trust base (§6): interval-split coverage certificates show that every
+exponent vector over the four possible prime sets is non-abundant or a multiple of one of the 229, and each of the 229 is pseudoperfect by an explicit witness.
 
 ## 6. What is checked in Lean
 
@@ -148,6 +150,7 @@ All files below are in the repository's `ErdosResearchExtra` library unless mark
 | `ω ≤ 4` ⇒ not weird (odd) | `OddWeirdFour.lean` (default build) |
 | Lemma A and the induction step | `OddWeirdReduction.lean` |
 | `3 ∤ n`, `ω ≤ 6` ⇒ deficient | `OddWeirdCoprimeThree.lean` |
+| Odd weird and `3 ∤ n` ⇒ `ω ≥ 8` (the four prime sets for `ω = 7`, coverage certificates, the 229 pseudoperfect witnesses) | `CoprimeThreeSeven.lean`, `CoprimeThreeSevenCert.lean`, `CoprimeThreeSevenFinal.lean` (`eight_le_card_primeFactors_of_odd_weird`) |
 | Lemma B (⇐), windows | `OddWeirdLastPrime.lean`, `FamilyWindow.lean` |
 | Lemma C | `SubsetSumSymChain.lean` |
 | Star-loop certificates | `StarDigits.lean` |
@@ -174,7 +177,7 @@ of an abundant enumerated leaf, and the code's early cuts change nothing once th
 Kawane's search fixes four-prime prefixes with bounded exponents plus *infinite rays* by parity. He closes them symbolically (interval core, exponent stability, modular kill, central-gap eradication,
 dual-bound bisection), and treats the sixth prime in windows and slivers, in 768-bit integer arithmetic. Ours enumerates exact roots `3^k` up to an exactly computed threshold. We use
 compressed subset-sum structures and a digit certificate for the last prime, in arbitrary-precision integers. The two programs share no code and have different cut-offs. Both
-find no weird number. Our search also covers the `ω = 5` case and `3 ∤ n` (the latter in Lean).
+find no weird number. Our search also covers the `ω = 5` case. For `3 ∤ n` we prove `ω ≥ 8` completely in Lean (§6), which confirms the corresponding claims of shu195 and Kawane (229 numbers).
 
 Related: Benkoski–Erdős (1974); Liddy–Riedl (2018); Amato–Hasler–Melfi–Parton (2019); Fang (2022). Nawaf (Zenodo 2026) proves that no odd weird number is 43-smooth; our own implementation
 reproduces its certificate exactly, all 30 368 witnesses. shu195 (GitHub 2026) covers the squarefree and `3 ∤ n` cases. Regnier (GitHub 2026) gives a Lean proof of `ω ≥ 6`. Tušar (Zenodo 2026) treats the special case

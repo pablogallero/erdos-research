@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""PROTOTYPE (session 212), not a certificate generator yet: greedy interval-split coverage tree for `3 ∤ n, omega = 7`.
+"""SUPERSEDED by interval_cert.py (session 213: exact closability test, 534/1880/1752/1793 nodes, used for the Lean proof).
+PROTOTYPE (session 212), not a certificate generator: greedy interval-split coverage tree for `3 ∤ n, omega = 7`.
 Each child of a position covers an exponent interval [l, u) (non-abundance bound uses sigma(p^(u-1))/p^(u-1), the multiple test uses p^l);
 the last child is [l, oo) with p/(p-1). Prints the node count per prime set. q = 23: 346 nodes (vs 5 250 for the fixed-shape tree of cover_tree.py).
 The greedy re-solves subtrees exponentially: q = 29 did not finish in ~10 min. Next step: a memoised / bottom-up construction that emits the tree as data.

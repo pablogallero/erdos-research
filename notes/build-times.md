@@ -94,3 +94,6 @@ Sums: everything 1804 s; default build without OddWeirdPlans **1333 s**; the mod
 - Session 212 (2026-12-15): `ErdosResearch/CoprimeThreeSevenData.lean` (Extra, generated, 36 KB with the witnesses) builds in 24–46 s; `ErdosResearch/CoprimeThreeSeven.lean` (Extra: `chk_sound`, `chk23` by `decide +kernel` ≈ 9 s CPU,
   `small_sets`, `primeFactors_of_abundant`, `sigma_powProd`, `witOK_sound`, `wits{q}_ok`) builds in 69–73 s wall (Data 46 s with the witnesses) (≈ 20 s CPU, loaded node); `lake build ErdosResearchExtra` 3 min 47 s wall (9 122 jobs). Default build unchanged.
   NOT added: `chk37` (≈ 66 s CPU), `chk31` (killed, rc 137), `chk29` (3.9 GB RSS, stopped). These kernel checks are too big for one module; see `notes/erdos-470.md` (Session 212).
+- Session 213 (2026-12-15): `ErdosResearch/CoprimeThreeSevenCert.lean` (Extra, `ichk_sound`) 19 s; `ErdosResearch/CoprimeThreeSevenCertData.lean` (Extra, generated certificates, 46 KB) 33 s;
+  `ErdosResearch/CoprimeThreeSevenFinal.lean` (Extra: `ichk23…37` by `decide +kernel`, assembly) 24 s (kernel ≈ 2.6 s for q = 23 + 37). `chk23` removed from `CoprimeThreeSeven.lean` (≈ 9 s CPU less).
+  `lake build ErdosResearchExtra` OK (9 125 jobs). Default build unchanged.
