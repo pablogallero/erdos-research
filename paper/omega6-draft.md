@@ -5,11 +5,13 @@
 > hypotheses, sessions 185–188: `ErdosResearch/KawaneCGE.lean`, `KawaneCGEPow.lean`, `KawaneModKill.lean`, `KawaneStability.lean`, `KawaneDualBound.lean`; not formalised:
 > their hole bookkeeping, multi-ray combination, Pareto leaf enumeration, their C++ and its run). It is **not** a new result. *Session 208:* abstract and evidence table added below and the section headings renamed to the verification wording; the body still carries
 > session-by-session notes, to be cut when the note is finalised (after CLOSED).
+> *Session 209:* the clean text (no session notes) is now **`paper/omega6-verification.md`**; this file stays as the working log with the full history.
 >
-> **Status (updated 2026-12-15, session 207): our search is NOT finished.** The ω = 6 search (generation v2) has
+> **Status (updated 2026-12-15, session 209): our search is NOT finished.** The ω = 6 search (generation v2) has
 > finished roots 3^1 … 3^43 with no failure (last read 2026-12-15 00:10 UTC; roots 3^44 and 3^45 running; closing needs 3^1 … 3^51, see §4).
-> Kawane's own C++ verifier is running in a networkless Job (`deploy/kawane/`, started by Pablo 2026-12-15 01:07 UTC, card #395): the binary is compiled from exactly the published
-> `verify_part1_opan6_full.cpp` (SHA-256 checked); **slices 0–7 = tasks [0, 40 000) of 51 564 finished with weird = 0, UNRES = 0** (session 208, `notes/data/kawane-v3/run/`); [40 000, 51 564) still running. The loop over the exponent of 3 cannot close before 3^51, and E* = 51 exactly (§3)
+> **Kawane's own C++ run is REPRODUCED in full (session 209):** networkless Job (`deploy/kawane/`, run by Pablo 2026-12-15 01:07–02:58 UTC, card #395), binary compiled from exactly the published
+> `verify_part1_opan6_full.cpp` (SHA-256 checked); **all 11 slices = 51 564 / 51 564 depth-4 tasks: EXIT = 0, weird = 0, UNRES = 0, and all 14 counters equal to their published
+> `fixed_omega6_summary.json`** (`notes/data/kawane-v3/run/`, `scripts/kawane_v3_check/sum_slices.py` exit 0). The loop over the exponent of 3 cannot close before 3^51, and E* = 51 exactly (§3)
 > (`notes/root-loop-3.md` §7; the earlier figure 42 came from the Fermat family only). This file is a skeleton, prepared ahead of time so that the write-up is quick if the search
 > ends with CLOSED. Session 156 wrote out the proofs of §2 (Lemma A) and §3 (Lemmas B and C, star loop) and added brute-force checks.
 > Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com) or sent anywhere without Pablo's approval.
@@ -27,12 +29,13 @@
 Kawane (Zenodo, December 2026, unrefereed) claims that every odd weird number has at least seven distinct prime factors, by a symbolic
 family search over 51 564 depth-4 tasks closed by five lemmas. This note will report (once our search ends) an independent verification of this bound. Our main check is an exact search with a
 different method (exact roots `3^k`, `k = 1 … 51`, plus a region closure at the exactly computed threshold `E* = 51`) [CLOSED: all roots done, no failure].
-Three further checks back it up. First, Kawane's own C++ verifier, compiled from the published source, was re-run in an isolated environment [CLOSED: tasks reproduced / 51 564].
+Three further checks back it up. First, Kawane's own C++ verifier, compiled from the published source, was re-run in an isolated environment without network:
+all 51 564 depth-4 tasks finish with no weird number and no unresolved node, and every counter equals the published summary (4 225 650 depth-5 nodes, 11 711 133 Pareto leaves, 455 252 concrete subset-sum checks).
 Second, a second program that shares no code with the main search enumerates all 22 110 180 odd primitive non-deficient numbers with `ω = 6` and `v₃ = 1`
 and finds each one pseudoperfect, with an explicit, re-checked witness. Third, the mathematical content of Kawane's five closure lemmas and several steps of our
 reduction are formalised in Lean 4 (no `sorry`, standard axioms). The full search is **not** formalised in Lean.
 
-## Summary of the evidence (state on 2026-12-15, session 208)
+## Summary of the evidence (state on 2026-12-15, session 209)
 
 | Piece | What it shows | How it is checked | State |
 |---|---|---|---|
@@ -45,8 +48,8 @@ reduction are formalised in Lean 4 (no `sorry`, standard axioms). The full searc
 | Second program, root `3^1` | 22 110 180 numbers, all pseudoperfect | `scripts/root_indep/` (exact cover check; brute force ≤ 5·10^7 matches) | done |
 | Bounded exponents ≤ 2 | ≈ 44.1 M numbers, all pseudoperfect | `bounded_exp_omega6_check.py` + C port | done |
 | Checkpoint spot-check | sampled checkpoint lines re-solved with witnesses, 0 failures | `scripts/ck_spotcheck/` (no owf code) | sample; redo on the final checkpoint |
-| Kawane's run | `UNRES = 0`, `weird = 0`, counters equal to the published summary | Kawane's C++ (source SHA-256 checked), networkless Job, `sum_slices.py` | tasks [0, 40 000) of 51 564 reproduced; rest running |
-| Kawane's five lemmas | their mathematical content, from their stated hypotheses | Lean (Extra): `KawaneCGE`, `KawaneCGEPow`, `KawaneModKill`, `KawaneStability`, `KawaneDualBound`; the exponent bound of the Pareto step: `KawanePareto` | done; not formalised: bookkeeping, the Pareto leaf enumeration itself, the code |
+| Kawane's run | `UNRES = 0`, `weird = 0`, counters equal to the published summary | Kawane's C++ (source SHA-256 checked), networkless Job, `sum_slices.py` | done: 51 564 / 51 564 tasks reproduced, all 14 counters equal (2026-12-15) |
+| Kawane's five lemmas | their mathematical content, from their stated hypotheses | Lean (Extra): `KawaneCGE`, `KawaneCGEPow`, `KawaneModKill`, `KawaneStability`, `KawaneDualBound`; the exponent bound of the Pareto step: `KawanePareto` | done; not formalised: bookkeeping, the Pareto leaf enumeration itself (tested instead: exact port vs brute force on 500 families, ≈ 9.5 M members, 2 negative controls caught, `pareto_port_check.py`, s209), the code |
 
 ## 1. Statement and priority
 
@@ -269,6 +272,15 @@ As of the read on 2026-12-14 at 18:10 UTC (table regenerated in session 206), ro
   is a sample, not a proof (`notes/ck-spotcheck.md`). *Session 190:* with a direct q-window for the last prime, 152 of the same lines re-run: 24 non-empty slices,
   14 667 completions (roots 3^1…3^27), all pseudoperfect, 0 failures. *Session 191:* the remaining 73 lines done (6 848 more, all pseudoperfect; sample
   finished: 210 of 225 lines checked, 15 TOO_BIG, 21 515 completions, 0 failures); stratified sample of roots 3^28…3^40 (103 lines, 6 non-empty slices, 193 completions, all pseudoperfect).
+  *Session 209:* stratified sample extended to roots 3^40…3^43 (25 lines: 24 OK, 1 TOO_BIG, 1 non-empty slice with 1 completion, pseudoperfect; `notes/data/ck-spotcheck-s209-strat.txt`).
+- **Re-run of Kawane's own verifier (sessions 206–209).** Their `verify_part1_opan6_full.cpp` (v3 zip, SHA-256 of the source printed by every pod and equal to the published file)
+  was compiled with `g++ -O3 -std=c++17 -fopenmp` into an image and run as an Indexed Job in a sandbox with no network, no service-account token and a read-only root filesystem
+  (`deploy/kawane/`), in 11 slices of ≤ 5 000 depth-4 tasks, one thread each (2026-12-15, 01:07–02:58 UTC; the heavy tail [40 000, 45 000) took 73 min).
+  Every slice ended `EXIT=0`, `weird=0`, `UNRES=0`. Summed over the slices (`scripts/kawane_v3_check/sum_slices.py`; the counters are additive over tasks), all 14 counters equal
+  their published `fixed_omega6_summary.json`: 51 564 tasks, 42 430 killed at depth 4, 4 225 650 depth-5 nodes (2 611 855 mod/CGE kills, 1 515 073 concrete windows),
+  5 860 801 empty and 4 313 605 unrolled slivers, 11 711 133 Pareto leaves, 455 252 concrete subset-sum checks, and the audit counters 0 / 0 / 3.
+  This shows that their published program, run as published, gives their published result. It does **not** show that the program is a correct implementation of
+  their lemmas; that is what the hand audit (`notes/kawane-v3-review.md`), the Lean files on their lemmas and, independently, our own search are for.
 
 ## 6. Related work and comparison with Kawane
 
@@ -350,8 +362,14 @@ Liddy–Riedl's `ω ≥ 6` and lists 0 proof claims. All the items below are unr
   Checked with our own code (`scripts/kawane_v3_check/check_data.py`, 0 problems): all of the 8 + 576 + 697 + 6004 OPAN witnesses (primitive, ω as stated, exact sums),
   and the 229 are identical to ours, vector by vector. Their ω = 5 count is 3 913 172 (A303933). Our session-178 estimate (≳ 5.8·10^5 under caps) is consistent with that.
   The "697" are only the OPAN(5) not killed by the interval core. Checked by hand in their C++ verifier: lemmas 1–3, the sixth-prime ranges (e6 = 1 / the single
-  e6 ≥ 2 candidate), slivers, and conservative handling of budgets and overflows. A second pass audited CGE (both regimes), the core inheritance (also brute-forced: 8037 cases, 0 failures, and the negative control catches failures) and the Pareto exponent bound: **nothing wrong found**. What remains is implementation bugs outside what was read, and their run (`UNRES=0 weird=0`). *Session 208:* their C++ (compiled from the published source, SHA-256 checked) runs in a networkless Job; tasks [0, 40 000) of 51 564 reproduce `UNRES=0 weird=0` with counters consistent with their summary (`scripts/kawane_v3_check/sum_slices.py`), the rest is still running. Their Lemma (4) (CGE) is proved in Lean in both regimes from its stated hypotheses, for e₆ = 1 (`ErdosResearch/KawaneCGE.lean`) and for e₆ ≥ 2 (`ErdosResearch/KawaneCGEPow.lean`), and so is the arithmetic of their Lemma (3) mod-kill (`ErdosResearch/KawaneModKill.lean`), the chain part of their Lemma (1) and the single-ray infinite-exponent stability of their Lemma (2) (`ErdosResearch/KawaneStability.lean`) and the dual-bound / sliver pruning rules of their Lemma (5), linked to the exact conditions of their `certify_concrete_base` (`ErdosResearch/KawaneDualBound.lean`), and (session 208) the exponent bound `e_hi` of their Pareto step (`min_e_for_A`: above it every completion has a non-deficient proper divisor, `ErdosResearch/KawanePareto.lean`), all in Extra; their code is not.
+  e6 ≥ 2 candidate), slivers, and conservative handling of budgets and overflows. A second pass audited CGE (both regimes), the core inheritance (also brute-forced: 8037 cases, 0 failures, and the negative control catches failures) and the Pareto exponent bound: **nothing wrong found**. What remains is implementation bugs outside what was read, and their run (`UNRES=0 weird=0`). *Sessions 208–209:* their C++ (compiled from the published source, SHA-256 checked) was run in a networkless Job (11 slices, 1 thread each, 01:07–02:58 UTC 2026-12-15); **all 51 564 tasks reproduce `UNRES=0 weird=0`, and all 14 counters are equal to their `fixed_omega6_summary.json`** (`scripts/kawane_v3_check/sum_slices.py` exit 0; logs `notes/data/kawane-v3/run/`). So their run is reproduced; what remains unchecked is only whether their code implements their lemmas correctly outside the parts read by hand. Their Lemma (4) (CGE) is proved in Lean in both regimes from its stated hypotheses, for e₆ = 1 (`ErdosResearch/KawaneCGE.lean`) and for e₆ ≥ 2 (`ErdosResearch/KawaneCGEPow.lean`), and so is the arithmetic of their Lemma (3) mod-kill (`ErdosResearch/KawaneModKill.lean`), the chain part of their Lemma (1) and the single-ray infinite-exponent stability of their Lemma (2) (`ErdosResearch/KawaneStability.lean`) and the dual-bound / sliver pruning rules of their Lemma (5), linked to the exact conditions of their `certify_concrete_base` (`ErdosResearch/KawaneDualBound.lean`), and (session 208) the exponent bound `e_hi` of their Pareto step (`min_e_for_A`: above it every completion has a non-deficient proper divisor, `ErdosResearch/KawanePareto.lean`), all in Extra; their code is not.
 - **Kawane's Theorem 3, second half (squarefree with `3 ∤ n` ⇒ ω ≥ 11), re-checked (session 183, `scripts/squarefree_coprime3/check.py`, exact, ≈ 5 s).**
   ω ≤ 8 is deficient (Lean: `SquarefreeCoprimeThree.deficient_of_squarefree_of_odd_of_not_three_dvd`, session 184). Odd squarefree numbers are never perfect. There are exactly 1 + 169 squarefree primitive abundant numbers with `3 ∤ n` and ω = 9, 10, all
   pseudoperfect by explicit witness (`notes/data/squarefree-coprime3-omega9-10-witnesses.txt`); a pruning-free enumeration (`control.py`) gives the same sets.
   Their archive gives no counts for this case, only "0 weird".
+
+**Literature re-check of 2026-12-15 (session 209; OpenAlex title search "odd weird numbers", 2026).** One new item since the 12-09 sweep:
+- **Tušar, "Odd weird numbers of excess five must exceed 10⁶⁴ and have at least eight distinct prime factors", Zenodo, 2026-12-10, doi 10.5281/zenodo.25050351** (report, Python + checkpoints, unrefereed).
+  Only the special case `σ(n) = 2n + 5`; not a general `ω` bound, so it does not affect the priority picture. Not read beyond the abstract.
+  Everything else found is already listed above (Kawane v2/v3, Nawaf 43-smooth, the Yi Yu 1155 series, the "ziko" 2026-02 "complete proof"). The arXiv API gave no answer (timeout).
+  The clean text of the note is now `paper/omega6-verification.md` (session 209); this file stays as the working log.

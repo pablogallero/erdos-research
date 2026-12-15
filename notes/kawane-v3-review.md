@@ -100,6 +100,7 @@ which is what makes our run valuable as a cross-check if theirs is correct.
   **What remains unverified:**
   - (1) that the C++ has no implementation bug beyond what I read: for example the inherited `low_holes` of pc4, or `verify_symbolic_propcore` on rays at slot 5;
   - (2) that it really outputs `UNRES=0 weird=0`: we only have their `fixed_omega6_summary.json`, because nobody has reproduced the run;
+    **→ DONE (session 209, 2026-12-15): reproduced in full in the networkless Job, all 51 564 tasks, all 14 counters equal (see Session 209 below).**
   - (3) refereeing.
 
   Point (2) is the cheapest next check, but it needs a networkless Job with g++, which is Pablo's call.
@@ -239,3 +240,39 @@ which is what makes our run valuable as a cross-check if theirs is correct.
   `A < (A − 2)·p^(e+1)` for `A = N/D`. `two_lt_abundancyIndex_of_code(_of_le)`: `A ≤ A_∞` plus the test at `e` ⇒ `I(p^e' u) > 2` for every `e' ≥ e`. `not_primitive_of_min_e_for_A`: for `e' > e`, `p^e' u` is abundant
   and has the non-deficient proper divisor `p^e u`, so stopping at `e_hi` loses no primitive candidate. Not formalised: that their `sb` really is the minimum over the completions (the recursion; paper audit s182, point (c)).
   With this, the closure steps of theirs that are formalised are: Lemmas 1–5 (s185–188) + the Pareto exponent bound; still on paper only: the Dickson/Pareto enumeration itself, the hole bookkeeping, multi-ray combination.
+
+## Session 209 (2026-12-15): their C++ run REPRODUCED in full (point (2) done)
+
+- Job `kawane-verify` is `Complete` (11/11 succeeded, `failedIndexes` empty; start 01:07:13, completion 02:58:13 UTC). Logs of slices 8–10 copied verbatim from the pods
+  (`mcp__cluster__logs`) to `notes/data/kawane-v3/run/slice-08/09/10.log`; same source hash `e20ba5ba…` (= published .cpp) and same binary hash `44d60919…` as slices 0–7.
+- Slice times (1 thread): 8 = [40 000, 45 000) 4 392 s (the heavy tail: 4 148 157 Pareto leaves, 310 084 concrete checks); 9 = 1 161 s; 10 = [50 000, 51 564) 180 s. Each `EXIT=0`, `weird=0`, `UNRES=0`.
+- `python3 -I scripts/kawane_v3_check/sum_slices.py notes/data/kawane-v3/run/slice-*.log` ⇒ **exit 0, "their run is reproduced"**: 51 564 / 51 564 tasks in 11 disjoint slices, and all 14 summed
+  counters equal `fixed_omega6_summary.json`: d4_full 42 430, d5_total 4 225 650, d5_mod 2 611 855, d5_cwin 1 515 073, sliver_empty 5 860 801, sliver_unrolled 4 313 605,
+  Pareto leaves 11 711 133, concrete checks 455 252, UNRES 0, weird 0, audit 0 / 0 / 3.
+- **What this does and does not show.** Their published program, run as published (compiled from the hashed source, no network, no input but the slice bounds), reproduces their
+  published result exactly. It does not show that the program correctly implements their lemmas (point (1) above): that rests on the hand audit (sessions 182, 185–188),
+  the Lean files on their lemmas (all five + the Pareto exponent bound, Extra) and, independently, on our own exact search (owf, still running, roots 3^1…3^43 done).
+- Remaining for Kawane: (1) implementation bugs outside what was read (no cheap check left; our search is the independent check), (3) refereeing (not ours).
+- Card #395 closed with this result. The pods are left as they are (Pablo can delete the Job; nothing of ours depends on them any more, the logs are in the repo).
+
+
+### Session 209, second part: `find_minA_fixed` re-checked (no gap) + differential test of the Pareto enumerator
+
+- **Re-check of the s182 point (c) argument** (cpp l. 921–991, 996–1145, 1188, 1254, 1597, the `process_depth4_sub` / `process_depth5` products).
+  The worry: in the `p^∞` sub-call, the branches cut at "partial product ≥ 2" (l. 941, 981) record no leaf, and `if (!sf) return;` (l. 1109) would then skip
+  **every** exponent of the ray, finite ones included. That would be a real gap if it could fire. It cannot: Pareto is only entered with `ub_rat < 2` (l. 1188), and `ub_rat` is built everywhere
+  as the product over the five primes of `σ(p^e)/p^e` (fixed) or `p/(p−1)` (ray). The bisection keeps that invariant: l. 1254 replaces `p/(p−1)` by `σ(p^e)/p^e`, and branch B keeps the ray.
+  So every partial product before p6, with rays at ∞, is `≤ ub_rat < 2`, the cut never fires, and `sf = false` happens only when `cur·suf_inf ≤ 2`, i.e. no completion is abundant at any exponent.
+  Given that, "`sb` ≤ the value of every abundant completion" follows by induction over the rays. Take a completion with a ray `r` above its nested `e_hi_r`, and lower `r` to `e_hi_r`. It is
+  still abundant (the nested claim + `KawanePareto.two_lt_abundancyIndex_of_code`), and lowering the p6 exponent to the minimal one only decreases the value. The value never increases,
+  and the result is a recorded leaf, hence `≥ sb`. Not formalised in Lean (too long for the time left): an abstract model of the recursion would be needed.
+- **Differential test** `scripts/kawane_v3_check/pareto_port_check.py` (new). It is a line-by-line exact-rational port of `min_e_for_A`, `find_minA_fixed` and `enum_pareto`, without
+  the leaf pseudoperfection test (a separate lemma) and without the 768-bit guards. On random sliver families (5 odd primes, 1–3 rays, `ub < 2`, p6 in the sliver), it checks by brute force that **every abundant member
+  of the family** (rays up to `e_min + 24`, `e6 ≤ 24`) is a multiple, inside the family, of an enumerated leaf, that every leaf is abundant, and that the port does not give up.
+  Two negative controls: (1) `enum_pareto`'s `e_hi` one step lower at each ray; (2) `find_minA_fixed` keeps the **max** instead of the min, so `sb` is too big. Every mutant that changes the leaves must
+  be caught. `rich` mode (2–3 rays, `ub > 1.995`, the largest p6) is needed for control (2) to bite: otherwise each sub-call records only one leaf.
+  Results: see the next bullet.
+- **Results (exit 0 each):** mixed, 300 families (seed 209): 300/300 pass, 5 820 419 abundant members covered, 382 leaves (max 9 per family, ray exponents up to 18); control 1 caught 11/11, control 2 caught 7/7.
+  Rich, 200 families (seed 2093): 200/200 pass, 3 650 219 members covered, 312 leaves (58 families with ≥ 2 leaves); control 1 caught 21/21, control 2 caught 11/11.
+  So on these families the enumerator is sound (every abundant member is a multiple of a leaf), and the test is sharp enough to see an `e_hi` one step too low or an `sb` that is not the minimum.
+  Limits: small supports (first 60 odd primes), brute-force caps (rays ≤ e_min + 24, e6 ≤ 24), and it tests our port, not their binary (whose run is reproduced, §Session 209).
