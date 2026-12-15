@@ -205,3 +205,13 @@ Speed: ≈ 1 ms per number on (5,7,41,281), and ≈ 2–3 ms per number on (5,7,
 (5,7,41,281) is now complete, and so are (5,7,37,1297) and (5,7,37,1291). **Ledger: 14 010 150 numbers in 559 items, 0 weird.** `check_cover.py`: 0 overlaps, and 1 gap = (5,7,37) with p5 ∈ [53, 1291).
 That gap is exactly the rest of the plan: 260 items, est. 8.07 M numbers ⇒ ≈ 5–6 h of loop at the current rate, so 3–4 sessions.
 **Next:** the same `run_plan.sh` command (it continues with (5,7,37,1289) and then goes down).
+
+### Session 207 (2026-12-14 23:02 – 2026-12-15 00:28 UTC)
+
+Plan loop (same command, STOP 00:15): 54 items, (5,7,37,p5) for p5 = 1289 … 1187, 3 995 288 numbers, all exit 0, 0 weird, 0 unknown, no TIMEOUT. Estimates mostly within a few %
+(largest misses on small items: (5,7,37,1223) 16 571 against 14 269, +16 %; (5,7,37,1201) range 87743,749671 +9 %). Speed ≈ 0.7–2.4 ms per number, mostly ≈ 1 ms (faster than in s206).
+**Ledger: 18 005 438 numbers in 613 items (442 whole chunks + 171 ranges), 0 weird.** `check_cover.py`: 0 overlaps, 1 gap = (5,7,37) with p5 ∈ [53, 1187) = the rest of the plan:
+**206 items, est. 4.10 M numbers** ⇒ ≈ 70–90 min of loop at this rate, i.e. 1–2 sessions. Total ≈ 22.1 M, matching the s204 estimate.
+Second short loop 00:16–00:28 (STOP 00:28): 17 items, 903 291 numbers, all exit 0, 0 weird, 0 unknown. **Ledger at session end: 18 908 729 numbers in 630 items**; check_cover: 0 overlaps,
+2 gaps = (5,7,37) p5 ∈ [53,1117) and (5,7,37,1117) p6 ∈ [471209, 3532829) = the rest of the plan: **189 items, est. 3.20 M**.
+**Next:** the same `run_plan.sh` command (it continues with (5,7,37,1117) range 471194,1290212); when `check_cover.py` exits 0, re-run `brute_items.py` (expect 1 116 / 0 / 0) and update draft §5.
