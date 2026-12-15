@@ -3459,3 +3459,26 @@ Updated: `notes/kawane-v3-review.md` (Session 210), `paper/omega6-verification.m
 **owf read (06:10 UTC):** exit 0; roots 3^1…3^43 DONE (nfail 0); owf-0 on 3^44 (progress 9 000 000), owf-1 on 3^45 (15 200 000); no FOUND/CLOSED/ERROR. Part 6 rewritten (135 317 lines in total, 519 759 bytes), and it is in the change;
 the roots file is unchanged. `omega6_close_check.py` exit 1 (missing 44…51). **Next read ≥ 12:10 UTC.**
 **Next:** (1) read ≥ 12:10. (2) CLOSED day: checklist s198 (+ s209, s210). (3) The Kawane line is saturated: no more Lean on it.
+
+## Session 211 (2026-12-15 07:08 – ~07:35 UTC): Lean for the last prose-only soundness steps of OUR search
+
+**Decision (07:15):** no owf read due (last 06:10, next ≥ 12:10); Kawane line saturated; #313 still waits on Pablo; new-line triage closed. In `paper/omega6-verification.md` §3,
+two steps of our own search are only argued in prose: closing rule (1) "deficient by the stride-2 bound" `U·∏_{i<j}(q0+2i)/(q0+2i−1) < 2` (also behind the two deficiency exits of the star loop and the
+end of the q-loop), and "Miller–Rabin (+ sieve below 2^24) never rejects a prime, so no q is skipped". Both are short, so I formalise them (new Extra module), which leaves only the `E*` computation
+and the search code itself outside Lean.
+**Lean `ErdosResearch/OwfSearchRules.lean`** (Extra, 30 s, standard axioms, no sorry, no warnings; `lake build ErdosResearchExtra` OK, `check-lean-sources.py` exit 0):
+- Part 1: `B q0 j = ∏_{i<j} (q0+2i)/(q0+2i−1)` (`B_succ`: `B q0 (j+1) = f q0 · B (q0+2) j`); `prod_f_le_B` (j odd primes ≥ q0 ⇒ `∏ p/(p−1) ≤ B q0 j`; induction on the least prime, the others are ≥ it + 2);
+  `sigma_le_mul_prod_f`; **`deficient_of_stride_bound`** (n = X·Y·R pairwise coprime, X exact part, `Y.primeFactors = G` region primes, R = j odd primes ≥ q0, `σ(X)/X·∏_G f·B q0 j < 2` ⇒ deficient) =
+  closing rule (1) and the end of `search1`'s loop over q (`a<2*b` with q0 = q); corollaries **`deficient_of_bound_zero`** (star loop `un*s_ < 2*ud*pe`, and `search1`'s `j == 0`, which is dead code) and
+  **`deficient_of_bound_one`** (star loop end `un*q < 2*ud*(q−1)`).
+- Part 2: `twoSplit` (the halving loop, `twoSplit_spec`: `d·2^s = d₀`), `sqLoop` (the squaring loop), `mrRound`, `isprimeModel sv n` (sieve table below 2^24, `find?` trial division by 3…37, `all` over the 12 bases);
+  **`isprimeModel_of_prime`**: accepts every prime, for any table `sv` that clears only 0, 1 and `i·m` (i, m ≥ 2), which is all the sieve loop writes (Fermat + "x² = 1 ⇒ x = ±1" in `ZMod n`, at the least `m` with `y m = 1`).
+  Faithfulness check (`#eval` in a throwaway non-module file vs the Python round, `/tmp` script): every odd n < 5000 × 12 bases: 8 073 passing pairs in both; 657 numbers pass all bases in both (sum 1 547 939).
+- Lessons: `#eval` of a `module` file's defs needs a non-`module` importer (`import`, not `public import`), otherwise "not accessible ... meta"; `Finset.prod_le_prod_of_subset_of_one_le'` needs `MulLeftMono` (fails on ℚ), so I
+  used `Y.primeFactors = G` instead of `⊆` (faithful: region exponents are ≥ 1); `ZMod.natCast_eq_zero_iff` (no `_dvd`).
+- Updated: `paper/omega6-verification.md` (§3 rule (1), star loop, primality; §6 table row; "Not in Lean" now says every closing rule is in Lean, with the ω < 6 result and E* = 51 as premises), `paper/omega6-draft.md`
+  (rule (1), star-loop deficiency side, primality, evidence-table row), `notes/build-times.md`.
+- Liddy–Riedl title: OpenAlex finds nothing (Semantic Scholar 429). Still marked unverified.
+**Now outside Lean for our search:** only the code that applies the rules (and the `E*` computation, 52.8 M nodes, judged not worth it in s162). No owf read this session (last 06:10; **next ≥ 12:10 UTC**).
+**Next:** (1) owf `read` ≥ 12:10. (2) CLOSED day: checklist s198 (+ s209, s210). (3) Kawane line saturated; our search's closing rules are now all in Lean, so do not add more Lean on either unless CLOSED-day work needs it.
+Interim literature check (07:26, Zenodo API "odd weird", most recent first): nothing new after Tušar (12-10); the Yi Yu 1155 series and the "ziko" claim were already known; the arXiv API returned nothing.

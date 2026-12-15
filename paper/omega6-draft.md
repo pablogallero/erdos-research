@@ -45,6 +45,7 @@ reduction are formalised in Lean 4 (no `sorry`, standard axioms). The full searc
 | `ω = 5` | no odd weird number | Liddy–Riedl 2018; third-party Lean proof (Regnier) replayed piecewise on Lean 4.35; our search (`validate-owf.sh`) | done (replay is split, §5) |
 | `3 ∤ n`, `ω ≤ 6` | deficient, so not weird | Lean `OddWeirdCoprimeThree.lean` | done |
 | `ω = 6`, `3 ∣ n` | every odd non-deficient `n` is pseudoperfect | owf exact search (C, with a Python twin), roots `3^1 … 3^51` | roots `3^1 … 3^43` done, 0 failures; `3^44 … 3^51` running |
+| Closing rules of the search (§3) | rule (1) (stride-2 deficiency bound, also the end of each loop over `q`), the star loop's two deficiency exits, the primality test never rejecting a prime; rule (2), Lemma B (⇐), windows, Lemma C, digit certificates | Lean `OwfSearchRules.lean` (s211); `OddWeirdReduction`, `OddWeirdLastPrime`, `FamilyWindow`, `SubsetSumSymChain`, `StarDigits` | done (the search code itself is not formalised) |
 | Region closure (§3) | the region child follows from root `3^51` and `E* = 51` | Lean `OddWeirdRegionClose.lean` + `three_e0_exact.py` (exact, no owf code) | done |
 | Second program, root `3^1` | 22 110 180 numbers, all pseudoperfect | `scripts/root_indep/` (exact cover check; brute force ≤ 5·10^7 matches) | done |
 | Bounded exponents ≤ 2 | ≈ 44.1 M numbers, all pseudoperfect | `bounded_exp_omega6_check.py` + C port | done |
@@ -93,7 +94,9 @@ still to choose, a lower bound `q0` for the next prime, and an upper bound `U = 
 prime factors that match the prefix. Its answer is **True** only when one of these reasons holds for every such `n`:
 
 1. *Deficient by the bound:* `U · ∏_{i<j} (q0 + 2i)/(q0 + 2i − 1) < 2` (the stride-2 bound over the smallest possible remaining
-   primes). For `j = 0` this is just `U < 2`.
+   primes). For `j = 0` this is just `U < 2`. *Lean (session 211):* `deficient_of_stride_bound` in `ErdosResearch/OwfSearchRules.lean`
+   (exact part `X`, region part `Y` over the region primes `G`, remaining part `R` with `j` odd primes `≥ q0`; key step `prod_f_le_B`: the `i`-th
+   smallest remaining prime is `≥ q0 + 2i`). The same bound with `q0 = q` closes the loop over the next prime `q`.
 2. *Non-deficient prefix:* `σ(M) ≥ 2M` with `ω(M) < K`. Then `M` has a primitive non-deficient divisor, which is pseudoperfect
    by the result for smaller `ω` (§2), so every multiple of `M` is pseudoperfect. Precisely: let `m ∣ M` be minimal for
    divisibility with `σ(m) ≥ 2m`. If `m` is perfect, it is pseudoperfect. Otherwise `m` is odd and abundant with `ω(m) ≤ ω(M) < K`,
@@ -167,7 +170,8 @@ for larger region exponents), the family is False and the parent splits the expo
   *Lean (session 181):* the certificate direction is `pseudoperfect_of_digits` (digits as subset sums) and `pseudoperfect_of_digit_sets`
   (explicit subsets: `{q^i d : i ≤ e, d ∈ B_i}` is a set of proper divisors of `N` with sum `σ(N) − 2N`; injectivity of `(i, d) ↦ q^i d` comes from
   `q ∤ M`) in `ErdosResearch/StarDigits.lean` (Extra lib, standard axioms, no sorry). Coverage of multiples is `ErdosResearch.Upstream.Pseudoperfect.of_dvd`.
-  The deficiency side (`U·σ(q^e)/q^e < 2`) is the abundancy bound of `RegionSoundness.lean`/`ThreePowAbundancy.lean` and is not restated.
+  The deficiency side is stated exactly in session 211 (`ErdosResearch/OwfSearchRules.lean`): `deficient_of_bound_zero` (`U·σ(q^e)/q^e < 2` ⇒ exponent exactly `e` deficient)
+  and `deficient_of_bound_one` (`U·q/(q − 1) < 2` ⇒ every odd prime `r ≥ q`, any exponent, deficient).
 
   **Empirical checks of this section** (session 156; they run the script's own functions with a small `C` so that the compressed path
   is used): `scripts/pstruct_check.py` compares `inP`, `pp_Mq` and the window shortcut with brute force (`C ∈ {16, 64, 256}`,
@@ -183,6 +187,9 @@ for larger region exponents), the family is False and the parent splits the expo
   with True as soon as `U·q/(q − 1) < 2`, and with False if it would pass `qtop + 10^4`.
 - Primality: deterministic Miller–Rabin with the 12 prime bases up to 37 (exact for `n < 3.3·10^24`; a sieve below `2^24`). It never
   rejects a prime, so it never skips a `q`. A composite accepted as prime only adds work.
+  *Lean (session 211):* `isprimeModel_of_prime` in `ErdosResearch/OwfSearchRules.lean`: `isprimeModel` follows the code (sieve table below `2^24`, trial division by the
+  odd primes ≤ 37, the halving loop `twoSplit`, the squaring loop `sqLoop`, the 12 bases), and it accepts every prime for any sieve table that clears only `0`, `1` and products
+  `i·m` with `i, m ≥ 2` (what the sieve loop writes). The model agrees with the Python round on every odd `n < 5000` and every base (8 073 passing pairs, 657 numbers pass all 12 bases).
 
 **Roots and the region test.** The top-level loop is the one over the exponent `E` of 3. The *root* `3^E` is the exact child
 `(3, E)`, and the *region test* is the child `(3, ≥ E)`. The search ends (CLOSED) when the region test is True. By §2's argument, the

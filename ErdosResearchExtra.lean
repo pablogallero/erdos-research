@@ -70,3 +70,4 @@ public import ErdosResearch.KawanePareto
 public import ErdosResearch.KawaneParetoRec
 public import ErdosResearch.KawaneHoles
 public import ErdosResearch.KawaneMultiRay
+public import ErdosResearch.OwfSearchRules
