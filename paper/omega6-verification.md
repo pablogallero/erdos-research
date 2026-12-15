@@ -151,14 +151,18 @@ All files below are in the repository's `ErdosResearchExtra` library unless mark
 | Lemma D (i), (ii) | `ThreePowAbundancy.lean`, `OddWeirdRegionClose.lean` |
 | Exponent cut-off for the 229 | `RegionSoundness.lean` |
 | Kawane's Lemma 1 (chain part) and Lemma 2 (single-ray stability, infinite exponent) | `KawaneStability.lean` |
+| Kawane's Lemma 2 for several rays at once | `KawaneMultiRay.lean` (`symInterval_rays`) |
 | Kawane's Lemma 3 (arithmetic of the modular kill) | `KawaneModKill.lean` |
 | Kawane's Lemma 4 (central-gap eradication, `e₆ = 1` and `e₆ ≥ 2`) | `KawaneCGE.lean`, `KawaneCGEPow.lean` |
 | Kawane's Lemma 5 (dual-bound and sliver pruning, tied to the exact conditions in his code) | `KawaneDualBound.lean` |
 | The exponent bound of Kawane's Pareto step | `KawanePareto.lean` |
+| Kawane's Pareto recursion, as an abstract model of the code including its early cuts: `find_minA_fixed` returns the exact minimum, and stopping each ray at its bound loses no abundant member | `KawaneParetoRec.lean` (`F_spec`, `Fc_eq`, `Ec_eq`, `pareto_sound_code`) |
+| Kawane's hole bookkeeping: the four coverage bands of `δ = σ(n) − 2n` used to skip concrete checks are sound, and inherited holes are conservative | `KawaneHoles.lean` (`pseudoperfect_of_band`, `subsetSum_properDivisors_mono`) |
 | `ω = 5` (Regnier's proof of `ω ≥ 6`) | replayed on Lean 4.35: 22 support modules, 57 certificate parts and the final assembly, partly through verbatim interfaces, so piece by piece rather than as one build |
 
-**Not in Lean:** the search itself (a replay would cost ≥ 500 kernel-hours per root, so it is parked), the `E*` computation, the second program, Kawane's search code, and his bookkeeping
-(holes, combining several rays, enumerating the Pareto leaves). The Pareto enumeration was instead tested: an exact port of it, run on 500 random small families, covers every abundant member
+**Not in Lean:** the search itself (a replay would cost ≥ 500 kernel-hours per root, so it is parked), the `E*` computation, the second program, and Kawane's search code (its subset-sum bitsets, 768-bit
+arithmetic, budget caps and the wiring between its steps), whose run we reproduced instead. The Pareto enumeration is proved in Lean as an abstract model of `find_minA_fixed` / `enum_pareto`: over distinct primes, every abundant member of a sliver family is a multiple
+of an abundant enumerated leaf, and the code's early cuts change nothing once the sliver is entered with `ub < 2`. Its budget caps, the 768-bit arithmetic and the binary itself are not modelled (the run had no give-up and no overflow). It was also tested: an exact port of it, run on 500 random small families, covers every abundant member
 (≈ 9.5 M members, checked by brute force), and two mutated versions (an exponent bound one step lower; a non-minimal `sb`) are always caught (`scripts/kawane_v3_check/pareto_port_check.py`). We found no false lemma. Each of Kawane's lemmas is proved from the hypotheses as he states them.
 
 ## 7. Comparison with Kawane and related work

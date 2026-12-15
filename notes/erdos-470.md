@@ -3289,6 +3289,7 @@ The node sums agree with the old §4 (3^1…3^36: 3 755 962 127). Draft §4 is r
 that the CLOSED run started at E (`mcp__cluster__logs`, owf-0/owf-1); (3) re-sample the final checkpoint with `scripts/ck_spotcheck/spotcheck.py` (stratified over the new roots); (4) literature check
 ("odd weird" ω ≥ 7 on arXiv / zbMATH / OpenAlex / erdosproblems #470); (5) update `paper/omega6-draft.md` §4–5 and tell Pablo (nothing is uploaded).
 *(Session 209: step (5) now also means filling every **[CLOSED: …]** placeholder of the clean text `paper/omega6-verification.md` — abstract, §3 checkpoint size, §4 table + dates/CPU time, §5.4 re-sample — and removing its "State on" line.)*
+*(Session 210: step (3) is now two commands: `make_strat_input.py 210 8 3 notes/data/ck-spotcheck-closed-in.txt 44,…,51 notes/data/omega6-v2*.ck.gz`, then `spotcheck.py relist` on it; see `notes/ck-spotcheck.md`, Session 210.)*
 **owf read (23:00 UTC):** exit 0, no FOUND/CLOSED/ERROR; still 3^1…3^41 DONE (all nfail 0); owf-0 on 3^42 (128.4 M nodes), owf-1 on 3^43 (123.0 M nodes), both pods up 2–3 days with 0 restarts, so both roots
 should finish soon (full roots ≈ 1.3·10^8). Part 6 rewritten (129 535 → 129 703 lines; 338 KB; in the change). `omega6_close_check.py` on the file: exit 1, missing 42…51. **Next `read` ≥ 05:00 UTC 12-14.**
 Option H first measurement (q-window sizes for root 3^1): `notes/root-independent-design.md`, `scripts/root_indep/window_est.c` (estimate only, ~6 min CPU).
@@ -3438,3 +3439,23 @@ Also fixed: the checkpoint glob is `notes/data/omega6-v2*.ck.gz` (part 1 = `omeg
 No .lean file changed (no Lean build needed). **No owf read** (last 00:10; next ≥ 06:10 UTC 12-15).
 **Next:** (1) owf `read` ≥ 06:10 UTC (commit the changed parts + roots file). (2) CLOSED day (≈ 12-17): fill the [CLOSED] placeholders in `paper/omega6-verification.md` (checklist s198), re-sample the final checkpoint,
 literature re-check, tell Pablo. (3) Until then: a Lean model of the `find_minA_fixed` recursion only if it can be done in one session; otherwise a NEW line of work (see `notes/new-line-evaluation.md`).
+
+## Session 210 (2026-12-15 05:01 – ~06:45 UTC): Kawane's Pareto recursion (with its cuts) and hole bookkeeping in Lean; CLOSED-day spot-check generator
+
+**Decision:** s209 left "a Lean model of the `find_minA_fixed` recursion only if one session suffices". Working the induction out first (the s209 sketch) made it look like about an hour,
+so I took it. It was the last unformalised mathematical step of Kawane's sliver closure, next to the hole bookkeeping and multi-ray combination. Both Lean files closed well inside the session, so I added the hole bookkeeping too
+(after scoping it from cpp l. 423–527 and 755–830: four subset-sum bands, short given `KawaneCGEPow.pseudoperfect_of_shift`).
+**Lean `ErdosResearch/KawaneParetoRec.lean`** (Extra, 886 lines, 49 s, standard axioms, no sorry, no warnings). Abstract model: positions are fixed or rays (`emin + step·k`), the sixth prime is the last ray.
+`F` = `find_minA_fixed`, `E` = `enum_pareto`, with `khi` = `min_e_for_A` (link to the integer test via `KawanePareto.code_test_iff`). `F_spec`: `F` is the exact minimum. `E_mem` / `E_complete`: leaves are abundant members,
+and every abundant member is componentwise ≥ a leaf. `Fc` / `Ec` put the code's early cuts back (`suf_inf` return, `nxt ≥ 2` l. 941/981, loop break, the l. 1039 prefix test). `cut_invariant` + `Fc_eq` / `Ec_eq`: under the entry condition `ub_rat < 2`
+(l. 1188) the cuts change nothing (this settles the s209 `!sf → return` worry in Lean). `primePos_good`: `f e = I(p^e)`, `L = p/(p−1)` satisfy the hypotheses. `pareto_sound` / `pareto_sound_code`: in numbers, over distinct primes,
+every abundant member `N` has an abundant leaf dividing it. Not modelled: the ray branch `c_inf ≥ 2` (never taken), the caps/budget (only `UNRES`, none in the run), the 768-bit arithmetic.
+**Lean `ErdosResearch/KawaneHoles.lean`** (Extra, 14 s, standard axioms): `pseudoperfect_of_band` (the four δ bands of `certify_concrete_base` are sound) + `subsetSum_properDivisors_mono` (inherited holes are conservative).
+Sanity check `scripts/kawane_v3_check/holes_band_check.py 10000 200` (all m, even ones too): 1 047 band hits, 0 mismatches; mutants `nohole` and `widen` are caught (on 70 = 35·2).
+**CLOSED-day prep:** `scripts/ck_spotcheck/make_strat_input.py`. It reproduces the s209 3^42/3^43 draw exactly; the command for 3^44…3^51 is in `notes/ck-spotcheck.md` (Session 210) and in the s198 checklist.
+Updated: `notes/kawane-v3-review.md` (Session 210), `paper/omega6-verification.md` (Lean table + "Not in Lean"), `paper/omega6-draft.md` (evidence table), `notes/build-times.md`.
+**Lean `ErdosResearch/KawaneMultiRay.lean`** (Extra, 17 s): `bridge_mul_any`, `highPow_mul_any`, `inv_mul`, `symInterval_rays` (Lemma 2 for all rays at once). Sanity check `scripts/kawane_v3_check/multiray_instances.py` (8 odd two-ray instances, 911 for all N, 0 mismatches).
+⇒ **Every mathematical step of Kawane's closure that we identified is now Lean-checked from its stated hypotheses.** Left: the code itself (bitset DP, 768-bit arithmetic, caps, wiring), whose run is reproduced (s209). The Kawane line is now really saturated; do not add more Lean on it.
+**owf read (06:10 UTC):** exit 0; roots 3^1…3^43 DONE (nfail 0); owf-0 on 3^44 (progress 9 000 000), owf-1 on 3^45 (15 200 000); no FOUND/CLOSED/ERROR. Part 6 rewritten (135 317 lines in total, 519 759 bytes), and it is in the change;
+the roots file is unchanged. `omega6_close_check.py` exit 1 (missing 44…51). **Next read ≥ 12:10 UTC.**
+**Next:** (1) read ≥ 12:10. (2) CLOSED day: checklist s198 (+ s209, s210). (3) The Kawane line is saturated: no more Lean on it.
