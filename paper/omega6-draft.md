@@ -44,6 +44,7 @@ reduction are formalised in Lean 4 (no `sorry`, standard axioms). The full searc
 | `ω ≤ 4` | no odd weird number | Lean `Solution.lean` (default build, CI) | done |
 | `ω = 5` | no odd weird number | Liddy–Riedl 2018; third-party Lean proof (Regnier) replayed piecewise on Lean 4.35; our search (`validate-owf.sh`) | done (replay is split, §5) |
 | `3 ∤ n`, `ω ≤ 6` | deficient, so not weird | Lean `OddWeirdCoprimeThree.lean` | done |
+| `3 ∤ n`, `ω = 7` | not weird (so odd weird ∧ `3 ∤ n` ⇒ `ω ≥ 8`) | Lean `CoprimeThreeSevenFinal.lean` (`eight_le_card_primeFactors_of_odd_weird`; interval-split coverage certificates + the 229 witnesses), session 213 | done |
 | `ω = 6`, `3 ∣ n` | every odd non-deficient `n` is pseudoperfect | owf exact search (C, with a Python twin), roots `3^1 … 3^51` | roots `3^1 … 3^43` done, 0 failures; `3^44 … 3^51` running |
 | Closing rules of the search (§3) | rule (1) (stride-2 deficiency bound, also the end of each loop over `q`), the star loop's two deficiency exits, the primality test never rejecting a prime; rule (2), Lemma B (⇐), windows, Lemma C, digit certificates | Lean `OwfSearchRules.lean` (s211); `OddWeirdReduction`, `OddWeirdLastPrime`, `FamilyWindow`, `SubsetSumSymChain`, `StarDigits` | done (the search code itself is not formalised) |
 | Region closure (§3) | the region child follows from root `3^51` and `E* = 51` | Lean `OddWeirdRegionClose.lean` + `three_e0_exact.py` (exact, no owf code) | done |
@@ -242,7 +243,7 @@ As of the read on 2026-12-14 at 18:10 UTC (table regenerated in session 206), ro
 
 ## 5. Independent checks and Lean status (what is checked how)
 
-- Lean (kernel-checked): ω ≤ 4; and for ω ≤ 6 the whole case `3 ∤ n` (deficient, session 173, `OddWeirdCoprimeThree.lean`); the reduction "region test ⇐ exact root 3^51 + E* = 51" (session 174, `OddWeirdRegionClose.lean`). The ω = 6 replay in Lean was **parked** (session 88: ≥ 500 kernel-hours per root).
+- Lean (kernel-checked): ω ≤ 4; and for ω ≤ 6 the whole case `3 ∤ n` (deficient, session 173, `OddWeirdCoprimeThree.lean`); for `3 ∤ n` also ω = 7, so odd weird ∧ `3 ∤ n` ⇒ ω ≥ 8 (session 213, `CoprimeThreeSevenFinal.lean`); the reduction "region test ⇐ exact root 3^51 + E* = 51" (session 174, `OddWeirdRegionClose.lean`). The ω = 6 replay in Lean was **parked** (session 88: ≥ 500 kernel-hours per root).
 - Third-party Lean (unreviewed by its author's community): ω = 5, in AndrewRegnier/erdos-470-six-primes (§6), commit 9a6cdbf.
   **Re-checked on our Lean/Mathlib 4.35 (split), sessions 166–168** (`scripts/regnier-omega5-replay.sh`, ledger
   `notes/data/regnier-omega5/ledger.txt`): the 22 support modules, all 57 certificate parts (000–018 in the real import chain, the rest

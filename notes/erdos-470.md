@@ -3517,3 +3517,34 @@ Standard axioms. Module build 72 s wall (≈ 20 s CPU). `lake build ErdosResearc
 (4) Witnesses: **DONE (09:39)**: Bool checker `witOK` (`0 < m = powProd pos v`; `D` nodup, `d < m ∧ m % d = 0`, `ΣD + 2m = sigProd pos v`) + **`witOK_sound`** (via `OddWeirdLastPrime.pseudoperfect_of_compl` and `sigma_powProd`);
 **`wits23_ok` … `wits37_ok`**: all 229 primitive numbers are pseudoperfect (`decide +kernel`, a few s in total); **`prims_eq`**: the witness data and the coverage data list the same vectors (no axioms). Data `wits{q}` generated into `CoprimeThreeSevenData.lean` (36 KB; module 46 s wall). The data (35 KB) comes from the witness file through the generator.
 (5) Assembly: `chk_sound` with `num = den = w = B = N = D = 1`, then `Nat.Pseudoperfect.of_dvd`, plus `OddWeirdCoprimeThree.not_weird_of_odd_of_not_three_dvd` (ω ≤ 6). Result: **odd weird ∧ 3 ∤ n ⇒ ω ≥ 8**.
+
+## Session 213 (2026-12-15 10:39 – ~12:30 UTC): `3 ∤ n, ω = 7` in Lean, part 2: DONE ⇒ odd weird ∧ `3 ∤ n` ⇒ ω ≥ 8, kernel-checked
+
+**Decision (10:40):** continue the plan of s212 (part 2). No owf read is due before 12:10, the Kawane and closing-rule Lean lines are saturated, #313 is still with Pablo, and this is the only open item with a bounded end.
+**Key fix: an exact, fast closability test instead of the exponential greedy of `interval_tree_proto.py`.** A state (prefix bound `num/den`, prefix `lo`) can be closed by interval splits iff
+`num/den · M ≤ 2`. Here `M` is the sup of the abundancy over the *extended* points (coordinates in ℕ ∪ {∞}, with ∞ meaning `p/(p−1)`) of the remaining coordinates that no active primitive covers. `M` is memoised on the set
+of minimal active tails (`max_ratio`). With that test the greedy (largest `u` such that `[l, u)` closes, a region `[l, ∞)` as soon as it closes) never backtracks.
+`scripts/coprime3_omega7/interval_cert.py WITNESS_FILE`: **534 / 1 880 / 1 752 / 1 793 nodes for q = 23/29/31/37** (fixed-shape tree: 5 250 / 60 563 / 31 096 / 39 692) in 3 s, plus an independent Python replay of the
+checker semantics (`check`), OK on all four. `gen_cert_lean.py` writes the certificates as `Cert` terms (`ErdosResearch/CoprimeThreeSevenCertData.lean`, 46 KB, max paren depth 25).
+**Lean (Extra, new, standard axioms, no sorry, no warnings):**
+- `ErdosResearch/CoprimeThreeSevenCert.lean` (19 s): `Cert` (`leaf | split u c₁ c₂ | next c`), checker `ichk` (interval `[l, hi)`, `hi = 0` = ∞; bound `bN/bD` = `σ(p^(hi−1))/p^(hi−1)` or `p/(p−1)`), `geom_ratio_mono`
+  (`σ(p^a)/p^a` increases in `a`), **`ichk_sound`** (by induction on the certificate), `cover_of_ichk`, `powProd_factorization` (`n` as `powProd` over its prime factors).
+- `ErdosResearch/CoprimeThreeSevenCertData.lean` (generated, 33 s).
+- `ErdosResearch/CoprimeThreeSevenFinal.lean` (24 s): `ichk23 … ichk37` (`decide +kernel`, **≈ 2.6 s of kernel time for q = 23 and q = 37 together**, against 9 s and 66 s with the fixed tree), `primsN_eq`, `pos_prime`, `pos_nodup`, `pp_of_mem`,
+  `not_weird_of_cert` and **`eight_le_card_primeFactors_of_odd_weird`: `Odd n → ¬ 3 ∣ n → n.Weird → 8 ≤ n.primeFactors.card`**.
+  `#print axioms`: propext, Classical.choice, Quot.sound (the `ichk` checks: only propext).
+- `CoprimeThreeSeven.lean`: `chk23` dropped (redundant now; it saved ≈ 9 s in a module that took 69 s). The docstrings were updated.
+`lake build ErdosResearchExtra` OK, `check-lean-sources.py` exit 0, default build unchanged.
+**What this means:** the `3 ∤ n` case of #470 now has a fully kernel-checked `ω ≥ 8`. No external program is in the trust base: the certificates and the 229 witnesses are only data, and the prime-set reduction is proved.
+Before this it rested on our C enumeration (s176/s179) and on unrefereed claims (shu195 on GitHub, Kawane's side number 229). It is new as a formal proof. We do not claim the statement itself as new (shu195 and Kawane state it).
+Mutation test `scripts/coprime3_omega7/mutation_check.py`: dropping one primitive (20 random cases) always makes the closability test fail (20/20 caught).
+Interim literature check (arXiv API "weird numbers", newest first): nothing after Hisamoto 2607.25278 (already in draft §7).
+Updated: `paper/omega6-verification.md` (§5.5, §6 table, §7), `paper/omega6-draft.md` (evidence table, Lean summary), `interval_tree_proto.py` (marked superseded), `notes/build-times.md`.
+**Lesson:** for coverage certificates, decide closability exactly (sup over the uncovered extended points, memoised on active tails) before building. Greedy plus search is exponential, but greedy plus an exact test is linear in the output.
+erdosproblems.com/470 (fetched 11:05): unchanged (Liddy–Riedl ω ≥ 6, Fang 10^21; 2 comments, 0 proof claims; last edited 2026-01-18).
+**owf read (11:05 UTC, about 5 h after the last one, since the Lean work was done):** exit 0. 3^1…3^43 DONE (nfail 0). owf-0 on 3^44 (progress 16.6 M, was 9.0 M at 06:10), owf-1 on 3^45 (25.0 M, was 15.2 M). No FOUND/CLOSED/ERROR.
+Part 6 → 135 572 lines in total (530 141 bytes, in the change); roots file unchanged. `omega6_close_check.py` exit 1 (missing 44…51).
+**ETA (revised):** the recent roots took ≈ 50 h each per worker (3^42 ≈ 51 h, 3^43 ≈ 50 h), i.e. ≈ 1 root/day with 2 workers. 8 tasks are left (exact 3^44…3^50 + the region child at 3^51), so **CLOSED ≈ 2026-12-21/23**, not 12-17
+(that was a lower bound at ≈ 0.7 d/root). Nothing to change; the CLOSED-day checklist (s198 + s209/s210) is unchanged.
+**Next:** (1) owf `read` ≥ 17:05 UTC 12-15. (2) CLOSED day (≈ 12-21/23): checklist s198 (+ s209/s210). (3) The `3 ∤ n` line is DONE; do not add more to it. A possible but low-priority extension is `3 ∤ n ⇒ ω ≥ 9`.
+It is NOT started: with ω = 8 the prime sets are unbounded (`{5,…,23}` alone already has `∏ p/(p−1) > 2`), so it needs a last-prime search of the size of owf. Before a new line, write the choice in the notes.
