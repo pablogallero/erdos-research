@@ -5,7 +5,7 @@
 > (closing check: `python3 -I scripts/omega6_close_check.py --table`). Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com)
 > or sent anywhere without Pablo's approval. Authorship and the wording on AI assistance are Pablo's decision.
 >
-> **State on 2026-12-15:** our search has finished roots `3^1 … 3^43` with no failure; `3^44 … 3^51` are running. Kawane's own verifier has been
+> **State on 2026-12-15 (07:30 UTC):** our search has finished roots `3^1 … 3^43` with no failure; `3^44 … 3^51` are running. Kawane's own verifier has been
 > re-run in full (all counters equal to the published ones). Before finishing: re-run the literature check (arXiv, zbMATH, OpenAlex, erdosproblems #470)
 > and re-sample the final checkpoint (§5.4).
 
@@ -59,11 +59,12 @@ The search is a depth-first refinement over prime-power prefixes, in exact integ
 `M = ∏ pⱼ^eⱼ`, the number `j = 6 − i` of primes still to choose, a lower bound `q₀` for the next prime, and an upper bound `U` for the abundancy index `σ(n)/n`
 of every completion. The node stands for every odd `n` with `ω(n) = 6` that matches the prefix. A node is *closed* if one of these holds:
 
-1. *Deficient:* `U · ∏_{i<j} (q₀+2i)/(q₀+2i−1) < 2`, so every completion is deficient.
+1. *Deficient:* `U · ∏_{i<j} (q₀+2i)/(q₀+2i−1) < 2`, so every completion is deficient: the `i`-th smallest of the `j` remaining primes is at least `q₀ + 2i`, and `p/(p−1)` decreases
+   (Lean: `deficient_of_stride_bound`).
 2. *Non-deficient prefix:* `σ(M) ≥ 2M` with `ω(M) < 6`, so every completion is pseudoperfect (§2).
 3. *Family certificate* (`j = 1`, below).
 
-Otherwise the node is refined over the next prime `q ≥ q₀` and its exponent. The loop over `q` stops once bound (1) holds for every larger `q`.
+Otherwise the node is refined over the next prime `q ≥ q₀` and its exponent. The loop over `q` stops once bound (1) holds with `q₀ = q`, which covers every larger `q`.
 
 **The last prime (families).** With one prime left, the node is `{M q^e : q ≥ q₀ prime, e ≥ 1}`. Let `D = 2M − σ(M) > 0`, `s = σ(M) − M`, `q_top = ⌊σ(M)/D⌋` (so `Mq` is non-deficient iff `q ≤ q_top`),
 and let `P` be the set of subset sums of the proper divisors of `M`.
@@ -82,9 +83,11 @@ Only the primes in three explicit windows near those ends are tested one by one 
 
 **Large `q` (star loop).** For `q > q_top` and `e = 1, 2, …`: if `M q^e` is abundant, the program must certify it pseudoperfect by writing `σ(N) − 2N` in base `q`, with digits
 that are subset sums of divisors of `M` (Lean: `pseudoperfect_of_digit_sets`); otherwise `U·σ(q^e)/q^e < 2` must hold (every completion with this exact exponent is deficient). A certified `M q^e`
-covers all its multiples. The loop ends once `U·q/(q−1) < 2`. Any failure leaves the node open.
+covers all its multiples. The loop ends once `U·q/(q−1) < 2`, which makes every larger `q` deficient. Any failure leaves the node open
+(Lean for the two deficiency exits: `deficient_of_bound_zero`, `deficient_of_bound_one`).
 
-**Primality.** Deterministic Miller–Rabin with the twelve prime bases up to 37 (exact below `3.3·10^24`; a sieve below `2^24`). It never rejects a prime, so no `q` is skipped.
+**Primality.** Deterministic Miller–Rabin with the twelve prime bases up to 37 (exact below `3.3·10^24`; a sieve below `2^24`). It never rejects a prime, so no `q` is skipped;
+a composite accepted as prime only adds work. (Lean: `isprimeModel_of_prime`, for a model that follows the code's loops; the model agrees with the code on every odd `n < 5000` and every base.)
 
 **Roots of 3 and closing.** The top level is a loop over the exponent `E = v₃(n)`. Root `3^E` is the exact child `(3, E)`. For `E` above a threshold the roots no longer need to be
 enumerated, because:
@@ -148,6 +151,7 @@ All files below are in the repository's `ErdosResearchExtra` library unless mark
 | Lemma B (⇐), windows | `OddWeirdLastPrime.lean`, `FamilyWindow.lean` |
 | Lemma C | `SubsetSumSymChain.lean` |
 | Star-loop certificates | `StarDigits.lean` |
+| Closing rule (1), the end of each loop over `q`, the star loop's deficiency exits; the primality test accepts every prime | `OwfSearchRules.lean` |
 | Lemma D (i), (ii) | `ThreePowAbundancy.lean`, `OddWeirdRegionClose.lean` |
 | Exponent cut-off for the 229 | `RegionSoundness.lean` |
 | Kawane's Lemma 1 (chain part) and Lemma 2 (single-ray stability, infinite exponent) | `KawaneStability.lean` |
@@ -160,7 +164,7 @@ All files below are in the repository's `ErdosResearchExtra` library unless mark
 | Kawane's hole bookkeeping: the four coverage bands of `δ = σ(n) − 2n` used to skip concrete checks are sound, and inherited holes are conservative | `KawaneHoles.lean` (`pseudoperfect_of_band`, `subsetSum_properDivisors_mono`) |
 | `ω = 5` (Regnier's proof of `ω ≥ 6`) | replayed on Lean 4.35: 22 support modules, 57 certificate parts and the final assembly, partly through verbatim interfaces, so piece by piece rather than as one build |
 
-**Not in Lean:** the search itself (a replay would cost ≥ 500 kernel-hours per root, so it is parked), the `E*` computation, the second program, and Kawane's search code (its subset-sum bitsets, 768-bit
+**Not in Lean:** the search itself (each rule it uses to close a node is proved in Lean, with the result for smaller `ω` and `E* = 51` as premises, but not the code that applies the rules; a replay would cost ≥ 500 kernel-hours per root, so it is parked), the `E*` computation, the second program, and Kawane's search code (its subset-sum bitsets, 768-bit
 arithmetic, budget caps and the wiring between its steps), whose run we reproduced instead. The Pareto enumeration is proved in Lean as an abstract model of `find_minA_fixed` / `enum_pareto`: over distinct primes, every abundant member of a sliver family is a multiple
 of an abundant enumerated leaf, and the code's early cuts change nothing once the sliver is entered with `ub < 2`. Its budget caps, the 768-bit arithmetic and the binary itself are not modelled (the run had no give-up and no overflow). It was also tested: an exact port of it, run on 500 random small families, covers every abundant member
 (≈ 9.5 M members, checked by brute force), and two mutated versions (an exponent bound one step lower; a non-minimal `sb`) are always caught (`scripts/kawane_v3_check/pareto_port_check.py`). We found no false lemma. Each of Kawane's lemmas is proved from the hypotheses as he states them.

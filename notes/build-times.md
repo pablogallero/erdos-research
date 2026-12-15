@@ -90,3 +90,4 @@ Sums: everything 1804 s; default build without OddWeirdPlans **1333 s**; the mod
 - Session 210 (2026-12-15): `ErdosResearch/KawaneParetoRec.lean` (Extra, 886 lines) builds in 49 s (`lake env lean` ≈ 47 s wall, ≈ 14 s user); `lake build ErdosResearchExtra` 1 min 57 s wall, link 16 s. Default build unchanged.
 - Session 210: `ErdosResearch/KawaneHoles.lean` (Extra) builds in 14 s; `lake build ErdosResearchExtra` 1 min 18 s wall.
 - Session 210: `ErdosResearch/KawaneMultiRay.lean` (Extra) builds in 17 s; `lake build ErdosResearchExtra` 1 min 19 s wall.
+- Session 211 (2026-12-15): `ErdosResearch/OwfSearchRules.lean` (Extra) builds in 30 s (`lake env lean` ≈ 35 s wall, ≈ 10 s user); `lake build ErdosResearchExtra` 1 min 34 s wall, link 14 s. Default build unchanged.
