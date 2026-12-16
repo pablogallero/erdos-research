@@ -310,3 +310,9 @@ almost all in (5,17,251) and (5,17,257). Their pseudoperfect witnesses have not 
 instrumenting `prime_dfs` at depth 4, as in this session's `/tmp` scripts, which are not kept: rebuild it by patching `Run.prime_dfs` to record `len(st) == 4` states that pass `upper_prune`). Then write a ledger `notes/data/root-indep/K6-E44-chunks.txt`
 with the flags on each line. The count-only lines above are sizing and NOT ledger lines (policy of s204); for the 0-count chunks a `--list` re-run costs the same and gives the ledger line.
 Before deeper roots: (a) the C/GMP port, or (b) accept ≈ 15–30 CPU-min per deep root in Python, if (5,17)-like chunks stay the exception. The deep roots then need E = 45…51 the same way. Region `(3, ≥51)` follows from root 3^51 and E* = 51, as for owf.
+
+## Session 217 (2026-12-16): deep roots STOPPED (Pablo)
+
+Pablo (2026-12-16): no option H for the high roots, because owf, Kawane's reproduced run and option H would be three checks of the same thing. owf finishes 3^44…3^51 alone. The s216 results (roots 3^44: 324 numbers, 3^45: 114, all pp,
+cross-checked) never reached main (that session's task pod failed in a redeploy) and are NOT to be redone. Root 3^46 is abandoned. The only option H result in the repo is root 3^1 (s208, complete and disjoint), plus s215's root 3^44 sizing above.
+Do not resume this line unless Pablo asks.
