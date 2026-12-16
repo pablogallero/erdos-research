@@ -3607,3 +3607,13 @@ and a C/GMP port for roots 3^45…3^51. Run at nice 19, or with both CPUs after 
   The time per progress line has grown on the high 5-exponents (≈ 2 min on 5^5…5^15, ≈ 7.7 min on 5^20…5^27, ≈ 11.5 min now, vs ≈ 4.5–4.8 min averaged over 3^41–3^43), so it is a rough proxy only. Estimate: 3^44 done ≈ 12-16/17, 3^45 ≈ 12-17; then 3^46…3^50 + region 3^51 = 6 tasks for 2 workers ≈ 3 rounds × ≈ 50 h ⇒ **CLOSED ≈ 12-22/23** (the late end of the s213 window 12-21/23).
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (06:34). No Lean changes. No cards touched.
 **Next:** (1) owf `read` ≥ 12:30 UTC 12-16 (commit the changed part; a short session). If 3^44 or 3^45 is DONE, check its nfail and `skip`. (2) CLOSED day (≈ 12-22/23): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, and then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 219 (2026-12-16 12:47 – ~12:55 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (12:47):** the `read` was due (≥ 12:30). Per Pablo's 12-16 priorities (the contest comes first), nothing else on #470 is needed before CLOSED: no option H, no new Lean. So this is a short session: read, commit the part, refresh the "State on" line.
+- **owf `read` 12:47:** exit 0, no FOUND/CLOSED/ERROR, 3^1…3^43 DONE with nfail 0 (roots file unchanged). Parts 1–5 frozen and unchanged; **part 6 rewritten: 136 520 lines in total, 569 719 bytes** (in this change). `omega6_close_check.py` exit 1 (44…51 missing).
+  owf-0 on 3^44, now at 5^29 (progress counter 12.0 M; it was at 5^28 at 06:34); owf-1 on 3^45, now at 5^27 (11.8 M; 5^26 at 06:34). Both pods Running, 0 restarts since 00:11.
+  The failed pod `pgal-task-419` (≈ 12:01–12:47) was another task (it ran chromium, i.e. the contest), not an Erdős session: nothing of #470 was lost.
+- ETA unchanged: past roots end p2 = 5 at 5^30–5^31, so 3^44 should be DONE ≈ 12-16/17 and 3^45 ≈ 12-17; **CLOSED ≈ 12-22/23**.
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (12:47, ETA 12-22/23 as in s218). No Lean changes. No cards touched.
+**Next:** (1) owf `read` ≥ 18:45 UTC 12-16 (short session; if 3^44 or 3^45 is DONE, check its nfail and `skip`, and that the roots file gained it). (2) CLOSED day (≈ 12-22/23): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
