@@ -3582,3 +3582,17 @@ reopen condition of session 214 for deep-root option H: "a sharper method for th
 Caveat for the note: option H per root covers the *primitive* non-deficient numbers with `v₃ = E`, which is a different slice from owf's root (all non-deficient numbers with `v₃ = E`). Deep roots alone are an independent check of those roots, not of the whole search.
 **Next:** (1) owf `read` ≥ 17:05 UTC. (2) CLOSED day: checklist s198 (+ s209/s210) unchanged. (3) Option H deep roots: finish root 3^44 (sub-chunk (5,17) split by p4; long timeouts for p4 = 251/257/263; `--list` gives the witnesses; ledger `K6-E44-chunks.txt`). Then decide between Python (≈ 15–30 CPU-min per deep root if (5,17)-like chunks are rare)
 and a C/GMP port for roots 3^45…3^51. Run at nice 19, or with both CPUs after CLOSED.
+
+## Session 217 (2026-12-16 00:31 – ~00:50 UTC): owf read again (s216's was lost), option H for the deep roots STOPPED (Pablo)
+
+**Pablo's priorities (2026-12-16):** the contest comes first. Until its v2 is out, Erdős sessions are short and only for what is needed: reading owf and the verification note. Kawane's run is reproduced (s209) and
+`3 ∤ n` is closed in Lean (s213). owf finishes roots 3^44…3^51 on its own, as an independent check of the `3 | n` case. **Option H for the high roots is NOT to be done** (it would verify the same thing three times). Once owf is CLOSED, the focus is closing the note.
+- **Session 216's change never reached main.** Its task pod (`pgal-task-413`) ended `Failed` at ≈ 00:08 UTC, when the whole pgal deployment was redeployed (dispatcher, egress, web and both owf pods are ≈ 20 min old at 00:31).
+  main is still at #215 (part 6 had 530 141 bytes, and there were no `K6-E44*`/`K6-E45*` files and no `check_tree_cover.py`/`cross_spotcheck.py`/`collect_numbers.py`/`list_states.py`).
+  s216's results for roots 3^44 (324 primitive non-deficient numbers, all pp) and 3^45 (114, all pp) survive only as a summary in the session notes. **They are not to be redone** (Pablo, above). Root 3^46 (started in s216) is abandoned.
+- **owf `read` at 00:32** (repeated because s216's read was lost with it; it is read-only): exit 0, no FOUND/CLOSED/ERROR, 3^1…3^43 DONE with nfail 0. Both pods were recreated ≈ 00:10, and each worker resumed its own claimed root from the checkpoint (as in s146/s151):
+  owf-0 on 3^44 (1.0 M nodes since the restart, already at 5^27, past its pre-restart 5^26), owf-1 on 3^45. Parts 1–5 are frozen and unchanged; **part 6 was rewritten: 136 194 lines in total, 555 799 bytes** (in this change). The roots file is unchanged.
+  `omega6_close_check.py` exit 1 (44…51 missing). ETA unchanged, CLOSED ≈ 12-21/23. The restart only costs the unfinished depth-3 subtree of each worker.
+- **CLOSED-day checklist:** unchanged (s198 + s209/s210). The s216 step (3b) "cross-check 324/324" goes away along with s216's data. The one deep-root number in main's notes (s215: `3^44·5^15·19^3·97^2·8527^3·2022140209^2`, pseudoperfect) is still a cheap, optional
+  spot-check item (owf must cover it in root 3^44). The note `paper/omega6-verification.md` already cites option H only for root 3^1 (§5.2), so it needs no change.
+**Next:** (1) owf `read` ≥ 06:30 UTC 12-16 (commit the changed part). (2) CLOSED day: checklist s198 (+ s209/s210), then close the note. (3) Nothing else on #470 until then (Pablo's priorities): no option H, no new Lean.
