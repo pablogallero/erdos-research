@@ -3617,3 +3617,13 @@ and a C/GMP port for roots 3^45…3^51. Run at nice 19, or with both CPUs after 
 - ETA unchanged: past roots end p2 = 5 at 5^30–5^31, so 3^44 should be DONE ≈ 12-16/17 and 3^45 ≈ 12-17; **CLOSED ≈ 12-22/23**.
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (12:47, ETA 12-22/23 as in s218). No Lean changes. No cards touched.
 **Next:** (1) owf `read` ≥ 18:45 UTC 12-16 (short session; if 3^44 or 3^45 is DONE, check its nfail and `skip`, and that the roots file gained it). (2) CLOSED day (≈ 12-22/23): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 220 (2026-12-16 18:49 – ~18:55 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (18:49):** the `read` was due (≥ 18:45). Per Pablo's 12-16 priorities (the contest comes first), nothing else on #470 is needed before CLOSED: no option H, no new Lean. So this is a short session: read, commit the part, refresh the "State on" line.
+- **owf `read` 18:49:** exit 0, no FOUND/CLOSED/ERROR, 3^1…3^43 DONE with nfail 0 (roots file unchanged). Parts 1–5 frozen and unchanged; **part 6 rewritten: 136 680 lines in total, 576 656 bytes** (gzip -t OK; in this change). `omega6_close_check.py` exit 1 (44…51 missing).
+  owf-0 on 3^44, now at 5^30 (progress counter 16.8 M; 5^29 at 12:47); owf-1 on 3^45, now at 5^28 (16.8 M; 5^27 at 12:47). Both pods Running, 0 restarts since 00:11 (age 18 h).
+  The failed pod `pgal-task-426` (≈ 18:01–18:47) was another task (its log shows headless chromium, i.e. the contest), not an Erdős session (this one is `pgal-task-428`): nothing of #470 was lost.
+- ETA unchanged: past roots end p2 = 5 at 5^30–5^31, so 3^44 is in its last stretch (DONE ≈ 12-17) and 3^45 ≈ 12-17/18; **CLOSED ≈ 12-22/23**.
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (18:49). No Lean changes. No cards touched.
+**Next:** (1) owf `read` ≥ 00:45 UTC 12-17 (short session; if 3^44 or 3^45 is DONE, check its nfail and `skip`, and that the roots file gained it). (2) CLOSED day (≈ 12-22/23): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
