@@ -3665,3 +3665,13 @@ CLOSED-day checklist item can be done today at no cost: the optional s215/s217 i
 - **CLOSED-day checklist:** the optional item "owf must cover s215's root-3^44 number" is **DONE** (do not redo). The rest is unchanged (s198 + s209/s210). `paper/omega6-verification.md` unchanged (it cites option H only for root 3^1).
 - No owf `read` (not due), no Lean changes, no cards touched.
 **Next:** (1) owf `read` ≥ 12:50 UTC 12-17 (short session; if 3^45 is DONE, check its nfail and `skip`, and that the roots file gained it). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 224 (2026-12-17 12:55 – ~13:05 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (12:55):** the `read` was due (≥ 12:50). Pablo's 12-16 priorities still hold (the contest comes first; for #470 only the owf read and the verification note), so this is a short session: read, commit the changed part, refresh the "State on" line.
+- **owf `read` 12:55:** exit 0, no FOUND/CLOSED/ERROR. Still **3^1…3^44 DONE, all nfail 0** (roots file unchanged: 44 lines). Parts 1–5 are frozen and unchanged. **Part 6 was rewritten: 139 100 lines in total (19 100 in part 6), 654 543 bytes** (gzip -t OK; in this change). 0 lines dropped.
+  Part 6 will freeze at 20 000 lines and part 7 will open at a later read (expected, `OWF_PART2_LINES`). `omega6_close_check.py` exit 1 (45…51 missing).
+  owf-1 on **3^45** at **5^31** (5^30 at 06:52); owf-0 on **3^46** at **5^13** (5^4 at 06:52). Both pods Running, age 17 h, 0 restarts: no redeploy since 12-16 19:27.
+- **Progress check (throw-away `python3 -I` scan of the checkpoint, max exponent of 5 per root):** 3^38…3^44 reached 5^33, 5^31, 5^30, 5^31, 5^30, 5^29, 5^31. So 3^45 at 5^31 is near the end of its p2 = 5 branch, as expected. ETA unchanged: 3^45 DONE ≈ 12-18, **CLOSED ≈ 12-23, possibly ≈ 12-26**.
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (12:55). No Lean changes. No cards touched.
+**Next:** (1) owf `read` ≥ 18:55 UTC 12-17 (short session; if 3^45 is DONE, check its nfail and `skip`, and that the roots file gained it; if part 7 opens, check that part 6 froze at exactly 20 000 lines). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
