@@ -3650,3 +3650,18 @@ and a C/GMP port for roots 3^45…3^51. Run at nice 19, or with both CPUs after 
   That leaves 3^46…3^50 + region child 3^51 = 6 tasks for 2 workers, i.e. 3 rounds. At ≈ 50 h per root ⇒ **CLOSED ≈ 12-23**; at ≈ 70 h per root (if redeploys keep happening) ⇒ ≈ 12-26.
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (06:52; 3^1…3^44 done, ETA ≈ 12-23, possibly later). No Lean changes. No cards touched.
 **Next:** (1) owf `read` ≥ 12:50 UTC 12-17 (short session; if 3^45 is DONE, check its nfail and `skip`, and that the roots file gained it). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 223 (2026-12-17 07:53 – ~08:05 UTC): no `read` due; s215 deep-root number cross-checked against owf's root 3^44
+
+**Decision (07:53):** the last `read` was at 06:52 (s222), so the next one is not due before 12:50. Pablo's 12-16 priorities say: short sessions, and only the owf read and the verification note. Root 3^44 is now DONE, so one
+CLOSED-day checklist item can be done today at no cost: the optional s215/s217 item "owf must cover s215's root-3^44 number". Nothing else on #470 is needed (no option H, no new Lean). After this, the objective is paused until the read is due.
+- **Number** `n = 3^44·5^15·19^3·97^2·8527^3·2022140209^2` (70 digits; found by the independent second program in s215). Re-checked here with a throw-away `python3 -I` script that shares no code with owf (exact integers/Fractions):
+  all 6 factors prime (deterministic Miller–Rabin); `σ(n) − 2n = 1115089603435959148671228547844049314407171705950 > 0`; n/p deficient for each of its 6 primes ⇒ **primitive non-deficient**; greedy over the 89 910 divisors ≤ σ(n) − 2n
+  gives **18 distinct proper divisors summing to σ(n) − 2n** (re-checked) ⇒ **pseudoperfect** (agrees with s215).
+- **owf covers it.** Scanning all 6 checkpoint parts for lines `(f, un, ud, j, q0)` with f a prefix of n's factorisation, j = number of remaining primes and every remaining prime ≥ q0 gives 3 lines, all in part 6:
+  line 14000 `([(3,44),(5,15),(19,3)], …, 3, 21)` (exact-ratio line: `un/ud = σ(M)/M` exactly), plus its parents 14057 `([(3,44),(5,15)], …, 4, 7)` and 17817 `([(3,44)], …, 5, 5)` (the root line).
+  So owf's DONE root 3^44 claims the subtree that holds n, and the independent program found n there with a pseudoperfect witness: **consistent, 0 disagreement.**
+  This is one number, so it is a consistency spot-check and not a coverage proof (option H for deep roots is stopped, per Pablo, 12-16).
+- **CLOSED-day checklist:** the optional item "owf must cover s215's root-3^44 number" is **DONE** (do not redo). The rest is unchanged (s198 + s209/s210). `paper/omega6-verification.md` unchanged (it cites option H only for root 3^1).
+- No owf `read` (not due), no Lean changes, no cards touched.
+**Next:** (1) owf `read` ≥ 12:50 UTC 12-17 (short session; if 3^45 is DONE, check its nfail and `skip`, and that the roots file gained it). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
