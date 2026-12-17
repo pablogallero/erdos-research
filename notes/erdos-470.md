@@ -3627,3 +3627,14 @@ and a C/GMP port for roots 3^45…3^51. Run at nice 19, or with both CPUs after 
 - ETA unchanged: past roots end p2 = 5 at 5^30–5^31, so 3^44 is in its last stretch (DONE ≈ 12-17) and 3^45 ≈ 12-17/18; **CLOSED ≈ 12-22/23**.
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (18:49). No Lean changes. No cards touched.
 **Next:** (1) owf `read` ≥ 00:45 UTC 12-17 (short session; if 3^44 or 3^45 is DONE, check its nfail and `skip`, and that the roots file gained it). (2) CLOSED day (≈ 12-22/23): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 221 (2026-12-17 00:51 – ~01:00 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (00:51):** the `read` was due (≥ 00:45). Per Pablo's 12-16 priorities (the contest comes first), nothing else on #470 is needed before CLOSED: no option H, no new Lean. So this is a short session: read, commit the part, refresh the "State on" line.
+- **owf `read` 00:51:** exit 0, no FOUND/CLOSED/ERROR, 3^1…3^43 DONE with nfail 0 (roots file unchanged). Parts 1–5 frozen and unchanged; **part 6 rewritten: 136 833 lines in total, 583 377 bytes** (gzip -t OK; in this change). `omega6_close_check.py` exit 1 (44…51 missing).
+  owf-0 on 3^44, now at 5^31 (5^30 at 18:49); owf-1 on 3^45, now at 5^29 (5^28 at 18:49). Both pods Running, 0 restarts, **but recreated: age 5 h.**
+- **Two joint restarts on 12-16 at 19:18 and 19:27 UTC** (volume logs `root-44.log`/`root-45.log`, "=== attempt" lines; both workers together ⇒ a redeploy, like the earlier ones; the k8s events have expired). Both resumed from the checkpoint as designed:
+  3^44 had reached (5^30, 17^13) and resumed at (5^30, 17^12); 3^45 had reached (5^28, 23^4) and resumed in 5^29 (its 5^28 tail had been checkpointed). Loss ≈ one depth-3 subtree each (minutes to an hour), harmless. Attempts so far: 3^44 10, 3^45 7.
+- ETA unchanged: 3^44 is past 5^30 (p2 = 5 ends at 5^30–5^31 in earlier roots) ⇒ DONE ≈ 12-17; 3^45 ≈ 12-17/18; **CLOSED ≈ 12-22/23**.
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (00:51). No Lean changes. No cards touched.
+**Next:** (1) owf `read` ≥ 06:45 UTC 12-17 (short session; if 3^44 or 3^45 is DONE, check its nfail and `skip`, and that the roots file gained it). (2) CLOSED day (≈ 12-22/23): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
