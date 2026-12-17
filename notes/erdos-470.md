@@ -3675,3 +3675,15 @@ CLOSED-day checklist item can be done today at no cost: the optional s215/s217 i
 - **Progress check (throw-away `python3 -I` scan of the checkpoint, max exponent of 5 per root):** 3^38…3^44 reached 5^33, 5^31, 5^30, 5^31, 5^30, 5^29, 5^31. So 3^45 at 5^31 is near the end of its p2 = 5 branch, as expected. ETA unchanged: 3^45 DONE ≈ 12-18, **CLOSED ≈ 12-23, possibly ≈ 12-26**.
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (12:55). No Lean changes. No cards touched.
 **Next:** (1) owf `read` ≥ 18:55 UTC 12-17 (short session; if 3^45 is DONE, check its nfail and `skip`, and that the roots file gained it; if part 7 opens, check that part 6 froze at exactly 20 000 lines). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 225 (2026-12-17 18:57 – ~19:10 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (18:57):** the `read` was due (≥ 18:55). Pablo's 12-16 priorities still hold (the contest comes first; for #470 only the owf read and the verification note), so this is a short session: read, commit the changed parts, refresh the "State on" line.
+- **owf `read` 18:57:** exit 0, no FOUND/CLOSED/ERROR. **Root 3^45 DONE (2026-12-17 16:10:45, nfail 0, skip 158 = restart skips as in 3^27…3^44; n 16 126 817 since the last resume)** ⇒ **3^1…3^45 DONE, all nfail 0** (roots file: 45 lines, in this change).
+  **Part 6 froze at exactly 20 000 lines** (gzip -t OK, 686 180 bytes; its first 19 100 lines are byte-identical to the part 6 in HEAD: checked with `cmp`) and **part 7 opened** (1 273 lines, 37 595 bytes): 141 273 lines in total, 0 dropped. Parts 6 and 7 are in this change.
+  `omega6_close_check.py` exit 1 (46…51 missing).
+  owf-0 on **3^46** at **5^18** (5^13 at 12:55); owf-1 on **3^47** at **5^9** (started after 3^45). Both pods Running, **age 1 h, 0 restarts**: a redeploy around 18:00 recreated them, and they resumed from the checkpoint (known and harmless, as in s146/s151/s217/s221).
+- **Timing:** 3^44 took ≈ 71 h (12-14 08:01 → 12-17 06:41) and 3^45 ≈ 73.5 h (12-14 14:41 → 12-17 16:10), against ≈ 50 h for 3^42/3^43 (redeploys + CPU contention). The current round (3^46/3^47) ends ≈ 12-20, then 3^48/3^49, then 3^50 + region child 3^51.
+  **ETA unchanged: CLOSED ≈ 12-23, more likely ≈ 12-26** if the roots keep taking ≈ 70 h.
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (18:57: 3^1…3^45 done). No Lean changes. No cards touched.
+**Next:** (1) owf `read` ≥ 00:55 UTC 12-18 (short session; nothing new is expected before ≈ 12-20 except progress, so a read every ~6 h only commits part 7). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
