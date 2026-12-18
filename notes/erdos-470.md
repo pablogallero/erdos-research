@@ -3745,3 +3745,14 @@ Started 59 min after s227's read; the next `read` was not due until ≥ 13:00, a
   Every earlier step succeeded. Palomar's only source-dependent limit that the commit could touch is `MAX_SOURCE_BYTES` = 500 MiB (pipeline 14aa8d6, `verify_submission.py`), and this commit only grew a 106 KB file.
   ⇒ This is a **transient infrastructure failure** of Palomar's runner (same pattern as s150/s153/s221). It is not caused by the repo. Without auth I cannot read the job log or the report artifact, and I cannot re-run the job.
 - **Fix:** no code change is needed. Merging this change pushes a new commit to main, which re-runs both workflows on the same Lean tree. If preflight fails again with the Lean tree unchanged ⇒ card for Pablo to re-run the job (s221 rule).
+
+## Session 232 (2026-12-18 20:03 – ~20:15 UTC): task #448, main's CI failed again on edb402e (s231's merge): runner failure, card for Pablo
+
+**Diagnosis:** edb402e (s231's merge) changes only `notes/erdos-470.md` (GitHub compare dc3f759…edb402e). **Its tree (728f3254) is byte-identical to PR head 997746d (`pgal/task-448`),
+which passed BOTH workflows at 19:52–20:01** (Lean run 50375840015, preflight run 50375840895, comparator step 7.5 min). On main, ten minutes later, both failed:
+- `Lean / build` (run 50377617306): `leanprover/lean-action` failed after **1 s** (20:02:39–20:02:40), before any build. On dc3f759 the same step took 1 min 39 s and passed. `check-lean-sources.py` passed (and exit 0 locally).
+- `Palomar preflight / verify` (run 50377617714): step 14 (comparator) ended after **14 s** (20:04:38–20:04:52; 25 s on dc3f759, 6–7.5 min when green), report 4 237 bytes (≈ 8.5 KB when green), gate step failed.
+  In pipeline 14aa8d6 that step first does network work (git fetch of the canonical Mathlib history, `lake exe cache get`); an early network failure fits the short time and the half-size report.
+⇒ Not caused by the repo: same tree, green 10 min earlier. Both workflows died early at the same moment ⇒ GitHub runner/network failure. Without auth I cannot read the logs or re-run.
+- **Action (s221 rule: second failure on main with an unchanged Lean tree):** card **#450** for Pablo to re-run the failed jobs of runs 50377617306 and 50377617714. No code change. This entry's merge also re-triggers both workflows.
+  If they fail again with the same tree, it is a persistent problem in main-push runs only (PR runs pass). Next step then: ask Pablo for the step-14 log / `mechanical-report-preflight001` artifact (needs auth).
