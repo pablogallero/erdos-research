@@ -3735,3 +3735,13 @@ Started 59 min after s227's read; the next `read` was not due until ≥ 13:00, a
 - Progress is +2 in the exponent of 5 per 6 h on both workers (s229 saw +1/+2), so it has not slowed further. ETA unchanged: a root ends its p2 = 5 branch around 5^29…5^33, so the round 3^46/3^47 ends ≈ 12-20/21; then 3^48/3^49; then 3^50 + region child 3^51 ⇒ **CLOSED ≈ 12-23, more likely ≈ 12-26**.
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (19:03). No Lean changes. No cards touched.
 **Next:** (1) owf `read` ≥ 01:00 UTC 12-19 (short session: commit part 7; when it reaches 20 000 lines, check it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 231 (2026-12-18 19:34 – ~19:40 UTC): task #447, main's CI failed on dc3f759 (transient Palomar preflight)
+
+**Diagnosis:** on dc3f759 (s230's merge) `Lean / build` is **green**. Only `Palomar preflight / verify` failed (job 155400826561, run 50371881830).
+- dc3f759 changes only `notes/data/omega6-v2-7.ck.gz`, `notes/erdos-470.md` and one line of `paper/omega6-verification.md` (GitHub compare d0270f76…dc3f7596). **No Lean, no lakefile/manifest/toolchain, no comparator.json.**
+  The same Lean tree passed both workflows on d0270f76 (13:29) and on every earlier main commit since 12-15. `scripts/check-lean-sources.py` exit 0 locally.
+- In the failed run, step 14 ("Run lake comparator and challenge provenance audit") ended after **25 s** (19:32:55–19:33:20). In the green run on d0270f76 it took **≈ 6 min**. Its report artifact is 4 243 bytes (8 538 bytes when green).
+  Every earlier step succeeded. Palomar's only source-dependent limit that the commit could touch is `MAX_SOURCE_BYTES` = 500 MiB (pipeline 14aa8d6, `verify_submission.py`), and this commit only grew a 106 KB file.
+  ⇒ This is a **transient infrastructure failure** of Palomar's runner (same pattern as s150/s153/s221). It is not caused by the repo. Without auth I cannot read the job log or the report artifact, and I cannot re-run the job.
+- **Fix:** no code change is needed. Merging this change pushes a new commit to main, which re-runs both workflows on the same Lean tree. If preflight fails again with the Lean tree unchanged ⇒ card for Pablo to re-run the job (s221 rule).
