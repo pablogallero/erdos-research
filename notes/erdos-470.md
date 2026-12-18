@@ -3687,3 +3687,14 @@ CLOSED-day checklist item can be done today at no cost: the optional s215/s217 i
   **ETA unchanged: CLOSED ≈ 12-23, more likely ≈ 12-26** if the roots keep taking ≈ 70 h.
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (18:57: 3^1…3^45 done). No Lean changes. No cards touched.
 **Next:** (1) owf `read` ≥ 00:55 UTC 12-18 (short session; nothing new is expected before ≈ 12-20 except progress, so a read every ~6 h only commits part 7). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 226 (2026-12-18 00:59 – ~01:10 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (00:59):** the `read` was due (≥ 00:55). Pablo's 12-16 priorities still hold (the contest comes first; for #470 only the owf read and the verification note), so this is a short session: read, commit the changed part, refresh the "State on" line.
+- **owf `read` 00:59:** exit 0, no FOUND/CLOSED/ERROR. Still **3^1…3^45 DONE, all nfail 0** (roots file unchanged: 45 lines). Parts 1–6 frozen and unchanged (part 6 not in the diff).
+  **Part 7 rewritten: 1 983 lines (was 1 273), 64 353 bytes** (gzip -t OK; its first 1 273 lines are byte-identical to HEAD's part 7, checked with `cmp`); 141 983 lines in total, 0 dropped. In this change.
+  `omega6_close_check.py` exit 1 (46…51 missing).
+  owf-0 on **3^46** at **5^21** (5^18 at 18:57); owf-1 on **3^47** at **5^15** (5^9 at 18:57). Both pods Running, age 7 h, 0 restarts (no redeploy since ≈ 18:00 12-17).
+- ETA unchanged: current round 3^46/3^47 ends ≈ 12-20 (a root ends its p2 = 5 branch around 5^29…5^33), then 3^48/3^49, then 3^50 + region child 3^51 ⇒ **CLOSED ≈ 12-23, more likely ≈ 12-26**.
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (00:59). No Lean changes. No cards touched.
+**Next:** (1) owf `read` ≥ 07:00 UTC 12-18 (short session: commit part 7; when it reaches 20 000 lines, check it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
