@@ -3724,3 +3724,14 @@ Started 59 min after s227's read; the next `read` was not due until ≥ 13:00, a
 - Progress has slowed (only +1/+2 in the exponent of 5 in 6 h, against +2/+4 before), presumably because the deeper levels of p2 = 5 cost more (not measured). Not a reason to revise the ETA yet: the round 3^46/3^47 ends ≈ 12-20, possibly 12-21; then 3^48/3^49; then 3^50 + region child 3^51 ⇒ **CLOSED ≈ 12-23, more likely ≈ 12-26**.
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (13:01). No Lean changes. No cards touched.
 **Next:** (1) owf `read` ≥ 19:00 UTC 12-18 (short session: commit part 7; when it reaches 20 000 lines, check it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 230 (2026-12-18 19:02 – ~19:10 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (19:02):** the `read` was due (≥ 19:00). Pablo's 12-16 priorities still hold (the contest comes first; for #470 only the owf read and the verification note), so this is a short session: read, commit the changed part, refresh the "State on" line.
+- **owf `read` 19:03:** exit 0, no FOUND/CLOSED/ERROR. Still **3^1…3^45 DONE, all nfail 0** (roots file unchanged: 45 lines). Parts 1–6 frozen and unchanged (`git diff --quiet`).
+  **Part 7 rewritten: 3 010 lines (was 2 699), 105 936 bytes** (gzip -t OK; its first 2 699 lines are byte-identical to HEAD's part 7, `cmp`); 143 010 lines in total, 0 dropped. In this change.
+  `omega6_close_check.py` exit 1 (46…51 missing).
+  owf-0 on **3^46** at **5^26** (5^24 at 13:01); owf-1 on **3^47** at **5^23** (5^21 at 13:01). Both pods Running, age 1 d, 0 restarts (no redeploy since ≈ 18:00 12-17).
+- Progress is +2 in the exponent of 5 per 6 h on both workers (s229 saw +1/+2), so it has not slowed further. ETA unchanged: a root ends its p2 = 5 branch around 5^29…5^33, so the round 3^46/3^47 ends ≈ 12-20/21; then 3^48/3^49; then 3^50 + region child 3^51 ⇒ **CLOSED ≈ 12-23, more likely ≈ 12-26**.
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (19:03). No Lean changes. No cards touched.
+**Next:** (1) owf `read` ≥ 01:00 UTC 12-19 (short session: commit part 7; when it reaches 20 000 lines, check it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
