@@ -3773,3 +3773,16 @@ Started 59 min after s227's read; the next `read` was not due until ≥ 13:00, a
   **Card #450 CLOSED (cancelled: no longer needed).** The s232 rule still applies: never merge notes-only commits to "fix" CI.
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (07:06). No Lean changes.
 **Next:** (1) owf `read` ≥ 13:00 UTC 12-19 (short session: commit part 7; when it reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 235 (2026-12-19 13:08 – ~13:15 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (13:08):** the `read` was due (≥ 13:00). Pablo's 12-16 priorities still hold (the contest comes first; for #470 only the owf read and the verification note), so this is a short session: read, commit the changed part, refresh the "State on" line.
+- **owf `read` 13:08:** exit 0, no FOUND/CLOSED/ERROR. Still **3^1…3^45 DONE, all nfail 0** (roots file unchanged). Parts 1–6 frozen and unchanged (`git diff` touches only part 7).
+  **Part 7 rewritten: 3 570 lines (was 3 408), 129 999 bytes** (gzip -t OK; its first 3 408 lines are byte-identical to HEAD's part 7, `cmp`); 143 570 lines in total, 0 dropped. In this change.
+  `omega6_close_check.py` exit 1 (46…51 missing).
+  owf-0 on **3^46** at **5^29** (5^28 at 07:06); owf-1 on **3^47** at **5^27** (5^26 at 07:06).
+- Slower than the previous 6 h: +1 level on each worker, and +162 checkpoint lines (the previous 6 h added +234). With the finished roots ending p2 = 5 at 5^30–5^31, owf-0 has ≈ 2 levels left and owf-1 ≈ 4.
+  Round 3^46/3^47 ends ≈ 12-20/21. ETA unchanged: **CLOSED ≈ 12-23, more likely ≈ 12-26**.
+- Main CI green on s234's merge 807eb09 (Lean 50460514770 + preflight 50460515087 success).
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (13:08). No Lean changes.
+**Next:** (1) owf `read` ≥ 19:00 UTC 12-19 (short session: commit part 7; when it reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
