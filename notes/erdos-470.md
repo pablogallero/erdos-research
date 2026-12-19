@@ -3759,3 +3759,17 @@ Started 59 min after s227's read; the next `read` was not due until ≥ 13:00, a
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (01:04). No Lean changes.
 - Main CI: card #450 (re-run of the failed jobs on edb402e) is still open, and no re-run has appeared (`actions/runs?branch=main`). This change is the routine data commit of a read, **not** an attempt to fix CI (s232 rule). If main fails again on this merge with the Lean tree unchanged, that is the same open issue of #450: do not re-diagnose without the logs.
 **Next:** (1) owf `read` ≥ 07:00 UTC 12-19 (short session: commit part 7; when it reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 234 (2026-12-19 07:06 – ~07:15 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (07:06):** the `read` was due (≥ 07:00). Pablo's 12-16 priorities still hold (the contest comes first; for #470 only the owf read and the verification note), so this is a short session: read, commit the changed part, refresh the "State on" line.
+- **owf `read` 07:06:** exit 0, no FOUND/CLOSED/ERROR. Still **3^1…3^45 DONE, all nfail 0** (roots file unchanged). Parts 1–6 frozen and unchanged (`git diff` touches only part 7).
+  **Part 7 rewritten: 3 408 lines (was 3 174), 122 783 bytes** (gzip -t OK; its first 3 174 lines are byte-identical to HEAD's part 7, `cmp`); 143 408 lines in total, 0 dropped. In this change.
+  `omega6_close_check.py` exit 1 (46…51 missing).
+  owf-0 on **3^46** at **5^28** (5^27 at 01:04); owf-1 on **3^47** at **5^26** (5^24 at 01:04).
+- Faster than the previous 6 h: +1 level on owf-0, +2 on owf-1, and +234 checkpoint lines (the previous 6 h added +164). With the finished roots ending p2 = 5 at 5^30–5^31, owf-0 has ≈ 3 levels left and owf-1 ≈ 5.
+  Round 3^46/3^47 ends ≈ 12-20/21. ETA unchanged: **CLOSED ≈ 12-23, more likely ≈ 12-26**.
+- **Main CI is green again:** s233's merge 4cb6d8e passed both workflows (Lean run 50425858434, Palomar preflight run 50425858912). So the failures on dc3f759/edb402e were transient runner failures, as suspected.
+  **Card #450 CLOSED (cancelled: no longer needed).** The s232 rule still applies: never merge notes-only commits to "fix" CI.
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (07:06). No Lean changes.
+**Next:** (1) owf `read` ≥ 13:00 UTC 12-19 (short session: commit part 7; when it reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
