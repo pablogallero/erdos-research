@@ -3745,3 +3745,17 @@ Started 59 min after s227's read; the next `read` was not due until ≥ 13:00, a
   Every earlier step succeeded. Palomar's only source-dependent limit that the commit could touch is `MAX_SOURCE_BYTES` = 500 MiB (pipeline 14aa8d6, `verify_submission.py`), and this commit only grew a 106 KB file.
   ⇒ This is a **transient infrastructure failure** of Palomar's runner (same pattern as s150/s153/s221). It is not caused by the repo. Without auth I cannot read the job log or the report artifact, and I cannot re-run the job.
 - **Fix:** no code change is needed. Merging this change pushes a new commit to main, which re-runs both workflows on the same Lean tree. If preflight fails again with the Lean tree unchanged ⇒ card for Pablo to re-run the job (s221 rule).
+
+## Session 233 (2026-12-19 01:04 – ~01:15 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (01:04):** the `read` was due (≥ 01:00). Pablo's 12-16 priorities still hold (the contest comes first; for #470 only the owf read and the verification note), so this is a short session: read, commit the changed part, refresh the "State on" line.
+- **owf `read` 01:04:** exit 0, no FOUND/CLOSED/ERROR. Still **3^1…3^45 DONE, all nfail 0** (roots file unchanged: 45 lines). Parts 1–6 frozen and unchanged (`git diff` touches only part 7).
+  **Part 7 rewritten: 3 174 lines (was 3 010), 112 852 bytes** (gzip -t OK; its first 3 010 lines are byte-identical to HEAD's part 7, `cmp`); 143 174 lines in total, 0 dropped. In this change.
+  `omega6_close_check.py` exit 1 (46…51 missing).
+  owf-0 on **3^46** at **5^27** (5^26 at 19:03); owf-1 on **3^47** at **5^24** (5^23 at 19:03). Both pods Running, age 1 d, 0 restarts.
+- Progress slowed again: +1 in the exponent of 5 per 6 h on both workers (s230 saw +2), and +164 checkpoint lines (the previous 6 h added +311). The finished roots 3^41, 3^42, 3^44 and 3^45 ended their p2 = 5 branch at 5^31, 5^30, 5^31 and 5^31
+  (max exponent of 5 in their checkpoint lines). So owf-0 has ≈ 4 levels left and owf-1 ≈ 7. At +1…+2 levels per 6 h, the round 3^46/3^47 ends ≈ 12-20/21 (owf-1 is later). After it come 3^48/3^49, then 3^50 + region child 3^51.
+  ETA unchanged: **CLOSED ≈ 12-23, more likely ≈ 12-26**. The deeper levels presumably cost more; I did not measure this.
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (01:04). No Lean changes.
+- Main CI: card #450 (re-run of the failed jobs on edb402e) is still open, and no re-run has appeared (`actions/runs?branch=main`). This change is the routine data commit of a read, **not** an attempt to fix CI (s232 rule). If main fails again on this merge with the Lean tree unchanged, that is the same open issue of #450: do not re-diagnose without the logs.
+**Next:** (1) owf `read` ≥ 07:00 UTC 12-19 (short session: commit part 7; when it reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
