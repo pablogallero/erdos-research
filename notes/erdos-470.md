@@ -3812,3 +3812,15 @@ Started 59 min after s227's read; the next `read` was not due until ≥ 13:00, a
 - Main CI green on s236's merge 05800ca (Lean 50530779082 + preflight 50530779381 success).
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (01:12). No Lean changes.
 **Next:** (1) owf `read` ≥ 07:10 UTC 12-20 (short session: commit part 7; root 3^46 may finish ⇒ check the roots file gains `46 DONE … nfail 0` and owf-0 claims 3^48; when part 7 reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 238 (2026-12-20 07:13 – ~07:25 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (07:13):** the `read` was due (≥ 07:10). Pablo's 12-16 priorities still hold (the contest comes first; for #470 only the owf read and the verification note), so this is a short session: read, commit the changed part, refresh the "State on" line.
+- **owf `read` 07:13:** exit 0, no FOUND/CLOSED/ERROR. **Root 3^46 DONE (2026-12-20 01:47:02, nfail 0**; n = 67 471 601, fam 36 006 691, qchk 11 015 077, star 13 109 929, skip 102) ⇒ **3^1…3^46 DONE, all nfail 0**; the roots file gains that one line (in this change).
+  owf-0 then claimed **3^48** (at 5^12 at 07:13); owf-1 still on **3^47** at **5^29** (unchanged since 01:12, deep 17^15/257^5 subtree).
+  Parts 1–6 frozen and unchanged (`git diff` touches only part 7 and the roots file). **Part 7 rewritten: 5 841 lines (was 3 805), 203 555 bytes** (gzip -t OK on all parts; its first 3 805 lines are byte-identical to HEAD's part 7, `cmp`); 145 841 lines in total, 0 dropped. In this change.
+  `omega6_close_check.py` exit 1 (47…51 missing).
+- Health: owf-0/owf-1 pods 2 d old, 0 restarts (`mcp__cluster__listar`). Main CI green on s237's merge a3a8fbd (Lean + Palomar preflight success).
+- **ETA revised:** root times now ≈ 67–73 h each (3^44 ≈ 71 h, 3^46 ≈ 67 h; 3^47 at ≈ 63 h with ≈ 2 levels left). Still to run: 3^47 (ends ≈ 12-20/21), 3^48 (≈ 12-23), then 3^49, 3^50 and region child 3^51 (two more rounds) ⇒ **CLOSED most likely ≈ 12-26/27**; 12-23 only if 3^48…3^51 turn out small (as 3^37…3^39 were).
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (07:13: 3^1…3^46 done, 3^47/3^48 under way, 3^49…3^51 to run). No Lean changes.
+**Next:** (1) owf `read` ≥ 13:15 UTC 12-20 (short session: commit part 7; root 3^47 may finish ⇒ check `47 DONE … nfail 0` and owf-1 claims 3^49; when part 7 reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-26/27): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
