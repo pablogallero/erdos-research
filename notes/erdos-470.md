@@ -3824,3 +3824,15 @@ Started 59 min after s227's read; the next `read` was not due until ≥ 13:00, a
 - **ETA revised:** root times now ≈ 67–73 h each (3^44 ≈ 71 h, 3^46 ≈ 67 h; 3^47 at ≈ 63 h with ≈ 2 levels left). Still to run: 3^47 (ends ≈ 12-20/21), 3^48 (≈ 12-23), then 3^49, 3^50 and region child 3^51 (two more rounds) ⇒ **CLOSED most likely ≈ 12-26/27**; 12-23 only if 3^48…3^51 turn out small (as 3^37…3^39 were).
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (07:13: 3^1…3^46 done, 3^47/3^48 under way, 3^49…3^51 to run). No Lean changes.
 **Next:** (1) owf `read` ≥ 13:15 UTC 12-20 (short session: commit part 7; root 3^47 may finish ⇒ check `47 DONE … nfail 0` and owf-1 claims 3^49; when part 7 reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-26/27): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 239 (2026-12-20 13:16 – ~13:25 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (13:16):** the `read` was due (≥ 13:15). Pablo's 12-16 priorities still apply (the contest comes first; for #470 only the owf read and the verification note), so this session is short: read, commit the changed part, refresh the "State on" line.
+- **owf `read` 13:16:** exit 0, no FOUND/CLOSED/ERROR. No new root finished: **3^1…3^46 DONE, all nfail 0** (roots file unchanged). owf-1 on **3^47** now at **5^30** (was 5^29 at 07:13; 113 M numbers; finished roots end their p2 = 5 branch at 5^30–5^31 ⇒ 3^47 should end soon);
+  owf-0 on **3^48** at 5^17 (74 M numbers; was 5^12).
+  Parts 1–6 frozen and unchanged (`git diff` touches only part 7). **Part 7 rewritten: 6 305 lines (was 5 841), 222 064 bytes** (gzip -t OK; its first 5 841 lines are byte-identical to HEAD's part 7, `cmp`); 146 305 lines in total, 0 dropped. In this change.
+  `omega6_close_check.py` exit 1 (47…51 missing).
+- Health: owf-0/owf-1 pods 2 d old, 0 restarts (`mcp__cluster__listar`).
+- ETA unchanged: CLOSED most likely ≈ 12-26/27.
+- `paper/omega6-verification.md`: only its "State on" time was refreshed (13:16; the content is the same). No Lean changes.
+**Next:** (1) owf `read` ≥ 19:15 UTC 12-20 (short session: commit part 7 + roots file; expect `47 DONE … nfail 0` and owf-1 claiming 3^49; when part 7 reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-26/27): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
