@@ -5,7 +5,7 @@
 > (closing check: `python3 -I scripts/omega6_close_check.py --table`). Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com)
 > or sent anywhere without Pablo's approval. Authorship and the wording on AI assistance are Pablo's decision.
 >
-> **State on 2026-12-19 (19:10 UTC):** our search has finished roots `3^1 … 3^45` with no failure; `3^46` and `3^47` are under way, and `3^48 … 3^51` are still to run (expected end ≈ 2026-12-23, possibly a few days later). Kawane's own verifier has been
+> **State on 2026-12-20 (01:12 UTC):** our search has finished roots `3^1 … 3^45` with no failure; `3^46` and `3^47` are under way, and `3^48 … 3^51` are still to run (expected end ≈ 2026-12-23, possibly a few days later). Kawane's own verifier has been
 > re-run in full (all counters equal to the published ones). Before finishing: re-run the literature check (arXiv, zbMATH, OpenAlex, erdosproblems #470)
 > and re-sample the final checkpoint (§5.4).
 
