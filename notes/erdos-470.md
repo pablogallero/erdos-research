@@ -3836,3 +3836,14 @@ Started 59 min after s227's read; the next `read` was not due until ≥ 13:00, a
 - ETA unchanged: CLOSED most likely ≈ 12-26/27.
 - `paper/omega6-verification.md`: only its "State on" time was refreshed (13:16; the content is the same). No Lean changes.
 **Next:** (1) owf `read` ≥ 19:15 UTC 12-20 (short session: commit part 7 + roots file; expect `47 DONE … nfail 0` and owf-1 claiming 3^49; when part 7 reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-26/27): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 240 (2026-12-20 19:17 – ~19:25 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (19:17):** the `read` was due (≥ 19:15). Pablo's 12-16 priorities still apply (the contest comes first; for #470 only the owf read and the verification note), so this session is short: read, commit the changed part, refresh the "State on" line.
+- **owf `read` 19:17:** exit 0, no FOUND/CLOSED/ERROR. **Root 3^47 DONE (2026-12-20 16:08:36, nfail 0; n = 115 856 167, skip 57)** ⇒ **3^1…3^47 DONE, all nfail 0**. owf-1 claimed **3^49** (at 5^10, 39 M numbers); owf-0 on **3^48** at 5^20 (88 M numbers; was 5^17).
+  Parts 1–6 frozen and unchanged (`git diff` touches only part 7 and the roots file). **Part 7 rewritten: 8 401 lines (was 6 305), 288 244 bytes** (gzip -t OK; its first 6 305 lines are byte-identical to HEAD's part 7, `cmp`); 148 401 lines in total, 0 dropped. In this change, with `omega6-v2-roots.txt` (+1 line: 47 DONE).
+  `omega6_close_check.py` exit 1 (48…51 missing).
+- Health: owf-0/owf-1 pods 3 d old, 0 restarts (`mcp__cluster__listar`).
+- ETA: 3^47 took ≈ 72 h (claimed ≈ 12-17 16:10). 3^48 (from ≈ 12-20 01:47) ⇒ ≈ 12-23 01:00; 3^49 (from 12-20 16:08) ⇒ ≈ 12-23 16:00; then 3^50 ⇒ ≈ 12-26 00:00 and 3^51 ⇒ ≈ 12-26 16:00. **CLOSED most likely ≈ 12-26** (12-27 if the last roots are slower).
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (19:17; 3^47 done, 3^48/3^49 running, 3^50/3^51 to run). No Lean changes.
+**Next:** (1) owf `read` ≥ 01:15 UTC 12-21 (short session: commit part 7; when part 7 reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
