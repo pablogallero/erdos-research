@@ -3799,3 +3799,16 @@ Started 59 min after s227's read; the next `read` was not due until ≥ 13:00, a
 - Main CI green on s235's merge c7c9d02 (Lean 50493822634 + preflight 50493822857 success).
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (19:10). No Lean changes.
 **Next:** (1) owf `read` ≥ 01:10 UTC 12-20 (short session: commit part 7; root 3^46 may finish ⇒ check the roots file gains `46 DONE … nfail 0` and owf-0 claims 3^48; when part 7 reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 237 (2026-12-20 01:12 – ~01:20 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (01:12):** the `read` was due (≥ 01:10). Pablo's 12-16 priorities still hold (the contest comes first; for #470 only the owf read and the verification note), so this is a short session: read, commit the changed part, refresh the "State on" line.
+- **owf `read` 01:12:** exit 0, no FOUND/CLOSED/ERROR. Still **3^1…3^45 DONE, all nfail 0** (roots file unchanged; 3^46 not finished yet). Parts 1–6 frozen and unchanged (`git diff` touches only part 7).
+  **Part 7 rewritten: 3 805 lines (was 3 720), 140 048 bytes** (gzip -t OK on all parts; its first 3 720 lines are byte-identical to HEAD's part 7, `cmp`); 143 805 lines in total, 0 dropped. In this change.
+  `omega6_close_check.py` exit 1 (46…51 missing).
+  owf-0 on **3^46** still at **5^30** (17^15 branch); owf-1 on **3^47** at **5^29** (5^28 at 19:10).
+- Slower: +85 checkpoint lines in 6 h (previous: +150), +0/+1 levels. Not a restart: both owf pods 2 d old, 0 restarts (`mcp__cluster__listar`). The deep p2 = 5 levels just have heavier subtrees.
+  Finished roots end p2 = 5 at 5^30–5^31 ⇒ owf-0 ≈ 0–1 level left, owf-1 ≈ 2. Round 3^46/3^47 ends ≈ 12-20/21. ETA unchanged: **CLOSED ≈ 12-23, more likely ≈ 12-26**.
+- Main CI green on s236's merge 05800ca (Lean 50530779082 + preflight 50530779381 success).
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (01:12). No Lean changes.
+**Next:** (1) owf `read` ≥ 07:10 UTC 12-20 (short session: commit part 7; root 3^46 may finish ⇒ check the roots file gains `46 DONE … nfail 0` and owf-0 claims 3^48; when part 7 reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-23/26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
