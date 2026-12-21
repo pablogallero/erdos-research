@@ -3927,3 +3927,9 @@ Minimal change: commit the changed part, refresh the "State on" line, re-check t
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (19:40). No Lean changes (the Lean tree is main's).
 **Next:** (1) owf `read` ≥ 01:40 UTC 12-22 (commit part 7; when it reaches 20 000 lines, check that it froze exactly and part 8 opened). 3^48 is expected ≈ 12-23 03:00–05:00: then check `48 DONE … nfail 0` and that owf-0 claims 3^50.
 (2) CLOSED day ≈ 12-26: checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the `3^48 … 3^51` row plus the total, re-run the literature check, tell Pablo (draft only). (3) Nothing else on #470 until then. If #313 is answered (a)/(b): LT-gl.
+
+## Session 247 (2026-12-21 20:40 – ~21:05 UTC): no #470 work (read not due); Erdős #307 reconnaissance
+
+The next owf `read` is due ≥ 01:40 UTC 12-22, so this session read nothing and changed nothing on #470. Pablo's new pick (#307, 12-21 20:43) was reconnoitred instead:
+`notes/erdos-307.md` (verdict: do not search; crowded, and the heuristic expected count is ≈ 10^−88·log X), `notes/new-line-evaluation.md` (s247), Lean `ErdosResearch/Erdos307Rigidity.lean` (Extra).
+**Next for #470: unchanged** (see s246): read ≥ 01:40 UTC 12-22; CLOSED ≈ 12-26.

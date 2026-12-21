@@ -76,3 +76,4 @@ public import ErdosResearch.CoprimeThreeSeven
 public import ErdosResearch.CoprimeThreeSevenCert
 public import ErdosResearch.CoprimeThreeSevenCertData
 public import ErdosResearch.CoprimeThreeSevenFinal
+public import ErdosResearch.Erdos307Rigidity

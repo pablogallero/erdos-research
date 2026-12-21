@@ -97,3 +97,4 @@ Sums: everything 1804 s; default build without OddWeirdPlans **1333 s**; the mod
 - Session 213 (2026-12-15): `ErdosResearch/CoprimeThreeSevenCert.lean` (Extra, `ichk_sound`) 19 s; `ErdosResearch/CoprimeThreeSevenCertData.lean` (Extra, generated certificates, 46 KB) 33 s;
   `ErdosResearch/CoprimeThreeSevenFinal.lean` (Extra: `ichk23…37` by `decide +kernel`, assembly) 24 s (kernel ≈ 2.6 s for q = 23 + 37). `chk23` removed from `CoprimeThreeSeven.lean` (≈ 9 s CPU less).
   `lake build ErdosResearchExtra` OK (9 125 jobs). Default build unchanged.
+- Session 247 (2026-12-21): `ErdosResearch/Erdos307Rigidity.lean` (Extra, Erdős #307 rigidity) `lake env lean` ≈ 30 s wall including the Mathlib load. Default build unchanged.

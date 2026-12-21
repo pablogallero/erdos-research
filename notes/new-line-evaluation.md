@@ -98,3 +98,15 @@ Also looked at today: **#825** (abundancy bound for weird numbers, solved by Lar
 (KStar "working on formalising", Aristotle runs, Larsen's own system), and circle-method formalisation is heavy ⇒ not for us.
 **Decision:** no new line opened today. #313 is still unanswered, and no other option scored better than in s184–s185. Sessions until owf is CLOSED (≈ 12-26) stay short: the `read` every ~6 h and the note. Revisit when the note is closed,
 or earlier if Pablo answers #313.
+
+## Session 247 (2026-12-21): #307 (Pablo's pick), #848, #672 and the remaining verifiable/falsifiable entries
+
+Pablo (12-21 20:43) chose **#307** as the next problem, with an honesty clause. Reconnaissance in `notes/erdos-307.md`. Verdict: **do not search**.
+A large group is active on it: Bonfioli with Claude, plus Bado, Royce, Qiao and Wang (≈150 Lean files, ≥ 60 primes machine-checked, level 61 partly closed, last commit 12-17).
+The coprime variant without 1 was solved by Phillips's agents (Palomar). The heuristic expected count is ≈ 10^−88·log X: Bonfioli's model, and our own Rankin bound
+(`scripts/erdos307/heuristic_rankin.py`) gives ≤ 10^−88.4·∏(1+2/p).
+Pablo's alternatives: **#848**: the finite gap is [small N, 2.64·10^17] after the GPT-5.4 explicit-threshold work, so it is an analytic problem and not a computation; crowded.
+**#672**: page edited 12-21 with a claimed proof for all k ≥ 4; modular methods. Both ⇒ no.
+Also read today the entries with status verifiable/falsifiable/decidable that s184–s185 had skipped (107, 114, 701, 723, 835, 982, 1020, 1041, 1082, 1160): all famous, crowded or claimed.
+**With s184–s185 this exhausts every Erdős entry with those statuses.** Lean done anyway (cheap, and it backs the note): `ErdosResearch/Erdos307Rigidity.lean` (Extra).
+Recommendation unchanged since s184: close #470; then LanguageTool-gl if #313 is answered (a)/(b).
