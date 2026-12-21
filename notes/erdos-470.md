@@ -3869,3 +3869,21 @@ Started 59 min after s227's read; the next `read` was not due until ≥ 13:00, a
 - ETA unchanged: finished roots end their p2 = 5 branch at 5^30–5^31, so 3^48 (5^24 after ≈ 29.5 h) ⇒ ≈ 12-23; 3^49 ⇒ ≈ 12-23 16:00; then 3^50 and 3^51 ⇒ **CLOSED most likely ≈ 12-26** (12-27 if the last roots are slower).
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (07:21). No Lean changes.
 **Next:** (1) owf `read` ≥ 13:20 UTC 12-21 (short session: commit part 7; when part 7 reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 243 (2026-12-21 08:29 – ~08:40 UTC): first session after the contest; no read due; note table brought up to 3^47
+
+**Decision (08:29):** Pablo (12-21): the contest is delivered and normal sessions resume. For #470 his priorities are unchanged: owf finishes 3^48…3^51 on its own, no option H, and the note gets closed once owf is CLOSED. The last `read` was at 07:21, so none is due before ≥ 13:20, and I did **not** run one (once every ~6 h).
+Before choosing work I re-checked whether anything on #470 is worth doing before CLOSED:
+- **Deep-root spot-check now (3^46/3^47)?** No. s214 showed every EMAX ≤ 2 slice of deep roots is empty (the primitivity window is ≈ 10^-21 wide), so it would test nothing. The CLOSED-day draw (seed 210) stays as planned.
+- **`E* = 51` in Lean (to take the last computation out of the trust base of the region step)?** No. Already judged in s162 (52.8 M nodes); near the witness `5^5·17^7·251·570407·3235871116301` the window is ≈ 2·10^-25 wide, so an interval certificate would not be much smaller.
+- **Full Lean proof of ω ≥ 7 (would make #470 a Palomar candidate)?** No. Kawane's run has 4.2 M depth-5 nodes, 11.7 M Pareto leaves and 455 k concrete checks, and owf has ~10^8 numbers per deep root. Either certificate would be GB-sized, far beyond the 1 MB/5 MB repo limits and the kernel budget. Parked (as in s88).
+- **Liddy–Riedl original (the note's open "check before submission")?** Still unreachable: ideaexchange.uakron.edu, core.ac.uk, doi.org, web.archive.org and scholar.archive.org all give 000. The Semantic Scholar API answers 429 (rate limit); it only has metadata.
+**Done:**
+- **Literature re-check (for the note):** erdosproblems.com/470 page and forum thread are unchanged (last edited 2026-01-18, still cite Liddy–Riedl `ω ≥ 6` and Fang `10^21`; 2 old comments; "currently working on: Tomodovodoo"; 0 proof claims).
+  The arXiv API (newest results for "weird number(s)") returns nothing new since Hisamoto, arXiv:2607.25278 (2026-07-28, about high abundancy, which is #825 territory and not about ω). zbMATH is unreachable (000), so it was not checked.
+- **`paper/omega6-verification.md` §4 table:** the closed row now covers `3^1 … 3^47` (**4 281 588 747** nodes = 4 073 308 512 + roots 44…47: 8 825 650 + 16 126 817 + 67 471 601 + 115 856 167; matches `omega6_close_check.py --table`, which sums its groups to the same total).
+  The placeholder row is now `3^48 … 3^51`. In the "State on" line, a line with the date of this literature check was added. The working log `paper/omega6-draft.md` is left as it is (history).
+- `omega6_close_check.py --table`: exit 0 for the table; route A still missing 48…51. Health: owf-0/owf-1 3 d old, 0 restarts. The egress pod was redeployed ≈ 08:23. **huggingface.co now answers 200** (it was 000 on 12-10). See `notes/new-line-evaluation.md` s243.
+- No Lean changes (the Lean tree is main's).
+**Next:** (1) owf `read` ≥ 13:20 UTC 12-21 (commit part 7; when part 7 reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-26): checklist s198 (+ s209/s210), re-sample the final checkpoint,
+fill the [CLOSED] placeholders (§4 now only needs the `3^48 … 3^51` row plus the total), re-run the literature check, then tell Pablo (draft only). (3) Nothing else on #470 until then.

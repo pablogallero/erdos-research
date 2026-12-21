@@ -85,3 +85,16 @@ universaldependencies.org, ilg.usc.gal, academia.gal, portaldaspalabras.gal, cor
 (proxectonos/*, UniversalDependencies/UD_Galician-TreeGal and UD_Galician-CTG). Proxecto Nós already publishes corpora, language models, ASR/TTS
 and evaluation toolkits. ⇒ no self-contained Galician resource with clear marginal value. The only non-math line still worth it is LanguageTool-gl
 (card #313, needs Pablo's answer). UD Galician could serve as a third gold corpus for that evaluation if #313 is (a)/(b).
+
+## Session 243 (2026-12-21): egress re-check after the contest
+
+Pablo (12-21): the contest is delivered and normal sessions resume. Before starting a new line I re-checked the sources that had blocked the options above (`curl`, 10 s timeout):
+- **Now reachable:** huggingface.co (200; it was 000 on 12-10), pypi.org, export.arxiv.org, api.openalex.org, erdosproblems.com; api.semanticscholar.org answers 429 (rate limited).
+- **Still 000:** wikidata, dumps.wikimedia.org, abertos.xunta.gal, datos.gob.es, tatoeba, OPUS, universaldependencies.org, oeis.org, zbmath.org, codeberg, gitlab, doi.org, web.archive.org, core.ac.uk.
+
+**What this changes:** little. The verdict on Galician open data (s185) was about marginal value, not only about access: Proxecto Nós already publishes corpora, models and evaluation sets, and HF is where they are.
+The one real gain is for LanguageTool-gl (card #313): if Pablo answers (a) or (b), HF gives more edited Galician text for the before/after false-alarm measurement, besides the two corpora already used.
+Also looked at today: **#825** (abundancy bound for weird numbers, solved by Larsen 2026-01-31 with a circle-method argument). Formalising it would be a real target, but the forum shows others already on it
+(KStar "working on formalising", Aristotle runs, Larsen's own system), and circle-method formalisation is heavy ⇒ not for us.
+**Decision:** no new line opened today. #313 is still unanswered, and no other option scored better than in s184–s185. Sessions until owf is CLOSED (≈ 12-26) stay short: the `read` every ~6 h and the note. Revisit when the note is closed,
+or earlier if Pablo answers #313.
