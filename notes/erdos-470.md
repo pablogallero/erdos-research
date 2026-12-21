@@ -3902,3 +3902,12 @@ Minimal change: commit the changed part, refresh the "State on" line, notes.
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (13:36). No Lean changes (the Lean tree is main's; main CI is green on 8cdff4c).
 **Next:** (1) owf `read` ≥ 19:35 UTC 12-21 (commit part 7; when it reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the `3^48 … 3^51` row plus the total, re-run the literature check, tell Pablo (draft only).
 (3) Nothing else on #470 until then. If #313 is answered (a)/(b): LT-gl.
+
+## Session 245 (2026-12-21 14:38 – ~14:45 UTC): nothing due; objective paused until the next read
+
+**Decision (14:38):** the last `read` was at 13:36 (s244), so the next one is due ≥ 19:35. I did not run one early: the rule is once every ~6 h. #313 is still open on the board (unanswered), so there is no LT-gl work.
+The s243 re-check (`notes/new-line-evaluation.md`) still holds, and nothing has changed since then: no new line scores better, and the CLOSED-day material is ready. The only placeholders left in `paper/omega6-verification.md` are the theorem's "[CLOSED]" and the §4 `3^48 … 3^51` row. `make_strat_input.py` and `omega6_close_check.py --table` were already exercised.
+⇒ As in s228, this is a notes-only change, and the objective is paused until the read is due (≈ 5 h, or earlier if Pablo touches #313).
+- Health (read-only `mcp__cluster__listar`, 14:40): owf-0 Running (4 h, 0 restarts; recreated ≈ 10:30, see s244), owf-1 Running (3 d, 0 restarts). No Lean changes.
+**Next:** (1) owf `read` ≥ 19:35 UTC 12-21 (commit part 7; when it reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day ≈ 12-26: checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the `3^48 … 3^51` row plus the total, re-run the literature check, then tell Pablo (draft only).
+(3) Nothing else on #470 until then. If #313 is answered (a)/(b): LT-gl.
