@@ -3911,3 +3911,19 @@ The s243 re-check (`notes/new-line-evaluation.md`) still holds, and nothing has 
 - Health (read-only `mcp__cluster__listar`, 14:40): owf-0 Running (4 h, 0 restarts; recreated ≈ 10:30, see s244), owf-1 Running (3 d, 0 restarts). No Lean changes.
 **Next:** (1) owf `read` ≥ 19:35 UTC 12-21 (commit part 7; when it reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day ≈ 12-26: checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the `3^48 … 3^51` row plus the total, re-run the literature check, then tell Pablo (draft only).
 (3) Nothing else on #470 until then. If #313 is answered (a)/(b): LT-gl.
+
+## Session 246 (2026-12-21 19:39 – ~19:50 UTC): owf read (exit 0, no new root); ETA re-checked per 5-exponent
+
+**Decision (19:39):** the `read` was due (≥ 19:35; last one at 13:36, s244). The s243 decision still holds: until owf is CLOSED, sessions are short (the `read` every ~6 h and the note). #313 is still open on the board (unanswered), so there is no LT-gl work.
+Minimal change: commit the changed part, refresh the "State on" line, re-check the ETA, notes.
+**Done:**
+- **owf `read` 19:40:** exit 0, no FOUND/CLOSED/ERROR; roots 3^1…3^47 DONE (nfail 0), no new root since s240 (roots file unchanged, 47 lines). owf-0 is on 3^48 (at 5^26, 17^9, 257^6; 9.8 M nodes since its 10:30 restart), owf-1 on 3^49 (at 5^23; 100 M nodes; it was at 5^21 at 13:36).
+  Parts 1–6 frozen ("frozen prefix OK", 0 dropped lines). Part 7 is rewritten: 9 589 → 9 893 lines (149 893 in total), 349 992 bytes. Checked by hand that HEAD's part 7 is a byte-exact prefix of the new one (`cmp` OK).
+  `omega6_close_check.py`: exit 1 (route A is missing 48…51).
+- **ETA re-check by 5-exponent:** the old reads give, for finished roots, the time from reaching a given `5^k` to DONE: 3^46 went from 5^26 (≈ 12-18 19:03) to DONE (12-20 01:47) in ≈ 31 h, and 3^47 from 5^26 (12-19 07:06) to DONE (12-20 16:08) in ≈ 33 h. 3^47 also went from 5^23 (12-18 19:03) to DONE in ≈ 45 h.
+  So 3^48 (5^26 now) should finish ≈ 12-23 03:00–05:00, and 3^49 (5^23 now) ≈ 12-23 16:30. Add ≈ 72 h for each of 3^50 and 3^51 ⇒ **CLOSED ≈ 2026-12-26 (evening), 12-27 if slower**. This matches s240's ETA, which is unchanged.
+  Also: the checkpoint has exactly 3 447 lines for each of the finished roots 3^46 and 3^47 (the branch structure does not depend on the root). 3^48 has 2 226 of them so far, and 3^49 has 1 978. Lines are not proportional to time, because high exponents are slower, so this only shows progress and is not an ETA.
+- **Health (read-only `mcp__cluster__listar`, 19:40):** owf-0 Running (9 h, 0 restarts; recreated ≈ 10:30, see s244), owf-1 Running (4 d, 0 restarts). Outside this task: pgal-web shows an OOMKilled restart at 19:29:48 and is Running/ready again. I did not act on it (not part of this objective; it is reported in the session summary).
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (19:40). No Lean changes (the Lean tree is main's).
+**Next:** (1) owf `read` ≥ 01:40 UTC 12-22 (commit part 7; when it reaches 20 000 lines, check that it froze exactly and part 8 opened). 3^48 is expected ≈ 12-23 03:00–05:00: then check `48 DONE … nfail 0` and that owf-0 claims 3^50.
+(2) CLOSED day ≈ 12-26: checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the `3^48 … 3^51` row plus the total, re-run the literature check, tell Pablo (draft only). (3) Nothing else on #470 until then. If #313 is answered (a)/(b): LT-gl.
