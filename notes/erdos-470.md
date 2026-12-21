@@ -3858,3 +3858,14 @@ Started 59 min after s227's read; the next `read` was not due until ≥ 13:00, a
 - ETA unchanged: finished roots end their p2 = 5 branch at 5^30–5^31, so 3^48 (5^22 after ≈ 23.5 h) ⇒ ≈ 12-23; 3^49 ⇒ ≈ 12-23 16:00; then 3^50 and 3^51 ⇒ **CLOSED most likely ≈ 12-26** (12-27 if the last roots are slower).
 - `paper/omega6-verification.md`: only its "State on" line was refreshed (01:19). No Lean changes.
 **Next:** (1) owf `read` ≥ 07:20 UTC 12-21 (short session: commit part 7; when part 7 reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 242 (2026-12-21 07:21 – ~07:30 UTC): owf read only (short session, Pablo's 12-16 priorities)
+
+**Decision (07:21):** the `read` was due (≥ 07:20). Pablo's 12-16 priorities still apply (the contest comes first; for #470 only the owf read and the verification note), so this session is short: read, commit the changed part, refresh the "State on" line.
+- **owf `read` 07:21:** exit 0, no FOUND/CLOSED/ERROR. No new root: **3^1…3^47 DONE, all nfail 0** (roots file unchanged). owf-0 on **3^48** at 5^24 (105.6 M numbers; was 5^22 / 98 M at 01:19), owf-1 on **3^49** at 5^18 (80 M; was 5^15 / 65 M).
+  Parts 1–6 frozen and unchanged (`git status` shows only part 7). **Part 7 rewritten: 9 349 lines (was 8 959), 326 463 bytes** (gzip -t OK on all parts; its first 8 959 lines are byte-identical to HEAD's part 7, `cmp`); 149 349 lines in total, 0 dropped. In this change.
+  `omega6_close_check.py` exit 1 (48…51 missing).
+- Health: owf-0/owf-1 pods 3 d old, 0 restarts (`mcp__cluster__listar`).
+- ETA unchanged: finished roots end their p2 = 5 branch at 5^30–5^31, so 3^48 (5^24 after ≈ 29.5 h) ⇒ ≈ 12-23; 3^49 ⇒ ≈ 12-23 16:00; then 3^50 and 3^51 ⇒ **CLOSED most likely ≈ 12-26** (12-27 if the last roots are slower).
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (07:21). No Lean changes.
+**Next:** (1) owf `read` ≥ 13:20 UTC 12-21 (short session: commit part 7; when part 7 reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the [CLOSED] placeholders, then tell Pablo (draft only). (3) Nothing else on #470 until then.
