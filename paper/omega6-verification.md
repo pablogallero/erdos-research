@@ -5,7 +5,7 @@
 > (closing check: `python3 -I scripts/omega6_close_check.py --table`). Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com)
 > or sent anywhere without Pablo's approval. Authorship and the wording on AI assistance are Pablo's decision.
 >
-> **State on 2026-12-21 (07:21 UTC):** our search has finished roots `3^1 … 3^47` with no failure; `3^48` and `3^49` are under way, and `3^50`, `3^51` are still to run (expected end ≈ 2026-12-26, possibly a little earlier or later). Kawane's own verifier has been
+> **State on 2026-12-21 (13:36 UTC):** our search has finished roots `3^1 … 3^47` with no failure; `3^48` and `3^49` are under way, and `3^50`, `3^51` are still to run (expected end ≈ 2026-12-26, possibly a little earlier or later). Kawane's own verifier has been
 > re-run in full (all counters equal to the published ones). Literature check last run on 2026-12-21: erdosproblems #470 (page and forum) unchanged since 18 January 2026, still citing `ω ≥ 6`; no new paper on weird numbers on arXiv since July 2026.
 > Before finishing: re-run it (arXiv, zbMATH, OpenAlex, erdosproblems #470) and re-sample the final checkpoint (§5.4).
 

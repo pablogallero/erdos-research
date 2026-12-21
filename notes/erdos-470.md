@@ -3887,3 +3887,18 @@ Before choosing work I re-checked whether anything on #470 is worth doing before
 - No Lean changes (the Lean tree is main's).
 **Next:** (1) owf `read` ≥ 13:20 UTC 12-21 (commit part 7; when part 7 reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-26): checklist s198 (+ s209/s210), re-sample the final checkpoint,
 fill the [CLOSED] placeholders (§4 now only needs the `3^48 … 3^51` row plus the total), re-run the literature check, then tell Pablo (draft only). (3) Nothing else on #470 until then.
+
+## Session 244 (2026-12-21 13:36 – ~13:50 UTC): owf read (exit 0, no new root); owf-0 pod recreated ≈ 10:30, resumed OK
+
+**Decision (13:36):** the `read` was due (≥ 13:20). The s243 decision still holds: until owf is CLOSED, sessions are short (the `read` every ~6 h and the note). #313 is still unanswered (checked on the board), so no LT-gl work, and no other line scored better than in s184–s185/s243.
+Minimal change: commit the changed part, refresh the "State on" line, notes.
+**Done:**
+- **owf `read` 13:36:** exit 0, no FOUND/CLOSED/ERROR; roots 3^1…3^47 DONE (nfail 0), no new root since s240. owf-0 is on 3^48 (at 5^24, 17^16), owf-1 on 3^49 (at 5^21; it was at 5^18 at 07:21).
+  Parts 1–6 frozen ("frozen prefix OK", 0 dropped lines). Part 7 is rewritten: 9 349 → 9 589 lines (149 589 in total), 336 595 bytes. Checked by hand that HEAD's part 7 is a byte-exact prefix of the new one (`cmp` OK). The roots file is unchanged.
+  `omega6_close_check.py`: exit 1 (route A is missing 48…51).
+- **Health:** pod owf-0 is ≈ 3 h old with 0 restarts, so it was **recreated** ≈ 10:30, together with pgal-dispatcher/pgal-web (a redeploy). owf-1 was not recreated (3 d old). The StatefulSet has currentRevision = updateRevision (`owf-66cc5c48fb`), so no rolling update is pending.
+  owf-0's log after the restart begins at 3^48·5^5, goes through the branches already in the checkpoint, and reaches 5^24 within the first 600 000 nodes. The resume works, as after the redeploys of 12-16 ≈ 00:10 and 19:18, and little time was lost.
+  The ETA is unchanged: CLOSED ≈ 2026-12-26 (12-27 if slower).
+- `paper/omega6-verification.md`: only its "State on" line was refreshed (13:36). No Lean changes (the Lean tree is main's; main CI is green on 8cdff4c).
+**Next:** (1) owf `read` ≥ 19:35 UTC 12-21 (commit part 7; when it reaches 20 000 lines, check that it froze exactly and part 8 opened). (2) CLOSED day (≈ 12-26): checklist s198 (+ s209/s210), re-sample the final checkpoint, fill the `3^48 … 3^51` row plus the total, re-run the literature check, tell Pablo (draft only).
+(3) Nothing else on #470 until then. If #313 is answered (a)/(b): LT-gl.
