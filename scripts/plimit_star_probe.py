@@ -24,7 +24,7 @@ C = PL.Ctx(n, S, c, g)
 # Mutation test (session 77): CHECKC=x replaces the c used in the certificate test by x (x > c makes it stricter; c is tiny, e.g.
 # 37, so use something like 10**12), to show the probe can report uncertified stars. Never use it for a real check.
 if os.environ.get('CHECKC'): c = int(os.environ['CHECKC'])
-def isprime(x):                                                    # Miller-Rabin, deterministic below 3.3e24 (12 prime bases)
+def isprime(x):                                                    # Miller-Rabin, deterministic below 3.18e23 (12 prime bases)
     if x < 2 or x % 2 == 0: return x == 2
     for b in (3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41):
         if x % b == 0: return x == b

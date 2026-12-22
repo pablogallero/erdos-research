@@ -186,7 +186,7 @@ for larger region exponents), the family is False and the parent splits the expo
   base `q` with digits in the subset sums of the divisors of `M`; a capped DFS that gives up returns False). Otherwise
   `U·σ(q^e)/q^e < 2` must hold (every `n` with exponent exactly `e` is deficient), or the family is False. The loop over `q` ends
   with True as soon as `U·q/(q − 1) < 2`, and with False if it would pass `qtop + 10^4`.
-- Primality: deterministic Miller–Rabin with the 12 prime bases up to 37 (exact for `n < 3.3·10^24`; a sieve below `2^24`). It never
+- Primality: deterministic Miller–Rabin with the 12 prime bases up to 37 (exact for `n < ψ₁₂ ≈ 3.19·10^23`, corrected in session 248; a sieve below `2^24`). It never
   rejects a prime, so it never skips a `q`. A composite accepted as prime only adds work.
   *Lean (session 211):* `isprimeModel_of_prime` in `ErdosResearch/OwfSearchRules.lean`: `isprimeModel` follows the code (sieve table below `2^24`, trial division by the
   odd primes ≤ 37, the halving loop `twoSplit`, the squaring loop `sqLoop`, the 12 bases), and it accepts every prime for any sieve table that clears only `0`, `1` and products
@@ -266,7 +266,7 @@ As of the read on 2026-12-14 at 18:10 UTC (table regenerated in session 206), ro
   subset-sum witness. Calibrated on K = 3 (8) and K = 4 (576, = Liddy–Riedl), K = 5 roots 3^1…3^6, a base-2 negative control (finds 70) and brute force.
   **Root 3^1 of K = 6 is complete (session 208): 22 110 180 numbers, every one pseudoperfect by a re-checked witness, 0 unknown** (ledger `notes/data/root-indep/K6-E1-chunks.txt`,
   819 items). Completeness is checked exactly by `check_cover.py` (it replays the enumerator's prime windows from the root): **cover complete and disjoint** (0 gaps, 0 overlaps). The 1 116 numbers ≤ 5·10^7 of this root
-  found by a σ-sieve brute force (`brute_pnd.c`) are exactly the enumerator's numbers ≤ 5·10^7 (session 205), and each lies in exactly one finished item (`brute_items.py`, re-run on the final ledger in session 208). Only root 3^1 is in reach (deeper roots are ≈ 50× bigger),
+  found by a σ-sieve brute force (`brute_pnd.c`) are exactly the enumerator's numbers ≤ 5·10^7 (session 205), and each lies in exactly one finished item (`brute_items.py`, re-run on the final ledger in session 208). Only root 3^1 is in reach (root sizes vary enormously; the old «≈ 50× bigger» for deeper roots was wrong, session 248),
   so this is an independent cross-check of one root, not of the search.
 - Computer only: ω = 5 (matches Liddy–Riedl) and ω = 6 (C program). `validate-owf.sh` checks that the C program and a
   Python version of the **same algorithm** give identical counters and byte-identical checkpoints for ω = 4 and ω = 5,
@@ -359,7 +359,7 @@ Liddy–Riedl's `ω ≥ 6` and lists 0 proof claims. All the items below are unr
   identity `sigma_prime_pow_div`), with the abundancies as real numbers. Remaining weak points: the enumeration itself is C code (exact, but not Lean), and the code is ours and has not been reviewed by anyone else.
 - **Count consistency (session 178, `scripts/opan_count_est/est.c`, an estimate only).** The abstract's "584 OPAN(3,4) witnesses" equals our 8 + 576 odd primitive
   abundant numbers with ω = 3, 4 (same OPAN definition). For ω = 5 our capped float count is already ≈ 5.8·10^5, so their "697 OPAN(5) witnesses" is some subset (ask which one when reading).
-  Their OPAN(6) count (5.97·10^13) is not checked.
+  The OPAN(6) count they quote (59 687 996 404 445) is Liddy–Riedl's, not theirs (session 248); it is not checked.
 - Also new on GitHub since 12-07, but not about `ω`: kevin132046-ui/erdos-470-lean and SRestia/erdos-470-primitive-weird (both on #470(ii), `2^k pq`).
   arXiv API: no answer this session (timeout).
 - Re-sweep of 2026-12-09 09:51 (session 180): nothing new on arXiv (`all:"odd weird"`), GitHub (repos "erdos 470" created after 12-07) or erdosproblems.com/470.

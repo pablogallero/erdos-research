@@ -23,8 +23,8 @@ region "e >= e0", tracked as an interval [lo, hi] of the abundancy of the prefix
     (x(e) increases: stop when lo x(e) >= S_T; a failure as soon as hi x(e) > 4/3 before that).
   * other levels: for each prime q, the region child (q, >= e) first; if it fails, the exact child (q, e) must
     hold and e increases (like the owf search).
-Primality: deterministic Miller-Rabin (12 bases up to 37, exact below 3.3e24); above that the window test treats
-every odd number as a possible prime (never skips a prime).
+Primality: deterministic Miller-Rabin (12 bases up to 37, exact below psi_12 = 3.18e23; s248: not 3.3e24, which is psi_13);
+a composite accepted above that, or any odd number above 3.3e24, only adds work (never skips a prime).
 """
 import sys, time
 sys.setrecursionlimit(10000)

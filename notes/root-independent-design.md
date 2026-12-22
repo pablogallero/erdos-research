@@ -71,7 +71,7 @@ Soundness argument is in the module docstring. v1 (Fractions + overlapping branc
 - Brute force `scripts/root_indep/brute_pnd.c` (σ sieve, all odd n ≤ 5·10^7; 27 s): ω = 3: 8, ω = 4: 291, ω = 5: 3 043. `scripts/root_indep/compare_brute.py` ⇒ 0 mismatches for every K = 4 root and for the K = 5 roots listed below.
 - No weird and no UNKNOWN in any K = 3/4/5 root run.
 - K = 5 roots 3^1…3^6 (ledger `notes/data/root-indep/K5-roots.txt`): 1 511 / 45 822 / 93 110 / 57 853 / 113 854 / 310 856, all pseudoperfect. Run times 2 / 31 / 100 / 40 / 177 / 504 s (owf on both CPUs).
-  Total OPAN(5) = 3 913 172 (A303933) is the end check once all K = 5 roots with non-zero count are done (`run_roots.sh 5 7 30 1500`).
+  Total OPAN(5) = 3 913 172 (A303933) is the end check once all K = 5 roots with non-zero count are done (`run_roots.sh 5 7 30 1500`). **DONE in session 248: exactly 3 913 172** (`notes/data/root-indep/K5-counts.txt`, `--count-only --upper --refine`).
 
 **K = 6, root 3^1 (owf: DONE, nfail 0)**, by chunks (ledger `notes/data/root-indep/K6-E1-chunks.txt`). p2 ∈ {5, 7, 11} (4/3·(p/(p−1))^5 > 2); for p2 = 5, p3 ∈ {7, 11, 13, 17}; for (5, 7), p4 ≤ 103.
 Done: 11 (0), 7 (121), (5,17) (35), (5,13) (4 578), (5,11) (239 636, 445 s): 0 weird, 0 unknown; the 296 brute-force numbers ≤ 5·10^7 of the (5, 11/13/17) chunks are matched exactly.
@@ -226,7 +226,7 @@ Brute force re-done on the final ledger: `brute_pnd 50000000 6 1` (recompiled fr
 the same 13 items whose lists matched brute force number by number in s205.
 **Result: every odd primitive non-deficient n with ω(n) = 6 and v₃(n) = 1 is pseudoperfect** (22 110 180 numbers, each with a re-checked subset-sum witness), by a program that shares no code
 with owf. owf's own root 3^1 was DONE with nfail 0 long ago, so this is the independent cross-check of one root that option H was meant to give. Draft §5 bullet updated.
-Limits: one root only (deeper roots are ≈ 50× bigger, not in reach); Python + exact integers, not Lean; the enumerator is ours (not reviewed by anyone else).
+Limits: one root only (the middle roots are far bigger, the deepest ones nearly empty; the «≈ 50×» written here before session 248 had no basis); Python + exact integers, not Lean; the enumerator is ours (not reviewed by anyone else).
 **Option H is finished. Do not rerun.**
 
 ### Session 214 (2026-12-15 12:20–13:15 UTC): deep roots — `--upper` and first sizing of root 3^44
