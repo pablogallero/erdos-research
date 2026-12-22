@@ -3959,3 +3959,23 @@ I also read the Lean statements of 17 cited theorems against what the note says 
 conjecture on the excess of `2^k pq`) are not about ω. Also seen: arXiv:2612.17714 (Wallisch: `(a+1)² ≤ τ(N)` for `p^a ‖ N`, N odd primitive non-deficient) and a 2019 Vilnius dissertation by L. Daugėla on odd primitive abundant numbers with n prime factors (repository blocked by the egress); neither claims an ω bound that we know of. zbMATH and oeis.org are unreachable.
 **Failed:** one background run was killed by my own clean-up loop (its command line matched the pattern); it was restarted and nothing was lost. arXiv answered 429 several times.
 **Next:** (1) owf `read` ≥ 08:00 UTC 12-22. 3^48 is expected ≈ 12-23 03:00–05:00: then check `48 DONE … nfail 0` and that owf-0 claims 3^50. (2) CLOSED day ≈ 12-26: checklist s198 (+ s209/s210/s248). (3) Nothing else on #470 until then. If #313 is answered (a)/(b): LT-gl.
+
+## Session 249 (2026-12-22 08:38 – ~08:50 UTC): owf read (exit 0, no new root); size of the case `3 ∤ n`, ω = 8 measured, not started
+
+**Decision (08:38):** the `read` was due (≥ 08:00). With the rest of the session I looked for a formal extension that the notes had not sized yet.
+**owf `read` 08:38:** exit 0, no FOUND/CLOSED/ERROR; 3^1…3^47 DONE (nfail 0), no new root since s240. owf-0 is on 3^48 (at 5^28, 17^4), owf-1 on 3^49 (at 5^25, 17^12). Parts 1–6 frozen; part 7: 10 064 → 10 220 lines
+(150 220 in total), 364 376 bytes; HEAD's part 7 is a byte-exact prefix (`cmp`). Close check: exit 1 (48…51 missing). `check_verification_note.py`: 0 problems. Pods: owf-0 22 h, owf-1 4 d, 0 restarts. ETA unchanged: CLOSED ≈ 12-26 evening (12-27 if slower).
+**Looked at and dropped: `3 ∣ n, 5 ∤ n`, ω = 6 in Lean.** The p2 ≥ 7 branch is ≈ 1 % of the progress lines of a root (≈ 10^6 nodes per deep root), and every cofactor needs its own kernel check ⇒ not feasible, same reason as s88.
+**Measured: `3 ∤ n`, ω = 8** (what `3 ∤ n ⇒ ω ≥ 9` would need; s213 set it aside as "the size of owf" without measuring; no source in our notes claims it, but no new literature search was made). A throwaway C program in long double (sizing only, not evidence, not kept)
+walked the first 7 primes with every exponent capped at p^e ≤ 10^D and counted the cofactors m whose window for the last prime contains a prime:
+
+| D | cofactors with a nonempty window | primitive numbers with last exponent 1 (estimate) | with last exponent 2…6 |
+|---|---|---|---|
+| 4 | 10 421 | 6.1·10^5 | 4 836 |
+| 5 | 29 251 | 1.8·10^6 | 15 928 |
+| 6 | 50 368 | 3.8·10^6 | 29 265 |
+| 7 | 67 956 | 6.8·10^6 | 40 199 |
+
+The counts have **not converged** at D = 7, so these are lower figures and not the total. They are far below owf's ≈ 10^8 nodes per deep root, so s213's reason does not hold as written; whether a Lean certificate is feasible is **not** known (no design, no kernel timing).
+**Not continued:** the assistant's output was cut by a safety classifier right after this measurement. That part was not repeated and nothing from it is in the repo. No Lean changes, no build needed (the Lean tree is main's).
+**Next:** (1) owf `read` ≥ 14:40 UTC 12-22 (commit part 7). 3^48 is expected ≈ 12-23 03:00–05:00: then check `48 DONE … nfail 0` and that owf-0 claims 3^50. (2) CLOSED day ≈ 12-26: checklist s198 (+ s209/s210/s248). (3) If #313 is answered (a)/(b): LT-gl.
