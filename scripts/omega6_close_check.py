@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Closing-criteria check for the omega = 6 search (Erdos #470), generation v2.  Session 198 (2026-12-13).
+"""Closing-criteria check for the omega = 6 search (Erdos #470), generation v2.  Sessions 198 (2026-12-13) and 251.
 
 Read-only: parses notes/data/omega6-v2-roots.txt (the file `scripts/owf-queue.sh read` copies into the repo) as DATA
 (ast.literal_eval on the counter dict, never eval) and reports, without touching owf:
@@ -9,6 +9,11 @@ Read-only: parses notes/data/omega6-v2-roots.txt (the file `scripts/owf-queue.sh
           (the branch 3 does not divide n is OddWeirdCoprimeThree.lean).
   route B (owf's own region test): some root E has a CLOSED line and every root 1 ... E-1 is DONE with nfail 0.
           (Also check in the log that the CLOSED run started at E: this script cannot see the log.)
+          This is the EXPECTED route: the run for 3^E tries the region child (3, >= E) before the exact child, so at
+          E = ESTAR the outcome is CLOSED and no line "ESTAR DONE" is ever written.
+          CLOSED at E < ESTAR is reported as a PROBLEM (session 251): some m coprime to 6 with omega(m) = 5 has
+          sigma(m)/m > 4/3 and 3^(ESTAR-1) m deficient, so no closing rule can close the region child (3, >= E).
+          Roots above the closing root (a worker that was free takes 3^(E+1)) are not needed and are ignored.
 
 It also flags malformed lines, duplicates and conflicting outcomes, and FOUND / ERROR lines, and prints the markdown table
 for the draft's section 4 (`--table`).  Exit codes: 0 = closed by route A or B, 1 = not closed yet, 2 = problem in the
@@ -37,7 +42,8 @@ def parse(path):
             counters = None
             if outcome in ('DONE', 'CLOSED'):
                 try:
-                    counters = ast.literal_eval(rest.strip())
+                    # a CLOSED line is the program's "6 True {...} SECONDS" without "6 True": drop the elapsed time (session 251)
+                    counters = ast.literal_eval(re.sub(r'\} \d+(\.\d+)?$', '}', rest.strip()))
                     if not isinstance(counters, dict):
                         raise ValueError('not a dict')
                 except (ValueError, SyntaxError) as exc:
@@ -62,7 +68,7 @@ def ok(entry):
 
 
 def table(roots):
-    """Markdown rows: maximal runs of consecutive DONE roots, split by resumed (skip > 0) or not."""
+    """Markdown rows: maximal runs of consecutive DONE roots, split by resumed (skip > 0) or not; then the closing root and the total."""
     rows, run = [], []
 
     def flush():
@@ -80,12 +86,19 @@ def table(roots):
         outcome, _, c = roots[e]
         if outcome != 'DONE' or c is None:
             flush()
-            rows.append(f'| 3^{e} | {outcome} | | |')
+            if outcome == 'CLOSED' and c is not None:
+                nodes_s = f'{c["n"]:,}'.replace(',', ' ')
+                rows.append(f'| 3^{e} and above | CLOSED (region `v₃ ≥ {e}`) | {nodes_s} | {c["nfail"]} |')
+            else:
+                rows.append(f'| 3^{e} | {outcome} | | |')
             continue
         if run and (e != run[-1][0] + 1 or (c.get('skip', 0) > 0) != (run[-1][1].get('skip', 0) > 0)):
             flush()
         run.append((e, c))
     flush()
+    cs = [c for o, _, c in roots.values() if o in ('DONE', 'CLOSED') and c is not None]
+    total = f'{sum(c["n"] for c in cs):,}'.replace(',', ' ')
+    rows.append(f'| total | {len(cs)} roots | {total} | {sum(c["nfail"] for c in cs)} |')
     return ['| Roots | Outcome | Nodes (sum over the final run of each root) | Failures |', '|---|---|---|---|'] + rows
 
 
@@ -104,9 +117,21 @@ def main(argv):
     route_a = not missing
     route_b = [e for e in sorted(roots) if roots[e][0] == 'CLOSED' and ok(roots[e])
                and all(k in roots and roots[k][0] == 'DONE' and ok(roots[k]) for k in range(1, e))]
+    closed = sorted(e for e in roots if roots[e][0] == 'CLOSED')
+    for e in closed:
+        if e < estar:
+            problems.append(f'root {e} is CLOSED, but the region (3, >= {e}) cannot close below E* = {estar}: suspect a bug, do not announce')
     print(f'file: {path}: {len(roots)} roots listed, {len(done)} DONE with nfail 0')
     print(f'route A (exact roots 3^1 … 3^{estar} DONE): {"YES" if route_a else "no"}; missing: {missing if missing else "none"}')
     print(f'route B (CLOSED at E with 1 … E-1 DONE): {"YES at E = " + str(route_b) if route_b else "no"}')
+    if closed and not route_a and not route_b:
+        wait = [k for k in range(1, closed[0]) if not (k in roots and roots[k][0] == 'DONE' and ok(roots[k]))]
+        if wait:
+            print(f'NOT YET: CLOSED at {closed[0]}, but these roots below it are not DONE: {wait}')
+    if route_b:
+        extra = sorted(e for e in roots if e > route_b[0])
+        print(f'roots needed: 1 … {route_b[0]}' + (f'; ignored (above the closing root): {extra}' if extra else ''))
+        roots = {e: r for e, r in roots.items() if e <= route_b[0]}
     for p in problems:
         print('PROBLEM:', p)
     if want_table:

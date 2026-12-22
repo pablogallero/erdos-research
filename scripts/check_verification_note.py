@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Session 248: mechanical consistency check of paper/omega6-verification.md (run it again on CLOSED day).
+"""Sessions 248 and 251: mechanical consistency check of paper/omega6-verification.md (run it again on CLOSED day).
 
 It checks the note against the repository, not the mathematics:
   * every `X.lean` named in the note exists, and is imported by ErdosResearchExtra.lean or (if the note says "default")
@@ -8,6 +8,7 @@ It checks the note against the repository, not the mathematics:
   * every Lean name in the note (backticked snake_case) is declared in ErdosResearch/ (names of third-party code: THIRD);
   * the figures that can be recomputed from data in the repository appear in the note: nodes of the closed roots, the
     22 110 180 numbers / 819 units of the second program, its omega = 5 total, the bounded-exponent total, the sampled completions;
+  * once the search is closed (roots 1..E-1 DONE and E CLOSED, or 1..51 DONE), no [CLOSED...] placeholder and no "State on" line is left;
   * the witness for E* > 50, the 3-free product, and the Miller-Rabin bound (psi_12 is composite and passes the 12 bases).
 
 Usage: python3 -I scripts/check_verification_note.py [--axioms OUT.lean]
@@ -80,10 +81,22 @@ for p in sorted(set(re.findall(r'`(?:python3 -I )?((?:scripts|notes|deploy|paper
     check(bool(glob.glob(p)), f'path {p}')
 
 # --- figures --------------------------------------------------------------------------------------------------------
-roots = [ast.literal_eval(m[0]) for m in map(lambda l: re.search(r'\{.*\}', l), open('notes/data/omega6-v2-roots.txt')) if m]
-check(all(r['nfail'] == 0 for r in roots), f'{len(roots)} roots DONE, nfail 0')
-total = grouped(sum(r['n'] for r in roots))
-check(total in NOTE and f'3^{len(roots)}`' in NOTE, f'nodes of the closed roots 3^1..3^{len(roots)}: {total}')
+roots = {int(m[1]): (m[2], ast.literal_eval(m[3])) for l in open('notes/data/omega6-v2-roots.txt') if (m := re.match(r'(\d+) (DONE|CLOSED) \S+ (\{.*\})', l))}
+top = 0  # the note counts the roots 3^1..3^top: finished without a gap, up to the closing root (a later root is not needed)
+while top < 51 and top + 1 in roots and roots.get(top, ('DONE',))[0] == 'DONE':
+    top += 1
+closed = top >= 51 or (top > 0 and roots[top][0] == 'CLOSED')
+used = [roots[e][1] for e in range(1, top + 1)]
+check(all(r['nfail'] == 0 for r in used), f'roots 3^1..3^{top} finished, nfail 0; search {"CLOSED" if closed else "not closed yet"}'
+      + (f'; not counted: {sorted(set(roots) - set(range(1, top + 1)))}' if len(roots) > top else ''))
+check(not (closed and top < 51), 'the closing root, if any, is not below E* = 51')
+total = grouped(sum(r['n'] for r in used))
+check(total in NOTE and f'3^{top}`' in NOTE, f'nodes of the roots 3^1..3^{top}: {total}')
+left = [f'line {i}' for i, l in enumerate(NOTE.splitlines(), 1) if '[CLOSED' in l or 'State on' in l]
+if closed:
+    check(not left, f'closed, so no placeholder may be left: {left}')
+else:
+    print(f'--  {len(left)} lines with placeholders or the "State on" line (to fill on the closing day): {left}')
 
 led = re.findall(r'primitive non-deficient (\d+), weird (\d+), unknown (\d+)', open('notes/data/root-indep/K6-E1-chunks.txt').read())
 s = [sum(int(x[i]) for x in led) for i in range(3)]

@@ -1,0 +1,31 @@
+# Closing day of the ω = 6 search (#470): one checklist
+
+Written in session 251 (2026-12-22). It replaces the pieces in `notes/erdos-470.md` (sessions 198, 209, 210 and 248). All steps were rehearsed on a throwaway copy with made-up roots (last section).
+Every step is read-only for owf. Nothing is published: the result is a draft plus a message to Pablo.
+
+## What the end looks like
+
+- The run for `3^E` tries the region child `(3, ≥ E)` first and the exact child `(3, E)` only if the region fails. So for 3^51 the expected line in the roots file is **`51 CLOSED …`**, not `51 DONE`. No `51 DONE` line will appear in that case.
+- `CLOSED` at 48, 49 or 50 is **impossible** if the program is right (the `E* > 50` witness blocks the region child). `omega6_close_check.py` reports it as a PROBLEM (exit 2). Do not announce it: look for the bug.
+- `51 DONE` (region failed, exact root closed) is also a valid end, by Lemma D and `E* = 51` (route A). Then the text of the note needs changes: abstract, §3 "What this means for the last step", §4 row `v₃ ≥ 51`.
+- **Order of the last two runs:**
+  1. *3^50 ends first (expected: owf-0 is ahead).* owf-0 then takes **3^52**, which is not needed, and works on it for days, even after `51 CLOSED`: a worker looks at the roots file only between roots. It does no harm; the checkers ignore roots above the closing one.
+  2. *51 CLOSED comes before 50 DONE.* `read` exits 5, but the search is **not finished**: the close check says `NOT YET … [50]` and exits 1. Wait for `50 DONE`. Danger: if owf-0 is restarted in this window, it sees `CLOSED`, prints "queue stopped" and
+     never resumes 3^50. Sign: the last `progress` line of 3^50 stops moving, and the pod log says "queue stopped". Then make a card for Pablo: 3^50 has to be finished with `run-root.sh run 50` on the same volume (it resumes from the checkpoint).
+
+## Steps
+
+1. `sh scripts/owf-queue.sh read` (exit 5 is expected). Keep the checkpoint parts and the roots file in the change. If part 7 has reached 20 000 lines, check that part 8 opened.
+2. `python3 -I scripts/omega6_close_check.py --table` ⇒ **exit 0**, `route B … YES at E = [51]`. Exit 1: not finished. Exit 2: problem, tell Pablo.
+3. In the log of root 51 (`/lean/state/owf/v2/logs/root-51.log`, or `mcp__cluster__logs`), check that every attempt line says `START3=51 STOP3=51` and that the last output line starts with `6 True`.
+4. Re-sample the final checkpoint:
+   `python3 -I scripts/ck_spotcheck/make_strat_input.py 210 8 3 notes/data/ck-spotcheck-closed-in.txt 44,45,46,47,48,49,50,51 notes/data/omega6-v2*.ck.gz`, then
+   `timeout 3000 nice python3 -I scripts/ck_spotcheck/spotcheck.py relist notes/data/ck-spotcheck-closed-in.txt 2 100000 > notes/data/ck-spotcheck-closed.txt` (≈ 50 min for 64 lines at the s209 speed; run it in the background). 0 FAIL needed.
+   Lines of root 51 are region lines; the sample checks their `v₃ = 51` part.
+5. Fill the note `paper/omega6-verification.md`: every `[CLOSED…]` placeholder, i.e. abstract, theorem in §1, §3 (outcome for 3^51, number of checkpoint lines), §4 (three table rows, end date, and the hours that `python3 -I scripts/owf_wall_time.py` prints: 1 182 h for 3^1 … 3^47) and §5.4. Remove the "State on" block and the sentence about placeholders in the header.
+   The `3^1 … 3^47` row can become `3^1 … 3^50`. The table total has to be the total that `--table` prints.
+6. `python3 -I scripts/check_verification_note.py` ⇒ exit 0. Once the search is closed it also fails if a placeholder is left. Then once with `--axioms /tmp/Ax.lean`, `lake build ErdosResearchExtra`, `lake env lean /tmp/Ax.lean` (≈ 4 min).
+7. Literature: "odd weird" and `σ(m) = 2m + c` on arXiv, OpenAlex, Zenodo and erdosproblems #470 (zbMATH if reachable). Update the date and §7.
+8. Update `paper/omega6-draft.md` §4–5 (table and state only) and `notes/palomar.md` if the verdict changes (today: not a Palomar candidate).
+9. Tell Pablo in the summary: result, what is and is not proved, draft ready, nothing uploaded. One card for him: read the note and decide what to do with it, **and set the StatefulSet `owf` to 0 replicas** (pgal repo) to free the CPU that 3^52 uses. Keep the volume.
+

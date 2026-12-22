@@ -29,6 +29,7 @@ pgal repo, with **2 workers** (pods `owf-0` and `owf-1`), each running `deploy/o
   the outcome in `omega6-roots.txt`, then takes the next root.
 - A crash is retried from the checkpoint every 60 s; after 5 failures in a row the root is recorded as **ERROR**.
 - After any **FOUND**, **CLOSED** or **ERROR** in `omega6-roots.txt`, both workers stop taking roots until a person looks.
+  They look only between roots, and a restarted worker does not resume its own unfinished root either. What this means for the last two roots: `notes/omega6-closing-day.md`.
 
 | Outcome | Meaning |
 |---|---|

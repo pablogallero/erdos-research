@@ -3285,7 +3285,7 @@ Draft §6 and `notes/kawane-v3-review.md` updated.
 route B = a CLOSED root E with 3^1…3^(E−1) DONE. It flags malformed lines, duplicates, conflicting outcomes, FOUND/ERROR, nfail > 0 (exit 2); exit 0 = closed, 1 = not yet. `--table` prints the draft §4 table.
 Controls on synthetic files: all-51-DONE ⇒ route A (exit 0); 44 DONE + CLOSED at 45 ⇒ route B (exit 0); a gap at 30 + conflict ⇒ exit 2; FOUND / nfail 2 / garbage ⇒ exit 2. On the real file: 41 DONE, missing 42…51, exit 1.
 The node sums agree with the old §4 (3^1…3^36: 3 755 962 127). Draft §4 is regenerated with the table (it now splits the resumed roots 27–30 and 37–40).
-**CLOSED-day checklist** (when `read` exits 5 with CLOSED, or route A is met): (1) `python3 -I scripts/omega6_close_check.py --table` ⇒ exit 0, paste the table into §4; (2) for route B, check in the pod log
+**CLOSED-day checklist** *(superseded in session 251 by `notes/omega6-closing-day.md`; use that one)* (when `read` exits 5 with CLOSED, or route A is met): (1) `python3 -I scripts/omega6_close_check.py --table` ⇒ exit 0, paste the table into §4; (2) for route B, check in the pod log
 that the CLOSED run started at E (`mcp__cluster__logs`, owf-0/owf-1); (3) re-sample the final checkpoint with `scripts/ck_spotcheck/spotcheck.py` (stratified over the new roots); (4) literature check
 ("odd weird" ω ≥ 7 on arXiv / zbMATH / OpenAlex / erdosproblems #470); (5) update `paper/omega6-draft.md` §4–5 and tell Pablo (nothing is uploaded).
 *(Session 209: step (5) now also means filling every **[CLOSED: …]** placeholder of the clean text `paper/omega6-verification.md` — abstract, §3 checkpoint size, §4 table + dates/CPU time, §5.4 re-sample — and removing its "State on" line.)*
@@ -3988,3 +3988,22 @@ The counts have **not converged** at D = 7, so these are lower figures and not t
 - No Lean, script or data changes; no build run (the Lean tree is main's).
 
 **Next:** as in s249: (1) owf `read` ≥ 14:40 UTC 12-22; (2) CLOSED-day checklist ≈ 12-26; (3) LT-gl if #313 is answered (a)/(b).
+
+## Session 251 (2026-12-22 14:45 – ~15:00 UTC): owf read (exit 0, no new root); rehearsal of the closing day (1 bug that would have blocked it, 1 gap in the note)
+
+**Decision (14:45):** the `read` was due (≥ 14:40). Nothing else is due before 3^48 ends, so I rehearsed the closing day on a throwaway copy with made-up roots. The checklist had grown over five sessions and had never been run from start to end. Almost no CPU (owf has both cores).
+**owf `read` 14:45:** exit 0, no FOUND/CLOSED/ERROR; 3^1…3^47 DONE (nfail 0), no new root since s240. owf-0 is on 3^48 (at 5^28, 17^15), owf-1 on 3^49 (at 5^26, 17^13). Parts 1–6 frozen; part 7: 10 220 → 10 312 lines (150 312 in total), 368 542 bytes; HEAD's part 7 is a
+byte-exact prefix (`cmp`). Close check: exit 1 (48…51 missing). Pods: 0 restarts. Hours so far: 59.7 h on 3^48 and 46.2 h on 3^49, against 67–73 h for 3^44…3^47 ⇒ 3^48 ends ≈ 12-22 22:00 – 12-23 04:00 and 3^49 ≈ 12-23 11:00–18:00. ETA unchanged: CLOSED ≈ 12-26 evening (12-27 if slower).
+**Found:**
+1. *Bug in `omega6_close_check.py` (s198), fixed.* A real CLOSED line ends with the elapsed seconds (`6 True {…} SECONDS`; `run-root.sh` keeps them), and the checker could not parse that. On the right outcome it would have said "PROBLEM: unreadable counters", exit 2. The s198 controls used an idealised line. The new test line is built with the `sed` of `run-root.sh`.
+2. *The clean note described an end that will not happen.* It said that 51 exact roots are closed and that `E* = 51` does the rest. But the run for 3^E tries the region child `(3, ≥ E)` **before** the exact child, so the end is `51 CLOSED` by the region child, and no `51 DONE` line is written. (`paper/omega6-draft.md` §3 had this right.)
+   §3 now describes region and exact children and the role of Lemma D (a second argument for v₃ > 51, and the reason why the end is at 51). The abstract and the §4 rows are changed to match. The theorem and Lean are not affected (`deficient_of_stride_bound` already has the set `G` of region primes).
+3. *New consistency check.* CLOSED at E ≤ 50 is impossible: for the `E* > 50` witness `m`, `3^50·m` is deficient while `(3/2)·σ(m)/m > 2`. The old checker accepted it (one of its s198 controls was "44 DONE + CLOSED at 45 ⇒ exit 0"); now it is a PROBLEM (exit 2). The logs agree with the argument: in the runs for 3^43…3^49 the region child
+   fails after ≈ 8.0–8.4 M nodes, near `5^5·17^7·251`, where `m` lies.
+4. *Order of the last two runs.* If 3^50 ends first, owf-0 takes 3^52 (not needed) and keeps a core busy after the end ⇒ on that day ask Pablo to set `owf` to 0 replicas. If `51 CLOSED` comes before `50 DONE`, the search is not finished, although `read` exits 5; and a restart of owf-0 in that window would leave 3^50 unfinished
+   (a worker does not resume its own root once it sees CLOSED). `run-root.sh` was not touched: a new image means restarting the pods.
+**Done:** `notes/omega6-closing-day.md` (the one checklist), `scripts/omega6_close_check.py` (fixes 1 and 3, total row, message for 4), `scripts/check_verification_note.py` (roots without a gap; no placeholder may be left once closed), new `scripts/owf_wall_time.py` (hours from the logs: 1 182 h for 3^1…3^47; it fills a placeholder of §4).
+Rehearsed: 10 end states, all with the wanted exit code; `owf-queue.sh read` on a fake state (exit 5, part 7 frozen at 20 000, part 8 opened); the re-sample input; a fully filled note (0 problems). Not rehearsed: `spotcheck.py` on region lines of 3^51 (they have the same format as the region lines of the other roots) and the `--axioms` run (done in s248).
+**My own error, caught:** I first wrote that the branch `3 ∤ n` closes "at once by rule 1". It does not (the stride-2 bound at 5 is 2.09); it closes after two more nodes. Corrected.
+No Lean changes, no build needed (the Lean tree is main's).
+**Next:** (1) owf `read` ≥ 20:45 UTC 12-22; when 3^48 is done, check `48 DONE … nfail 0` and that owf-0 claims 3^50. (2) CLOSED ≈ 12-26: follow `notes/omega6-closing-day.md`. (3) LT-gl if #313 is answered (a)/(b).

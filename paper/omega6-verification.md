@@ -5,18 +5,18 @@
 > (closing check: `python3 -I scripts/omega6_close_check.py --table`). Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com)
 > or sent anywhere without Pablo's approval. Authorship and the wording on AI assistance are Pablo's decision.
 >
-> **State on 2026-12-22 (08:38 UTC):** our search has finished roots `3^1 … 3^47` with no failure; `3^48` and `3^49` are under way, and `3^50`, `3^51` are still to run (expected end ≈ 2026-12-26, possibly a little earlier or later). Kawane's own verifier has been
+> **State on 2026-12-22 (14:45 UTC):** our search has finished roots `3^1 … 3^47` with no failure; `3^48` and `3^49` are under way, and `3^50` and the region `v₃ ≥ 51` are still to run (expected end ≈ 2026-12-26, possibly a little earlier or later). Kawane's own verifier has been
 > re-run in full (all counters equal to the published ones). Literature check last run on 2026-12-22: erdosproblems #470 unchanged since 18 January 2026, still citing `ω ≥ 6`; no new paper on weird numbers on arXiv since July 2026; Zenodo still has Kawane's v3 as the latest version, and its newest weird-number records (20 and 21 December) are about `2^k pq`, not about `ω`.
 > Search also for the equation (`σ(m) = 2m + c`), not only for "weird": that is how Menber's record (§7) was missed until 22 December.
-> Before finishing: re-run it (arXiv, zbMATH, OpenAlex, Zenodo, erdosproblems #470), re-sample the final checkpoint (§5.4), and run `python3 -I scripts/check_verification_note.py`.
+> The closing-day steps are in `notes/omega6-closing-day.md`. Before finishing: re-run the literature check (arXiv, zbMATH, OpenAlex, Zenodo, erdosproblems #470), re-sample the final checkpoint (§5.4), and run `python3 -I scripts/check_verification_note.py`.
 
 ## Abstract
 
 A positive integer is *weird* if it is abundant but not a sum of distinct proper divisors. Whether odd weird numbers exist is an old
 question of Benkoski and Erdős (Erdős Problem #470). The bound usually cited is `ω(n) ≥ 6` for an odd weird `n` (Liddy–Riedl 2018, an undergraduate honors project), where `ω` counts the distinct prime factors.
 Kawane (Zenodo, December 2026, not refereed) claims `ω(n) ≥ 7`, from a symbolic family search over 51 564 depth-4 tasks closed by five lemmas.
-We check this bound independently. Our main check is an exact search by a different method: we decide exactly, for each `k = 1 … 51`, every odd `n` with `ω(n) = 6` and `v₃(n) = k`, and
-close the remaining exponents with a threshold `E* = 51` that we compute exactly **[CLOSED: all 51 roots done, no failure]**. Three further checks back this up. First, Kawane's
+We check this bound independently. Our main check is an exact search by a different method: we decide, for each `k = 1 … 50`, every odd `n` with `ω(n) = 6` and `v₃(n) = k`, and then
+all `n` with `v₃(n) ≥ 51` in one last step **[CLOSED: 50 roots done and the region `v₃ ≥ 51` closed, no failure]**. A separate exact computation shows that this last step cannot work below 51. Three further checks back this up. First, Kawane's
 verifier, compiled from the published source, was re-run in an isolated environment without network: all 51 564 tasks end with no weird number and no unresolved node,
 and every counter equals the published summary. Second, a separate program, which shares no code with the main search, lists all 22 110 180 odd primitive non-deficient numbers with
 `ω = 6` and `v₃ = 1`, and checks that each one is pseudoperfect with an explicit witness. Third, the mathematical content of Kawane's five lemmas, and the soundness
@@ -65,7 +65,8 @@ of every completion. The node stands for every odd `n` with `ω(n) = 6` that mat
 2. *Non-deficient prefix:* `σ(M) ≥ 2M` with `ω(M) < 6`, so every completion is pseudoperfect (§2).
 3. *Family certificate* (`j = 1`, below).
 
-Otherwise the node is refined over the next prime `q ≥ q₀` and its exponent. The loop over `q` stops once bound (1) holds with `q₀ = q`, which covers every larger `q`.
+Otherwise the node is refined over the next prime `q ≥ q₀` and its exponent `e = 1, 2, …`. The program first tries the *region child* `(q, ≥ e)`. If it closes, every exponent `≥ e` is covered and `q` is finished.
+If not, the *exact child* `(q, e)` has to close, and `e` goes up by one. In a region child `M` contains `q^e` and `U` contains `q/(q−1)`, so rules 1–3 hold for every completion. The loop over `q` stops once bound (1) holds with `q₀ = q`, which covers every larger `q`.
 
 **The last prime (families).** With one prime left, the node is `{M q^e : q ≥ q₀ prime, e ≥ 1}`. Let `D = 2M − σ(M) > 0`, `s = σ(M) − M`, `q_top = ⌊σ(M)/D⌋` (so `Mq` is non-deficient iff `q ≤ q_top`),
 and let `P` be the set of subset sums of the proper divisors of `M`.
@@ -90,17 +91,22 @@ covers all its multiples. The loop ends once `U·q/(q−1) < 2`, which makes eve
 **Primality.** Miller–Rabin with the twelve prime bases up to 37 (a sieve below `2^24`). It is exact below `318665857834031151167461 ≈ 3.19·10^23`, the least composite that passes these bases (Sorenson–Webster 2017). At any size it never rejects a prime, so no `q` is skipped;
 a composite accepted as prime only adds work. (Lean: `isprimeModel_of_prime`, for a model that follows the code's loops; the model agrees with the code on every odd `n < 5000` and every base.)
 
-**Roots of 3 and closing.** The top level is a loop over the exponent `E = v₃(n)`. Root `3^E` is the exact child `(3, E)`. For `E` above a threshold the roots no longer need to be
-enumerated, because:
+**Roots of 3 and closing.** The top level is the same loop for `q = 3`, cut into one run per exponent `E = v₃(n)`. The run for `E` tries the region child `(3, ≥ E)` first. If it does not close, the exact child `(3, E)`, which we call
+root `3^E`, has to close (recorded as DONE), and the search goes on with `E + 1`. If the region child closes, it covers every `v₃(n) ≥ E`. The branch `3 ∤ n` then closes by rule 1 after two more nodes (`(5, ≥ 1)` and `(5, ≥ 1), (7, ≥ 1)`; these `n` are all deficient, §2), and the search is over (recorded as CLOSED).
+So the search is complete once the exact roots `3^1, …, 3^{E−1}` and the region `(3, ≥ E)` are closed. The next lemma says which `E` to expect, and gives a second way to close.
 
 **Lemma D.** Let `3 ∤ m`. (i) If `3^E m` is non-deficient for some `E`, then `σ(m)/m > 4/3` (Lean: `ThreePowAbundancy.lean`). (ii) Let `E*` be the least `T` such that, for every
-`m` coprime to 6 with `ω(m) = 5`, `σ(m)/m > 4/3` implies that `3^T m` is non-deficient. If root `3^{E*}` is closed, then no `3^e m` with `e ≥ E*` and `ω(m) = 5` is weird.
-*Proof of (ii).* A weird `3^e m` is non-deficient, so `σ(m)/m > 4/3` by (i), so `3^{E*} m` is non-deficient, hence pseudoperfect (root `3^{E*}` is closed), and so is its multiple `3^e m`. ∎
+`m` coprime to 6 with `ω(m) = 5`, `σ(m)/m > 4/3` implies that `3^T m` is non-deficient. If no `3^{E*} m` with `m` coprime to 6 and `ω(m) = 5` is weird, then no `3^e m` with `e ≥ E*` is weird either.
+*Proof of (ii).* A weird `3^e m` is non-deficient, so `σ(m)/m > 4/3` by (i), so `3^{E*} m` is non-deficient, hence pseudoperfect (it is not weird), and so is its multiple `3^e m`. ∎
 (Lean: `not_weird_three_pow_of_root`, `region_of_root`, with the computation of `E*` as a premise.)
 
 **`E* = 51` exactly.** Equivalently, `σ(m)/m ∉ (4/3, 4·3^T/(3^{T+1} − 1))` for every such `m`. An exhaustive search in exact rationals (`scripts/three_e0_exact.py`, which shares no code with the search)
 proves `T = 51` suffices. The number `m = 5^5·17^7·251·570407·3235871116301` shows that `T = 50` does not. The same program gives the known value 24 one level down (`ω(m) = 4`), which is the measured closing exponent of the `ω = 5` search.
-So the search is complete once the exact roots `3^1, …, 3^51` are closed.
+
+**What this means for the last step.** The region child `(3, ≥ E)` cannot close for `E ≤ 50`. Take the `m` above: `3^E m` is deficient, so no prefix or certified number `M q^e` that divides it is non-deficient (rules 2 and 3), while every upper bound
+`U` for the completions `3^e m` is at least `(3/2)·σ(m)/m > 2` (rule 1). A search that closed before 51 would therefore show a bug, and our closing check rejects it.
+The logs agree: in the runs for `3^43 … 3^49` the region child fails after about 8.4 million nodes, and the last progress line before the exact child starts is always in the branch `5^5·17^5·251` or `5^5·17^6·251`, close to the branch `5^5·17^7·251` where this `m` lies. At `E = 51` this obstruction is gone, and the region child closes **[CLOSED: outcome of the run for `3^51`]**.
+Its result includes the case `v₃(n) = 51`. By Lemma D (ii), that case and `E* = 51` already imply the result for every `v₃(n) > 51`. So for `v₃(n) > 51` there is a second argument, which does not depend on how the program treats the region exponent of 3.
 
 **Checkpoints and workers.** Subtrees of depth ≤ 3 that are closed are written to a checkpoint and skipped on resume. Two workers take roots from a shared queue. The checkpoint
 (**[CLOSED: N lines]**, gzip, split in parts under 1 MB) is in the repository, so any subtree can be re-checked.
@@ -113,9 +119,11 @@ All data from before the fix was discarded, and the run reported here (generatio
 | Roots | Outcome | Nodes | Failures |
 |---|---|---|---|
 | `3^1 … 3^47` | closed | 4 281 588 747 (resumed roots count only their resumed part) | 0 |
-| `3^48 … 3^51` | **[CLOSED]** | **[CLOSED]** | **[CLOSED]** |
+| `3^48 … 3^50` | **[CLOSED]** | **[CLOSED]** | **[CLOSED]** |
+| `v₃ ≥ 51` (region child) | **[CLOSED]** | **[CLOSED]** | **[CLOSED]** |
+| total | | **[CLOSED]** | **[CLOSED]** |
 
-Run on 2 CPU cores, **[CLOSED: dates and CPU time]**. Per-root data: `notes/data/omega6-v2-roots.txt`. The `ω = 5` run of the same program closes at root `3^24` (706 995 nodes in the validation run).
+The nodes of a root include its failed region child. Run on 2 CPU cores from 2026-11-25 to **[CLOSED: end date; wall-clock hours from `scripts/owf_wall_time.py`]**, one process per core at low priority. Per-root data: `notes/data/omega6-v2-roots.txt`. The `ω = 5` run of the same program closes at root `3^24` (706 995 nodes in the validation run).
 
 ## 5. Independent checks
 
@@ -169,7 +177,7 @@ All files below are in the repository's `ErdosResearchExtra` library unless mark
 | Kawane's hole bookkeeping: the four coverage bands of `δ = σ(n) − 2n` used to skip concrete checks are sound, and inherited holes are conservative | `KawaneHoles.lean` (`pseudoperfect_of_band`, `subsetSum_properDivisors_mono`) |
 | `ω = 5` (Regnier's proof of `ω ≥ 6`) | replayed on Lean 4.35: 22 support modules, 57 certificate parts and the final assembly, partly through verbatim interfaces, so piece by piece rather than as one build |
 
-**Not in Lean:** the search itself (each rule it uses to close a node is proved in Lean, with the result for smaller `ω` and `E* = 51` as premises, but not the code that applies the rules; a replay would cost ≥ 500 kernel-hours per root, so it is parked), the `E*` computation, the second program, and Kawane's search code (its subset-sum bitsets, 768-bit
+**Not in Lean:** the search itself (each rule it uses to close a node is proved in Lean, with the result for smaller `ω` as a premise, but not the code that applies the rules; a replay would cost ≥ 500 kernel-hours per root, so it is parked), the `E*` computation, the second program, and Kawane's search code (its subset-sum bitsets, 768-bit
 arithmetic, budget caps and the wiring between its steps), whose run we reproduced instead. The Pareto enumeration is proved in Lean as an abstract model of `find_minA_fixed` / `enum_pareto`: over distinct primes, every abundant member of a sliver family is a multiple
 of an abundant enumerated leaf, and the code's early cuts change nothing once the sliver is entered with `ub < 2`. Its budget caps, the 768-bit arithmetic and the binary itself are not modelled (the run had no give-up and no overflow). It was also tested: an exact port of it, run on 500 random small families, covers every abundant member
 (≈ 9.5 M members, checked by brute force), and two mutated versions (an exponent bound one step lower; a non-minimal `sb`) are always caught (`scripts/kawane_v3_check/pareto_port_check.py`). We found no false lemma. Each of Kawane's lemmas is proved from the hypotheses as he states them.
