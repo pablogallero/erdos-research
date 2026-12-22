@@ -92,3 +92,5 @@ exclude the usual local and algebraic routes.)
 3. No other Erdős problem is a good bet: the reachable ones are being worked by AI-assisted groups with much more CPU (s184, s185, s243 and today).
    The line with real-world value is still **LanguageTool-gl (card #313)**: before/after false-alarm measurement on Galician corpora, with huggingface.co now reachable.
    It needs Pablo's (a)/(b) answer, because the fixes would go to languagetool-org.
+
+*(Session 248: sanity check of the heuristic by hand. The product of the first 59 primes is ≈ 10^113 and there are 2^59 ≈ 10^17.8 splits (P, Q), so the smallest support weighs ≈ 10^−95, as the script says. Verdict unchanged.)*

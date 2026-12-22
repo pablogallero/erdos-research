@@ -61,7 +61,7 @@ def isprime(n):
                 break
         else:
             return False
-    return True  # deterministic for n < 3.3e24
+    return True  # deterministic for n < psi_12 = 3.18e23 (s248)
 
 
 def sieve(n):

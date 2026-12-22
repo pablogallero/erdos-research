@@ -37,7 +37,7 @@ STARS = os.environ.get('STARS') == '1'
 CHECKC = int(os.environ['CHECKC']) if os.environ.get('CHECKC') else None   # mutation test: stricter c in the star test only
 
 def maybe_prime(x):
-    """Miller-Rabin with the first 12 prime bases: exact below 3.3e24; above it a 'probable prime' answer is kept as prime,
+    """Miller-Rabin with the first 12 prime bases: exact below 3.18e23; above it a 'probable prime' answer is kept as prime,
     so the star test is only ever made stricter (a composite r* would just be tested needlessly)."""
     if x < 2 or x % 2 == 0: return x == 2
     for b in (3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41):

@@ -5,14 +5,15 @@
 > (closing check: `python3 -I scripts/omega6_close_check.py --table`). Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com)
 > or sent anywhere without Pablo's approval. Authorship and the wording on AI assistance are Pablo's decision.
 >
-> **State on 2026-12-21 (19:40 UTC):** our search has finished roots `3^1 … 3^47` with no failure; `3^48` and `3^49` are under way, and `3^50`, `3^51` are still to run (expected end ≈ 2026-12-26, possibly a little earlier or later). Kawane's own verifier has been
-> re-run in full (all counters equal to the published ones). Literature check last run on 2026-12-21: erdosproblems #470 (page and forum) unchanged since 18 January 2026, still citing `ω ≥ 6`; no new paper on weird numbers on arXiv since July 2026.
-> Before finishing: re-run it (arXiv, zbMATH, OpenAlex, erdosproblems #470) and re-sample the final checkpoint (§5.4).
+> **State on 2026-12-22 (02:02 UTC):** our search has finished roots `3^1 … 3^47` with no failure; `3^48` and `3^49` are under way, and `3^50`, `3^51` are still to run (expected end ≈ 2026-12-26, possibly a little earlier or later). Kawane's own verifier has been
+> re-run in full (all counters equal to the published ones). Literature check last run on 2026-12-22: erdosproblems #470 unchanged since 18 January 2026, still citing `ω ≥ 6`; no new paper on weird numbers on arXiv since July 2026; Zenodo still has Kawane's v3 as the latest version, and its newest weird-number records (20 and 21 December) are about `2^k pq`, not about `ω`.
+> Search also for the equation (`σ(m) = 2m + c`), not only for "weird": that is how Menber's record (§7) was missed until 22 December.
+> Before finishing: re-run it (arXiv, zbMATH, OpenAlex, Zenodo, erdosproblems #470), re-sample the final checkpoint (§5.4), and run `python3 -I scripts/check_verification_note.py`.
 
 ## Abstract
 
 A positive integer is *weird* if it is abundant but not a sum of distinct proper divisors. Whether odd weird numbers exist is an old
-question of Benkoski and Erdős (Erdős Problem #470). The best refereed bound is `ω(n) ≥ 6` for an odd weird `n` (Liddy–Riedl 2018), where `ω` counts the distinct prime factors.
+question of Benkoski and Erdős (Erdős Problem #470). The bound usually cited is `ω(n) ≥ 6` for an odd weird `n` (Liddy–Riedl 2018, an undergraduate honors project), where `ω` counts the distinct prime factors.
 Kawane (Zenodo, December 2026, not refereed) claims `ω(n) ≥ 7`, from a symbolic family search over 51 564 depth-4 tasks closed by five lemmas.
 We check this bound independently. Our main check is an exact search by a different method: we decide exactly, for each `k = 1 … 51`, every odd `n` with `ω(n) = 6` and `v₃(n) = k`, and
 close the remaining exponents with a threshold `E* = 51` that we compute exactly **[CLOSED: all 51 roots done, no failure]**. Three further checks back this up. First, Kawane's
@@ -30,7 +31,7 @@ and *weird* if it is abundant and not pseudoperfect (`Nat.Weird` in Mathlib).
 **Theorem (Kawane 2026, claimed; verified here [CLOSED]).** Every odd weird number `n` has `ω(n) ≥ 7`.
 
 Erdős Problem #470(i) (Guy, *Unsolved Problems in Number Theory*, B2) asks whether odd weird numbers exist. No odd weird number is below `10^21` (Fang 2022).
-Liddy and Riedl (2018) proved `ω ≥ 6`. Third-party, unrefereed work covers special cases: no odd weird number is 43-smooth (Nawaf, Zenodo 2026, which we reproduced),
+Liddy and Riedl (2018) proved `ω ≥ 6`. Third-party, unrefereed work covers special cases: an odd `n` with `σ(n) = 2n + 2` (which is weird) has `ω(n) ≥ 7` (Menber, Zenodo, September 2026), no odd weird number is 43-smooth (Nawaf, Zenodo 2026, which we reproduced),
 squarefree odd weird numbers and odd weird numbers with `3 ∤ n` have more prime factors (shu195 on GitHub, Kawane), and there is a Lean proof of `ω ≥ 6` (Regnier, GitHub, which we replayed). See §7.
 
 ## 2. Reduction to one finite family of cases
@@ -86,7 +87,7 @@ that are subset sums of divisors of `M` (Lean: `pseudoperfect_of_digit_sets`); o
 covers all its multiples. The loop ends once `U·q/(q−1) < 2`, which makes every larger `q` deficient. Any failure leaves the node open
 (Lean for the two deficiency exits: `deficient_of_bound_zero`, `deficient_of_bound_one`).
 
-**Primality.** Deterministic Miller–Rabin with the twelve prime bases up to 37 (exact below `3.3·10^24`; a sieve below `2^24`). It never rejects a prime, so no `q` is skipped;
+**Primality.** Miller–Rabin with the twelve prime bases up to 37 (a sieve below `2^24`). It is exact below `318665857834031151167461 ≈ 3.19·10^23`, the least composite that passes these bases (Sorenson–Webster 2017). At any size it never rejects a prime, so no `q` is skipped;
 a composite accepted as prime only adds work. (Lean: `isprimeModel_of_prime`, for a model that follows the code's loops; the model agrees with the code on every odd `n < 5000` and every base.)
 
 **Roots of 3 and closing.** The top level is a loop over the exponent `E = v₃(n)`. Root `3^E` is the exact child `(3, E)`. For `E` above a threshold the roots no longer need to be
@@ -127,8 +128,9 @@ This shows that the published program gives the published result. It does not sh
 **5.2 A second program for root `3^1`.** `scripts/root_indep/enum_root.py` shares no code with the search. It lists every odd primitive non-deficient `n` with `ω(n) = 6` and `v₃(n) = 1`
 (Dickson cones over the exponent vectors, exact integers) and checks each one is pseudoperfect with a re-checked witness. Result: **22 110 180 numbers, all pseudoperfect, 0 unknown**. A separate
 checker (`check_cover.py`) replays the prime windows and confirms the work units cover the whole root, with no gaps and no overlaps. Below `5·10^7`, a σ-sieve brute force finds the same 1 116 numbers.
-Calibration: the same program gives 8 and 576 odd primitive abundant numbers with `ω = 3` and `4` (the known counts). As a negative control, run with base 2 instead of 3 and `ω = 3`, it finds the weird number `70 = 2·5·7`, as it should.
-Deeper roots are about 50 times larger, so this checks one root, not the whole search.
+Calibration: the same program gives 8, 576 and 3 913 172 odd primitive abundant numbers with `ω = 3`, `4` and `5`, exactly the known counts (Liddy–Riedl; OEIS A303933, as quoted by Kawane).
+For `ω = 5` it covers all roots `3^1 … 3^24`, which is the whole case because the threshold for `ω(m) = 4` is exactly 24 (`notes/data/root-indep/K5-counts.txt`; count only for roots `3^7` and above, witnesses for `3^1 … 3^6`). As a negative control, run with base 2 instead of 3 and `ω = 3`, it finds the weird number `70 = 2·5·7`, as it should.
+This checks one root, not the whole search, and root sizes vary enormously: for `ω = 5` there are 1 511 numbers in root `3^1`, 2 536 196 in root `3^7` and 2 in root `3^24`. Liddy and Riedl counted 59 687 996 404 445 odd primitive abundant numbers with `ω = 6` in total (quoted from Kawane; we did not check this count), so almost all of them lie in other roots.
 
 **5.3 Bounded exponents.** A third program (`scripts/bounded_exp_omega6_check.py`, plus a C port for the heaviest chunk) checks that every odd primitive non-deficient `n` with `ω(n) = 6` and all exponents `≤ 2`
 is pseudoperfect with an explicit witness: ≈ 44.1 M numbers, none weird, none perfect. With all exponents equal to 1 it finds 14 172 numbers, the same count as shu195.
@@ -151,7 +153,7 @@ All files below are in the repository's `ErdosResearchExtra` library unless mark
 | Lemma A and the induction step | `OddWeirdReduction.lean` |
 | `3 ∤ n`, `ω ≤ 6` ⇒ deficient | `OddWeirdCoprimeThree.lean` |
 | Odd weird and `3 ∤ n` ⇒ `ω ≥ 8` (the four prime sets for `ω = 7`, coverage certificates, the 229 pseudoperfect witnesses) | `CoprimeThreeSeven.lean`, `CoprimeThreeSevenCert.lean`, `CoprimeThreeSevenFinal.lean` (`eight_le_card_primeFactors_of_odd_weird`) |
-| Lemma B (⇐), windows | `OddWeirdLastPrime.lean`, `FamilyWindow.lean` |
+| Lemma B (⇐), windows | `OddWeirdLastPrime.lean` (default build), `FamilyWindow.lean` |
 | Lemma C | `SubsetSumSymChain.lean` |
 | Star-loop certificates | `StarDigits.lean` |
 | Closing rule (1), the end of each loop over `q`, the star loop's deficiency exits; the primality test accepts every prime | `OwfSearchRules.lean` |
@@ -181,7 +183,9 @@ find no weird number. Our search also covers the `ω = 5` case. For `3 ∤ n` we
 
 Related: Benkoski–Erdős (1974); Liddy–Riedl (2018); Amato–Hasler–Melfi–Parton (2019); Fang (2022). Nawaf (Zenodo 2026) proves that no odd weird number is 43-smooth; our own implementation
 reproduces its certificate exactly, all 30 368 witnesses. shu195 (GitHub 2026) covers the squarefree and `3 ∤ n` cases. Regnier (GitHub 2026) gives a Lean proof of `ω ≥ 6`. Tušar (Zenodo 2026) treats the special case
-`σ(n) = 2n + 5` (at least eight distinct prime factors there); it does not bear on the general bound.
+`σ(n) = 2n + 5` (at least eight distinct prime factors there); it does not bear on the general bound. Menber (Zenodo, 11 September 2026) treats `σ(n) = 2n ± 2` for odd `n` by an exact branch-and-bound with published certificates, and finds no solution with
+`ω(n) ≤ 6` except `n = 3` for the sign `−`. An odd `n` with `σ(n) = 2n + 2` is weird, because 2 is not a sum of distinct divisors of an odd number. So this is the bound `ω ≥ 7` for one special excess, three months before Kawane's general claim. (Kawane states the same corollary for `σ(n) = 2n + 2`, without citing Menber.)
+We read the record's description and logs, not its paper, and did not run its programs; our search, once closed, implies the sign `+` case.
 
 ## 8. Limitations
 
@@ -209,4 +213,6 @@ the independent programs (`scripts/root_indep/`, `scripts/bounded_exp_omega6_che
 - Nawaf, *Unconditional 43-Smooth Exclusion … Odd Weird Numbers (Erdős #470)*, Zenodo, doi:10.5281/zenodo.24589880, 2026; source github.com/Epiqplayz/erdos-470-odd-weird-smoothness.
 - A. Regnier, `erdos-470-six-primes` (Lean 4), github.com/AndrewRegnier/erdos-470-six-primes, commit 9a6cdbf, 2026.
 - shu195, `odd-weird-sqfree-bound` and `odd-weird-general-3nmid-bound`, GitHub, 2026.
+- M. Menber, *Programs, logs and certificates for "Odd solutions of sigma(m)=2m−2 and sigma(m)=2m+2 have at least seven distinct prime factors"*, Zenodo, doi:10.5281/zenodo.22708074, 2026. [We did not find the paper itself outside the record — look for it before submission.]
+- J. Sorenson, J. Webster, *Strong pseudoprimes to twelve prime bases*, Math. Comp. 86 (2017), no. 304, 985–1003, doi:10.1090/mcom/3134.
 - A. Tušar, *Odd weird numbers of excess five must exceed 10⁶⁴ and have at least eight distinct prime factors*, Zenodo, doi:10.5281/zenodo.25050351, 2026.
