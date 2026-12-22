@@ -174,3 +174,6 @@ future Palomar candidate. (b) It would very likely meet the same objection as #1
 witnesses, a few thousand certificate nodes), and the statement is already claimed (unrefereed) by shu195 and implied by Kawane's side data. What is new is the formal proof, not the statement.
 (c) The certificate format does **not** unblock point 2 for ω = 6. With `3 ∣ n` the prime sets are unbounded and OPAN(6) ≈ 6·10^13 (Kawane's count, s178), so one witness per primitive is out of reach.
 Status for ω = 6 unchanged: **not proposed; blocked by point 2.**
+
+
+**Session 252 (2026-12-22) addendum.** A third-party, unrefereed claim of `ω ≥ 8` was found (`AndrewRegnier/erdos-470`, commit 7580fedc; its own repository is not consistent on whether the last row is validated; review in `notes/erdos-470.md` s252). If it holds, an ω = 6 proposal would be weaker still than the claimed state of the art, which strengthens the "not substantial" objection. Status unchanged: **not proposed.**
