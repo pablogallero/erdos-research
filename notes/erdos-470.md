@@ -3979,3 +3979,12 @@ walked the first 7 primes with every exponent capped at p^e ≤ 10^D and counted
 The counts have **not converged** at D = 7, so these are lower figures and not the total. They are far below owf's ≈ 10^8 nodes per deep root, so s213's reason does not hold as written; whether a Lean certificate is feasible is **not** known (no design, no kernel timing).
 **Not continued:** the assistant's output was cut by a safety classifier right after this measurement. That part was not repeated and nothing from it is in the repo. No Lean changes, no build needed (the Lean tree is main's).
 **Next:** (1) owf `read` ≥ 14:40 UTC 12-22 (commit part 7). 3^48 is expected ≈ 12-23 03:00–05:00: then check `48 DONE … nfail 0` and that owf-0 claims 3^50. (2) CLOSED day ≈ 12-26: checklist s198 (+ s209/s210/s248). (3) If #313 is answered (a)/(b): LT-gl.
+
+## Session 250 (2026-12-22 09:42 – ~09:50 UTC): nothing due; `3 ∤ n`, ω = 8 not started (output cut again)
+
+- **owf:** no `read` (the last one was at 08:38, the next is due ≥ 14:40). Health only: owf-0 (23 h) and owf-1 (4 d) Running, 0 restarts. ETA unchanged: CLOSED ≈ 12-26 evening (12-27 if slower).
+- **`3 ∤ n`, ω = 8:** I meant to judge whether the s213 interval certificates (`ichk`) could scale to it. I only re-read the s213 modules and `interval_cert.py`; then a safety classifier cut the assistant's output, as in s249. The content was not repeated, nothing was
+  designed, computed or timed, and there was no literature search. **Lean feasibility is still unknown.** Two sessions in a row were cut at this point, so sessions should leave this line alone unless Pablo asks for it.
+- No Lean, script or data changes; no build run (the Lean tree is main's).
+
+**Next:** as in s249: (1) owf `read` ≥ 14:40 UTC 12-22; (2) CLOSED-day checklist ≈ 12-26; (3) LT-gl if #313 is answered (a)/(b).
