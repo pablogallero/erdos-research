@@ -172,7 +172,7 @@ does not reduce what a Lean proof would add. Status unchanged: **not proposed.**
 a statement about #470, with no program in the trust base, so point 2 holds for it. It is **not proposed**, for these reasons. (a) Pablo named only the ω = 6 result as a
 future Palomar candidate. (b) It would very likely meet the same objection as #1052 ("nothing substantial"). It is a special case, it is a finite elementary check (four prime sets, 229
 witnesses, a few thousand certificate nodes), and the statement is already claimed (unrefereed) by shu195 and implied by Kawane's side data. What is new is the formal proof, not the statement.
-(c) The certificate format does **not** unblock point 2 for ω = 6. With `3 ∣ n` the prime sets are unbounded and OPAN(6) ≈ 6·10^13 (Kawane's count, s178), so one witness per primitive is out of reach.
+(c) The certificate format does **not** unblock point 2 for ω = 6. With `3 ∣ n` the prime sets are unbounded and OPAN(6) ≈ 6·10^13 (Liddy–Riedl's count, quoted by Kawane), so one witness per primitive is out of reach.
 Status for ω = 6 unchanged: **not proposed; blocked by point 2.**
 
 
