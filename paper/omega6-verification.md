@@ -5,7 +5,8 @@
 > (closing check: `python3 -I scripts/omega6_close_check.py --table`). Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com)
 > or sent anywhere without Pablo's approval. Authorship and the wording on AI assistance are Pablo's decision.
 >
-> **State on 2026-12-22 (14:45 UTC):** our search has finished roots `3^1 … 3^47` with no failure; `3^48` and `3^49` are under way, and `3^50` and the region `v₃ ≥ 51` are still to run (expected end ≈ 2026-12-26, possibly a little earlier or later). Kawane's own verifier has been
+> **State on 2026-12-22 (23:00 UTC):** our search has finished roots `3^1 … 3^47` with no failure; `3^48` and `3^49` are under way, and `3^50` and the region `v₃ ≥ 51` are still to run (expected end ≈ 2026-12-26/27).
+> A third-party claim of `ω ≥ 8` (Regnier's `erdos-470` workspace, §7) was found on 22 December. Check its status on the closing day: if it is validated, the abstract and §1 must say that our result checks the weaker bound. Kawane's own verifier has been
 > re-run in full (all counters equal to the published ones). Literature check last run on 2026-12-22: erdosproblems #470 unchanged since 18 January 2026, still citing `ω ≥ 6`; no new paper on weird numbers on arXiv since July 2026; Zenodo still has Kawane's v3 as the latest version, and its newest weird-number records (20 and 21 December) are about `2^k pq`, not about `ω`.
 > Search also for the equation (`σ(m) = 2m + c`), not only for "weird": that is how Menber's record (§7) was missed until 22 December.
 > The closing-day steps are in `notes/omega6-closing-day.md`. Before finishing: re-run the literature check (arXiv, zbMATH, OpenAlex, Zenodo, erdosproblems #470), re-sample the final checkpoint (§5.4), and run `python3 -I scripts/check_verification_note.py`.
@@ -194,6 +195,8 @@ reproduces its certificate exactly, all 30 368 witnesses. shu195 (GitHub 2026) c
 `σ(n) = 2n + 5` (at least eight distinct prime factors there); it does not bear on the general bound. Menber (Zenodo, 11 September 2026) treats `σ(n) = 2n ± 2` for odd `n` by an exact branch-and-bound with published certificates, and finds no solution with
 `ω(n) ≤ 6` except `n = 3` for the sign `−`. An odd `n` with `σ(n) = 2n + 2` is weird, because 2 is not a sum of distinct divisors of an odd number. So this is the bound `ω ≥ 7` for one special excess, three months before Kawane's general claim. (Kawane states the same corollary for `σ(n) = 2n + 2`, without citing Menber.)
 We read the record's description and logs, not its paper, and did not run its programs; our search, once closed, implies the sign `+` case.
+Regnier's research workspace (GitHub `AndrewRegnier/erdos-470`, commit 7580fedc, 15 December 2026) claims more: **no odd weird number has `ω ≤ 7`**. It reduces rank 7, with inputs from earlier searches, to 351 equations `σ(N) = 2N + E` with small `E` and then 26 rows, and closes them by computer searches without Lean. At that commit the claim is not consistent across the repository: the README says all 26 rows are closed, while its results ledger still calls the last row (`3, 5, 17`; `E = 2`) unresolved, and the output of its final validation is not published.
+We checked only its case accounting, with our own code: every pair of seed support and missing subset sum is among its 351 equations or its 26 rows (`scripts/regnier_rank7_check/accounting_check.py`). If the claim is confirmed, our result is an independent check of the weaker bound `ω ≥ 7`.
 
 ## 8. Limitations
 
@@ -220,6 +223,7 @@ the independent programs (`scripts/root_indep/`, `scripts/bounded_exp_omega6_che
 - R. Kawane, *Unconditional Prime-Factor Lower Bounds for Odd Weird Numbers and Sharp Multi-Band Criteria for Primitive Weird Numbers in Erdős Problem 470*, Zenodo (v3), doi:10.5281/zenodo.24995153, 2026.
 - Nawaf, *Unconditional 43-Smooth Exclusion … Odd Weird Numbers (Erdős #470)*, Zenodo, doi:10.5281/zenodo.24589880, 2026; source github.com/Epiqplayz/erdos-470-odd-weird-smoothness.
 - A. Regnier, `erdos-470-six-primes` (Lean 4), github.com/AndrewRegnier/erdos-470-six-primes, commit 9a6cdbf, 2026.
+- A. Regnier, `erdos-470` (research workspace: rank-7 reduction and searches), github.com/AndrewRegnier/erdos-470, commit 7580fedc, 2026.
 - shu195, `odd-weird-sqfree-bound` and `odd-weird-general-3nmid-bound`, GitHub, 2026.
 - M. Menber, *Programs, logs and certificates for "Odd solutions of sigma(m)=2m−2 and sigma(m)=2m+2 have at least seven distinct prime factors"*, Zenodo, doi:10.5281/zenodo.22708074, 2026. [We did not find the paper itself outside the record — look for it before submission.]
 - J. Sorenson, J. Webster, *Strong pseudoprimes to twelve prime bases*, Math. Comp. 86 (2017), no. 304, 985–1003, doi:10.1090/mcom/3134.

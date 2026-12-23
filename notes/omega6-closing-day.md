@@ -26,6 +26,7 @@ Every step is read-only for owf. Nothing is published: the result is a draft plu
    The `3^1 … 3^47` row can become `3^1 … 3^50`. The table total has to be the total that `--table` prints.
 6. `python3 -I scripts/check_verification_note.py` ⇒ exit 0. Once the search is closed it also fails if a placeholder is left. Then once with `--axioms /tmp/Ax.lean`, `lake build ErdosResearchExtra`, `lake env lean /tmp/Ax.lean` (≈ 4 min).
 7. Literature: "odd weird" and `σ(m) = 2m + c` on arXiv, OpenAlex, Zenodo and erdosproblems #470 (zbMATH if reachable). Update the date and §7.
+   Also GitHub `AndrewRegnier/erdos-470` (s252): if its `RESULTS.md` now says the last rank-7 row is validated, the claim is `ω ≥ 8`; then rewrite the abstract and §1 so that our result is a check of the weaker `ω ≥ 7`, and re-run `accounting_check.py` on its new inventory.
 8. Update `paper/omega6-draft.md` §4–5 (table and state only) and `notes/palomar.md` if the verdict changes (today: not a Palomar candidate).
 9. Tell Pablo in the summary: result, what is and is not proved, draft ready, nothing uploaded. One card for him: read the note and decide what to do with it, **and set the StatefulSet `owf` to 0 replicas** (pgal repo) to free the CPU that 3^52 uses. Keep the volume.
 

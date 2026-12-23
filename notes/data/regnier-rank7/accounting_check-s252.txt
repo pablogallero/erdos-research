@@ -1,0 +1,26 @@
+inventory: {('def5', 3): 20, ('def5', 4): 15, ('def5', 5): 10, ('def5', 6): 5, ('fresh22', 7): 1, ('new7', 7): 32, ('pos5', 7): 61, ('signed7', 7): 207} total 351
+rows left by the reduction: 26
+
+sector 3^2 5^2 p (no 7):
+third primes possible without using the floors: [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67] 15
+  p=11: m=2475, width/m=0.936, holes {2: 'left', 7: 'left', 22: 'left'}
+  p=13: m=2925, width/m=0.921, holes {2: 'left', 7: 'inv', 11: 'inv'}
+  p=17: m=3825, width/m=0.890, holes {2: 'left', 7: 'left', 11: 'left'}
+  p=19: m=4275, width/m=0.880, holes {2: 'left', 7: 'left', 11: 'left'}
+  p=23: m=5175, width/m=0.860, holes {2: 'left', 7: 'inv', 11: 'inv', 22: 'left'}
+  p=29: m=6525, width/m=0.842, holes {2: 'left', 7: 'inv', 11: 'inv', 22: 'left', 36: 'inv'}
+  p=31: m=6975, width/m=0.830, holes {2: 'left', 7: 'inv', 11: 'inv', 22: 'inv', 67: 'inv'}
+  p=37: m=8325, width/m=0.831, holes {2: 'inv', 7: 'inv', 11: 'inv', 22: 'inv', 36: 'inv'}
+  p=41: m=9225, width/m=0.827, holes {2: 'inv', 7: 'inv', 11: 'inv', 22: 'inv', 36: 'inv'}
+  p=43: m=9675, width/m=0.825, holes {2: 'inv', 7: 'inv', 11: 'inv', 22: 'inv', 36: 'inv'}
+  p=47: m=10575, width/m=0.822, holes {2: 'inv', 7: 'inv', 11: 'inv', 22: 'inv', 36: 'inv'}
+  p=53: m=11925, width/m=0.792, holes {2: 'inv', 7: 'inv', 11: 'inv', 22: 'inv', 36: 'inv', 47: 'inv', 195: 'inv'}
+  p=59: m=13275, width/m=0.813, holes {2: 'inv', 7: 'inv', 11: 'inv', 22: 'inv', 36: 'inv', 47: 'inv', 56: 'inv'}
+  p=61: m=13725, width/m=0.812, holes {2: 'inv', 7: 'inv', 11: 'inv', 22: 'inv', 36: 'inv', 47: 'inv', 56: 'inv'}
+  p=67: m=15075, width/m=0.788, holes {2: 'inv', 7: 'inv', 11: 'inv', 22: 'inv', 36: 'inv', 47: 'inv', 56: 'inv', 189: 'inv', 198: 'inv', 223: 'inv'}
+
+sector 3^x 7 p r (no 5):
+pairs (p, r) allowed by the floors: 49
+smallest width/m: 0.8077 ; union of the holes: [2, 5, 6, 14, 15, 18, 23, 26, 27, 36, 42, 45]
+
+equations needed: 77 (sector 5) + 251 (sector 7); not accounted for: []
