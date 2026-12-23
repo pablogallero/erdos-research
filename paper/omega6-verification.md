@@ -5,11 +5,12 @@
 > (closing check: `python3 -I scripts/omega6_close_check.py --table`). Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com)
 > or sent anywhere without Pablo's approval. Authorship and the wording on AI assistance are Pablo's decision.
 >
-> **State on 2026-12-22 (23:00 UTC):** our search has finished roots `3^1 … 3^47` with no failure; `3^48` and `3^49` are under way, and `3^50` and the region `v₃ ≥ 51` are still to run (expected end ≈ 2026-12-26/27).
+> **State on 2026-12-23 (07:12 UTC):** our search has finished roots `3^1 … 3^47` with no failure; `3^48` and `3^49` are under way, and `3^50` and the region `v₃ ≥ 51` are still to run (expected end ≈ 2026-12-26/27).
 > A third-party claim of `ω ≥ 8` (Regnier's `erdos-470` workspace, §7) was found on 22 December. Check its status on the closing day: if it is validated, the abstract and §1 must say that our result checks the weaker bound. Kawane's own verifier has been
 > re-run in full (all counters equal to the published ones). Literature check last run on 2026-12-22: erdosproblems #470 unchanged since 18 January 2026, still citing `ω ≥ 6`; no new paper on weird numbers on arXiv since July 2026; Zenodo still has Kawane's v3 as the latest version, and its newest weird-number records (20 and 21 December) are about `2^k pq`, not about `ω`.
 > Search also for the equation (`σ(m) = 2m + c`), not only for "weird": that is how Menber's record (§7) was missed until 22 December.
 > The closing-day steps are in `notes/omega6-closing-day.md`. Before finishing: re-run the literature check (arXiv, zbMATH, OpenAlex, Zenodo, erdosproblems #470), re-sample the final checkpoint (§5.4), and run `python3 -I scripts/check_verification_note.py`.
+> PDF: `python3 -I scripts/build_note_pdf.py OUTDIR` (this file is the only source; it lists what is still open, and nothing is published by it).
 
 ## Abstract
 
@@ -217,7 +218,7 @@ the independent programs (`scripts/root_indep/`, `scripts/bounded_exp_omega6_che
 - R. K. Guy, *Unsolved Problems in Number Theory*, 3rd ed., Springer 2004, problem B2.
 - Erdős Problem #470, erdosproblems.com/470.
 - J. Liddy, J. Riedl, *An algorithm to determine all odd primitive abundant numbers with d prime divisors*, Honors Research Projects 728, University of Akron, 2018, ideaexchange.uakron.edu/honors_research_projects/728
-  [bibliographic data from the erdosproblems.com bibliography (entry LiRi18, fetched 2026-12-15); the text itself is not reachable from here — check before submission].
+  [title, year and series from the erdosproblems.com bibliography (entry LiRi18); OpenAlex (W2800365199) agrees on title and year but lists only J. Liddy as author; the text itself is not reachable from here — check the authors before submission].
 - G. Amato, M. F. Hasler, G. Melfi, M. Parton, *Primitive abundant and weird numbers with many prime factors*, J. Number Theory 201 (2019) 436–459.
 - W. Fang, *Searching on the boundary of abundance for odd weird numbers*, arXiv:2207.12906, 2022.
 - R. Kawane, *Unconditional Prime-Factor Lower Bounds for Odd Weird Numbers and Sharp Multi-Band Criteria for Primitive Weird Numbers in Erdős Problem 470*, Zenodo (v3), doi:10.5281/zenodo.24995153, 2026.
@@ -225,6 +226,6 @@ the independent programs (`scripts/root_indep/`, `scripts/bounded_exp_omega6_che
 - A. Regnier, `erdos-470-six-primes` (Lean 4), github.com/AndrewRegnier/erdos-470-six-primes, commit 9a6cdbf, 2026.
 - A. Regnier, `erdos-470` (research workspace: rank-7 reduction and searches), github.com/AndrewRegnier/erdos-470, commit 7580fedc, 2026.
 - shu195, `odd-weird-sqfree-bound` and `odd-weird-general-3nmid-bound`, GitHub, 2026.
-- M. Menber, *Programs, logs and certificates for "Odd solutions of sigma(m)=2m−2 and sigma(m)=2m+2 have at least seven distinct prime factors"*, Zenodo, doi:10.5281/zenodo.22708074, 2026. [We did not find the paper itself outside the record — look for it before submission.]
+- M. Menber, *Programs, logs and certificates for "Odd solutions of sigma(m)=2m−2 and sigma(m)=2m+2 have at least seven distinct prime factors"*, Zenodo, doi:10.5281/zenodo.22708074, 2026. [The archive refers to a file `paper.md`, which is not in it; no copy on Zenodo, arXiv or OpenAlex on 2026-12-23 — look for it before submission.]
 - J. Sorenson, J. Webster, *Strong pseudoprimes to twelve prime bases*, Math. Comp. 86 (2017), no. 304, 985–1003, doi:10.1090/mcom/3134.
 - A. Tušar, *Odd weird numbers of excess five must exceed 10⁶⁴ and have at least eight distinct prime factors*, Zenodo, doi:10.5281/zenodo.25050351, 2026.

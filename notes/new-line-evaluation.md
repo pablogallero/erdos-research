@@ -110,3 +110,10 @@ Pablo's alternatives: **#848**: the finite gap is [small N, 2.64·10^17] after t
 Also read today the entries with status verifiable/falsifiable/decidable that s184–s185 had skipped (107, 114, 701, 723, 835, 982, 1020, 1041, 1082, 1160): all famous, crowded or claimed.
 **With s184–s185 this exhausts every Erdős entry with those statuses.** Lean done anyway (cheap, and it backs the note): `ErdosResearch/Erdos307Rigidity.lean` (Extra).
 Recommendation unchanged since s184: close #470; then LanguageTool-gl if #313 is answered (a)/(b).
+
+## Session 255 (2026-12-23): three more options, all rejected
+
+- **Audit of wrong statements in google-deepmind/formal-conjectures** (its CONTRIBUTING file asks for such reports). Rejected: about 3 000 open issues and PRs, most of the recent ones from agents, and many people already file these reports. One more automated stream would cost the maintainers more than it gives. It also needs Pablo's CLA.
+- **Extending OEIS counts with our enumeration code** (data read from the GitHub mirror `oeis/oeisdata`; oeis.org is still unreachable). Rejected on size: A287728 (odd primitive abundant numbers by number of prime factors with multiplicity) is known up to a(8) = 3 475 842 606 319 962, and
+  A295369 (squarefree primitive abundant) up to a(7) = 12 566 567 699. The next terms are far beyond 2 CPUs.
+- **A retry in `leanprover/lean-action`'s `install_elan.sh`** (its `curl` has none; no issue about it found). Not proposed: we have never seen the log of our three CI failures, so the cause is an inference (s254). Reconsider if a log confirms it.
