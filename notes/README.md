@@ -2,7 +2,7 @@
 
 One file per problem or line of attack: the statement, what is known (with references),
 what was tried, what failed and why, and the next step. Plain language; Lean goes in
-`ErdosResearch/`. State of each line as of session 253 (2026-12-23).
+`ErdosResearch/`. State of each line as of session 255 (2026-12-23).
 
 ## #470, odd weird numbers (current)
 
@@ -19,7 +19,7 @@ what was tried, what failed and why, and the next step. Plain language; Lean goe
 - `kawane-v3-review.md`: Kawane's competing claim ω ≥ 7. Read, its lemmas checked in Lean, and its C++ run reproduced.
 - `smooth43-review.md`: the "43-smooth" preprint. Read and reproduced.
 
-The text of the result is `../paper/omega6-verification.md` (draft); `../paper/omega6-draft.md` is its working log.
+The text of the result is `../paper/omega6-verification.md` (draft; `../scripts/build_note_pdf.py` makes the LaTeX and the PDF from it); `../paper/omega6-draft.md` is its working log.
 
 ## Other problems
 
