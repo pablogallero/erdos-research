@@ -18,7 +18,17 @@ jobs:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8  # v5.0.0
       - name: "Check Lean source requirements (Palomar: module header, line limits)"
         run: python3 scripts/check-lean-sources.py
+      # lean-action downloads elan, the toolchain and Mathlib's cache with no retry, so a network failure there turned
+      # CI red on an unchanged tree (notes/erdos-470.md, session 254). One retry; if it fails too, the job fails.
       - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6  # v1.6.2
+        id: lean
+        continue-on-error: true
+      - name: Wait before the retry
+        if: steps.lean.outcome == 'failure'
+        run: sleep 120
+      - name: Retry lean-action
+        if: steps.lean.outcome == 'failure'
+        uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6  # v1.6.2
       # Research modules outside the default targets (notes/build-times.md): checked here explicitly.
       - name: Build non-default research modules
         run: lake build ErdosResearchExtra

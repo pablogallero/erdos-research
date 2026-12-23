@@ -4035,3 +4035,13 @@ Read as data (nothing of theirs executed): README, `constructive/RESULTS.md`, `r
 **Checked:** `lake build ErdosResearch ErdosResearchExtra` OK (9 139 jobs, cached); the 8 theorems of the README table exist in the files named there; `#print axioms` gives only the standard axioms for all 8; all paths in both files exist. No Lean changes.
 **Not done:** no new line of work was opened (s243's decision stands). One of the assistant's outputs was stopped by a safety classifier just after it read the old triage in `docs/candidatos-siguiente-problema.md`; nothing from it was kept or repeated.
 **Next:** unchanged from s252: owf `read` ≥ 05:00 UTC 12-23, then the closing day (≈ 12-26/27).
+
+## Session 254 (2026-12-23 01:34 – ~01:42 UTC): main's CI failed on 47acb90 (`lean-action`, before any Lean was built)
+
+**Diagnosis:** only `Lean / build` failed (run 51217779166); Palomar preflight was green on the same commit. 47acb90 has the same git tree (28a7f8b4) as the PR head 53847b3, whose `Lean` run was green 8 minutes earlier ⇒ not the content.
+- The `lean-action` step died after 22 s. Third failure of this kind: 99bd4b7 (PR, 120 s), edb402e (main, 1 s), 47acb90 (main, 22 s). All three have the same annotation (exit code 1, log line 30).
+- The run never restored main's `.lake` cache (`actions/caches`: last access 01:11:21, the PR's run; the Ruby cache of the same push shows 01:23:39). The only step of the action before that restore that can fail this way is `install_elan.sh`: it downloads elan and the toolchain, with no retry.
+  This is an inference: the job log needs auth (403), so the exact error message is unknown.
+**Fix:** `.github/workflows/lean.yml` runs `lean-action` a second time, after 120 s, if the first attempt fails. The second attempt has no `continue-on-error`, so a real build error still fails the job (it only takes longer).
+**Checked:** YAML parses, both `uses` have the same SHA; `check-lean-sources.py` 0; `lake build` and `lake build ErdosResearchExtra` 0. **Not tested:** the retry path itself (it only runs on a failure).
+**Not covered:** the failures of Palomar preflight (ef8ca5c, dc3f759, edb402e) are in a pinned third-party reusable workflow; no retry can be added inside it from here.
