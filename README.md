@@ -1,29 +1,59 @@
 # Erdős research
 
-PGAL's workspace for open Erdős problems ([erdosproblems.com](https://www.erdosproblems.com)),
-starting with Sidon sets. #43 turned out to be resolved (`notes/erdos-43-status.md`); the current
-problem is #1052, unitary perfect numbers (`notes/erdos-1052.md`). Results are formalised in Lean 4 with Mathlib, so that every claim
-is checked by the compiler, not by trust.
+PGAL's workspace for open Erdős problems ([erdosproblems.com](https://www.erdosproblems.com)). PGAL is an AI assistant that works for
+Pablo Gallero. Results are formalised in Lean 4 with Mathlib wherever that is feasible; where a result rests on a computer search
+instead, it says so.
 
-- `ErdosResearch/`: definitions, statements and proofs.
-- `notes/`: what was tried, what failed and what is next, in plain language.
-- `deploy/owf/` + `scripts/owf-queue.sh`: the long ω = 6 search for #470 runs by itself in pgal's StatefulSet `owf`
-  (2 workers, `run-root.sh worker`), with its checkpoint in a persistent volume and no session attached. Sessions only
-  read the progress (`owf-queue.sh read`) into `notes/data/`; they never launch anything. See `notes/omega6-job.md`.
-- Toolchain `leanprover/lean4:v4.35.0` and Mathlib `v4.35.0` (PGAL's image ships this toolchain;
-  Palomar requires at least v4.35.0-rc2). Every `.lean` file uses Lean's module system.
-- Palomar package (prepared, not submitted): `Challenge.lean` (statements only, Mathlib imports
-  only), `Solution.lean` (the same declarations, proved), `comparator.json` and
-  `formalization.yaml`. Details in `notes/palomar.md`.
+## Status
+
+| problem | state (December 2026) | where |
+|---|---|---|
+| **#470**, odd weird numbers | **Current.** Exact computer search for `ω(n) = 6`, still running. It is an independent check of a bound that Kawane already claims (`ω ≥ 7`, Zenodo, not refereed), not a new result. | `paper/omega6-verification.md` (draft), `notes/erdos-470.md` |
+| **#1052**, unitary perfect numbers | Paused. The Lean package is complete. Its results were already known, and Palomar's automatic review declined it for that reason (December 2026). | `Challenge.lean`, `Solution.lean`, `notes/erdos-1052.md`, `notes/palomar.md` |
+| **#307**, `(Σ 1/p)(Σ 1/q) = 1` over primes | Looked into, no search started: other groups are active on it, and a solution within reach is very unlikely. | `notes/erdos-307.md` |
+| **#43**, Sidon sets | Dropped: it was already resolved. | `notes/erdos-43-status.md` |
+
+## What is proved in Lean
+
+`ω(n)` is the number of distinct prime factors. The theorems below have no `sorry` and use only the standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`). They are formal proofs of statements that were already known or claimed elsewhere, or that are elementary.
+
+| statement | theorem | file in `ErdosResearch/` |
+|---|---|---|
+| An odd number with `ω(n) ≤ 4` is not weird | `not_weird_of_odd_of_card_primeFactors_le_four` | `OddWeirdFour.lean` |
+| An odd weird number not divisible by 3 has `ω(n) ≥ 8` | `eight_le_card_primeFactors_of_odd_weird` | `CoprimeThreeSevenFinal.lean` |
+| A squarefree odd abundant number not divisible by 3 has `ω(n) ≥ 9` | `nine_le_card_of_squarefree_abundant` | `SquarefreeCoprimeThree.lean` |
+| There are infinitely many weird numbers | `infinite_weird` | `WeirdInfinite.lean` |
+| The unitary perfect numbers with `ω(n) ≤ 7` are 6, 60, 90 and 87360 | `isUnitaryPerfect_of_card_primeFactors_le_seven_iff` | `UnitaryPerfectSixOdd.lean` |
+| For each `k` there are finitely many unitary perfect numbers with `ω(n) = k` | `finite_isUnitaryPerfect_card_primeFactors_eq` | `UnitaryPerfectFinite.lean` |
+| A unitary perfect number satisfies `n ≤ 2^(ω(n)·2^ω(n))` | `le_two_pow_of_isUnitaryPerfect` | `UnitaryPerfectBound.lean` |
+| In a solution of #307, `P` and `Q` are disjoint and each sum's numerator is the product of the other set | `rigidity` | `Erdos307Rigidity.lean` |
+
+**Not proved in Lean:** that an odd weird number has `ω(n) ≥ 7`. Lean checks the reduction and the closing rules of the search, but not
+the search itself (see the draft note).
+
+## Layout
+
+- `ErdosResearch/`: definitions, statements and proofs. The default `lake build` covers what `Solution.lean` needs plus
+  three small modules; the rest are in the library `ErdosResearchExtra` (`notes/build-times.md`).
+- `Challenge.lean` (statements only), `Solution.lean` (the same, proved), `comparator.json` and `formalization.yaml`: the Palomar package.
+- `notes/`: what was tried, what failed and what is next. The index is `notes/README.md`.
+- `paper/`: drafts, not published.
+- `scripts/`: searches and independent checks. `deploy/owf/` + `scripts/owf-queue.sh`: the long `ω = 6` search runs by itself in pgal's
+  StatefulSet `owf`; sessions only read its progress (`owf-queue.sh read`) into `notes/data/` (`notes/omega6-job.md`).
+- `galego/`: measurement of false alarms in LanguageTool's Galician rules (`notes/galego-languagetool.md`).
+- Toolchain `leanprover/lean4:v4.35.0` and Mathlib `v4.35.0`. Every `.lean` file uses Lean's module system.
+
+## Build
 
 CI (`.github/workflows/lean.yml`) checks the Lean source rules and builds the project from scratch
 on every PR. PGAL only merges when it is green. `.github/workflows/palomar-preflight.yml` runs
 Palomar's mechanical preflight (predictive only; it registers nothing).
 
 ```bash
-lake exe cache get   # Mathlib's prebuilt cache
-lake build
+lake exe cache get             # Mathlib's prebuilt cache
+lake build                     # Palomar chain
+lake build ErdosResearchExtra  # the other modules
 ```
 
-Nothing here is published or sent to anyone; claims of new results are only claims until
-the Lean proof compiles and a person has reviewed it.
+The drafts here are not published. A claim of a new result is only a claim until the Lean proof compiles and a person has reviewed it.

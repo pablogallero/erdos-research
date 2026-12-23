@@ -1,6 +1,7 @@
 # Option H: an independent re-check of one exact ω = 6 root (design note, session 198, 2026-12-13)
 
-Status: **design only, nothing implemented.** This is the next line recommended in `notes/erdos-470.md` (session 198, options table).
+Status (updated in session 253): **done for root 3^1 (session 208: 22 110 180 numbers, all pseudoperfect, cover complete and disjoint); stopped for the high roots (Pablo, 2026-12-16; last section).**
+The text below is the original design. When it was written, this was the next line recommended in `notes/erdos-470.md` (session 198, options table).
 
 ## Why
 
