@@ -4061,3 +4061,21 @@ Regnier's `erdos-470` has no commit after 7580fedc, and Zenodo has nothing newer
 **Failed:** nothing lost. `xz` is not installed here (Python's `tarfile` reads `.tar.xz`). Semantic Scholar answered 429.
 No Lean changes, no build needed (the Lean tree is main's). `check_verification_note.py`: 0 problems.
 **Next:** (1) owf `read` ≥ 13:10 UTC 12-23 (check `48 DONE … nfail 0` and that owf-0 takes 3^50). (2) CLOSED ≈ 12-26/27: `notes/omega6-closing-day.md` (10 steps now). (3) LT-gl if #313 is answered (a)/(b).
+
+## Session 256 (2026-12-23 23:00 – 12-24 ~00:10 UTC): root 3^48 DONE; the checkpoint covers all 48 finished roots (new independent check); guide to repeat every check
+
+**owf `read` 23:00:** exit 0, no FOUND/CLOSED/ERROR. **Root 3^48 DONE at 2026-12-23 09:10:09 UTC, nfail 0** (n 10 115 285, `skip` 162), inside s252's window. owf-0 took 3^50 (at 5^17, 17^15), owf-1 is on 3^49 (at 5^30, 17^12). Part 7: 10 628 → 13 205 lines (153 205 in total), 470 291 bytes; parts 1–6 frozen. 0 restarts since s252.
+**ETA (from the logs of 3^44…3^48, hours from the first `5^k` line to DONE):** 3^49 ≈ 12-24 02:00–09:00, 3^50 ≈ 12-26 06:00–18:00, 3^51 starts when 3^49 ends and needs about three days ⇒ CLOSED ≈ 12-27.
+**CI:** main green on 9a7bac8. **Literature (Zenodo, OpenAlex, Regnier's repository):** nothing new.
+**Why this work:** the note is a *verification* note, and nobody could repeat its checks without reading 4 000 lines of log. Writing the guide showed three real gaps, all handled:
+1. *That a root is finished was known only from the log.* New `scripts/ck_spotcheck/coverage_check.py`: from the depth-3 lines alone, without code or logs of the search, **all 48 finished roots are covered** (details, tests and a bug of its first version in `notes/ck-spotcheck.md`, s256). It is now step 2 of the closing day; the closing case was tested with made-up lines.
+2. *The second program's only positive control was the number 70.* New `scripts/root_indep/weird_control.py`: with base 2 it lists exactly the known primitive weird numbers on 14 roots (282 of 353 763 numbers; OEIS A002975, A258333, A258883, A273815, read from the GitHub copy `oeis/oeisdata`), also with `--upper --refine`.
+   Six changes to the program: five are caught; the sixth (threshold one higher) does not change the output.
+3. *Nothing ties the binary of the workers to our C file.* The image tag `98d98ea605ab` is not a commit of this repository, nor a hash of the build files that I could find. Indirect evidence is good (file unchanged since 11-23, the run began on 11-25; the Dockerfile rejects the code before the parity fix). The direct check is to repeat root 3^1 (43 s) from the repository's source.
+   I did not do it: a session never runs `owf`. It is step 11 of the closing day, with Pablo's OK; the note says it openly.
+**Error in the note, fixed:** it gave 59 687 996 404 445 (odd primitive abundant numbers with ω = 6) as counted by Liddy and Riedl. In OEIS A303933 Liddy himself says "possibly" and "at present unverified". Nothing depends on it.
+**New `paper/REPRODUCING.md`:** command, expected output and time for each check. Its commands were run as written, in a clean copy, except the ones marked *recorded* (the search itself, long runs) and Lean from scratch (cached builds OK; 29 cited theorems, standard axioms only). `pareto_port_check.py` was run separately (300/300, 8 min).
+**Also:** note §3 now includes 3^50, whose region child fails in the branch `5^5·17^7·251` itself, where the `E* > 50` witness lies; row `3^1 … 3^48` (4 291 704 032 nodes). PDF rebuilt as a test: 9 pages, no errors.
+**Not finished:** the repeat of the s209 sample (25 lines) was cut at 25 min with 4 lines done, equal to the recorded ones; the machine was busy with my other checks. On the closing day run the sample with nothing else running.
+No Lean changes, no cards.
+**Next:** (1) owf `read` ≥ 05:00 UTC 12-24 (check `49 DONE … nfail 0` and that owf-1 takes 3^51), then `coverage_check.py`. (2) CLOSED ≈ 12-27: `notes/omega6-closing-day.md` (11 steps). (3) LT-gl if #313 is answered (a)/(b).

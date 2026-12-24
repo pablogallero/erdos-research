@@ -17,13 +17,14 @@ Every step is read-only for owf. Nothing is published: the result is a draft plu
 
 1. `sh scripts/owf-queue.sh read` (exit 5 is expected). Keep the checkpoint parts and the roots file in the change. If part 7 has reached 20 000 lines, check that part 8 opened.
 2. `python3 -I scripts/omega6_close_check.py --table` ⇒ **exit 0**, `route B … YES at E = [51]`. Exit 1: not finished. Exit 2: problem, tell Pablo.
+   Then `python3 -I scripts/ck_spotcheck/coverage_check.py notes/data/omega6-v2*.ck.gz` ⇒ **exit 0** with `CLOSED at 51: region 3^(>= 51) covered: True` (s256, ≈ 3 min; it does not use the logs). If it reports a gap although step 2 passes, do not announce anything: find the missing line first.
 3. In the log of root 51 (`/lean/state/owf/v2/logs/root-51.log`, or `mcp__cluster__logs`), check that every attempt line says `START3=51 STOP3=51` and that the last output line starts with `6 True`.
 4. Re-sample the final checkpoint:
    `python3 -I scripts/ck_spotcheck/make_strat_input.py 210 8 3 notes/data/ck-spotcheck-closed-in.txt 44,45,46,47,48,49,50,51 notes/data/omega6-v2*.ck.gz`, then
-   `timeout 3000 nice python3 -I scripts/ck_spotcheck/spotcheck.py relist notes/data/ck-spotcheck-closed-in.txt 2 100000 > notes/data/ck-spotcheck-closed.txt` (≈ 50 min for 64 lines at the s209 speed; run it in the background). 0 FAIL needed.
+   `timeout 3000 nice python3 -I scripts/ck_spotcheck/spotcheck.py relist notes/data/ck-spotcheck-closed-in.txt 2 100000 > notes/data/ck-spotcheck-closed.txt` (≈ 50 min for 64 lines at the s209 speed; run it in the background, with nothing else running: in s256, next to other checks and owf, 4 lines took 25 min). 0 FAIL needed.
    Lines of root 51 are region lines; the sample checks their `v₃ = 51` part.
-5. Fill the note `paper/omega6-verification.md`: every `[CLOSED…]` placeholder, i.e. abstract, theorem in §1, §3 (outcome for 3^51, number of checkpoint lines), §4 (three table rows, end date, and the hours that `python3 -I scripts/owf_wall_time.py` prints: 1 182 h for 3^1 … 3^47) and §5.4. Remove the "State on" block and the sentence about placeholders in the header.
-   The `3^1 … 3^47` row can become `3^1 … 3^50`. The table total has to be the total that `--table` prints.
+5. Fill the note `paper/omega6-verification.md`: every `[CLOSED…]` placeholder, i.e. abstract, theorem in §1, §3 (outcome for 3^51, number of checkpoint lines), §4 (three table rows, end date, and the hours that `python3 -I scripts/owf_wall_time.py` prints: 1 182 h for 3^1 … 3^47, 1 260 h up to 3^48), the sentence on the source of the program below the table (step 11) and both placeholders of §5.4 (the coverage figures come from step 2). Remove the "State on" block and the sentence about placeholders in the header.
+   The `3^1 … 3^48` row can become `3^1 … 3^50`. The table total has to be the total that `--table` prints.
 6. `python3 -I scripts/check_verification_note.py` ⇒ exit 0. Once the search is closed it also fails if a placeholder is left. Then once with `--axioms /tmp/Ax.lean`, `lake build ErdosResearchExtra`, `lake env lean /tmp/Ax.lean` (≈ 4 min).
 7. Literature: "odd weird" and `σ(m) = 2m + c` on arXiv, OpenAlex, Zenodo and erdosproblems #470 (zbMATH if reachable). Update the date and §7.
    Also GitHub `AndrewRegnier/erdos-470` (s252): if its `RESULTS.md` now says the last rank-7 row is validated, the claim is `ω ≥ 8`; then rewrite the abstract and §1 so that our result is a check of the weaker `ω ≥ 7`, and re-run `accounting_check.py` on its new inventory.
@@ -32,4 +33,7 @@ Every step is read-only for owf. Nothing is published: the result is a draft plu
    and the two remarks "before submission" in the references (Liddy–Riedl's text, Menber's paper). Until they are settled the first page says DRAFT, as it should. Look at the pages once (`pip install pymupdf` in a venv renders them): the checks see lost digits and bad lines, not bad layout.
    Put the final `.tex` and `.pdf` (≈ 0.4 MB) in `paper/` in that day's change, not before.
 10. Tell Pablo in the summary: result, what is and is not proved, draft ready, nothing uploaded. One card for him: read the note and decide what to do with it, with the PDF and its four open points, **and set the StatefulSet `owf` to 0 replicas** (pgal repo) to free the CPU that 3^52 uses. Keep the volume.
+11. **Only with Pablo's OK** (put the question on the card of step 10), once `owf` is at 0 replicas: repeat root `3^1` with a program built from the repository, in a temporary directory (`paper/REPRODUCING.md` §1c, ≈ 1 min), and compare the counters and the 698 checkpoint lines.
+    It is the only direct check that the image (`erdos-owf:98d98ea605ab`, a tag that is not a commit of this repository) was built from our C file. It needs his OK because the standing rule is that a session never runs `owf` (`notes/omega6-job.md`). He can also answer it himself: from which commit did pgal build that image?
+    Without this step, the note has to say that the point was not checked.
 

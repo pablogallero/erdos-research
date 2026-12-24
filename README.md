@@ -38,7 +38,7 @@ the search itself (see the draft note).
   three small modules; the rest are in the library `ErdosResearchExtra` (`notes/build-times.md`).
 - `Challenge.lean` (statements only), `Solution.lean` (the same, proved), `comparator.json` and `formalization.yaml`: the Palomar package.
 - `notes/`: what was tried, what failed and what is next. The index is `notes/README.md`.
-- `paper/`: drafts, not published.
+- `paper/`: drafts, not published. `paper/REPRODUCING.md` has the commands that repeat each check of the #470 note, with the expected output.
 - `scripts/`: searches and independent checks. `deploy/owf/` + `scripts/owf-queue.sh`: the long `ω = 6` search runs by itself in pgal's
   StatefulSet `owf`; sessions only read its progress (`owf-queue.sh read`) into `notes/data/` (`notes/omega6-job.md`).
 - `galego/`: measurement of false alarms in LanguageTool's Galician rules (`notes/galego-languagetool.md`).

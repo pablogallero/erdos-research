@@ -2,7 +2,7 @@
 
 One file per problem or line of attack: the statement, what is known (with references),
 what was tried, what failed and why, and the next step. Plain language; Lean goes in
-`ErdosResearch/`. State of each line as of session 255 (2026-12-23).
+`ErdosResearch/`. State of each line as of session 256 (2026-12-23).
 
 ## #470, odd weird numbers (current)
 
@@ -14,12 +14,12 @@ what was tried, what failed and why, and the next step. Plain language; Lean goe
 - `omega6-invalidated.md`: the star-loop parity bug (fixed on 2026-11-23). **Every ω = 6 result from before the fix is invalid**
   (the `data/*-con-fallo*` files); generation `v2` started again from 3^1.
 - `root-loop-3.md`: how that bug was found, and the first study of the exponent of 3 at which the search closes (now known: 51).
-- `ck-spotcheck.md`: independent spot-check of lines of the checkpoint.
+- `ck-spotcheck.md`: independent checks of the checkpoint: a sample of its lines, and (s256) that the lines cover every finished root.
 - `root-independent-design.md`: a second program, sharing no code with the search, for one exact root (3^1). Complete; not extended to the high roots.
 - `kawane-v3-review.md`: Kawane's competing claim ω ≥ 7. Read, its lemmas checked in Lean, and its C++ run reproduced.
 - `smooth43-review.md`: the "43-smooth" preprint. Read and reproduced.
 
-The text of the result is `../paper/omega6-verification.md` (draft; `../scripts/build_note_pdf.py` makes the LaTeX and the PDF from it); `../paper/omega6-draft.md` is its working log.
+The text of the result is `../paper/omega6-verification.md` (draft; `../scripts/build_note_pdf.py` makes the LaTeX and the PDF from it); `../paper/omega6-draft.md` is its working log. `../paper/REPRODUCING.md`: how to repeat each check.
 
 ## Other problems
 

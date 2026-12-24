@@ -116,3 +116,15 @@ The run was cut by its 20-minute timeout (owf holds the CPUs; the run got 6.5 CP
   As for 3^28…3^43, this check is thin on deep roots. A primitive `n = 3^E m` needs `n/3` deficient, so `ρ(m) ∈ [S_E, S_{E−1})`, a window of width ≈ 10^-21 at E = 44. Bounded exponents almost never land there.
   A full-exponent re-check of deep roots is in `notes/root-independent-design.md` (Session 214).
 - CLOSED day: unchanged (seed 210 over 3^44…3^51).
+
+## Session 256 (2026-12-23): do the lines cover the roots? (`scripts/ck_spotcheck/coverage_check.py`)
+
+**Why.** The spot-check asks whether a line is right. Nothing asked whether the lines are *enough*. That a root is done was known only from a log line written by the search, and in 14 of the first 48 roots the counters of that line cover only the part after the last restart.
+**What it does.** It takes the depth-3 lines as claims and rebuilds the levels above them from the definitions, without code of the search and without its logs: for every prime `q` in turn, a region child or the exact children up to one, until `U · ∏ p/(p−1) < 2` over the actual next primes (the search uses the weaker `q, q+2, …`).
+Lines of depth 1 and 2 are recomputed, not trusted. If a root is CLOSED it also asks for the region `3^(≥ E)` and for the branch without 3, i.e. the whole search.
+**Result on the checkpoint of 23:00 UTC:** 153 205 lines (48 + 2 819 + 150 338 at depth 1, 2, 3), none malformed or repeated. **All 48 finished roots are covered**, by 130 088 depth-3 lines. The rest belong to 3^49 and 3^50, to region children of 3 that failed, or lie beyond the sharper bound.
+10 344 depth-3 lines are closed at once by one of the two bounds (8 612 + 1 732), which the program verifies; 139 994 remain as claims.
+**Is the check any good?** Deleting one line of the cover: gap reported in 120 of 120 cases (roots 1, 37, 48). Deleting an unused line: no gap (30 of 30). Root 49 declared DONE too early: rejected. The region `≥ 48` is not covered, as it should be (`E* = 51`).
+Synthetic endings (made-up lines for 3^49, 3^50 and the region `≥ 51`): the complete one is accepted, one missing line or a missing root 3^50 is rejected.
+**A bug of its first version, found by the deletion test:** it counted as "used" the lines of region children that failed later. The verdicts were right; the count was not (134 338 instead of 130 088).
+**Not covered by it:** whether a single depth-3 line is right (sample above; rules in Lean).
