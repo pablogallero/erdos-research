@@ -4,7 +4,9 @@ Loads the script's own functions (without running its search) with a small C, th
   1. inP(x) == (x is a subset sum of the proper divisors of M) for every x in [-1, s+1]   (Lemma C);
   2. pp_Mq(q) == brute-force criterion of Lemma B, for primes q above every prime of M      (soundness and completeness);
   3. every prime q in [q0, qtop] OUTSIDE the three windows satisfies Lemma B with a = 0    (the window shortcut).
-Run: python3 -I scripts/pstruct_check.py   (expected last line: "... mismatches 0")."""
+Run: python3 -I scripts/pstruct_check.py   (expected last line: "... mismatches 0").
+Limits (session 257): in 2 the right answer is always "yes" (M is odd and there is no small odd weird number), and 3 recomputes the
+windows here instead of asking family().  scripts/owf_control/weird_control.py tests both with cases where the answer is "no"."""
 import itertools, os, sys
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "odd_weird_family.py")).read()
 src = src.split("k=int(sys.argv[1])")[0].replace("SIEVE_N=1<<24", "SIEVE_N=1<<16")

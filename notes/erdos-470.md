@@ -4079,3 +4079,26 @@ No Lean changes, no build needed (the Lean tree is main's). `check_verification_
 **Not finished:** the repeat of the s209 sample (25 lines) was cut at 25 min with 4 lines done, equal to the recorded ones; the machine was busy with my other checks. On the closing day run the sample with nothing else running.
 No Lean changes, no cards.
 **Next:** (1) owf `read` ≥ 05:00 UTC 12-24 (check `49 DONE … nfail 0` and that owf-1 takes 3^51), then `coverage_check.py`. (2) CLOSED ≈ 12-27: `notes/omega6-closing-day.md` (11 steps). (3) LT-gl if #313 is answered (a)/(b).
+
+## Session 257 (2026-12-24 02:23 – ~04:00 UTC): the main search code now has tests that can fail (base 2); an old check that could not fail
+
+**No `read`:** the last one was at 23:00, the next is due at 05:00. Pod logs at 03:49 (read-only): owf-1 on 3^49 (at 5^30, 17^14), owf-0 on 3^50 (at 5^19, 17^14), 0 restarts. ETA unchanged. Main's CI is green on 9b774f4.
+**The gap:** s256 gave the second program a positive control, but the main search never had one. `scripts/family_bruteforce_check.py` (s156), cited in the draft as a check of the outputs of `family()`, **cannot fail**: it only looks at odd `n ≤ 6·10^6`, where no weird number exists.
+I tried it (with `NMAX=10^6`): with `family()` changed to "always closed" it still prints `violations 0`. In `pstruct_check.py`, the `pp_Mq` part only sees the answer "yes", and the window part checks its own copy of the formula. Its `inP` part is a real test. Both files and the draft now say so. The note itself never cited them.
+**New `scripts/owf_control/` (`weird_control.py`, `harness.c`):** loads the functions of `odd_weird_family.py` and `.c` (three calls in the C text are redirected to hooks; the functions themselves are unchanged) and starts from `2^E` instead of `3^E`. **The search itself is not run** (no root of 3, no checkpoint, nothing in `/lean/state/owf`), as in s156.
+| Test | What it compares | Result |
+|---|---|---|
+| `search` | 14 roots, the 282 known primitive weird numbers (second program = OEIS); real `C = 2^15`, then 2^20, 2048, 512, 128; Python = C in 3 arithmetic modes | reported / in a family left open: 94/188, 281/1, 29/253, 17/265, 9/273; **0 in a closed family** |
+| `digits` | digit search of the star loop, 93 numbers, every target | 136 592 targets, 28 052 impossible, 0 wrong (3 054 give-ups, which are safe) |
+| `mq` | `pp_Mq` with arbitrary `D` | 0 wrong; "no" is the right answer 149 times in the compressed form, thousands of times in the exact form |
+| `windows` | primes that `family()` does not test one by one, with arbitrary `D` | 452 731 primes, 0 skipped without reason |
+| `tree` | coverage of every node, rebuilt from the definitions | 9 187 nodes, 0 gaps |
+| `star` | whole answer of `family()` against a specification with plain sets | 3 201 calls (506 rejections), 0 wrong |
+| `mutants` | 18 deliberate errors in the C code | all noticed by at least one test |
+**How the tests got there:** the first version (`search`, `digits`, `mq`, `windows`) missed 5 mutants: "last window not tested", "rule 1 with strides 2i + 1", "region child with the exact bound", "star: every abundant M q^e accepted" and the parity bug of 2026-11-23. `windows` got arbitrary `D`; `tree` and `star` were written for the rest.
+The mutants were run in parts (the last one, rule 1, needs the root `ω = 5`, 2^1 in `tree`: 8 nodes without coverage). All 18 were noticed by the final version of the tests, but in separate runs, not in one go.
+**Limits:** small numbers (at most 5 primes); in base 2 the compressed form never meets a weird number, hence the direct tests; it tests the source, not the image that ran.
+**Note:** new §5.6; the paragraph "Windows" in §3 was imprecise (it also covered `Dq` in the gap between `P` and `P + M`, where the claim is false; the code and the Lean lemma were right); §8; `paper/REPRODUCING.md` 1d (the old 1d is 1e). `check_verification_note.py` 0 problems; the PDF test build works.
+**Failed:** an infinite loop in my own specification (a bound of exactly 2, which odd primes cannot give) cost about 10 minutes; the first `digits` was far too big (stopped after 10 min).
+No Lean changes, no cards.
+**Next:** (1) owf `read` ≥ 05:00 UTC 12-24 (check `49 DONE … nfail 0` and that owf-1 takes 3^51), then `coverage_check.py`. (2) CLOSED ≈ 12-27: `notes/omega6-closing-day.md`. (3) LT-gl if #313 is answered (a)/(b).
