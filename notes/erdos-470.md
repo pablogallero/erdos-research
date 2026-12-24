@@ -4102,3 +4102,20 @@ The mutants were run in parts (the last one, rule 1, needs the root `ω = 5`, 2^
 **Failed:** an infinite loop in my own specification (a bound of exactly 2, which odd primes cannot give) cost about 10 minutes; the first `digits` was far too big (stopped after 10 min).
 No Lean changes, no cards.
 **Next:** (1) owf `read` ≥ 05:00 UTC 12-24 (check `49 DONE … nfail 0` and that owf-1 takes 3^51), then `coverage_check.py`. (2) CLOSED ≈ 12-27: `notes/omega6-closing-day.md`. (3) LT-gl if #313 is answered (a)/(b).
+
+## Session 258 (2026-12-24 04:56 – ~06:20 UTC): root 3^49 DONE; closing-day sample done ahead for 3^44…3^49; the note now says how thin that sample is
+
+**owf `read` 04:57 and 05:47** (the second because the root ended during the session): exit 0, no FOUND/CLOSED/ERROR. **Root 3^49 DONE at 2026-12-24 05:46:10 UTC, nfail 0** (n 140 947 823, `skip` 0, one attempt, 85.6 h). owf-1 took **3^51** at 05:46:11 (`START3=51 STOP3=51`), owf-0 is on 3^50 (at 5^20, 17^7). 0 restarts.
+Part 7: 13 205 → 14 345 lines (154 345 in total), 510 964 bytes, each time a byte-exact extension; parts 1–6 frozen. `omega6_close_check.py`: exit 1, missing 50 and 51. `coverage_check.py`: all 49 finished roots covered, 0 problems.
+**ETA:** 3^49 was at 5^20 about 67 h before its end ⇒ 3^50 ≈ 12-26 12:00 – 12-27 06:00. 3^48 and 3^49 took 78 and 86 h ⇒ 3^51 ≈ 12-27 06:00 – 12-28 00:00 (rough: this run should end with the region child, so it is not the same work) ⇒ CLOSED ≈ 12-27.
+**CI:** main green on 7a7858b.
+**Closing day, step 4 brought forward:** the lines of a finished root do not change, so 48 of the 64 sampled lines (3^44…3^49, same seed and same draw) could be re-solved now: 48/48 OK. Step 4 now covers only the 16 lines of 3^50 and 3^51.
+**What that showed (and the note did not say):** all 48 slices were empty. Over the whole sample only 46 of 385 solved lines have a number to check, the deepest in root 3^41. "21 709 completions, 0 failures" is true, but it comes almost only from low roots.
+§5.4 of the note says so now. `check_verification_note.py` recomputes the seven figures (its header promised this, the code did not do it); changing a figure in a copy of the note gives BAD (3 of 3 tried). The 46 lines are in one file, and `paper/REPRODUCING.md` 1b gives the command. Details in `notes/ck-spotcheck.md`.
+No remedy for the deep roots was started: re-solving them with all exponents is option H, which Pablo stopped on 12-16. For them the evidence is the rules in Lean, the tests of §5.6, the coverage check and Kawane's run.
+**Literature** (arXiv, OpenAlex, Zenodo, erdosproblems #470, Regnier's repository): nothing new since s256. One old item was missing: Zenodo 18518571 (7 February 2026, "ziko") announces a complete proof that no odd weird number exists; the files are embargoed (HTTP 403), erdosproblems does not mention it. §7 cites it as unchecked and unused.
+Also seen, abstract only: P. Wallisch, arXiv:2612.17714 (OpenAlex date 8 December 2026), `(a+1)² ≤ τ(N)` for each `p^a ∥ N`, `N` odd primitive non-deficient. It does not mention weird numbers, so §7 does not cite it.
+**Also:** a safety classifier cut part of the assistant's output right after I had listed the #1052 notes on bounds, as in s249–s253 for other topics. I did not retry it, and nothing came of that line.
+**Failed:** my first version of the new sentence in §5.4 had a wrong rate (window `3^(−2E)`; it is `3^(−E)`), found by computing it and fixed.
+No Lean changes, so no build. No cards.
+**Next:** (1) owf `read` ≥ 11:50 UTC 12-24 (no new root is expected before 12-26). (2) CLOSED ≈ 12-27: `notes/omega6-closing-day.md`. (3) LT-gl if #313 is answered (a)/(b).

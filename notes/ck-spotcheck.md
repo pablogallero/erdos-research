@@ -128,3 +128,13 @@ Lines of depth 1 and 2 are recomputed, not trusted. If a root is CLOSED it also 
 Synthetic endings (made-up lines for 3^49, 3^50 and the region `≥ 51`): the complete one is accepted, one missing line or a missing root 3^50 is rejected.
 **A bug of its first version, found by the deletion test:** it counted as "used" the lines of region children that failed later. The verdicts were right; the count was not (134 338 instead of 130 088).
 **Not covered by it:** whether a single depth-3 line is right (sample above; rules in Lean).
+
+## Session 258 (2026-12-24): roots 3^44…3^49 sampled ahead of the closing day; how thin the sample is on deep roots
+
+- **Sample:** `make_strat_input.py 210 8 3 … 44,45,46,47,48,49` (the closing-day draw; finished roots get no more lines, so its first 48 lines are fixed). **48/48 OK, 0 TOO_BIG, 0 FAIL, all slices empty.** 40 lines (3^44…3^48) in 18 min, then the 8 of 3^49.
+  Input `notes/data/ck-spotcheck-closed-a-in.txt`, output `…-closed-a.txt` (two runs, so two TOTAL lines). Left for the closing day: 16 lines of 3^50 and 3^51.
+- **What the sample shows, counted from the recorded outputs:** 401 lines (225 random + 176 stratified), 16 too big, 385 solved. **Only 46 of the 385 have any completion with extra exponents ≤ 2** (39 of 210 random, 7 of 175 stratified; 21 709 completions; deepest root with one: 3^41).
+  For the other 339 the answer `OK` means only "nothing with small exponents there". The note gave the 21 709 without saying this; §5.4 now does, and `check_verification_note.py` recomputes these figures (its header promised that check, but it did not exist).
+  The interim sample of s214 (16 lines of 3^44/3^45, all empty) is not in these counts.
+- **`notes/data/ck-spotcheck-nonempty-in.txt`:** the 46 lines that do have completions, in one file, so that a reader can repeat the part of the sample that can fail. Run today: 46/46 OK, 21 709 completions, all pseudoperfect, 0 unknown, the same total as the recorded runs (15 min of CPU, 53 min of wall time next to owf). It is now in `paper/REPRODUCING.md` 1b.
+- **Coverage** (05:47 UTC, 154 345 lines): all **49** finished roots covered by 132 892 of the 151 445 depth-3 lines; 8 632 + 1 745 lines verified without a search; 0 problems.

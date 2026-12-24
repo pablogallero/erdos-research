@@ -5,7 +5,7 @@
 > (closing check: `python3 -I scripts/omega6_close_check.py --table`). Nothing here may be uploaded (arXiv, Zenodo, erdosproblems.com)
 > or sent anywhere without Pablo's approval. Authorship and the wording on AI assistance are Pablo's decision.
 >
-> **State on 2026-12-23 (23:00 UTC):** our search has finished roots `3^1 … 3^48` with no failure; `3^49` and `3^50` are under way, and the region `v₃ ≥ 51` is still to run (expected end ≈ 2026-12-27).
+> **State on 2026-12-24 (05:47 UTC):** our search has finished roots `3^1 … 3^49` with no failure; `3^50` and the last run (`3^51`, which tries the region `v₃ ≥ 51` first) are under way (expected end ≈ 2026-12-27).
 > A third-party claim of `ω ≥ 8` (Regnier's `erdos-470` workspace, §7) was found on 22 December. Check its status on the closing day: if it is validated, the abstract and §1 must say that our result checks the weaker bound. Kawane's own verifier has been
 > re-run in full (all counters equal to the published ones). Literature check last run on 2026-12-22 (Zenodo, OpenAlex and Regnier's repository again on 2026-12-23, nothing new): erdosproblems #470 unchanged since 18 January 2026, still citing `ω ≥ 6`; no new paper on weird numbers on arXiv since July 2026; Zenodo still has Kawane's v3 as the latest version, and its newest weird-number records (20 and 21 December) are about `2^k pq`, not about `ω`.
 > Search also for the equation (`σ(m) = 2m + c`), not only for "weird": that is how Menber's record (§7) was missed until 22 December.
@@ -120,8 +120,8 @@ All data from before the fix was discarded, and the run reported here (generatio
 
 | Roots | Outcome | Nodes | Failures |
 |---|---|---|---|
-| `3^1 … 3^48` | closed | 4 291 704 032 (resumed roots count only their resumed part) | 0 |
-| `3^49 … 3^50` | **[CLOSED]** | **[CLOSED]** | **[CLOSED]** |
+| `3^1 … 3^49` | closed | 4 432 651 855 (resumed roots count only their resumed part) | 0 |
+| `3^50` | **[CLOSED]** | **[CLOSED]** | **[CLOSED]** |
 | `v₃ ≥ 51` (region child) | **[CLOSED]** | **[CLOSED]** | **[CLOSED]** |
 | total | | **[CLOSED]** | **[CLOSED]** |
 
@@ -145,8 +145,8 @@ This checks one root, not the whole search, and root sizes vary enormously: for 
 **5.3 Bounded exponents.** A third program (`scripts/bounded_exp_omega6_check.py`, plus a C port for the heaviest chunk) checks that every odd primitive non-deficient `n` with `ω(n) = 6` and all exponents `≤ 2`
 is pseudoperfect with an explicit witness: ≈ 44.1 M numbers, none weird, none perfect. With all exponents equal to 1 it finds 14 172 numbers, the same count as shu195.
 
-**5.4 The checkpoint: coverage and sample.** That a root is finished is at first only a line in a log, and roots that were interrupted log only their last part. So we check it from the checkpoint alone. A separate program (`scripts/ck_spotcheck/coverage_check.py`) takes each checkpoint line with three primes as a claim that its subtree is closed, rebuilds the levels above from the definitions in exact rational arithmetic, and asks whether for every prime and every exponent there is a line that covers it, up to the point where all later completions are deficient (computed with the actual next primes, a sharper bound than rule 1). All 48 finished roots are covered, by 130 088 of the 150 338 such lines; for 10 344 lines the program also verifies the claim itself, by rule 1 or 2. Removing any one of 120 lines drawn from the cover makes it report a gap. **[CLOSED: the whole search, including the region `v₃ ≥ 51`, with the final line counts.]** What remains to be trusted are the claims of the single lines. As a sample of those, 210 lines of a random sample of 225 checkpoint lines (the other 15 were too big), plus a stratified sample of 128 lines over roots `3^28 … 3^43` (8 per root; 1 too big),
-were re-solved by code independent of the search, for the completions with extra exponents ≤ 2. 21 709 completions were checked, all pseudoperfect, 0 failures (`scripts/ck_spotcheck/`). **[CLOSED: re-sample the final checkpoint.]**
+**5.4 The checkpoint: coverage and sample.** That a root is finished is at first only a line in a log, and roots that were interrupted log only their last part. So we check it from the checkpoint alone. A separate program (`scripts/ck_spotcheck/coverage_check.py`) takes each checkpoint line with three primes as a claim that its subtree is closed, rebuilds the levels above from the definitions in exact rational arithmetic, and asks whether for every prime and every exponent there is a line that covers it, up to the point where all later completions are deficient (computed with the actual next primes, a sharper bound than rule 1). All 49 finished roots are covered, by 132 892 of the 151 445 such lines; for 10 377 lines the program also verifies the claim itself, by rule 1 or 2. Removing any one of 120 lines drawn from the cover makes it report a gap. **[CLOSED: the whole search, including the region `v₃ ≥ 51`, with the final line counts.]** What remains to be trusted are the claims of the single lines. As a sample of those, 210 lines of a random sample of 225 checkpoint lines (the other 15 were too big), plus a stratified sample of 176 lines over roots `3^28 … 3^49` (8 per root; 1 too big),
+were re-solved by code independent of the search, for the completions with extra exponents ≤ 2. 21 709 completions were checked, all pseudoperfect, 0 failures (`scripts/ck_spotcheck/`). This sample is thin for deep roots. Only 46 of the 385 re-solved lines have such a completion at all, and only 7 of the 175 from the stratified sample (194 completions, the deepest in root `3^41`). For the other 339 lines it confirms only that nothing with small exponents is there. The reason is the size of the target: a primitive `n = 3^E·m` needs `σ(m)/m` in a window whose width shrinks like `3^(−E)`, about `9·10^(−22)` at `E = 44`, and small exponents almost never hit it. **[CLOSED: add the 16 lines of `3^50` and `3^51`.]**
 
 **5.5 Agreement with Kawane's data.** All of Kawane's published witnesses (8 + 576 + 697 + 6 004) check out under our code: primitive, the stated `ω`, and exact subset sums.
 The 229 odd primitive abundant numbers with `3 ∤ n` and `ω = 7` are identical to the ones our exact GMP enumeration finds. That enumeration's exponent cut-off is justified by a lemma checked in Lean (`region_flag`).
@@ -204,6 +204,7 @@ reproduces its certificate exactly, all 30 368 witnesses. shu195 (GitHub 2026) c
 We read the record's description and logs, not its paper, and did not run its programs; our search, once closed, implies the sign `+` case.
 Regnier's research workspace (GitHub `AndrewRegnier/erdos-470`, commit 7580fedc, 15 December 2026) claims more: **no odd weird number has `ω ≤ 7`**. It reduces rank 7, with inputs from earlier searches, to 351 equations `σ(N) = 2N + E` with small `E` and then 26 rows, and closes them by computer searches without Lean. At that commit the claim is not consistent across the repository: the README says all 26 rows are closed, while its results ledger still calls the last row (`3, 5, 17`; `E = 2`) unresolved, and the output of its final validation is not published.
 We checked only its case accounting, with our own code: every pair of seed support and missing subset sum is among its 351 equations or its 26 rows (`scripts/regnier_rank7_check/accounting_check.py`). If the claim is confirmed, our result is an independent check of the weaker bound `ω ≥ 7`.
+A Zenodo record of 7 February 2026 (18518571, signed "ziko") announces a complete proof that no odd weird number exists. Its files are under embargo (checked on 24 December 2026), so there is only an abstract to read. We could not check the claim and use nothing from it.
 
 ## 8. Limitations
 
