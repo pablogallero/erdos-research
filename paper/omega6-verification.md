@@ -82,8 +82,8 @@ If they contain `[c, Sᵢ − c]` and `d_{i+1} ≤ Sᵢ − 2c + 1`, then the su
 (Lean: `subsetSum_symm`, `interval_of_half`, `interval_insert`, `interval_chain`, `isSubsetSum_filter_lt`.) The program stores `P` as exact bits below `C = 2^15`,
 plus a certified interval `[c, s − c]` and the symmetry. If the chain condition fails, the node is left open, which is conservative.
 
-**Windows.** With `a = 0`, Lemma B settles at once every prime `q ∈ [q₀, q_top]` with `Dq` at least `C` away from the ends of `P` and of `P + M`.
-Only the primes in three explicit windows near those ends are tested one by one (Lean: `window_mem`, `pseudoperfect_of_window`).
+**Windows.** With `a = 0`, Lemma B settles at once every prime `q ∈ [q₀, q_top]` such that `Dq` lies in `[C, s − C]` or in `[M + C, M + s − C]`.
+The other primes lie in three windows: `Dq` near 0, `Dq` between `s − C` and `M + C` (this includes the gap between `P` and `P + M`), and `Dq` near `M + s`. They are tested one by one (Lean: `window_mem`, `pseudoperfect_of_window`).
 
 **Large `q` (star loop).** For `q > q_top` and `e = 1, 2, …`: if `M q^e` is abundant, the program must certify it pseudoperfect by writing `σ(N) − 2N` in base `q`, with digits
 that are subset sums of divisors of `M` (Lean: `pseudoperfect_of_digit_sets`); otherwise `U·σ(q^e)/q^e < 2` must hold (every completion with this exact exponent is deficient). A certified `M q^e`
@@ -153,6 +153,12 @@ The 229 odd primitive abundant numbers with `3 ∤ n` and `ω = 7` are identical
 The consequence that an odd weird number with `3 ∤ n` has `ω ≥ 8` is now proved in Lean end to end, without any program in the trust base (§6): interval-split coverage certificates show that every
 exponent vector over the four possible prime sets is non-abundant or a multiple of one of the 229, and each of the 229 is pseudoperfect by an explicit witness.
 
+**5.6 Does the search code notice a weird number?** For odd `n` the right answer is always "none", so a program that closes every node would look just as good. One of our own early tests had this defect: it still passes if the closing rule for the last prime is replaced by "always closed".
+So we ran the functions of the search from the prefix `2^E` instead of `3^E`, on the 14 roots of §5.2, where the 282 primitive weird numbers are known (`scripts/owf_control/weird_control.py`; Python and C, all three arithmetic modes of the C code).
+With `C = 2^15`, as in the real search, the code reports 94 of the 282 and leaves the families of the other 188 open. With `C = 2^20` it reports 281 and leaves one open. It never closed a family that contains one. The large number of open families is a feature of base 2: the subset sums of `2^a·p` with a large `p` contain no long interval.
+For the same reason the compressed form of `P` meets no weird number there, so the parts of the code were also compared with plain sets on inputs where "no" is often the right answer: the test of a single `Mq`, the choice of the three windows, the digit search of the star loop (136 592 targets, 28 052 of them impossible), the answer of the whole last-prime step (3 201 calls, 506 of them rejections) and the coverage of all 9 187 nodes of the `C = 2^20` searches. There was no wrong answer.
+Of 18 deliberate errors put into the C code, among them the bug of §3, each is noticed by at least one of these tests. The inputs are small (at most five primes), and the tests concern the source in the repository, not the image that ran (§4).
+
 ## 6. What is checked in Lean
 
 All files below are in the repository's `ErdosResearchExtra` library unless marked default, are kernel-checked on Lean 4.35 / Mathlib, and use no `sorry` and only the standard axioms.
@@ -202,7 +208,7 @@ We checked only its case accounting, with our own code: every pair of seed suppo
 ## 8. Limitations
 
 - The theorem rests on computer searches that are not formalised end to end: Kawane's, and ours. The searches are independent and agree. Ours has a second
-  implementation of the same algorithm (byte-identical checkpoints up to `ω = 5`), a fully independent program for one root, and sampled re-checks. A bug common to both searches is unlikely but not excluded.
+  implementation of the same algorithm (byte-identical checkpoints up to `ω = 5`), a fully independent program for one root, sampled re-checks, and tests on inputs where weird numbers exist (§5.6). A bug common to both searches is unlikely but not excluded.
 - Kawane's work and ours are unrefereed. Some of the related work cited is AI-generated; this note was prepared with an AI assistant **[wording: Pablo]**.
 - Liddy–Riedl (2018) is cited from secondary sources; we could not reach the original.
 - The link between the program that ran and its source rests on the points given in §4.

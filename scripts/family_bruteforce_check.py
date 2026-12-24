@@ -4,7 +4,9 @@ For every exact prefix f of 1..4 odd primes with M <= MMAX, calls the script's o
 (the script's functions are loaded without running its search). Whenever it answers True, every non-deficient
 n = M q^e <= NMAX (q prime > every prime of M, e >= 1) must be pseudoperfect: checked by a plain subset-sum
 bitset over the proper divisors of n, independent of the script's P-description.
-Run: python3 -I scripts/family_bruteforce_check.py   (expected last line: "... violations 0")."""
+Run: python3 -I scripts/family_bruteforce_check.py   (expected last line: "... violations 0").
+WARNING (session 257): this check cannot fail.  There is no odd weird number in its range, so it prints "violations 0" even if family()
+always answers True (tried).  It is not evidence for family(); use scripts/owf_control/weird_control.py, which can fail."""
 import itertools, os
 from fractions import Fraction
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "odd_weird_family.py")).read()

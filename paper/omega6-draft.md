@@ -180,6 +180,9 @@ for larger region exponents), the family is False and the parent splits the expo
   0 mismatches). `scripts/family_bruteforce_check.py` checks the *outputs*: for 17749 exact prefixes (≤ 4 primes, `M ≤ 2·10^5`) it calls
   `family()` and, for each of the 16116 True answers, brute-forces (plain subset-sum bitset) that every abundant `M q^e ≤ 6·10^6` is
   pseudoperfect (1511 numbers, 0 violations). These checks test the Python. The C port is tied to it by `validate-owf.sh` (identical counters and checkpoints for ω ≤ 5).
+  *Correction (session 257):* `family_bruteforce_check.py` proves nothing about `family()`. No odd weird number exists in its range, so it cannot fail: with `family()` changed to "always closed"
+  it still prints 0 violations (run). For the same reason the `pp_Mq` part of `pstruct_check.py` only sees the answer "yes", and its window part checks its own copy of the window formula, not the code. (Its `inP` part is a real test.)
+  The tests that can fail are in `scripts/owf_control/weird_control.py` (base 2, where weird numbers exist; note §5.6).
   Every `n` in the family with such a `q` is a multiple of `Mq`.
 - `q > qtop` (the *star* loop, counter `star`): `Mq` is not abundant. For each prime `q` (odd `q` only: this is the 2026-11-23 parity
   fix) and `e = 1, 2, …`: if `M q^e` is abundant, it must be certified pseudoperfect by an exact digit DFS (`σ(N) − 2N` written in

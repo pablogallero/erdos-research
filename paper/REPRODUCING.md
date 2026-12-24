@@ -42,7 +42,17 @@ START3=1 STOP3=1 /tmp/owf 6 /tmp/root1.ck
 - Any other root works the same way (`START3=E STOP3=E`). `notes/data/omega6-v2-roots.txt` has the counters. Those with `'skip': 0` belong to a complete run and are comparable; with `skip` > 0 they only count
   the part after the last restart. Most roots take hours or days, about 1 200 h in total (`scripts/owf_wall_time.py` reads the workers' logs, which are not in the repository).
 
-**1d. State of the search** (1 s)
+**1d. Would the program notice a weird number?** (tests 12 min, `mutants` about 40 min; measured on 2026-12-24 with both running at once on the busy machine; the mutants were run in several parts that day)
+
+```sh
+python3 -I scripts/owf_control/weird_control.py search digits mq windows tree star
+python3 -I scripts/owf_control/weird_control.py mutants
+```
+
+Expected: `0 problem(s)` from both, and `CAUGHT` on each of the 18 lines of the second. The first runs the functions of the C and Python programs from `2^E` instead of `3^E`, where weird numbers exist, and
+compares every answer with plain sets or with the list from the second program (3a). It never starts the search itself. The second damages the C code on purpose, one change at a time. This tests the source in the repository, not the image that ran.
+
+**1e. State of the search** (1 s)
 
 ```sh
 python3 -I scripts/omega6_close_check.py --table
