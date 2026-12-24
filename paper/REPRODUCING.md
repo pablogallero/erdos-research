@@ -26,6 +26,11 @@ python3 -I scripts/ck_spotcheck/spotcheck.py relist notes/data/ck-spotcheck-s209
 ```
 
 The recorded output is `notes/data/ck-spotcheck-s209-strat.txt`. On 2026-12-23 this was stopped after 25 min, on a machine busy with other checks; the 4 lines done by then were the same as the recorded ones.
+Only one of these 25 lines has a number to check, so a run that prints `OK` 24 times shows little. The next command repeats the part of the whole sample that does have numbers: the 46 lines (of 385 solved) with at least one completion. Expected: 46 lines `OK`, `'pp': 21709`, 0 unknown, 0 fail, as recorded in `notes/data/ck-spotcheck-nonempty.txt` (2026-12-24: 15 min of CPU, 53 min in all at lowest priority next to the search).
+
+```sh
+python3 -I scripts/ck_spotcheck/spotcheck.py relist notes/data/ck-spotcheck-nonempty-in.txt 2 100000
+```
 
 **1c. The program itself** (recorded)
 

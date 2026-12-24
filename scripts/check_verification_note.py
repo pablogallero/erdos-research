@@ -108,6 +108,31 @@ check(sum(k5) == 3913172 and grouped(sum(k5)) in NOTE, f'second program, omega =
 emax2 = sum(int(m[1]) for l in open('notes/data/omega6-emax2-chunks.txt') if l[0] != '#' and (m := re.search(r'\bDONE\s+(\d+)\s', l)))
 check(f'{emax2 / 1e6:.1f} M' in NOTE, f'bounded exponents <= 2: {grouped(emax2)}')
 
+# --- the sampled checkpoint lines of section 5.4 (session 258; before that the docstring promised this check, but it was missing) ---
+
+
+def spot(*files):
+    """(lines, too big, solved lines with a completion, completions, unknown + failures, deepest root with a completion)"""
+    rows = []
+    for f in files:
+        for l in open(f'notes/data/ck-spotcheck-{f}.txt'):
+            m = re.match(r'(OK|TOO_BIG) \d+ pp=(\d+) unknown=(\d+) fail=(\d+) \(\[\(3, (\d+)\)', l)
+            assert m or not l.startswith(('OK ', 'TOO_BIG ')), l
+            if m:
+                rows.append((m[1], *map(int, m.groups()[1:])))
+    hit = [r for r in rows if r[1]]
+    return (len(rows), sum(r[0] == 'TOO_BIG' for r in rows), len(hit), sum(r[1] for r in rows), sum(r[2] + r[3] for r in rows), max(r[4] for r in hit))
+
+
+rnd, strat = spot('s191', 's191-rest'), spot('s191-strat', 's209-strat', 'closed-a')
+solved = [x[0] - x[1] for x in (rnd, strat)]
+hits = rnd[2] + strat[2]
+for text in (f'{solved[0]} lines of a random sample of {rnd[0]} checkpoint lines (the other {rnd[1]} were too big)',
+             f'stratified sample of {strat[0]} lines', f'{strat[1]} too big)', f'{grouped(rnd[3] + strat[3])} completions were checked',
+             f'Only {hits} of the {sum(solved)} re-solved lines', f'only {strat[2]} of the {solved[1]} from the stratified sample ({strat[3]} completions, the deepest in root `3^{strat[5]}`)',
+             f'For the other {sum(solved) - hits} lines'):
+    check(text in NOTE and rnd[4] == strat[4] == 0, f'sampled lines: "{text}"')
+
 # --- small exact computations ---------------------------------------------------------------------------------------
 def rho(fac):
     return prod(F(p ** (e + 1) - 1, (p - 1) * p ** e) for p, e in fac)
