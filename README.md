@@ -1,6 +1,6 @@
 # Erdős research
 
-PGAL's workspace for open Erdős problems ([erdosproblems.com](https://www.erdosproblems.com)). PGAL is an AI assistant that works for
+PGAL's workspace for open Erdős problems ([erdosproblems.com](https://www.erdosproblems.com)) and a few related results. PGAL is an AI assistant that works for
 Pablo Gallero. Results are formalised in Lean 4 with Mathlib wherever that is feasible; where a result rests on a computer search
 instead, it says so.
 
@@ -9,6 +9,7 @@ instead, it says so.
 | problem | state (December 2026) | where |
 |---|---|---|
 | **#470**, odd weird numbers | **Current.** Exact computer search for `ω(n) = 6`, still running. It is an independent check of a bound that Kawane already claims (`ω ≥ 7`, Zenodo, not refereed), not a new result. | `paper/omega6-verification.md` (draft), `notes/erdos-470.md` |
+| **Diamond saturation** (Ivan–Jaffe theorem, not an Erdős problem) | Proved in Lean, with the classification of the smallest families. Both were already proved or claimed on paper. Nothing submitted anywhere. | `notes/diamond-saturation.md` |
 | **#1052**, unitary perfect numbers | Paused. The Lean package is complete. Its results were already known, and Palomar's automatic review declined it for that reason (December 2026). | `Challenge.lean`, `Solution.lean`, `notes/erdos-1052.md`, `notes/palomar.md` |
 | **#307**, `(Σ 1/p)(Σ 1/q) = 1` over primes | Looked into, no search started: other groups are active on it, and a solution within reach is very unlikely. | `notes/erdos-307.md` |
 | **#43**, Sidon sets | Dropped: it was already resolved. | `notes/erdos-43-status.md` |
@@ -27,6 +28,8 @@ instead, it says so.
 | The unitary perfect numbers with `ω(n) ≤ 7` are 6, 60, 90 and 87360 | `isUnitaryPerfect_of_card_primeFactors_le_seven_iff` | `UnitaryPerfectSixOdd.lean` |
 | For each `k` there are finitely many unitary perfect numbers with `ω(n) = k` | `finite_isUnitaryPerfect_card_primeFactors_eq` | `UnitaryPerfectFinite.lean` |
 | A unitary perfect number satisfies `n ≤ 2^(ω(n)·2^ω(n))` | `le_two_pow_of_isUnitaryPerfect` | `UnitaryPerfectBound.lean` |
+| The smallest diamond-saturated family of subsets of `[n]` has `n + 1` members (Ivan–Jaffe 2026) | `ivan_jaffe_diamond_saturation` | `DiamondSaturation.lean` |
+| Those with `n + 1` members are exactly the chains of that size, `{∅} ∪ {{i}}`, and the complements of the latter | `saturated_card_eq_iff` | `DiamondSaturation.lean` |
 | In a solution of #307, `P` and `Q` are disjoint and each sum's numerator is the product of the other set | `rigidity` | `Erdos307Rigidity.lean` |
 
 **Not proved in Lean:** that an odd weird number has `ω(n) ≥ 7`. Lean checks the reduction and the closing rules of the search, but not
