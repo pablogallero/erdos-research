@@ -2,7 +2,7 @@
 
 One file per problem or line of attack: the statement, what is known (with references),
 what was tried, what failed and why, and the next step. Plain language; Lean goes in
-`ErdosResearch/`. State of each line as of session 257 (2026-12-24).
+`ErdosResearch/`. State of each line as of session 259 (2026-12-24).
 
 ## #470, odd weird numbers (current)
 
@@ -23,6 +23,7 @@ The text of the result is `../paper/omega6-verification.md` (draft; `../scripts/
 
 ## Other problems
 
+- `diamond-saturation.md`: the saturation number of the diamond (a 2026 theorem). **Complete Lean proof**; submitting it is Pablo's decision. Also data on the half of the conjecture that is still open.
 - `erdos-1052.md`: unitary perfect numbers. Paused; the Lean package is complete.
 - `erdos-307.md`: reconnaissance, with the reasons for not starting a search.
 - `erdos-43-status.md`: resolved by others; dropped in session 1.

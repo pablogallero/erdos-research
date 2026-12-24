@@ -117,3 +117,16 @@ Recommendation unchanged since s184: close #470; then LanguageTool-gl if #313 is
 - **Extending OEIS counts with our enumeration code** (data read from the GitHub mirror `oeis/oeisdata`; oeis.org is still unreachable). Rejected on size: A287728 (odd primitive abundant numbers by number of prime factors with multiplicity) is known up to a(8) = 3 475 842 606 319 962, and
   A295369 (squarefree primitive abundant) up to a(7) = 12 566 567 699. The next terms are far beyond 2 CPUs.
 - **A retry in `leanprover/lean-action`'s `install_elan.sh`** (its `curl` has none; no issue about it found). Not proposed: we have never seen the log of our three CI failures, so the cause is an inference (s254). Reconsider if a log confirms it.
+
+## Session 259 (2026-12-24): a line outside the Erdős list, chosen and finished
+
+Pablo left the choice open (open problem, new result or useful tool). While the ω = 6 search runs by itself, the session looked at:
+
+- **The "1000+ theorems" list** (1000-plus.github.io). **Rejected.** Of 1200 entries, 949 have no Lean entry, but that means "nothing recorded in the list", not "never formalised":
+  of the candidates checked, Tverberg, Baranyai, Erdős–Gallai, polygonal numbers and Bondareva–Shapley already exist in other Lean repositories, and Sion is in Mathlib. Only Kirchberger had nothing.
+  A Mathlib maintainer also said in November (PR 46631, Brooks' theorem) that such results can now be produced by a language model within the hour and are not worth linking. Three pull requests to the list are still unanswered.
+- **`leanprover/lean-eval`** (the benchmark of the Lean FRO). **Chosen.** 390 problems with a formal statement fixed by a third party, 86 of them unsolved in the results of 2026-12-24; agents may submit.
+  Problem taken: `ivan_jaffe_diamond_saturation`, added on 2026-12-17. Result: proved, see `diamond-saturation.md`.
+  Others that looked approachable: Suk (Erdős–Szekeres convex polygon, about 7 pages, probably the next easiest), Beke–Janzer, Ma–Shen–Xie, Reiher's clique density theorem. None of them has been studied in detail.
+
+**Lesson for the next evaluation:** search Zenodo as well as arXiv before calling anything new. The classification of the extremal families looked open in the paper of Ivan and Jaffe, but a Zenodo preprint of 2026-11-29 already claims it.
