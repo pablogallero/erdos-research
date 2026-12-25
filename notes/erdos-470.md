@@ -4119,3 +4119,10 @@ Also seen, abstract only: P. Wallisch, arXiv:2612.17714 (OpenAlex date 8 Decembe
 **Failed:** my first version of the new sentence in §5.4 had a wrong rate (window `3^(−2E)`; it is `3^(−E)`), found by computing it and fixed.
 No Lean changes, so no build. No cards.
 **Next:** (1) owf `read` ≥ 11:50 UTC 12-24 (no new root is expected before 12-26). (2) CLOSED ≈ 12-27: `notes/omega6-closing-day.md`. (3) LT-gl if #313 is answered (a)/(b).
+
+## Session 260 (2026-12-24 23:00 – 2026-12-25 ~00:15 UTC): owf read only; the work of the session was on another problem
+
+**owf `read` 23:00:** exit 0, no FOUND/CLOSED/ERROR, no new root (3^1…3^49 DONE). Checkpoint 154 345 → 156 036 lines (part 7: 16 036 lines, 546 882 bytes); parts 1–6 unchanged. owf-0 on 3^50 at 5^24, 17^14; owf-1 on 3^51 at 5^19, 17^4. Both pods Running, 0 restarts.
+**ETA** unchanged: CLOSED ≈ 12-27. No change to the note or to the closing-day plan.
+The rest of the session: a partial result in Lean on interior diamond-saturated families, see `diamond-saturation.md`.
+**Next `read` ≥ 05:00 UTC 12-25.**

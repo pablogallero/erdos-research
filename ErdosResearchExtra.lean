@@ -78,3 +78,4 @@ public import ErdosResearch.CoprimeThreeSevenCertData
 public import ErdosResearch.CoprimeThreeSevenFinal
 public import ErdosResearch.Erdos307Rigidity
 public import ErdosResearch.DiamondSaturation
+public import ErdosResearch.DiamondInterior
