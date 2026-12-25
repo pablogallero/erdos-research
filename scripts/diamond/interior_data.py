@@ -21,7 +21,13 @@ Tested on each family F, with the names of ErdosResearch/DiamondInterior.lean (w
   linear    3|F| >= 4n                                           (four_mul_le in DiamondInteriorThird.lean, proved)
   most      with no isolated member: at most 2(|F| - n) members are maximal, and at most 2(|F| - n) minimal
                                                                  (card_maxM_le in DiamondInteriorThird.lean, proved)
-  maximal   CONJECTURE: with no isolated member, at most |F| - n members are maximal, and at most |F| - n minimal
+  maximal   with no isolated member, at most |F| - n members are maximal, and at most |F| - n minimal
+                                                                 (add_card_maxM_le in DiamondInteriorTree.lean, proved)
+  fifths    5|F| + 4 >= 7n                                       (seven_mul_le in DiamondInteriorTwin.lean, proved)
+  tree      2|F| >= 3n + 1 - min(w, w'), and 2|F| >= 3n + 2 if some member is in M and in the dual M
+                          (three_mul_add_one_le, three_mul_add_two_le_of_inM_inM in DiamondInteriorTree.lean, proved)
+  both      c = |unc F ^ unc (dual F)| is at most |F| - n + 1, and 2|F| + 1 + c >= 3n
+                          (add_card_inter_le, three_mul_le_add_inter in DiamondInteriorTwin.lean, proved)
   sum       CONJECTURE: |F| >= n + w + w' + 3
   pairs     CONJECTURE: there are 2n different members, S_x and P_x for each point x, with
             S_x \\ T = {x} for some member T, and T' \\ P_x = {x} for some member T'
@@ -29,7 +35,9 @@ Also counted: the families where some point is in at least n members and outside
 the small ones, but "large 7" gives a counterexample (16 members), so it is not a way to prove |F| >= 2n.
 """
 import collections
+import functools
 import itertools
+import operator
 import os
 import random
 import sys
@@ -97,6 +105,8 @@ def failures(n, fam):
     z, h, w2 = half(n, [full ^ x for x in fam])
     z, h, f = {full ^ x for x in z}, {full ^ x for x in h}, len(fam)
     k = f - n
+    # points in no minimal member and in all maximal members
+    c = size(full & ~functools.reduce(operator.or_, a, 0) & functools.reduce(operator.and_, z, full))
     tests = {
         "half": len(a | m) >= n - w and len(z | h) >= n - w2,
         "isolated": not a & z or f >= 2 * n + 1,
@@ -106,6 +116,9 @@ def failures(n, fam):
         "linear": 3 * f >= 4 * n,
         "most": bool(a & z) or max(len(a), len(z)) <= 2 * k,
         "maximal": bool(a & z) or max(len(a), len(z)) <= k,
+        "fifths": 5 * f + 4 >= 7 * n,
+        "tree": 2 * f >= 3 * n + 1 - min(w, w2) and (not m & h or 2 * f >= 3 * n + 2),
+        "both": c <= k + 1 and 2 * f + 1 + c >= 3 * n,
         "sum": f >= n + w + w2 + 3,
         "pairs": has_pairs(n, fam),
     }
@@ -203,12 +216,13 @@ def main():
         for n in (4, 5, 6):
             chain = [(1 << k) - 1 for k in range(n + 1)]
             star = [0] + [1 << i for i in range(n)]
-            for fam, must in ((chain, {"pairs", "linear"}), (star, {"pairs", "linear", "most", "maximal"})):
+            for fam, must in ((chain, {"pairs", "linear", "both"}),
+                              (star, {"pairs", "linear", "most", "maximal", "tree", "both"})):
                 assert saturated(n, fam)
                 if not must <= set(failures(n, fam)):
                     sys.exit(f"control passed a test it had to fail: n={n} {fam}")
-        print("control ok (n = 4, 5, 6): chain and star, which contain {}, fail 'pairs' and 'linear';",
-              "the star also fails 'most' and 'maximal'")
+        print("control ok (n = 4, 5, 6): chain and star, which contain {}, fail 'pairs', 'linear' and 'both';",
+              "the star also fails 'most', 'maximal' and 'tree'")
         return
     n = int(sys.argv[2])
     if mode == "large":

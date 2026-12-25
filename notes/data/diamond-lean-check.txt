@@ -1,4 +1,4 @@
-Lean check of the diamond-saturation modules (session 262, 2026-12-25)
+Lean check of the diamond-saturation modules (session 263, 2026-12-25)
 
 The default `lake build` does NOT compile these modules: they are in the library ErdosResearchExtra, which is not a
 default target (lakefile.toml, notes/build-times.md). What compiles them is `lake build ErdosResearchExtra`: a step of its
@@ -9,24 +9,29 @@ ab396e196e3fea00f52aba6a039350a8bf30ce45  ErdosResearch/DiamondSaturation.lean
 6de230dc1b100c75069de0d1c9403b8fab6a30e8  ErdosResearch/DiamondInterior.lean
 8f6879b3e1f8dd5ee7252761285c30a4450d5902  ErdosResearch/DiamondInteriorLinear.lean
 bd9cdfe2c751c9e25e66a7be97278381403a9169  ErdosResearch/DiamondInteriorThird.lean
-455ccb86a828f55d93ad0d7a235c910e26da8849  ErdosResearchExtra.lean
+69566ee7111ffea10add852ff9a6e4796838d0a4  ErdosResearch/DiamondInteriorTree.lean
+3b5c044b871fc9cf13adcaf189e9b816048d2fe8  ErdosResearch/DiamondInteriorHalf.lean
+0e1ce88efddbb0e05e94d227363c5692833cbf6a  ErdosResearch/DiamondInteriorChain.lean
+55e3a970f8efcc763a82675379b17993617142b8  ErdosResearch/DiamondInteriorTrunk.lean
+57c344f19b860e6f868cf9d3f0397d4ff9afe266  ErdosResearch/DiamondInteriorTwin.lean
+04e5dd20730b3f78f21fd6146c3422c9b89c5bb0  ErdosResearchExtra.lean
 
 == 2. CI on GitHub ==
 The pull request of this session had not been opened when this file was written, so there is no CI run to quote here. Look at
-the step "Build non-default research modules" of its Lean run. The previous version of these modules (session 261, bound 9n/8)
-passed that step in https://github.com/pablogallero/erdos-research/actions/runs/51707582049
+the step "Build non-default research modules" of its Lean run.
 
 == 3. Local build, Lean 4.35.0 ==
-Run on 2026-12-25 at about 04:28 UTC. "Built" = compiled in this run, "Replayed" = cached (compiled earlier).
-DiamondSaturation and DiamondInterior were compiled earlier; DiamondInterior changed in this session and was built at 03:43 UTC.
+Two runs on 2026-12-25. "Built" = compiled in this run, "Replayed" = cached (compiled earlier). The first four modules did not
+change in this session. DiamondInteriorTree was built at about 07:18 UTC with the same proofs (18 s).
 
+Run at 07:29 UTC:
 $ lake build ErdosResearchExtra
-⚠ [9059/9067] Replayed ErdosResearch.OddWeird
+⚠ [9059/9065] Replayed ErdosResearch.OddWeird
 warning: ErdosResearch/OddWeird.lean:59:8: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
 
 Hint: Replace the deprecated name:
   F̵i̵n̵s̵e̵t̵.̵prod_le_prod'̵
-⚠ [9060/9067] Replayed ErdosResearch.OddWeirdThree
+⚠ [9060/9065] Replayed ErdosResearch.OddWeirdThree
 warning: ErdosResearch/OddWeirdThree.lean:295:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -34,71 +39,123 @@ open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-✔ [9127/9130] Built ErdosResearch.DiamondInteriorLinear (25s)
-✔ [9128/9130] Built ErdosResearch.DiamondInteriorThird (38s)
-✔ [9129/9130] Built ErdosResearchExtra (17s)
-Build completed successfully (9130 jobs).
+✔ [9130/9135] Built ErdosResearch.DiamondInteriorHalf (11s)
+✔ [9131/9135] Built ErdosResearch.DiamondInteriorTrunk (5.9s)
+✔ [9132/9135] Built ErdosResearch.DiamondInteriorChain (12s)
+✔ [9133/9135] Built ErdosResearch.DiamondInteriorTwin (23s)
+✔ [9134/9135] Built ErdosResearchExtra (15s)
+Build completed successfully (9135 jobs).
+[exit code 0]
+
+After it only line breaks inside comments of Tree, Half and Chain changed. Run at 07:31 UTC, without the two warnings, which are the same:
+$ lake build ErdosResearchExtra
+✔ [9128/9132] Built ErdosResearch.DiamondInteriorTree (18s)
+✔ [9130/9135] Built ErdosResearch.DiamondInteriorHalf (9.2s)
+✔ [9132/9135] Built ErdosResearch.DiamondInteriorChain (12s)
+Build completed successfully (9135 jobs).
 [exit code 0]
 
 == 4. Statements and axioms ==
-File Axioms.lean, outside the library. The last theorem is a control: it is false and uses `sorry`, and the check shows it.
+File Axioms.lean, outside the library, run after the second build. The last theorem is a control: it is false and uses `sorry`,
+and the check shows it.
 
 import ErdosResearchExtra
 open DiamondSaturation
+#check @seven_mul_le
+#check @three_mul_le_add_inter
+#check @three_mul_le_or_twins
+#check @three_mul_le_of_full
+#check @three_mul_add_two_le_of_inM_inM
+#check @three_mul_add_one_le
+#check @add_card_maxM_le
+#check @add_card_famA_le
+#check @add_card_inter_le
+#check @card_le_card_nodes
+#check @Trunk.not_three
 #check @four_mul_le
-#check @card_maxM_le
-#check @card_unc_add_le_or
-#check @le_of_inM_inM
-#check @nine_mul_le
-#check @three_mul_le
+#print axioms DiamondSaturation.seven_mul_le
+#print axioms DiamondSaturation.three_mul_le_add_inter
+#print axioms DiamondSaturation.three_mul_le_or_twins
+#print axioms DiamondSaturation.three_mul_le_of_full
+#print axioms DiamondSaturation.three_mul_add_two_le_of_inM_inM
+#print axioms DiamondSaturation.three_mul_add_one_le
+#print axioms DiamondSaturation.add_card_maxM_le
+#print axioms DiamondSaturation.add_card_famA_le
+#print axioms DiamondSaturation.add_card_inter_le
+#print axioms DiamondSaturation.card_le_card_nodes
+#print axioms DiamondSaturation.Trunk.not_three
+#print axioms DiamondSaturation.two_mul_add_two_le_add_card
 #print axioms DiamondSaturation.four_mul_le
-#print axioms DiamondSaturation.card_maxM_le
-#print axioms DiamondSaturation.card_unc_add_le_or
-#print axioms DiamondSaturation.nine_mul_le
 #print axioms DiamondSaturation.three_mul_le
-#print axioms DiamondSaturation.two_mul_le_of_disjoint
-#print axioms DiamondSaturation.two_mul_add_one_le_of_isolated
-#print axioms DiamondSaturation.add_card_not_above_le
 #print axioms DiamondSaturation.ivan_jaffe_diamond_saturation
 #print axioms DiamondSaturation.saturated_card_eq_iff
+#print DiamondSaturation.DiamondSaturated
+#print DiamondSaturation.HasDiamond
+#print DiamondSaturation.IsDiamond
 theorem pgalControlFalse : 1 + 1 = 3 := sorry
 #print axioms pgalControlFalse
 
 $ lake env lean Axioms.lean
+@seven_mul_le : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  DiamondSaturated F → ∅ ∉ F → Finset.univ ∉ F → 7 * n ≤ 5 * F.card + 4
+@three_mul_le_add_inter : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  DiamondSaturated F → ∅ ∉ F → Finset.univ ∉ F → 3 * n ≤ 2 * F.card + 1 + (unc F ∩ unc (dual F)).card
+@three_mul_le_or_twins : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  DiamondSaturated F →
+    ∅ ∉ F →
+      Finset.univ ∉ F →
+        3 * n ≤ 2 * F.card + 1 ∨
+          ∃ m t,
+            n + m ≤ F.card ∧
+              2 * n ≤ F.card + m + t ∧ 2 * n + 2 * m + t ≤ 2 * F.card + 3 ∧ t ≤ (unc F ∩ unc (dual F)).card
+@three_mul_le_of_full : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  DiamondSaturated F →
+    ∅ ∉ F →
+      Finset.univ ∉ F →
+        (∀ (A : Finset (Fin n)), InA F A → ¬InA (dual F) Aᶜ) →
+          (∀ (P : Finset (Fin n)), InM F P → ¬InM (dual F) Pᶜ) → Full F → Full (dual F) → 3 * n ≤ 2 * F.card + 1
+@three_mul_add_two_le_of_inM_inM : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  DiamondSaturated F →
+    ∅ ∉ F → Finset.univ ∉ F → ∀ {P : Finset (Fin n)}, InM F P → InM (dual F) Pᶜ → 3 * n + 2 ≤ 2 * F.card
+@three_mul_add_one_le : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  DiamondSaturated F → ∅ ∉ F → Finset.univ ∉ F → 3 * n + 1 ≤ 2 * F.card + min (unc F).card (unc (dual F)).card
+@add_card_maxM_le : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  DiamondSaturated F → ∅ ∉ F → (∀ (A : Finset (Fin n)), InA F A → ¬InA (dual F) Aᶜ) → n + (maxM F).card ≤ F.card
+@add_card_famA_le : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  DiamondSaturated F →
+    Finset.univ ∉ F → (∀ (A : Finset (Fin n)), InA F A → ¬InA (dual F) Aᶜ) → n + (famA F).card ≤ F.card
+@add_card_inter_le : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  DiamondSaturated F → ∅ ∉ F → Finset.univ ∉ F → n + (unc F ∩ unc (dual F)).card ≤ F.card + 1
+@card_le_card_nodes : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  DiamondSaturated F →
+    ∀ (f V z : Finset (Fin n)), f ∈ F → z ∈ F → f ⊆ z → V ⊆ z → V ⊆ unc F → Disjoint V f → V.card ≤ (nodes F f V).card
+@Trunk.not_three : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  DiamondSaturated F →
+    Finset.univ ∉ F → ∀ {a b c : Finset (Fin n)}, Trunk F a → Trunk F b → Trunk F c → a ⊂ b → b ⊂ c → False
 @four_mul_le : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
   DiamondSaturated F → ∅ ∉ F → Finset.univ ∉ F → 4 * n ≤ 3 * F.card
-@card_maxM_le : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
-  DiamondSaturated F →
-    ∅ ∉ F →
-      Finset.univ ∉ F →
-        (∀ (A : Finset (Fin n)), InA F A → ¬InA (dual F) Aᶜ) → ∀ {k : ℕ}, F.card ≤ n + k → (maxM F).card ≤ 2 * k
-@card_unc_add_le_or : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
-  DiamondSaturated F →
-    ∅ ∉ F →
-      Finset.univ ∉ F →
-        (∀ (A : Finset (Fin n)), InA F A → ¬InA (dual F) Aᶜ) →
-          ∀ {i₀ : Fin n},
-            i₀ ∈ single F → ∀ {k : ℕ}, F.card ≤ n + k → (unc F).card + (multi F i₀).card ≤ 2 * k + 1 ∨ n ≤ 3 * k
-@le_of_inM_inM : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
-  DiamondSaturated F →
-    ∅ ∉ F →
-      Finset.univ ∉ F →
-        (∀ (A : Finset (Fin n)), InA F A → ¬InA (dual F) Aᶜ) →
-          ∀ {P : Finset (Fin n)}, InM F P → InM (dual F) Pᶜ → ∀ {k : ℕ}, F.card ≤ n + k → n ≤ 3 * k
-@nine_mul_le : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
-  DiamondSaturated F → ∅ ∉ F → Finset.univ ∉ F → 9 * n ≤ 8 * F.card
-@three_mul_le : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
-  DiamondSaturated F → ∅ ∉ F → Finset.univ ∉ F → 3 * n + 2 ≤ 2 * F.card + (unc F).card + (unc (dual F)).card
+'DiamondSaturation.seven_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.three_mul_le_add_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.three_mul_le_or_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.three_mul_le_of_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.three_mul_add_two_le_of_inM_inM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.three_mul_add_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.add_card_maxM_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.add_card_famA_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.add_card_inter_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.card_le_card_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.Trunk.not_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.two_mul_add_two_le_add_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DiamondSaturation.four_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DiamondSaturation.card_maxM_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DiamondSaturation.card_unc_add_le_or' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DiamondSaturation.nine_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DiamondSaturation.three_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DiamondSaturation.two_mul_le_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DiamondSaturation.two_mul_add_one_le_of_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DiamondSaturation.add_card_not_above_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DiamondSaturation.ivan_jaffe_diamond_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DiamondSaturation.saturated_card_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-Axioms.lean:19:8: warning: declaration uses `sorry`
+def DiamondSaturation.DiamondSaturated : {n : ℕ} → Finset (Finset (Fin n)) → Prop :=
+fun {n} F => ¬HasDiamond F ∧ ∀ S ∉ F, HasDiamond (insert S F)
+def DiamondSaturation.HasDiamond : {n : ℕ} → Finset (Finset (Fin n)) → Prop :=
+fun {n} F => ∃ a ∈ F, ∃ b ∈ F, ∃ c ∈ F, ∃ d ∈ F, IsDiamond a b c d
+def DiamondSaturation.IsDiamond : {n : ℕ} → Finset (Fin n) → Finset (Fin n) → Finset (Fin n) → Finset (Fin n) → Prop :=
+fun {n} a b c d => a ⊂ b ∧ a ⊂ c ∧ b ⊂ d ∧ c ⊂ d ∧ ¬b ⊆ c ∧ ¬c ⊆ b
+Axioms.lean:34:8: warning: declaration uses `sorry`
 'pgalControlFalse' depends on axioms: [sorryAx]
 [exit code 0]

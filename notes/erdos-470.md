@@ -4140,3 +4140,9 @@ The rest of the session: a linear bound for interior diamond-saturated families,
 **ETA** unchanged: CLOSED ≈ 12-27. No change to the note or to the closing-day plan.
 The rest of the session: every interior diamond-saturated family has at least `4n/3` members, in Lean, see `diamond-saturation.md`.
 **Next:** (1) owf `read` ≥ 11:00 UTC 12-25. (2) CLOSED ≈ 12-27: `notes/omega6-closing-day.md`.
+
+## Session 263 (2026-12-25 06:02 – ~07:45 UTC): no owf read due; the work of the session was on another problem
+
+**No `read`:** the last one was at 05:00, the next is due at 11:00. Nothing was run or changed for #470. **ETA** unchanged: CLOSED ≈ 12-27.
+The session: every interior diamond-saturated family has at least `(7n − 4)/5` members, in Lean, see `diamond-saturation.md`.
+**Next:** (1) owf `read` ≥ 11:00 UTC 12-25. (2) CLOSED ≈ 12-27: `notes/omega6-closing-day.md`.
