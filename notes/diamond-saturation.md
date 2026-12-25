@@ -1,7 +1,7 @@
-# The saturation number of the diamond (sessions 259 and 260, 2026-12-24)
+# The saturation number of the diamond (sessions 259 to 261, 2026-12-24/25)
 
 Not an Erdős problem. It is a 2026 theorem that the benchmark `leanprover/lean-eval` lists as unsolved; here it has a complete Lean proof.
-The problem itself is not open. Its companion conjecture on interior families is, and session 260 proved part of it (below).
+The problem itself is not open. Its companion conjecture on interior families is. **Session 261 proved `|F| ≥ 9n/8` for all of them, in Lean** (below); the conjecture is `2n − c`.
 
 ## The statement
 
@@ -48,10 +48,28 @@ It follows Ivan and Jaffe. The changes (listed in the file header) are mostly sh
 
 Not checked: the workspace on lean-eval's own Lean (4.38.0-rc2) with its extra dependencies. The comparator ran without its sandbox, which this pod does not have.
 
-## Interior families: a partial result on the open half (session 260)
+## Interior families: a linear bound with no condition (session 261)
 
-**Status: new as far as we found, proved in Lean, not published.** The conjecture itself (`2n − c`) is still open.
-The best published bound for interior families is `n + 2` (Eriksson, who lists the rest as open). Searched on 2026-12-24: arXiv, Zenodo, OpenAlex (the three works that cite Ivan–Jaffe), GitHub.
+**Every interior family has at least `9n/8` members.** New as far as we found, proved in Lean, not published. The conjecture (`2n − c`) is still open.
+The best published bound is `n + 2` (Eriksson, who lists the rest as open). Searched again on 2026-12-25: arXiv, Zenodo, OpenAlex, GitHub.
+The October 2026 paper on 4-point posets (arXiv:2610.06527) is about another poset; its abstract does not mention interior families.
+
+`ErdosResearch/DiamondInteriorLinear.lean` (library `ErdosResearchExtra`, 22 s, no `sorry`, standard axioms). The proof in prose, to be read by a person: `paper/diamond-interior-draft.md` (DRAFT).
+
+| theorem | statement |
+|---|---|
+| `nine_mul_le` | `9n ≤ 8\|F\|` |
+| `card_unc_le` | if `\|F\| ≤ n + k`, at most `3k + 1` points lie in no minimal member |
+
+**Idea.** The bound of session 260 (next section) is weak only when `w` or `w'` is large. For a point `i` in no minimal member there is an edge `Y, Y + i` in `F`.
+Either many points have two edges, or many have only one. Points with only one edge force a member `p` that no larger member extends by any of them. Then each such point `i` needs its own member inside `p + i`.
+
+**Checked apart from Lean:** 3 812 families (all classes for `n = 4, 5, 6` up to 14, 13, 13 members, `large 5…11`, random ones, and complements) satisfy the count and both theorems. In them `w ≤ k − 3`, so `3k + 1` is far from the truth.
+
+**How it was found.** First a SAT search for a counterexample: a fixed core plus a block `V` crossed by one long chain would give `n + c` members. None for cores of up to 6 points and a block of two points (the solver's word; the script was a throwaway and is not kept).
+The reason turned out to be general, and gave first `n + log₂ n − 2` and then the linear bound. The logarithmic version was not kept.
+
+## The bound that depends on `w` and `w'` (session 260)
 
 `ErdosResearch/DiamondInterior.lean` (library `ErdosResearchExtra`, 14 s, no `sorry`, standard axioms). `F` is an interior family, `w` is the number of points in no minimal member, `w'` the number of points in all maximal members.
 
@@ -61,8 +79,6 @@ The best published bound for interior families is `n + 2` (Eriksson, who lists t
 | `two_mul_le_of_disjoint` | `\|F\| ≥ 2n − w − w'` if `M` and `H` (defined below) have no common member |
 | `two_mul_add_one_le_of_isolated` | `\|F\| ≥ 2n + 1` if some member is both minimal and maximal |
 | `add_card_not_above_le` | for every minimal member `S`: `\|F\| ≥ n + #{maximal members that do not contain S}`, if no member is both minimal and maximal. No condition on `w`, `w'` |
-
-**What it does not give.** For `w + w' ≥ n − 2` the first line is not better than `n + 2`. So there is still no bound `(1 + ε)n` for all interior families. When `w = w' = 0` it gives `3n/2 + 1`.
 
 ### The proof
 
@@ -100,10 +116,12 @@ Tested without a failure on:
 - 13 218 random families with `n = 5…8`. For `n ≥ 7` these are far from the minimum (at least 26 members for `n = 7`), so there they say little;
 - five families for each `n = 5…9` with `2n` or `2n + 2` members (`interior_data.py large N`).
 
-A chain and a star with `∅` fail it (`interior_data.py control`), so the test can say no.
+**Sum (session 261):** `|F| ≥ n + w + w' + 3`. No failure on the classes with `n = 4, 5, 6` up to 14, 13, 13 members, the `large` families for `n = 9` and `12`, and 2 327 random families with `n = 6` and `8`. With `three_mul_le` it would give `|F| ≥ 4n/3`.
+
+A chain and a star with `∅` fail the pairs conjecture (`interior_data.py control`), so the test can say no.
 
 **The families of `large N` with `2N + 2` members** have a block `Q` of `n − 3` points with a binary tree on it, and three more points. Every internal node of the tree has exactly two children, hence `2|Q| − 1` sets: two members for each new point.
-They have `w' = n − 3`, so for them `three_mul_le` gives no more than `n + 3`: they show where the present theorem is weak.
+They have `w' = n − 3`, so for them `three_mul_le` gives no more than `n + 3`. They are the test case for the points counted by `w` and `w'`.
 
 ### What was tried and failed
 
@@ -130,10 +148,15 @@ The prior claims above would have to be declared.
 ## Next steps
 
 1. If Pablo agrees: run the workspace on lean-eval's own Lean, then submit.
-2. The open half. In this order: (a) `M ∩ H` not empty: prove `|A ∪ (M \ H)| ≥ n − w − c`; (b) the points counted by `w` and `w'`, to get a bound `(1 + ε)n` for all interior families; (c) the pairs conjecture by Hall's theorem.
-   Tool for (b), already in Lean: `exists_incomparable_above`. Let `f` be a member and `S ⊃ f` a set that only adds points of no minimal member. If `S` is inside a member and not in `F`, then a member `d ⊃ f` is incomparable to `S`, and one member contains both.
-   Second tool: `add_card_not_above_le`. If `|F| = n + k`, every minimal member is inside all but `k` maximal members, and (by complements) every maximal member contains all but `k` minimal ones.
-   So a point in some minimal member and outside some maximal member is in at most `k` minimal members and outside at most `k` maximal ones. A family with small `k` is therefore very rigid; this has not been exploited yet.
-   The binary trees above are the test case for (b): the argument has to find two members for each point of `Q`.
-   Test any new idea on `interior_data.py large 9` before trusting the small families. Search the literature again before writing anything up; Eriksson lists the problem as open, so others may be working on it.
-3. The other small unsolved problem seen in lean-eval: Suk's bound for the Erdős–Szekeres convex polygon problem (about 7 pages).
+2. A person should read `paper/diamond-interior-draft.md`. Ivan and Jaffe are the natural readers; writing to them is Pablo's decision.
+3. The open half, from easier to harder:
+   (a) A better constant. Two sketches from session 261, **not checked**, each good for about `7n/6`:
+       - The roots of Step 1 and of Step 4 of the draft coincide in at most a few cases, because coinciding roots belong to different components and each component would hold almost all of the clique.
+         That gives `w ≤ 2k + c` instead of `3k + 1`, where `|F| = n + k`.
+       - `|F| ≥ n + #{maximal members that are not upper ends}`. If `M ∩ H` is not empty then `|A| + |Z| ≥ n + 2`, so few maximal members can be upper ends or `F` is large.
+       If the third group (Section 6 of the draft) were also disjoint from the others, `w ≤ k + c` and `|F| ≥ 5n/4 − c`.
+   (b) The sum conjecture above (`4n/3`).
+   (c) `M ∩ H` not empty: prove `|A ∪ (M \ H)| ≥ n − w − c`. With (b) it would give `3n/2`.
+   (d) `2n` needs an argument that counts all points at once, for example the pairs conjecture by Hall's theorem.
+   Test ideas on `interior_data.py large 9` before trusting the small families. Repeat the literature search before writing anything up.
+4. The other small unsolved problem seen in lean-eval: Suk's bound for the Erdős–Szekeres convex polygon problem (about 7 pages).

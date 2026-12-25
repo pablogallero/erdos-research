@@ -15,6 +15,9 @@ Tested on each family F, with the names of ErdosResearch/DiamondInterior.lean (w
   isolated  a member minimal and maximal gives |F| >= 2n + 1     (two_mul_add_one_le_of_isolated, proved)
   disjoint  no member in M and in the dual M: |F| >= 2n - w - w' (two_mul_le_of_disjoint, proved)
   main      2|F| >= 3n + 2 - w - w'                              (three_mul_le, proved)
+  outside   w and w' are at most 3(|F| - n) + 1                  (card_unc_le in DiamondInteriorLinear.lean, proved)
+  linear    8|F| >= 9n                                           (nine_mul_le in DiamondInteriorLinear.lean, proved)
+  sum       CONJECTURE: |F| >= n + w + w' + 3
   pairs     CONJECTURE: there are 2n different members, S_x and P_x for each point x, with
             S_x \\ T = {x} for some member T, and T' \\ P_x = {x} for some member T'
 Also counted: the families where some point is in at least n members and outside at least n members. This holds for all
@@ -93,6 +96,9 @@ def failures(n, fam):
         "isolated": not a & z or f >= 2 * n + 1,
         "disjoint": bool(m & h) or f >= 2 * n - w - w2,
         "main": 2 * f >= 3 * n + 2 - w - w2,
+        "outside": max(w, w2) <= 3 * (f - n) + 1,
+        "linear": 8 * f >= 9 * n,
+        "sum": f >= n + w + w2 + 3,
         "pairs": has_pairs(n, fam),
     }
     return [t for t, ok in tests.items() if not ok]
