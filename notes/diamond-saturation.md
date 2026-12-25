@@ -55,6 +55,7 @@ The best published bound is `n + 2` (Eriksson, who lists the rest as open). Sear
 The October 2026 paper on 4-point posets (arXiv:2610.06527) is about another poset; its abstract does not mention interior families.
 
 `ErdosResearch/DiamondInteriorLinear.lean` (library `ErdosResearchExtra`, 22 s, no `sorry`, standard axioms). The proof in prose, to be read by a person: `paper/diamond-interior-draft.md` (DRAFT).
+The default `lake build` does not compile this library. Evidence that it compiles (CI run, output of `lake build ErdosResearchExtra`, `#print axioms`, hashes of the sources): `data/diamond-lean-check.txt`.
 
 | theorem | statement |
 |---|---|

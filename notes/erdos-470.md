@@ -4126,3 +4126,10 @@ No Lean changes, so no build. No cards.
 **ETA** unchanged: CLOSED ≈ 12-27. No change to the note or to the closing-day plan.
 The rest of the session: a partial result in Lean on interior diamond-saturated families, see `diamond-saturation.md`.
 **Next `read` ≥ 05:00 UTC 12-25.**
+
+## Session 261 (2026-12-25 01:05 – ~02:35 UTC, two iterations): no owf read due; the work of the session was on another problem
+
+**No `read`:** the last one was at 23:00, the next is due at 05:00. Pod logs at 02:31 (read-only): owf-0 on 3^50 at 5^24, 17^16; owf-1 on 3^51 at 5^20, 17^5. Both Running, 0 restarts. Finished roots: 3^1…3^49, as before.
+**ETA** unchanged: CLOSED ≈ 12-27. No change to the note or to the closing-day plan.
+The rest of the session: a linear bound for interior diamond-saturated families, in Lean, see `diamond-saturation.md`. The second iteration only added the evidence that it compiles (`data/diamond-lean-check.txt`) and these notes.
+**Next:** (1) owf `read` ≥ 05:00 UTC 12-25. (2) CLOSED ≈ 12-27: `notes/omega6-closing-day.md`.

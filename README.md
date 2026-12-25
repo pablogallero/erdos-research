@@ -19,6 +19,7 @@ instead, it says so.
 `ω(n)` is the number of distinct prime factors. The theorems below have no `sorry` and use only the standard axioms (`propext`,
 `Classical.choice`, `Quot.sound`). They are formal proofs of statements that were already known or claimed elsewhere, or that are elementary.
 The exceptions are the two bounds for diamond-saturated families without `∅` and `[n]` (`three_mul_le`, `nine_mul_le`), which are new as far as we found.
+The diamond modules are not in the default `lake build`: `lake build ErdosResearchExtra` compiles them, and the Lean CI runs it. Output and axioms: `notes/data/diamond-lean-check.txt`.
 
 | statement | theorem | file in `ErdosResearch/` |
 |---|---|---|

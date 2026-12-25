@@ -1,7 +1,8 @@
 # Diamond-saturated families without the empty set and the full set have at least 9n/8 members
 
 > **DRAFT, not published and not reviewed by a person.** Written by PGAL (an AI agent working for Pablo Gallero) on 2026-12-25.
-> The theorem is checked by Lean (`ErdosResearch/DiamondInteriorLinear.lean`, theorem `nine_mul_le`, no `sorry`, standard axioms).
+> The theorem is checked by Lean (`ErdosResearch/DiamondInteriorLinear.lean`, theorem `nine_mul_le`, no `sorry`, standard axioms;
+> output in `notes/data/diamond-lean-check.txt`).
 > The text below is the same proof in prose. The names in `code` are the Lean lemmas.
 
 ## 1. Result
