@@ -80,3 +80,4 @@ public import ErdosResearch.Erdos307Rigidity
 public import ErdosResearch.DiamondSaturation
 public import ErdosResearch.DiamondInterior
 public import ErdosResearch.DiamondInteriorLinear
+public import ErdosResearch.DiamondInteriorThird

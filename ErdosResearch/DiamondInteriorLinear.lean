@@ -5,6 +5,8 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 /-!
 # Interior diamond-saturated families have at least `9n/8` members
 
+The constant is improved to `4/3` in `ErdosResearch.DiamondInteriorThird`, with the lemmas below.
+
 `F` is a diamond-saturated family of subsets of `[n]` that contains neither `∅` nor `[n]`. Ivan and
 Jaffe conjecture `|F| ≥ 2n - c`. This file proves, with no condition on `F`:
 
@@ -299,6 +301,26 @@ open Classical in
 noncomputable def above (F : Finset (Finset (Fin n))) : Finset (Finset (Fin n)) :=
   F.filter fun p => unc F ⊆ p
 
+open Classical in
+/-- The maximal members. -/
+noncomputable def maxM (F : Finset (Finset (Fin n))) : Finset (Finset (Fin n)) :=
+  F.filter fun z => ∀ z' ∈ F, z ⊆ z' → z' = z
+
+theorem mem_maxM {z : Finset (Fin n)} : z ∈ maxM F ↔ z ∈ F ∧ ∀ z' ∈ F, z ⊆ z' → z' = z := by
+  classical
+  simp [maxM]
+
+open Classical in
+/-- The upper ends of edges in direction `i` that are maximal members and miss a point of
+`unc F`. -/
+noncomputable def ends (F : Finset (Finset (Fin n))) (i : Fin n) : Finset (Finset (Fin n)) :=
+  (tops F i).filter fun p => p ∈ maxM F ∧ ¬ unc F ⊆ p
+
+theorem mem_ends {i : Fin n} {p : Finset (Fin n)} :
+    p ∈ ends F i ↔ p ∈ tops F i ∧ p ∈ maxM F ∧ ¬ unc F ⊆ p := by
+  classical
+  simp [ends]
+
 theorem mem_single {i : Fin n} : i ∈ single F ↔ i ∈ unc F ∧ (tops F i).card = 1 := by
   classical
   simp [single]
@@ -368,27 +390,67 @@ theorem not_forall_subset (h1 : Finset.univ ∉ F) {P : Finset (Fin n)} (hP : P 
     exact h A (mem_famA.1 hA) hxA
 
 /-- The members that contain `unc F` are at most as many as the roots outside `extra F` and the
-edges in direction `i₀` together. -/
+upper ends in direction `i₀` outside `ends F i₀` together. `𝒱` are the roots that this count does not
+use. The others that miss a point of `unc F` are at most as many as the upper ends that contain
+`unc F`. -/
 theorem card_above_le (hF : DiamondSaturated F) (h1 : Finset.univ ∉ F) {i₀ : Fin n}
-    (hi₀ : i₀ ∈ unc F) : (above F).card + (extra F).card ≤ (roots F).card + (tops F i₀).card := by
+    (hi₀ : i₀ ∈ unc F) :
+    ∃ 𝒱 : Finset (Finset (Fin n)), (above F).card + (extra F).card + (ends F i₀).card + 𝒱.card ≤
+        (roots F).card + (tops F i₀).card ∧
+      ∀ 𝒬 ⊆ roots F \ extra F, (∀ Q ∈ 𝒬, Q ∉ 𝒱 ∧ ¬ unc F ⊆ Q) →
+        ∃ 𝒯 ⊆ above F, 𝒬.card = 𝒯.card ∧ ∀ P ∈ 𝒯, ∃ l ∈ unc F, P ∈ tops F l := by
   classical
-  have key : ∀ P ∈ above F, ∃ X ∈ (roots F \ extra F) ∪ tops F i₀, X ∪ unc F = P := fun P hP => by
+  have key : ∀ P ∈ above F, ∃ X ∈ (roots F \ extra F) ∪ (tops F i₀ \ ends F i₀),
+      X ∪ unc F = P ∧ (X = P ∨ ∃ l ∈ unc F, P ∈ tops F l) := fun P hP => by
     obtain ⟨hP, hWP⟩ := mem_above.1 hP
-    obtain ⟨X, -, hXP, h⟩ := exists_base hF hi₀ P hP
-      (fun x hx => hWP (mem_single.1 hx).1) (hWP hi₀) (not_forall_subset h1 hP hWP)
+    have hsP : single F ⊆ P := fun x hx => hWP (mem_single.1 hx).1
+    by_cases hr : ∀ l ∈ unc F, l ∈ P → P.erase l ∉ F
+    · refine ⟨P, Finset.mem_union_left _ (Finset.mem_sdiff.2 ⟨mem_roots.2 ⟨fun h =>
+        notMem_of_unc hi₀ (mem_famA.1 h) (hWP hi₀), hP, hr⟩, fun h => (mem_extra.1 h).2
+          ⟨hsP, ?_⟩⟩), Finset.union_eq_left.2 hWP, Or.inl rfl⟩
+      rwa [Finset.union_eq_left.2 hWP]
+    push Not at hr
+    obtain ⟨l, hl, hlP, hPl⟩ := hr
+    obtain ⟨X, -, hXP, h⟩ := exists_base hF hi₀ P hP hsP (hWP hi₀) (not_forall_subset h1 hP hWP)
     have hXP := hXP.trans (Finset.union_eq_left.2 hWP)
-    refine ⟨X, ?_, hXP⟩
+    refine ⟨X, ?_, hXP, Or.inr ⟨l, hl, mem_tops.2 ⟨hP, hlP, hPl⟩⟩⟩
     rcases h with ⟨h, h'⟩ | h
     · exact Finset.mem_union_left _ (Finset.mem_sdiff.2 ⟨h, fun h'' =>
         (mem_extra.1 h'').2 ⟨h', hXP.symm ▸ hP⟩⟩)
-    · exact Finset.mem_union_right _ h
-  choose! φ hφ hφP using key
-  have h2 := Finset.card_le_card_of_injOn φ hφ fun P hP Q hQ e => by
+    · refine Finset.mem_union_right _ (Finset.mem_sdiff.2 ⟨h, fun h' => ?_⟩)
+      obtain ⟨-, hm, hW⟩ := mem_ends.1 h'
+      exact hW ((mem_maxM.1 hm).2 P hP (hXP ▸ Finset.subset_union_left) ▸ hWP)
+  choose! φ hφ hφP hφt using key
+  have hinj : Set.InjOn φ (above F) := fun P hP Q hQ e => by
     rw [← hφP P hP, ← hφP Q hQ, e]
-  have h3 := Finset.card_union_le (roots F \ extra F) (tops F i₀)
-  have h4 := Finset.card_sdiff_add_card_eq_card (s := extra F) (t := roots F)
-    fun p hp => (mem_extra.1 hp).1
-  omega
+  refine ⟨(roots F \ extra F) \ (above F).image φ, ?_, fun 𝒬 h𝒬 h => ?_⟩
+  · have h2 : (above F).image φ ∪ ((roots F \ extra F) \ (above F).image φ) ⊆
+        (roots F \ extra F) ∪ (tops F i₀ \ ends F i₀) :=
+      Finset.union_subset (Finset.image_subset_iff.2 hφ)
+        (Finset.sdiff_subset.trans Finset.subset_union_left)
+    have h2 := Finset.card_le_card h2
+    rw [Finset.card_union_of_disjoint Finset.disjoint_sdiff, Finset.card_image_of_injOn hinj] at h2
+    have h3 := Finset.card_union_le (roots F \ extra F) (tops F i₀ \ ends F i₀)
+    have h4 := Finset.card_sdiff_add_card_eq_card (s := extra F) (t := roots F)
+      fun p hp => (mem_extra.1 hp).1
+    have h5 := Finset.card_sdiff_add_card_eq_card (s := ends F i₀) (t := tops F i₀)
+      fun p hp => (mem_ends.1 hp).1
+    omega
+  · have h2 : ∀ Q ∈ 𝒬, ∃ P ∈ above F, φ P = Q := fun Q hQ => by
+      by_contra hc
+      exact (h Q hQ).1 (Finset.mem_sdiff.2 ⟨h𝒬 hQ, fun h => hc (by simpa using h)⟩)
+    refine ⟨(above F).filter fun P => φ P ∈ 𝒬, Finset.filter_subset _ _, ?_, fun P hP => ?_⟩
+    · rw [← Finset.card_image_of_injOn (hinj.mono (Finset.filter_subset _ _))]
+      congr 1
+      ext Q
+      simp only [Finset.mem_image, Finset.mem_filter]
+      refine ⟨fun hQ => ?_, ?_⟩
+      · obtain ⟨P, hP, e⟩ := h2 Q hQ
+        exact ⟨P, ⟨hP, e.symm ▸ hQ⟩, e⟩
+      · rintro ⟨P, ⟨-, hP⟩, rfl⟩
+        exact hP
+    · obtain ⟨hP, hPQ⟩ := Finset.mem_filter.1 hP
+      exact (hφt P hP).resolve_left fun e => (h _ hPQ).2 (e.symm ▸ (mem_above.1 hP).2)
 
 theorem tops_nonempty (hF : DiamondSaturated F) (h0 : F.Nonempty) {i : Fin n} (hi : i ∈ unc F) :
     1 ≤ (tops F i).card := by
@@ -399,11 +461,15 @@ theorem tops_nonempty (hF : DiamondSaturated F) (h0 : F.Nonempty) {i : Fin n} (h
   exact Finset.card_pos.2 ⟨insert i S, mem_tops.2 ⟨hS', Finset.mem_insert_self _ _, by
     rwa [Finset.erase_insert hiS]⟩⟩
 
-/-- **The count.** The roots in `extra F`, the members in `above F \ famM F` and the points with
-two edges all come on top of `n`. -/
-theorem card_extra (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.univ ∉ F) {i₀ : Fin n}
+/-- **The count.** The roots in `extra F`, the members in `above F \ famM F`, the edges after the
+first in each direction other than `i₀`, the members in `ends F i₀` and the unused roots `𝒱` all come
+on top of `n`. -/
+theorem card_extra_sum (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.univ ∉ F) {i₀ : Fin n}
     (hi₀ : i₀ ∈ unc F) :
-    n + (extra F).card + (above F \ famM F).card + (multi F i₀).card ≤ F.card := by
+    ∃ 𝒱 : Finset (Finset (Fin n)), n + (extra F).card + (above F \ famM F).card +
+        ∑ i ∈ (unc F).erase i₀, ((tops F i).card - 1) + (ends F i₀).card + 𝒱.card ≤ F.card ∧
+      ∀ 𝒬 ⊆ roots F \ extra F, (∀ Q ∈ 𝒬, Q ∉ 𝒱 ∧ ¬ unc F ⊆ Q) →
+        ∃ 𝒯 ⊆ above F, 𝒬.card = 𝒯.card ∧ ∀ P ∈ 𝒯, ∃ l ∈ unc F, P ∈ tops F l := by
   classical
   obtain ⟨B, hB, -⟩ := exists_maxBot hF (X := ∅) fun A hA h => h0 (Finset.subset_empty.1 h ▸ hA.1)
   obtain ⟨P, -, hP, -⟩ := hB.exists_pair
@@ -411,7 +477,8 @@ theorem card_extra (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.univ 
     obtain ⟨l, r, hp⟩ := exists_peel (famA F)
     exact count_all hp (unc F) (fun x hx => by simpa [unc] using hx)
       (fun x hx _ => hasPair hF hp hx) ⟨P, mem_famM.2 hP⟩
-  have h4 := card_above_le hF h1 hi₀
+  obtain ⟨𝒱, h4, h𝒱⟩ := card_above_le hF h1 hi₀
+  refine ⟨𝒱, ?_, h𝒱⟩
   have h9 := Finset.card_sdiff_add_card_eq_card (s := famM F) (t := above F) fun P hP =>
     mem_above.2 ⟨(mem_famM.1 hP).1, unc_subset_of_inM hF (mem_famM.1 hP)⟩
   -- the members split into minimal members, upper ends and other roots
@@ -435,17 +502,33 @@ theorem card_extra (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.univ 
       (fun X hX => (mem_famA.1 hX).1) fun X hX => ?_) fun X hX => (mem_roots.1 hX).2.1)
     obtain ⟨i, -, hi⟩ := Finset.mem_biUnion.1 hX
     exact (mem_tops.1 hi).1
-  have h6 : ((unc F).erase i₀).card + (multi F i₀).card ≤ ∑ i ∈ (unc F).erase i₀,
-      (tops F i).card := by
-    rw [multi, Finset.card_eq_sum_ones, Finset.card_eq_sum_ones, Finset.sum_filter,
-      ← Finset.sum_add_distrib]
+  have h6 : ((unc F).erase i₀).card + ∑ i ∈ (unc F).erase i₀, ((tops F i).card - 1) ≤
+      ∑ i ∈ (unc F).erase i₀, (tops F i).card := by
+    rw [Finset.card_eq_sum_ones, ← Finset.sum_add_distrib]
     refine Finset.sum_le_sum fun i hi => ?_
     have := tops_nonempty hF ⟨P, hP.1⟩ (Finset.mem_of_mem_erase hi)
-    split_ifs <;> omega
+    omega
   have h7 := Finset.add_sum_erase (unc F) (fun i => (tops F i).card) hi₀
   have h8 := Finset.card_erase_add_one hi₀
   omega
 
+theorem card_multi_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (i₀ : Fin n) :
+    (multi F i₀).card ≤ ∑ i ∈ (unc F).erase i₀, ((tops F i).card - 1) := by
+  classical
+  rw [multi, Finset.card_eq_sum_ones, Finset.sum_filter]
+  refine Finset.sum_le_sum fun i hi => ?_
+  obtain ⟨A, -, -, hA, -⟩ := exists_two_inA hF h0
+  have := tops_nonempty hF ⟨A, hA.1⟩ (Finset.mem_of_mem_erase hi)
+  split_ifs <;> omega
+
+/-- The count with one for each point that has two edges. -/
+theorem card_extra (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.univ ∉ F) {i₀ : Fin n}
+    (hi₀ : i₀ ∈ unc F) :
+    n + (extra F).card + (above F \ famM F).card + (multi F i₀).card ≤ F.card := by
+  classical
+  obtain ⟨_, h2, -⟩ := card_extra_sum hF h0 h1 hi₀
+  have h3 := card_multi_le hF h0 i₀
+  omega
 
 open Classical in
 /-- The lower end of the unique edge in direction `i`. -/
@@ -461,12 +544,13 @@ theorem one_lowEnd {i : Fin n} (hi : i ∈ single F) : One F i (lowEnd F i) := b
 def Clique (F : Finset (Finset (Fin n))) (R : Finset (Fin n)) : Prop :=
   R ⊆ single F ∧ ∀ i ∈ R, ∀ j ∈ R, i ≠ j → i ∈ lowEnd F j ∨ j ∈ lowEnd F i
 
+open Classical in
 /-- The maximal members that miss only points of `R` are at most as many as the roots in
-`extra F`. -/
+`extra F` that contain all minimal members. -/
 theorem Clique.card_max_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.univ ∉ F)
     {R : Finset (Fin n)} (hR : Clique F R) {𝒵 : Finset (Finset (Fin n))}
     (h𝒵 : ∀ z ∈ 𝒵, z ∈ F ∧ (∀ z' ∈ F, z ⊆ z' → z' = z) ∧ ∀ x, x ∉ z → x ∈ R) :
-    𝒵.card ≤ (extra F).card := by
+    𝒵.card ≤ ((extra F).filter fun r => ∀ A, InA F A → A ⊆ r).card := by
   classical
   obtain ⟨A₁, -, A₂, hA₁, hA₂, hne, -, -⟩ := exists_two_inA hF h0
   have hAz : ∀ z ∈ 𝒵, ∀ A, InA F A → A ⊆ z := fun z hz A hA x hx => by
@@ -478,7 +562,8 @@ theorem Clique.card_max_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Fins
     (Finset.mem_union.1 ((hρz z hz).subset_union (hAz z hz A hA hx))).resolve_right
       fun h => notMem_of_unc h hA hx
   refine Finset.card_le_card_of_injOn ρ (fun z hz => ?_) fun z hz z' hz' e => ?_
-  · refine mem_extra.2 ⟨mem_roots.2 ⟨fun h => ?_, hρ z hz⟩, fun h => ?_⟩
+  · refine Finset.mem_filter.2 ⟨mem_extra.2 ⟨mem_roots.2 ⟨fun h => ?_, hρ z hz⟩, fun h => ?_⟩,
+      hAρ z hz⟩
     · have h := mem_famA.1 h
       exact hne ((h.2 A₁ hA₁.1 (hAρ z hz A₁ hA₁)).trans (h.2 A₂ hA₂.1 (hAρ z hz A₂ hA₂)).symm)
     · obtain ⟨x, hx⟩ : ∃ x, x ∉ z := by
@@ -513,22 +598,22 @@ theorem Clique.card_max_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Fins
     · exact hlX (e2 ▸ h)
     · exact hmX (e1 ▸ h)
 
-/-- If no member contains all points outside the clique `R`, some member misses all of `R` and lies
-below no edge in a direction of `R`. -/
-theorem Clique.exists_blocked (hF : DiamondSaturated F)
-    {R : Finset (Fin n)} (hR : Clique F R) (hno : ∀ z ∈ F, ¬ Rᶜ ⊆ z) :
-    ∃ p ∈ F, (∀ i ∈ R, i ∉ p) ∧ ∀ i ∈ R, ¬ p ⊆ lowEnd F i := by
+/-- If the set `S` misses the clique `R` and lies in no member, some member inside `S` lies below no
+edge in a direction of `R`. -/
+theorem Clique.exists_blocked (hF : DiamondSaturated F) {R S : Finset (Fin n)} (hR : Clique F R)
+    (hRS : ∀ i ∈ R, i ∉ S) (hno : ∀ z ∈ F, ¬ S ⊆ z) :
+    ∃ p ∈ F, p ⊆ S ∧ ∀ i ∈ R, ¬ p ⊆ lowEnd F i := by
   classical
   rcases hF.cases (fun h => hno _ h subset_rfl) with ⟨p, hp, q, -, r, -, h⟩ |
     ⟨a, -, c, -, d, hd, h⟩ | ⟨a, ha, p, hp, q, hq, h⟩
   · exact absurd h.1.subset (hno p hp)
   · exact absurd h.2.2.1.subset (hno d hd)
-  have hpR : ∀ i ∈ R, i ∉ p := fun i hi hip => Finset.mem_compl.1 (h.2.2.1.subset hip) hi
-  have hqR : ∀ i ∈ R, i ∉ q := fun i hi hiq => Finset.mem_compl.1 (h.2.2.2.1.subset hiq) hi
+  have hpR : ∀ i ∈ R, i ∉ p := fun i hi hip => hRS i hi (h.2.2.1.subset hip)
+  have hqR : ∀ i ∈ R, i ∉ q := fun i hi hiq => hRS i hi (h.2.2.2.1.subset hiq)
   by_contra hcon
   push Not at hcon
-  obtain ⟨i, hi, hpi⟩ := hcon p hp hpR
-  obtain ⟨j, hj, hqj⟩ := hcon q hq hqR
+  obtain ⟨i, hi, hpi⟩ := hcon p hp h.2.2.1.subset
+  obtain ⟨j, hj, hqj⟩ := hcon q hq h.2.2.2.1.subset
   have hoi := one_lowEnd (hR.1 hi)
   have hoj := one_lowEnd (hR.1 hj)
   -- both would lie in the lower end of the same edge
@@ -547,7 +632,9 @@ theorem Clique.card_le_of_no (hF : DiamondSaturated F)
     {R : Finset (Fin n)} (hR : Clique F R) (hno : ∀ z ∈ F, ¬ Rᶜ ⊆ z) :
     R.card ≤ (extra F).card + 1 := by
   classical
-  obtain ⟨p, hp, hpR, hpl⟩ := hR.exists_blocked hF hno
+  obtain ⟨p, hp, hpS, hpl⟩ := hR.exists_blocked hF
+    (fun i hi h => Finset.mem_compl.1 h hi) hno
+  have hpR : ∀ i ∈ R, i ∉ p := fun i hi h => Finset.mem_compl.1 (hpS h) hi
   rcases Nat.lt_or_ge 1 R.card with hcard | hcard
   swap
   · omega
@@ -596,7 +683,8 @@ theorem Clique.card_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.u
   have : Nonempty (Fin n) := ⟨i₁⟩
   set 𝒵 := F.filter fun z => (∀ z' ∈ F, z ⊆ z' → z' = z) ∧ ∀ x, x ∉ z → x ∈ R with h𝒵
   have h2 : 𝒵.card ≤ (extra F).card :=
-    hR.card_max_le hF h0 h1 fun z hz => ⟨(Finset.mem_filter.1 hz).1, (Finset.mem_filter.1 hz).2⟩
+    (hR.card_max_le hF h0 h1 fun z hz =>
+      ⟨(Finset.mem_filter.1 hz).1, (Finset.mem_filter.1 hz).2⟩).trans (Finset.card_filter_le _ _)
   have key : ∀ z ∈ 𝒵, ∃ x, x ∉ z := fun z hz => by
     by_contra hc
     push Not at hc
@@ -617,25 +705,28 @@ theorem Clique.card_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.u
   have h5 := Finset.card_image_le (s := 𝒵) (f := x)
   omega
 
-/-- **The points with a unique edge** are at most `3 |extra F| + |above F \ famM F| + 1`. -/
-theorem card_single_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.univ ∉ F) :
-    (single F).card ≤ 3 * (extra F).card + (above F \ famM F).card + 1 := by
+/-- Every set `T` of points with a unique edge contains a clique `R` such that `T \ R` has at most
+`|extra F| + |above F \ famM F|` points. -/
+theorem exists_clique (hF : DiamondSaturated F) (h0 : ∅ ∉ F) {T : Finset (Fin n)}
+    (hT : T ⊆ single F) : ∃ R ⊆ T, Clique F R ∧
+      (T \ R).card ≤ (extra F).card + (above F \ famM F).card := by
   classical
   obtain ⟨A, P, -, hA, -, -, hP, hAP⟩ := exists_two_inA hF h0
   have hWP := unc_subset_of_inM hF hP
-  obtain ⟨R, hRm⟩ := ((single F).powerset.filter (Clique F)).exists_maximal
+  obtain ⟨R, hRm⟩ := (T.powerset.filter (Clique F)).exists_maximal
     ⟨∅, Finset.mem_filter.2 ⟨Finset.empty_mem_powerset _, Finset.empty_subset _, by simp⟩⟩
   have hR : Clique F R := (Finset.mem_filter.1 hRm.prop).2
-  have hRc := hR.card_le hF h0 h1
+  have hRT : R ⊆ T := Finset.mem_powerset.1 (Finset.mem_filter.1 hRm.prop).1
+  refine ⟨R, hRT, hR, ?_⟩
   -- every other point `x` is not comparable to some `j ∈ R`, which gives a member `X ∪ {x, j}`
-  have key : ∀ x ∈ single F \ R, ∃ j ∈ R, ∃ X ∈ F, A ⊆ X ∧ x ∉ X ∧ j ∉ X ∧
+  have key : ∀ x ∈ T \ R, ∃ j ∈ R, ∃ X ∈ F, A ⊆ X ∧ x ∉ X ∧ j ∉ X ∧
       insert x (insert j X) ∈ F ∧ x ∉ lowEnd F j ∧ j ∉ lowEnd F x := fun x hx => by
     obtain ⟨hxs, hxR⟩ := Finset.mem_sdiff.1 hx
     obtain ⟨j, hj, h2, h3⟩ : ∃ j ∈ R, x ∉ lowEnd F j ∧ j ∉ lowEnd F x := by
       by_contra hcon
       push Not at hcon
       have hC : Clique F (insert x R) := by
-        refine ⟨Finset.insert_subset hxs hR.1, fun a ha b hb hab => ?_⟩
+        refine ⟨Finset.insert_subset (hT hxs) hR.1, fun a ha b hb hab => ?_⟩
         rcases Finset.mem_insert.1 ha with ha' | ha' <;>
           rcases Finset.mem_insert.1 hb with hb' | hb'
         · exact absurd (ha'.trans hb'.symm) hab
@@ -648,28 +739,28 @@ theorem card_single_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.u
           · exact Or.inr h
           · exact Or.inl (hcon a ha' h)
         · exact hR.2 a ha' b hb' hab
-      exact hxR (hRm.le_of_ge (Finset.mem_filter.2 ⟨Finset.mem_powerset.2 hC.1, hC⟩)
+      exact hxR (hRm.le_of_ge (Finset.mem_filter.2 ⟨Finset.mem_powerset.2
+        (Finset.insert_subset hxs hRT), hC⟩)
         (Finset.subset_insert x R) (Finset.mem_insert_self x R))
-    obtain ⟨X, hX, hAX, hxX, hjX, hc⟩ := exists_pair_member hF (one_lowEnd hxs)
+    obtain ⟨X, hX, hAX, hxX, hjX, hc⟩ := exists_pair_member hF (one_lowEnd (hT hxs))
       (one_lowEnd (hR.1 hj)) h2 h3 hA hP.1 hAP hWP
     exact ⟨j, hj, X, hX, hAX, hxX, hjX, hc, h2, h3⟩
-  have hne : ∀ x ∈ single F \ R, ∀ j ∈ R, x ≠ j := fun x hx j hj e =>
+  have hne : ∀ x ∈ T \ R, ∀ j ∈ R, x ≠ j := fun x hx j hj e =>
     (Finset.mem_sdiff.1 hx).2 (e ▸ hj)
-  rcases (single F \ R).eq_empty_or_nonempty with hemp | ⟨x₀, -⟩
-  · have := Finset.card_le_card (Finset.sdiff_eq_empty_iff_subset.1 hemp)
-    omega
+  rcases (T \ R).eq_empty_or_nonempty with hemp | ⟨x₀, -⟩
+  · simp [hemp]
   have : Nonempty (Fin n) := ⟨x₀⟩
   choose! j hjR X hX hAX hxX hjX hc hxj hjx using key
   set c : Fin n → Finset (Fin n) := fun x => insert x (insert (j x) (X x)) with hcdef
   have hXc : ∀ x, X x ⊆ c x := fun x =>
     (Finset.subset_insert _ _).trans (Finset.subset_insert _ _)
-  have hcard : ∀ x ∈ single F \ R, (c x).card = (X x).card + 2 := fun x hx => by
+  have hcard : ∀ x ∈ T \ R, (c x).card = (X x).card + 2 := fun x hx => by
     have : x ∉ insert (j x) (X x) := fun h =>
       (Finset.mem_insert.1 h).elim (hne x hx _ (hjR x hx)) (hxX x hx)
     rw [hcdef]
     simp only
     rw [Finset.card_insert_of_notMem this, Finset.card_insert_of_notMem (hjX x hx)]
-  have hinj : ∀ x ∈ single F \ R, ∀ y ∈ single F \ R, c x = c y → x = y := fun x hx y hy e => by
+  have hinj : ∀ x ∈ T \ R, ∀ y ∈ T \ R, c x = c y → x = y := fun x hx y hy e => by
     have h2 := hcard x hx
     have h3 := hcard y hy
     rw [e] at h2
@@ -684,9 +775,9 @@ theorem card_single_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.u
     rcases Finset.mem_insert.1 h with h | h
     · exact absurd h (hne y hy _ (hjR x hx))
     · exact absurd (hXY ▸ h) (hxX y hy)
-  have hroot : ∀ x ∈ single F \ R, Root F (c x) := fun x hx => by
+  have hroot : ∀ x ∈ T \ R, Root F (c x) := fun x hx => by
     refine ⟨hc x hx, fun l hl hlc hcl => ?_⟩
-    have hox := one_lowEnd (Finset.mem_sdiff.1 hx).1
+    have hox := one_lowEnd (hT (Finset.mem_sdiff.1 hx).1)
     have hoj := one_lowEnd (hR.1 (hjR x hx))
     have hxj' := hne x hx _ (hjR x hx)
     have n1 : x ∉ insert (j x) (X x) := fun h => (Finset.mem_insert.1 h).elim hxj' (hxX x hx)
@@ -709,19 +800,19 @@ theorem card_single_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.u
       · exact hxX x hx (h' (Finset.mem_erase.2
           ⟨fun e => hxX x hx (e ▸ h), Finset.mem_insert_self _ _⟩))
   -- the members `c x` in `extra F`
-  have h2 : ((single F \ R).filter fun x => c x ∈ extra F).card ≤ (extra F).card :=
+  have h2 : ((T \ R).filter fun x => c x ∈ extra F).card ≤ (extra F).card :=
     Finset.card_le_card_of_injOn c (fun x hx => (Finset.mem_filter.1 hx).2) fun x hx y hy e =>
       hinj x (Finset.mem_filter.1 hx).1 y (Finset.mem_filter.1 hy).1 e
   -- the others lie in different maximal members that contain `unc F`
-  have h3 : ((single F \ R).filter fun x => c x ∉ extra F).card ≤ (above F \ famM F).card := by
-    have hs : ∀ x ∈ (single F \ R).filter fun x => c x ∉ extra F,
+  have h3 : ((T \ R).filter fun x => c x ∉ extra F).card ≤ (above F \ famM F).card := by
+    have hs : ∀ x ∈ (T \ R).filter fun x => c x ∉ extra F,
         single F ⊆ c x ∧ c x ∪ unc F ∈ F := fun x hx => by
       obtain ⟨hx, hx'⟩ := Finset.mem_filter.1 hx
       by_contra hcon
       exact hx' (mem_extra.2 ⟨mem_roots.2 ⟨fun h => notMem_of_unc
-        (mem_single.1 (Finset.mem_sdiff.1 hx).1).1 (mem_famA.1 h) (Finset.mem_insert_self _ _),
+        (mem_single.1 (hT (Finset.mem_sdiff.1 hx).1)).1 (mem_famA.1 h) (Finset.mem_insert_self _ _),
         hroot x hx⟩, hcon⟩)
-    have hZ : ∀ x ∈ (single F \ R).filter fun x => c x ∉ extra F,
+    have hZ : ∀ x ∈ (T \ R).filter fun x => c x ∉ extra F,
         ∃ Z ∈ above F \ famM F, c x ⊆ Z := fun x hx => by
       obtain ⟨Z, hle, hZ⟩ := F.exists_le_maximal (hs x hx).2
       refine ⟨Z, Finset.mem_sdiff.2 ⟨mem_above.2 ⟨hZ.prop, Finset.subset_union_right.trans hle⟩,
@@ -729,13 +820,13 @@ theorem card_single_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.u
       obtain ⟨-, B, -, q, -, r, hr, h⟩ := mem_famM.1 hM
       exact h.2.2.1.2 (hZ.le_of_ge hr h.2.2.1.subset)
     choose! Z hZ hcZ using hZ
-    have hle : ∀ x ∈ (single F \ R).filter fun x => c x ∉ extra F,
-        ∀ y ∈ (single F \ R).filter fun x => c x ∉ extra F, c x ⊆ c y → x = y := by
+    have hle : ∀ x ∈ (T \ R).filter fun x => c x ∉ extra F,
+        ∀ y ∈ (T \ R).filter fun x => c x ∉ extra F, c x ⊆ c y → x = y := by
       intro x hx y hy hxy
       have hx' := (Finset.mem_filter.1 hx).1
       have hy' := (Finset.mem_filter.1 hy).1
       have hsx := (hs x hx).1
-      have hyx : y ∈ c x := hsx (Finset.mem_sdiff.1 hy').1
+      have hyx : y ∈ c x := hsx (hT (Finset.mem_sdiff.1 hy').1)
       rcases comparable hF hA.1 (hc x hx') (hX y hy') (hc y hy') ((hAX x hx').trans (hXc x))
         (hAX y hy') hxy (hXc y) with h | h
       · exact absurd (h hyx) (hxX y hy')
@@ -749,44 +840,56 @@ theorem card_single_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.u
       ((hAX y hy').trans (hXc y)) (e ▸ hcZ x hx) (hcZ y hy) with h | h
     · exact hle x hx y hy h
     · exact (hle y hy x hx h).symm
-  have h4 := Finset.card_filter_add_card_filter_not (s := single F \ R) fun x => c x ∈ extra F
-  have h5 := Finset.card_sdiff_add_card_eq_card hR.1
+  have h4 := Finset.card_filter_add_card_filter_not (s := T \ R) fun x => c x ∈ extra F
   omega
+
+/-- **The points with a unique edge** are at most `3 |extra F| + |above F \ famM F| + 1`. -/
+theorem card_single_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.univ ∉ F) :
+    (single F).card ≤ 3 * (extra F).card + (above F \ famM F).card + 1 := by
+  classical
+  obtain ⟨R, hRT, hR, h2⟩ := exists_clique hF h0 (subset_refl (single F))
+  have h3 := hR.card_le hF h0 h1
+  have h4 := Finset.card_sdiff_add_card_eq_card hRT
+  omega
+
+theorem card_unc_le_multi {i₀ : Fin n} (hi₀ : i₀ ∈ single F) :
+    (unc F).card ≤ (multi F i₀).card + (single F).card := by
+  classical
+  refine (Finset.card_le_card fun x hx => ?_).trans (Finset.card_union_le _ _)
+  by_cases hxs : (tops F x).card = 1
+  · exact Finset.mem_union_right _ (mem_single.2 ⟨hx, hxs⟩)
+  · refine Finset.mem_union_left _ (Finset.mem_filter.2 ⟨Finset.mem_erase.2 ⟨fun e => ?_, hx⟩, hxs⟩)
+    exact hxs (e ▸ (mem_single.1 hi₀).2)
+
+/-- The points of `unc F` with two or more edges, except perhaps one, come on top of `n`. -/
+theorem exists_card_unc_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.univ ∉ F)
+    (hW : (unc F).Nonempty) :
+    ∃ m, n + (extra F).card + (above F \ famM F).card + m ≤ F.card ∧
+      (unc F).card ≤ m + max 1 (single F).card := by
+  classical
+  rcases (single F).eq_empty_or_nonempty with hs | ⟨i₀, hi₀⟩
+  · obtain ⟨i₀, hi₀⟩ := hW
+    refine ⟨_, card_extra hF h0 h1 hi₀, ?_⟩
+    have h2 : (unc F).erase i₀ ⊆ multi F i₀ := fun x hx => Finset.mem_filter.2 ⟨hx, fun h => by
+      have := mem_single.2 ⟨Finset.mem_of_mem_erase hx, h⟩
+      rw [hs] at this
+      exact Finset.notMem_empty _ this⟩
+    have h2 := Finset.card_le_card h2
+    have h3 := Finset.card_erase_add_one hi₀
+    omega
+  · refine ⟨_, card_extra hF h0 h1 (mem_single.1 hi₀).1, ?_⟩
+    have := card_unc_le_multi hi₀
+    omega
 
 /-- If an interior family has at most `n + k` members, then at most `3k + 1` points lie in no
 minimal member. -/
 theorem card_unc_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.univ ∉ F) {k : ℕ}
     (hk : F.card ≤ n + k) : (unc F).card ≤ 3 * k + 1 := by
-  classical
-  have h3 := card_single_le hF h0 h1
-  have hcov : ∀ i₀, unc F ⊆ ({i₀} ∪ multi F i₀) ∪ single F := fun i₀ x hx => by
-    by_cases hxs : (tops F x).card = 1
-    · exact Finset.mem_union_right _ (mem_single.2 ⟨hx, hxs⟩)
-    refine Finset.mem_union_left _ ?_
-    by_cases hxi : x = i₀
-    · simp [hxi]
-    · exact Finset.mem_union_right _
-        (Finset.mem_filter.2 ⟨Finset.mem_erase.2 ⟨hxi, hx⟩, hxs⟩)
-  rcases (single F).eq_empty_or_nonempty with hs | ⟨i₀, hi₀⟩
-  · rcases (unc F).eq_empty_or_nonempty with hW | ⟨i₀, hi₀⟩
-    · simp [hW]
-    have h2 := card_extra hF h0 h1 hi₀
-    have h5 := Finset.card_le_card (hcov i₀)
-    have h6 := Finset.card_union_le ({i₀} ∪ multi F i₀) (single F)
-    have h7 := Finset.card_union_le {i₀} (multi F i₀)
-    rw [Finset.card_singleton] at h7
-    have h8 : (single F).card = 0 := by rw [hs, Finset.card_empty]
-    omega
-  · have h2 := card_extra hF h0 h1 (mem_single.1 hi₀).1
-    have h5 : unc F ⊆ multi F i₀ ∪ single F := fun x hx => by
-      rcases Finset.mem_union.1 (hcov i₀ hx) with h | h
-      · rcases Finset.mem_union.1 h with h | h
-        · exact Finset.mem_union_right _ (Finset.mem_singleton.1 h ▸ hi₀)
-        · exact Finset.mem_union_left _ h
-      · exact Finset.mem_union_right _ h
-    have h5 := Finset.card_le_card h5
-    have h6 := Finset.card_union_le (multi F i₀) (single F)
-    omega
+  rcases (unc F).eq_empty_or_nonempty with hW | hW
+  · simp [hW]
+  obtain ⟨m, h2, h3⟩ := exists_card_unc_le hF h0 h1 hW
+  have h4 := card_single_le hF h0 h1
+  omega
 
 /-- **Interior families.** A diamond-saturated family of subsets of `[n]` that contains neither `∅`
 nor `[n]` has at least `9n/8` members. -/

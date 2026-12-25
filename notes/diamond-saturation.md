@@ -1,7 +1,7 @@
-# The saturation number of the diamond (sessions 259 to 261, 2026-12-24/25)
+# The saturation number of the diamond (sessions 259 to 262, 2026-12-24/25)
 
 Not an Erdős problem. It is a 2026 theorem that the benchmark `leanprover/lean-eval` lists as unsolved; here it has a complete Lean proof.
-The problem itself is not open. Its companion conjecture on interior families is. **Session 261 proved `|F| ≥ 9n/8` for all of them, in Lean** (below); the conjecture is `2n − c`.
+The problem itself is not open. Its companion conjecture on interior families is. **Session 262 proved `|F| ≥ 4n/3` for all of them, in Lean** (below; session 261 had `9n/8`); the conjecture is `2n − c`.
 
 ## The statement
 
@@ -48,27 +48,38 @@ It follows Ivan and Jaffe. The changes (listed in the file header) are mostly sh
 
 Not checked: the workspace on lean-eval's own Lean (4.38.0-rc2) with its extra dependencies. The comparator ran without its sandbox, which this pod does not have.
 
-## Interior families: a linear bound with no condition (session 261)
+## Interior families: a linear bound with no condition (sessions 261 and 262)
 
-**Every interior family has at least `9n/8` members.** New as far as we found, proved in Lean, not published. The conjecture (`2n − c`) is still open.
-The best published bound is `n + 2` (Eriksson, who lists the rest as open). Searched again on 2026-12-25: arXiv, Zenodo, OpenAlex, GitHub.
+**Every interior family has at least `4n/3` members.** New as far as we found, proved in Lean, not published. The conjecture (`2n − c`) is still open.
+The best published bound is `n + 2` (Eriksson, who lists the rest as open). Last search: session 261, 2026-12-25 (arXiv, Zenodo, OpenAlex, GitHub); not repeated in session 262, a few hours later.
 The October 2026 paper on 4-point posets (arXiv:2610.06527) is about another poset; its abstract does not mention interior families.
 
-`ErdosResearch/DiamondInteriorLinear.lean` (library `ErdosResearchExtra`, 22 s, no `sorry`, standard axioms). The proof in prose, to be read by a person: `paper/diamond-interior-draft.md` (DRAFT).
-The default `lake build` does not compile this library. Evidence that it compiles (CI run, output of `lake build ErdosResearchExtra`, `#print axioms`, hashes of the sources): `data/diamond-lean-check.txt`.
+The proof in prose, to be read by a person: `paper/diamond-interior-draft.md` (DRAFT). The Lean files are in the library `ErdosResearchExtra` (25 s and 38 s), no `sorry`, standard axioms.
+The default `lake build` does not compile this library. Evidence that it compiles (output of `lake build ErdosResearchExtra`, `#print axioms`, hashes of the sources): `data/diamond-lean-check.txt`.
 
-| theorem | statement |
-|---|---|
-| `nine_mul_le` | `9n ≤ 8\|F\|` |
-| `card_unc_le` | if `\|F\| ≤ n + k`, at most `3k + 1` points lie in no minimal member |
+`|F| = n + k`, and `w` is the number of points in no minimal member.
+
+| theorem | statement | file |
+|---|---|---|
+| `four_mul_le` | `4n ≤ 3\|F\|` | `DiamondInteriorThird.lean` |
+| `le_of_inM_inM` | if no member is both minimal and maximal, and `M ∩ H ≠ ∅`: `n ≤ 3k` | `DiamondInteriorThird.lean` |
+| `card_unc_add_le_or` | if no member is both minimal and maximal, and some point has only one edge: `w + m ≤ 2k + 1` or `n ≤ 3k`, where `m` counts the points with two edges or more | `DiamondInteriorThird.lean` |
+| `card_maxM_le` | if no member is both minimal and maximal, at most `2k` members are maximal (and at most `2k` minimal, by complements). Not used for the bound | `DiamondInteriorThird.lean` |
+| `nine_mul_le`, `card_unc_le` | the version of session 261: `9n ≤ 8\|F\|`, `w ≤ 3k + 1`. The lemmas of this file are used, these two are not | `DiamondInteriorLinear.lean` |
 
 **Idea.** The bound of session 260 (next section) is weak only when `w` or `w'` is large. For a point `i` in no minimal member there is an edge `Y, Y + i` in `F`.
-Either many points have two edges, or many have only one. Points with only one edge force a member `p` that no larger member extends by any of them. Then each such point `i` needs its own member inside `p + i`.
+Either many points have two edges, or many have only one. Points with only one edge give more members, and these are used in two ways:
 
-**Checked apart from Lean:** 3 812 families (all classes for `n = 4, 5, 6` up to 14, 13, 13 members, `large 5…11`, random ones, and complements) satisfy the count and both theorems. In them `w ≤ k − 3`, so `3k + 1` is far from the truth.
+- *Main case* (`M ∩ H = ∅`). The upper ends `Y + i`, or roots below them if these are maximal, form a set `G` of at least `w − k` members. They contain all minimal members and are not maximal, so they are not in `A`, `M` or `Z`.
+  The complements give `G'` in the same way. A common member of `G` and `G'` would be comparable to every member of `F`, and there are at most two of them. So `|F| ≥ 2n − 2k`, that is, `n ≤ 3k`.
+- *Special case*: a member of `H` contains all minimal members, so `G` may meet `H`. Then `w' ≤ m`, and `w + m ≤ 2k + 1` (or `n ≤ 3k`) is enough. This uses the clique argument of session 261, with a point of a minimal member left out too.
+- *`M ∩ H ≠ ∅`*: there are `n + 2` minimal and maximal members together. If `k` is small, many of the roots below the maximal members are used twice, never three times, and those are new members.
+
+**Checked apart from Lean** (`interior_data.py`, tests `linear`, `most`, `outside`): `linear` and `most` on all classes for `n = 4, 5` up to 14 members, `large 5…9` and `large 12`, and 1 850 random families with `n = 6` and `8`. No failure.
+The same tests do fail on the star with `∅`, which is not interior (`interior_data.py control`). Before the last version, `4|F| ≥ 5n` was also tested on the 7 classes with `n = 6` up to 14 members; they have 12 and 14, so `3|F| ≥ 4n` holds for them too.
 
 **How it was found.** First a SAT search for a counterexample: a fixed core plus a block `V` crossed by one long chain would give `n + c` members. None for cores of up to 6 points and a block of two points (the solver's word; the script was a throwaway and is not kept).
-The reason turned out to be general, and gave first `n + log₂ n − 2` and then the linear bound. The logarithmic version was not kept.
+The reason turned out to be general, and gave first `n + log₂ n − 2`, then `9n/8`, then `5n/4` and `4n/3` (session 262). The logarithmic version and the one with `5n/4` were not kept.
 
 ## The bound that depends on `w` and `w'` (session 260)
 
@@ -117,9 +128,28 @@ Tested without a failure on:
 - 13 218 random families with `n = 5…8`. For `n ≥ 7` these are far from the minimum (at least 26 members for `n = 7`), so there they say little;
 - five families for each `n = 5…9` with `2n` or `2n + 2` members (`interior_data.py large N`).
 
-**Sum (session 261):** `|F| ≥ n + w + w' + 3`. No failure on the classes with `n = 4, 5, 6` up to 14, 13, 13 members, the `large` families for `n = 9` and `12`, and 2 327 random families with `n = 6` and `8`. With `three_mul_le` it would give `|F| ≥ 4n/3`.
+**Sum (session 261):** `|F| ≥ n + w + w' + 3`. No failure on the classes with `n = 4, 5, 6` up to 14, 13, 13 members, the `large` families for `n = 9` and `12`, and 2 327 random families with `n = 6` and `8`. With `three_mul_le` it would give `|F| ≥ 4n/3`, which is now proved in another way.
 
-A chain and a star with `∅` fail the pairs conjecture (`interior_data.py control`), so the test can say no.
+Session 262 looked for families where `w` and `w'` are both large (`interior_data.py points N K W W2`: `W` points in no minimal member, `W2` other points in all maximal ones). The lists are complete up to permutations (solver's word).
+The new mode was checked on five counts (`n = 5`, 13 members, W, W2 = 1, 1 and 2, 0; `n = 6`, 14 members, 1, 1 and 2, 0 and 2, 2): the full class lists give the same numbers.
+
+| n | members at most | W, W2 | classes | smallest `k − w − w'` with `M ∩ H = ∅` | with `M ∩ H ≠ ∅` |
+|---|---|---|---|---|---|
+| 5 | 13 | 1, 1 | 9 | 5 | 4 |
+| 5 | 13 | 2, 0 | 16 | 5 | 4 |
+| 6 | 16 | 2, 2 | 39 | 5 | 4 |
+| 6 | 18 | 3, 2 | 142 | 5 | none |
+| 7 | 17 | 3, 2 | 2 | 5 | 4 |
+| 5 | 14 | 3, 0 | none | | |
+| 6 | 18 | 4, 0 | none | | |
+
+So the sum conjecture may hold with `4` instead of `3` for `n ≥ 4`, and perhaps `w ≤ n − 3` always. No failure of either on 3 448 families (five lists of this kind with `n = 5, 6`, the classes with `n = 4, 5, 6` up to 14 members, `large 5…12`, random ones with `n = 6, 7, 8`; some are counted twice).
+The smallest `k − w − w'` was 5 in the 334 of them with `M ∩ H = ∅` and `w + w' > 0`, and 4 in the others.
+
+**Maximal members (session 262):** if no member is both minimal and maximal, at most `k` members are maximal, where `|F| = n + k`. No failure on 3 542 families, complements counted apart (`n = 4, 5, 6` up to 14 members, `large 5…12`, random ones with `n = 6, 7, 8`). Equality occurs, for example in the two stars.
+What is proved is `2k`. With `k` the case `ℳ ∩ ℋ ≠ ∅` would give `3n/2`.
+
+A chain and a star with `∅` fail the pairs conjecture, and that star fails the test on maximal members (`interior_data.py control`), so the tests can say no.
 
 **The families of `large N` with `2N + 2` members** have a block `Q` of `n − 3` points with a binary tree on it, and three more points. Every internal node of the tree has exactly two children, hence `2|Q| − 1` sets: two members for each new point.
 They have `w' = n − 3`, so for them `three_mul_le` gives no more than `n + 3`. They are the test case for the points counted by `w` and `w'`.
@@ -151,13 +181,11 @@ The prior claims above would have to be declared.
 1. If Pablo agrees: run the workspace on lean-eval's own Lean, then submit.
 2. A person should read `paper/diamond-interior-draft.md`. Ivan and Jaffe are the natural readers; writing to them is Pablo's decision.
 3. The open half, from easier to harder:
-   (a) A better constant. Two sketches from session 261, **not checked**, each good for about `7n/6`:
-       - The roots of Step 1 and of Step 4 of the draft coincide in at most a few cases, because coinciding roots belong to different components and each component would hold almost all of the clique.
-         That gives `w ≤ 2k + c` instead of `3k + 1`, where `|F| = n + k`.
-       - `|F| ≥ n + #{maximal members that are not upper ends}`. If `M ∩ H` is not empty then `|A| + |Z| ≥ n + 2`, so few maximal members can be upper ends or `F` is large.
-       If the third group (Section 6 of the draft) were also disjoint from the others, `w ≤ k + c` and `|F| ≥ 5n/4 − c`.
-   (b) The sum conjecture above (`4n/3`).
-   (c) `M ∩ H` not empty: prove `|A ∪ (M \ H)| ≥ n − w − c`. With (b) it would give `3n/2`.
-   (d) `2n` needs an argument that counts all points at once, for example the pairs conjecture by Hall's theorem.
+   (a) `M ∩ H ≠ ∅`: prove that at most `k` members are maximal (conjecture above). This case would then give `3n/2`.
+   (b) `M ∩ H = ∅`: the target is `w + w' ≤ k + c`, which gives `n ≤ 2k + c` by `two_mul_le_of_disjoint`, also in the special case. Now each of `w ≤ |G| + k` and `w' ≤ |G'| + k` uses all of `k`.
+       The data says that this is wasteful: `w + w' ≤ k − 5` in every such family with `w + w' > 0` that we have (table above). Test ideas on `interior_data.py points 6 18 3 2` (142 classes, all with `M ∩ H = ∅`).
+       FAILED idea: to show that the losses `e + f + x` for `F` and for the complements cannot both be close to `k`. They can: there is a random family with `n = 7`, `k = 26`, `w = 0`, `w' = 2` and losses 21 and 25.
+       So `w` and `w'` must be compared with the extra members directly.
+   (c) `2n` needs an argument that counts all points at once, for example the pairs conjecture by Hall's theorem.
    Test ideas on `interior_data.py large 9` before trusting the small families. Repeat the literature search before writing anything up.
 4. The other small unsolved problem seen in lean-eval: Suk's bound for the Erdős–Szekeres convex polygon problem (about 7 pages).
