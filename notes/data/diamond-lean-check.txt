@@ -1,0 +1,83 @@
+Lean check of the diamond-saturation modules (session 261, second iteration, 2026-12-25)
+
+The default `lake build` does NOT compile these modules: they are in the library ErdosResearchExtra, which is not a
+default target (lakefile.toml, notes/build-times.md). What compiles them is `lake build ErdosResearchExtra`: a step of its
+own in the Lean CI (.github/workflows/lean.yml), and the local run below.
+
+== 1. Sources checked (git blob hash; `git hash-object FILE`) ==
+ab396e196e3fea00f52aba6a039350a8bf30ce45  ErdosResearch/DiamondSaturation.lean
+11e77f1a84ca5e4a6af2e22655c216bc0bc95709  ErdosResearch/DiamondInterior.lean
+a46ca9e6d38d56fe33dda4b7e96bc6e96f5c74d0  ErdosResearch/DiamondInteriorLinear.lean
+aecc66ba84b2b3e3ae2d6c91325a0ff3e9d412c6  ErdosResearchExtra.lean
+
+== 2. CI on GitHub (a clean machine) ==
+Workflow "Lean", pull request, commit 614bd5133f8c3ec01f6883f704d72f96215b3de8 (the four files have the hashes above):
+https://github.com/pablogallero/erdos-research/actions/runs/51707582049/job/159843679126
+Steps as the GitHub API gives them (the text of the job log needs a login; I have not read it):
+  step 3: Check Lean source requirements (Palomar: module header, line limits): success (2026-12-25T02:13:28Z to 2026-12-25T02:13:28Z)
+  step 4: Run leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6: success (2026-12-25T02:13:28Z to 2026-12-25T02:15:15Z)
+  step 7: Build non-default research modules: success (2026-12-25T02:15:15Z to 2026-12-25T02:17:05Z)
+Step 7 runs `lake build ErdosResearchExtra`.
+
+== 3. Local build, Lean 4.35.0 ==
+Started 2026-12-25T02:24:46Z. The compiled files of the three Diamond modules were removed first, so they were compiled again;
+the other modules came from the cache. "Built" = compiled in this run, "Replayed" = cached.
+
+$ lake build ErdosResearchExtra
+⚠ [9059/9089] Replayed ErdosResearch.OddWeird
+warning: ErdosResearch/OddWeird.lean:59:8: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  F̵i̵n̵s̵e̵t̵.̵prod_le_prod'̵
+⚠ [9060/9089] Replayed ErdosResearch.OddWeirdThree
+warning: ErdosResearch/OddWeirdThree.lean:295:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [9125/9129] Built ErdosResearch.DiamondSaturation (37s)
+✔ [9126/9129] Built ErdosResearch.DiamondInterior (13s)
+✔ [9127/9129] Built ErdosResearch.DiamondInteriorLinear (22s)
+✔ [9128/9129] Built ErdosResearchExtra (13s)
+Build completed successfully (9129 jobs).
+[exit code 0]
+
+== 4. Statements and axioms ==
+File Axioms.lean, outside the library. The last theorem is a control: it is false and uses `sorry`, and the check shows it.
+
+import ErdosResearchExtra
+open DiamondSaturation
+#check @nine_mul_le
+#check @card_unc_le
+#check @three_mul_le
+#print axioms DiamondSaturation.nine_mul_le
+#print axioms DiamondSaturation.card_unc_le
+#print axioms DiamondSaturation.three_mul_le
+#print axioms DiamondSaturation.two_mul_le_of_disjoint
+#print axioms DiamondSaturation.two_mul_add_one_le_of_isolated
+#print axioms DiamondSaturation.add_card_not_above_le
+#print axioms DiamondSaturation.ivan_jaffe_diamond_saturation
+#print axioms DiamondSaturation.saturated_card_eq_iff
+theorem pgalControlFalse : 1 + 1 = 3 := sorry
+#print axioms pgalControlFalse
+
+$ lake env lean Axioms.lean
+@nine_mul_le : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  DiamondSaturated F → ∅ ∉ F → Finset.univ ∉ F → 9 * n ≤ 8 * F.card
+@card_unc_le : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  DiamondSaturated F → ∅ ∉ F → Finset.univ ∉ F → ∀ {k : ℕ}, F.card ≤ n + k → (unc F).card ≤ 3 * k + 1
+@three_mul_le : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  DiamondSaturated F → ∅ ∉ F → Finset.univ ∉ F → 3 * n + 2 ≤ 2 * F.card + (unc F).card + (unc (dual F)).card
+'DiamondSaturation.nine_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.card_unc_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.three_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.two_mul_le_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.two_mul_add_one_le_of_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.add_card_not_above_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.ivan_jaffe_diamond_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiamondSaturation.saturated_card_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axioms.lean:14:8: warning: declaration uses `sorry`
+'pgalControlFalse' depends on axioms: [sorryAx]
+[exit code 0]
