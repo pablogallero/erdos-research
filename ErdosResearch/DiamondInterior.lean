@@ -455,6 +455,41 @@ theorem add_card_not_above_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F)
   rw [Finset.card_union_of_disjoint hd2, Finset.card_union_of_disjoint hd1] at h5
   omega
 
+/-- If no member is both minimal and maximal, or a middle set on both sides, the two halves are
+counted without overlap. -/
+theorem card_lower_add_upper (hiso : ∀ A, InA F A → ¬ InA (dual F) Aᶜ)
+    (hdis : ∀ P, InM F P → ¬ InM (dual F) Pᶜ) :
+    (famA F ∪ famM F).card + (famA (dual F) ∪ famM (dual F)).card ≤ F.card := by
+  classical
+  rw [← card_dual (famA (dual F) ∪ famM (dual F)), ← Finset.card_union_of_disjoint]
+  · refine Finset.card_le_card (Finset.union_subset (Finset.union_subset
+      (fun X hX => (mem_famA.1 hX).1) fun X hX => (mem_famM.1 hX).1) fun X hX => ?_)
+    rcases Finset.mem_union.1 (mem_dual.1 hX) with h | h
+    · exact compl_mem_dual.1 (mem_famA.1 h).1
+    · exact compl_mem_dual.1 (mem_famM.1 h).1
+  · rw [Finset.disjoint_left]
+    intro X hX hX'
+    rcases Finset.mem_union.1 hX with h | h <;>
+      rcases Finset.mem_union.1 (mem_dual.1 hX') with h' | h'
+    · exact hiso X (mem_famA.1 h) (mem_famA.1 h')
+    · exact not_inA_dual_of_inM (mem_famM.1 h')
+        (by rw [dual_dual, compl_compl]; exact mem_famA.1 h)
+    · exact not_inA_dual_of_inM (mem_famM.1 h) (mem_famA.1 h')
+    · exact hdis X (mem_famM.1 h) (mem_famM.1 h')
+
+/-- A common middle set `B ⊂ P ⊂ Cᶜ` of the two sides gives `|𝒜| + |𝒵| ≥ n + 2`, where `𝒜` are the
+minimal members and `𝒵` the maximal ones. -/
+theorem card_famA_add_card_famA (hF : DiamondSaturated F) {P : Finset (Fin n)} (hP : InM F P)
+    (hP' : InM (dual F) Pᶜ) : n + 2 ≤ (famA F).card + (famA (dual F)).card := by
+  obtain ⟨-, B, hB, _, -, _, -, h⟩ := hP
+  obtain ⟨-, C, hC, _, -, _, -, h'⟩ := hP'
+  have h2 := card_famA_of_maxBot hF hB
+  have h3 := card_famA_of_maxBot hF.dual hC
+  have h4 := Finset.card_lt_card h.1
+  have h5 := Finset.card_lt_card h'.1
+  rw [Finset.card_compl, Fintype.card_fin] at h5
+  omega
+
 section Main
 
 variable (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.univ ∉ F)
@@ -473,23 +508,7 @@ theorem two_mul_le_of_disjoint (hdis : ∀ P, InM F P → ¬ InM (dual F) Pᶜ) 
   push Not at hiso
   have h2 := card_lower hF h0
   have h3 := card_lower hF.dual (by simpa [mem_dual] using h1)
-  have h4 : (famA F ∪ famM F).card + (dual (famA (dual F) ∪ famM (dual F))).card ≤ F.card := by
-    rw [← Finset.card_union_of_disjoint]
-    · refine Finset.card_le_card (Finset.union_subset (Finset.union_subset
-        (fun X hX => (mem_famA.1 hX).1) fun X hX => (mem_famM.1 hX).1) fun X hX => ?_)
-      rcases Finset.mem_union.1 (mem_dual.1 hX) with h | h
-      · exact compl_mem_dual.1 (mem_famA.1 h).1
-      · exact compl_mem_dual.1 (mem_famM.1 h).1
-    · rw [Finset.disjoint_left]
-      intro X hX hX'
-      rcases Finset.mem_union.1 hX with h | h <;>
-        rcases Finset.mem_union.1 (mem_dual.1 hX') with h' | h'
-      · exact hiso X (mem_famA.1 h) (mem_famA.1 h')
-      · exact not_inA_dual_of_inM (mem_famM.1 h')
-          (by rw [dual_dual, compl_compl]; exact mem_famA.1 h)
-      · exact not_inA_dual_of_inM (mem_famM.1 h) (mem_famA.1 h')
-      · exact hdis X (mem_famM.1 h) (mem_famM.1 h')
-  rw [card_dual] at h4
+  have h4 := card_lower_add_upper hiso hdis
   omega
 
 /-- **Interior families.** If neither `∅` nor `[n]` is a member, then `2|F| ≥ 3n + 2 - w - w'`,
@@ -506,13 +525,8 @@ theorem three_mul_le : 3 * n + 2 ≤ 2 * F.card + (unc F).card + (unc (dual F)).
   · have := two_mul_le_of_disjoint hF h0 h1 hdis
     omega
   push Not at hdis
-  obtain ⟨P, ⟨-, B, hB, _, -, _, -, h⟩, -, C, hC, _, -, _, -, h'⟩ := hdis
-  -- `B ⊂ P ⊂ Cᶜ` gives `|𝒜| + |𝒵| ≥ n + 2`
-  have h2 := card_famA_of_maxBot hF hB
-  have h3 := card_famA_of_maxBot hF.dual hC
-  have h4 := Finset.card_lt_card h.1
-  have h5 := Finset.card_lt_card h'.1
-  rw [Finset.card_compl, Fintype.card_fin] at h5
+  obtain ⟨P, hP, hP'⟩ := hdis
+  have h2 := card_famA_add_card_famA hF hP hP'
   have h6 := card_lower hF h0
   have h7 := card_lower hF.dual (by simpa [mem_dual] using h1)
   have h8 := card_lower_add_max hiso

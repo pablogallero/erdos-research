@@ -33,7 +33,7 @@ def saturated(n, fam):
     return not has_diamond(fam) and all(s in fam or has_diamond(fam + [s]) for s in range(1 << n))
 
 
-def encode(n, k):
+def encode(n, k, symmetry=True):
     full = (1 << n) - 1
     sets = range(full + 1)
     clauses, count = [], [full + 1]
@@ -84,6 +84,8 @@ def encode(n, k):
                     clauses.append([-v, -prev[j - 1], row[j]])
             clauses.append([-v, -prev[k - 1]])
         prev = row
+    if not symmetry:
+        return count[0], clauses
     # symmetry: the family is lexicographically <= its image under each swap of neighbouring points
     for i in range(n - 1):
         def swap(s):

@@ -99,3 +99,4 @@ Sums: everything 1804 s; default build without OddWeirdPlans **1333 s**; the mod
   `lake build ErdosResearchExtra` OK (9 125 jobs). Default build unchanged.
 - Session 247 (2026-12-21): `ErdosResearch/Erdos307Rigidity.lean` (Extra, Erdős #307 rigidity) `lake env lean` ≈ 30 s wall including the Mathlib load. Default build unchanged.
 - Session 261 (2026-12-25): `ErdosResearch/DiamondInteriorLinear.lean` (Extra, bound `9n/8`) 22 s in `lake build`, 26 s with `lake env lean` including the Mathlib load. Default build unchanged.
+- Session 262 (2026-12-25): `ErdosResearch/DiamondInteriorThird.lean` (Extra, bound `4n/3`) 38 s in `lake build`; `DiamondInteriorLinear.lean`, with more general lemmas, 25 s; `lake build ErdosResearchExtra` 3 min 11 s with most modules cached (9 130 jobs). Default build unchanged.

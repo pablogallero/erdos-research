@@ -4133,3 +4133,10 @@ The rest of the session: a partial result in Lean on interior diamond-saturated 
 **ETA** unchanged: CLOSED ≈ 12-27. No change to the note or to the closing-day plan.
 The rest of the session: a linear bound for interior diamond-saturated families, in Lean, see `diamond-saturation.md`. The second iteration only added the evidence that it compiles (`data/diamond-lean-check.txt`) and these notes.
 **Next:** (1) owf `read` ≥ 05:00 UTC 12-25. (2) CLOSED ≈ 12-27: `notes/omega6-closing-day.md`.
+
+## Session 262 (2026-12-25 03:31 – ~05:05 UTC): owf read only; the work of the session was on another problem
+
+**owf `read` 05:00:** exit 0, no FOUND/CLOSED/ERROR, no new root (3^1…3^49 DONE). Checkpoint 156 036 → 156 203 lines (part 7: 16 203 lines, 552 408 bytes, a byte-exact extension); parts 1–6 unchanged. owf-0 on 3^50 at 5^25, 17^11; owf-1 on 3^51 at 5^20, 17^14. Both pods Running, 0 restarts.
+**ETA** unchanged: CLOSED ≈ 12-27. No change to the note or to the closing-day plan.
+The rest of the session: every interior diamond-saturated family has at least `4n/3` members, in Lean, see `diamond-saturation.md`.
+**Next:** (1) owf `read` ≥ 11:00 UTC 12-25. (2) CLOSED ≈ 12-27: `notes/omega6-closing-day.md`.
