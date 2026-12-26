@@ -1,7 +1,7 @@
-# The saturation number of the diamond (sessions 259 to 263, 2026-12-24/25)
+# The saturation number of the diamond (sessions 259 to 264, 2026-12-24/26)
 
 Not an Erdős problem. It is a 2026 theorem that the benchmark `leanprover/lean-eval` lists as unsolved; here it has a complete Lean proof.
-The problem itself is not open. Its companion conjecture on interior families is. **Session 263 proved `|F| ≥ (7n − 4)/5` for all of them, in Lean** (below; session 262 had `4n/3`, session 261 `9n/8`); the conjecture is `2n − c`.
+The problem itself is not open. Its companion conjecture on interior families is. **Session 264 proved `|F| ≥ 3n/2 − 1` for all of them, in Lean** (below; before: `9n/8`, `4n/3`, `(7n − 4)/5`); the conjecture is `2n − c`.
 
 ## The statement
 
@@ -48,23 +48,23 @@ It follows Ivan and Jaffe. The changes (listed in the file header) are mostly sh
 
 Not checked: the workspace on lean-eval's own Lean (4.38.0-rc2) with its extra dependencies. The comparator ran without its sandbox, which this pod does not have.
 
-## Interior families: a linear bound with no condition (sessions 261 to 263)
+## Interior families: a linear bound with no condition (sessions 261 to 264)
 
-**Every interior family has at least `(7n − 4)/5` members.** New as far as we found, proved in Lean, not published. The conjecture (`2n − c`) is still open.
-The best published bound is `n + 2` (Eriksson, who lists the rest as open). Last search: session 261, 2026-12-25 (arXiv, Zenodo, OpenAlex, GitHub); not repeated in sessions 262 and 263, a few hours later.
+**Every interior family has at least `3n/2 − 1` members.** New as far as we found, proved in Lean, not published. The conjecture (`2n − c`) is still open.
+The best published bound is `n + 2` (Eriksson, who lists the rest as open). Last search: session 264, 2026-12-26 (arXiv, Zenodo, OpenAlex, GitHub repositories): nothing on interior families beyond that.
 The October 2026 paper on 4-point posets (arXiv:2610.06527) is about another poset; its abstract does not mention interior families.
 
-The proof in prose, to be read by a person: `paper/diamond-interior-draft.md` (DRAFT). The Lean files are in the library `ErdosResearchExtra` (the five new ones take 70 s together), no `sorry`, standard axioms.
+The proof in prose, to be read by a person: `paper/diamond-interior-draft.md` (DRAFT). The Lean files are in the library `ErdosResearchExtra`, no `sorry`, standard axioms.
 The default `lake build` does not compile this library. Evidence that it compiles (output of `lake build ErdosResearchExtra`, `#print axioms`, hashes of the sources): `data/diamond-lean-check.txt`.
 
-`|F| = n + k`. `W` is the set of points in no minimal member, `W'` the set of points in all maximal members, `w` and `w'` their sizes. `M` and `H` are defined in the next section.
+`|F| = n + k`. `W` is the set of points in no minimal member, `W'` the set of points in all maximal members, `w` and `w'` their sizes; `𝒵` are the maximal members. `M` and `H` are defined in the next section.
 
 | theorem | statement | file |
 |---|---|---|
-| `seven_mul_le` | `7n ≤ 5\|F\| + 4` | `DiamondInteriorTwin.lean` |
-| `three_mul_le_add_inter` | `3n ≤ 2\|F\| + 1 + \|W ∩ W'\|` | `DiamondInteriorTwin.lean` |
-| `add_card_inter_le` | `\|W ∩ W'\| ≤ k + 1` | `DiamondInteriorTwin.lean` |
-| `Trunk.not_three` | at most two members contain all minimal members and lie in all maximal ones | `DiamondInteriorTrunk.lean` |
+| `three_mul_le_two_mul_add_two` | `3n ≤ 2\|F\| + 2` | `DiamondInteriorCut.lean` |
+| `card_twin_le_cut` | the number of twins (below) is at most `k − \|𝒵\| + 2` | `DiamondInteriorCut.lean` |
+| `card_add_card_le_mass` | the tree lemma with a gain (below) | `DiamondInteriorCut.lean` |
+| `exists_twins` | `2n ≤ \|F\| + \|𝒵\| + t` with `t` twins | `DiamondInteriorTwin.lean` |
 | `three_mul_le_of_full` | `3n ≤ 2\|F\| + 1` if every maximal member above a member of `H` contains `W`, and dually | `DiamondInteriorHalf.lean` |
 | `add_card_maxM_le`, `add_card_famA_le` | if no member is both minimal and maximal: at most `k` members are maximal, and at most `k` minimal | `DiamondInteriorTree.lean` |
 | `three_mul_add_two_le_of_inM_inM` | `3n + 2 ≤ 2\|F\|` if `M ∩ H ≠ ∅` | `DiamondInteriorTree.lean` |
@@ -74,15 +74,18 @@ The default `lake build` does not compile this library. Evidence that it compile
 **Idea.** Two members above `f` inside one member are comparable, so the members above `f` form a tree. *Tree lemma:* if `V ⊆ W` lies outside `f` and `f ∪ V` is inside a member, at least `|V|` members contain `f`, do not contain `V` and are not maximal.
 Go from `f` to its next member `g`. Points of `V` outside `g` are counted above `g`. For the others, except one, saturation gives other branches at `f`. The point left out is counted by `f`.
 
-- With `f` minimal this gives `|𝒵| ≤ k` at once. That was the "maximal members" conjecture of session 262.
+- With `f` minimal this gives `|𝒵| ≤ k` at once.
 - Then count the members above a minimal `A` for `W` and those below a maximal `T` for `W'`. They only meet between `A` and `T`, in a chain. A member of the chain is needed twice only if the step above it adds points of `W ∩ W'` alone (a *twin*). With `t` twins, `2n ≤ |F| + |𝒵| + t`.
-- A twin `x` with next member `c` is rigid: all members above `x` contain `c`, all members below `c` lie in `x`. This gives new members, and `t ≤ 2(k − |𝒵|) + 3`. With `t ≤ |W ∩ W'| ≤ k + 1`: `n ≤ (5k + 4)/2`.
+- A twin `x` with next member `c` is rigid: all members above `x` contain `c`, all members below `c` lie in `x`.
+- **New in session 264: all twins are paid at once.** Take a minimal `A₀` and a maximal `Z₀` with `A₀ ⊄ Z₀`; there is always such a pair. Each twin has a point of its own in `W ∩ W'`.
+  If two incomparable members above `A` miss the point, the tree lemma above `A` counts it twice (the *gain*). If not, and the twin lies in `Z₀`, a member above `A₀` pays; otherwise a member below `Z₀` pays. Those members do not contain `A`, and none is both above `A₀` and below `Z₀`.
+  So `n + |𝒵| + t ≤ |F| + 2`. The sum with the previous bound is `3n ≤ 2|F| + 2`.
 
-**Checked apart from Lean** (`interior_data.py`, new tests `fifths`, `tree`, `both`, and `maximal`, now a theorem): no failure on 3 250 families (all classes with `n = 4, 5` up to 12 and 14 members, `large` 5, 6, 7, 9, 12, random ones with `n = 6, 7, 8`).
-The star with `∅`, which is not interior, fails `tree` and `both`; the chain fails `both` (`interior_data.py control`). This is weak evidence for the bounds themselves, because all these families have at least `2n` members. It is a check that the statements say what we mean.
+**Checked apart from Lean** (`interior_data.py`, tests `gain`, `twins` and `halves` are new in session 264): no failure on 6 727 families (all classes with `n = 4, 5, 6` up to 12, 14, 14 members, two lists of `points`, `large` 5, 6, 7, 9, 12, and 6 272 random ones with `n = 6, 7, 8`).
+The chain and the star with `∅`, which are not interior, fail `twins` and `halves`, and a family that is not saturated fails `gain` (`interior_data.py control`). This is weak evidence for the bounds themselves, because all these families have at least `2n` members. It is a check that the statements say what we mean.
 
-**Superseded, still in Lean:** `four_mul_le` (`4n ≤ 3|F|`), `card_maxM_le` (`2k` instead of `k`), `card_unc_add_le_or`, `le_of_inM_inM` in `DiamondInteriorThird.lean` (session 262, 38 s); `nine_mul_le`, `card_unc_le` in `DiamondInteriorLinear.lean` (session 261, 25 s).
-The new proof uses only small lemmas of these two files (`comparable`, `card_extra`, `exists_maxM`, `mem_maxM_iff`, `Trunk.not_two_edges`). The clique argument is no longer needed; it could be deleted after moving those lemmas, which would save about 45 s of CI.
+**Removed in session 264:** `DiamondInteriorLinear.lean` (`9n/8`), `DiamondInteriorThird.lean` (`4n/3`), `DiamondInteriorTrunk.lean`, and the parts of the other files that only served `(7n − 4)/5`. The new proof does not need them; the few lemmas it uses moved to `DiamondInteriorTree.lean`.
+They are in the git history (merge of session 263, commit a4d246f). Two statements went with them that nothing replaces: at most two members contain all minimal members and lie in all maximal ones (`Trunk.not_three`), and `|W ∩ W'| ≤ k + 1` (`add_card_inter_le`).
 
 ## The bound that depends on `w` and `w'` (session 260)
 
@@ -131,7 +134,7 @@ Tested without a failure on:
 - 13 218 random families with `n = 5…8`. For `n ≥ 7` these are far from the minimum (at least 26 members for `n = 7`), so there they say little;
 - five families for each `n = 5…9` with `2n` or `2n + 2` members (`interior_data.py large N`).
 
-**Sum (session 261):** `|F| ≥ n + w + w' + 3`. No failure on the classes with `n = 4, 5, 6` up to 14, 13, 13 members, the `large` families for `n = 9` and `12`, and 2 327 random families with `n = 6` and `8`. With `three_mul_le` it would give `|F| ≥ 4n/3`, which is now proved, and more.
+**Sum (session 261):** `|F| ≥ n + w + w' + 3`. No failure on the classes with `n = 4, 5, 6` up to 14, 13, 13 members, the `large` families for `n = 9` and `12`, and 2 327 random families with `n = 6` and `8`. With `two_mul_le_of_disjoint` it would give about `3n/2` when `M ∩ H = ∅`, which is now proved.
 
 Session 262 looked for families where `w` and `w'` are both large (`interior_data.py points N K W W2`: `W` points in no minimal member, `W2` other points in all maximal ones). The lists are complete up to permutations (solver's word).
 The new mode was checked on five counts (`n = 5`, 13 members, W, W2 = 1, 1 and 2, 0; `n = 6`, 14 members, 1, 1 and 2, 0 and 2, 2): the full class lists give the same numbers.
@@ -151,7 +154,8 @@ The smallest `k − w − w'` was 5 in the 334 of them with `M ∩ H = ∅` and 
 
 **Maximal members:** conjectured in session 262 (at most `k` members are maximal), proved in session 263 (`add_card_maxM_le`). Equality occurs, for example in the two stars.
 
-**Points in `W ∩ W'` (session 263):** at most 1 in every family with `M ∩ H = ∅` that we have, and none in the others (1 630 families, `n = 5…12`). Proved: at most `k + 1`.
+**Points in `W ∩ W'`:** at most 1 in every family with `M ∩ H = ∅` in the data of session 263, but that was a lack of data. In session 264 the solver found two such points for `n = 6` and `7` (and says that three are impossible for `n = 6`):
+3, 4, 5, 6, 24, 35, 36, 56, 124, 135, 136, 156, 1235, 1236, 1256, 12345, 12346, 12456, where the points 1 and 2 are in no minimal member and in all maximal ones. So a proof that this number is at most 1 is not a way to go on.
 In the same data `w ≤ |N| + a'` when `M ∩ H = ∅`, where `N` are the members outside `A ∪ M ∪ Z ∪ H` and `a' = |Z ∪ H| − (n + 1 − w')`. This would give `|F| ≥ 2n + 2 − min(w, w')` there.
 
 A chain and a star with `∅` fail the pairs conjecture, and that star fails the test on maximal members (`interior_data.py control`), so the tests can say no.
@@ -166,6 +170,48 @@ They have `w' = n − 3`, so for them `three_mul_le` gives no more than `n + 3`.
 - **One long chain is not enough to beat `2n`.** If `S` is minimal, `T` maximal and `S ⊄ T`, the members above `S` and those below `T` are disjoint. A point counted in both `w` and `w'` needs an edge of the cube in each part. This gives `|F| ≥ w + w' + 2` (argued on paper, not in Lean), which does not combine with the first line.
 - **Points counted only in `w`:** I could find extra members, but only about `√w` of them (a sketch, not checked).
 - **`M ∩ H` not empty:** the data suggests that `A` with the members of `M` outside `H` still has at least `n − w − 2` members (smallest value seen `n − w − 2`, for `n ≤ 7`). That would give `2n − w − w' − 2` in all cases. No proof.
+
+- **Splitting off the loss (session 264, open).** *Weight conjecture:* `|F| + |𝒵| ≥ 2n + #(members of H that are not maximal)`, and the dual (`interior_data.py`, test `weight`). No failure on the classes with `n = 4, 5, 6` up to 12, 14, 14 members, `large 5…12`, `fan`, `comb`, and about 54 000 random families with `n = 5, 6`.
+  It says that members of `H` are not needed at all if maximal members count twice. With `|𝒵| ≤ k` and `|𝒵 ∪ H| ≥ n + 1 − max(w', 1)` it gives `3k ≥ 2n + 1 − max(w', 1)`, that is, `|F| ≥ 5n/3` when `w' ≤ 1`. With `|𝒵| ≤ k` alone it gives `3n/2` again.
+- **Two shortcuts to `2n − c` (session 264, both refuted).** Suppose `M ∩ H = ∅` and take a minimal `A₀` and a maximal `Z₀` with `A₀ ⊄ Z₀`. The members above `A₀` and those below `Z₀` are disjoint, so `2n − c` would follow from two statements:
+  (i) for every minimal `A`, at least `n − w' − c` members are maximal or in `H` without containing `A` (and the dual); (ii) for every minimal `A`, at least `w − c` members contain `A`, do not contain `W` and are not maximal.
+  Both hold with `c = 1` in the lists and random families I tried, and both are false. `interior_data.py refuted` checks the counterexamples from the definition:
+  *fan*: `n = m + 3`, `|F| = 3m + 6`, `w = m`, and the minimal member `{a}` has only itself in (ii). *comb*: `n = 2s + 1`, `w = 0`, and the dual of (i) gives only `s + 2` members (`|F| = 12, 20, 30` for `s = 2, 3, 4`).
+  For minimal members that lie in a member with `W`, (ii) is the tree lemma. Lesson: small and random families did not show it; the solver on the bare tree (next section) did, in seconds.
+
+## Families with `[m]` (or with `∅`): few minimal members cost many members (session 264)
+
+`scripts/diamond/tree_sat.py M MINIMAL MEMBERS` asks for a saturated family on `[m]` that contains `[m]` and not `∅`, with few minimal members and few members. Ivan and Jaffe: at least `m + 1` members, reached by `[m]` with the sets `[m] − i`, which has `m` minimal members.
+
+| m | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|
+| fewest members with at most `m − 1` minimal ones | 5 | 7 | 9 | 11 | ≤ 13 | ≤ 15 |
+
+("Fewest" for `m ≤ 6` is the solver's word; 7 and 8 are examples only.) **Conjectures**, for these families:
+
+1. At least `m` minimal members, or at least `2m − 1` members. Checked on paper only when all maximal proper members are of the form `[m] − i`: if there are `r < m` of them, the family has at least `1 + r(m − r + 1) ≥ 2m − 1` members.
+2. **`2·#(minimal members) + #(members with exactly one next member below) ≥ 2m`.** Equality for the family of the sets `[m] − i` with `[m]`, for the binary trees, and for two chains from `{1}` and `{2}`, so neither coefficient can be lowered.
+
+`tree_sat.py random M SECONDS`: no failure of either on 66 109 random families, `m = 4…7`, and equality occurs for each `m`.
+
+What I tried for 2 (complements: `∅` is a member, count maximal members and members with one next member above). For a next member `c` of `∅`, let `Q(c)` be the points outside `c` that lie in a member above `c`. The part above `c` counts at least `|Q(c)| + 2`.
+A point is outside `Q(c)` only if it is in `c` or `c` plus the point contains another next member of `∅`. So 2 would follow from an inequality about the next members of `∅` alone: `2r + Σ|Q(c)| ≥ 2m`. That inequality is false for antichains in general: `{1}` and `{2, 3, 4}` give 7, not 8.
+There the part above `{1}` counts more than `|Q| + 2`, because no member above it contains `{2, 3, 4}`. An induction has to carry the forbidden sets along.
+
+**A stronger form that carries them (`scripts/diamond/tree_min.c`).** Again by complements, so `∅` is a member. The sets that are allowed form a simplicial complex `D` with `p` points; conjecture 2 is the case "all sets except `[m]`".
+Let `w(D)` be the least value of `2·#(maximal members) + #(members with one next member above)` over the saturated trees in `D`. A point `v` is *dominated* by `u` if `S + u` is allowed whenever `S ∋ v` is. Delete dominated points one by one; `core(D)` is the number of points left.
+
+3. **`w(D) ≥ p + max(2, core(D))` for `p ≥ 1`.** For "all sets except `[m]`" no point is dominated, so this is `2m`.
+
+True for all 7 580 complexes on at most 5 labelled points (brute force, 40 s), with equality for 4 915.
+
+*The induction step.* Let `c_1, …, c_r` be the next members of `∅`. The part above `c_i` is a saturated tree in `D_i`, the allowed sets above `c_i` that contain no other `c_j`, with `c_i` removed. Also (R): every allowed set `S` that contains no `c_j` has some `i` with `S ⊄ c_i` and `S \ c_i` in `D_i`.
+So `w(D) ≥ Σ w(D_i)`, plus 1 if `r = 1`. This part has a short proof by hand: the members inside a member form a chain, so everything inside a member above `c_i` is `∅` or contains `c_i`.
+
+- With bound 3 as the induction hypothesis the step works for all 1 916 antichains with (R) for up to 4 points. For up to 5 points it fails for 40 of 771 697.
+- In the failing case that I followed by hand (forbidden `1234` and `1235`, children `{1,2,3}` and `{4}`), one part is a hollow triangle with a cone point. Its core is one point, so the bound gives 6; the true value is 7.
+- The recursion itself is strong enough so far: the largest function `R` that satisfies the step has `R ≥ p + max(2, core)` for all 7 580 complexes. **So what is missing is a better lower bound for `R`, to be used as the induction hypothesis.**
+- FAILED: the core of the link of a member, minus 1 if the link is not connected, as a better hypothesis. It is a true lower bound up to 5 points, but it fails 60 steps. `w` itself cannot be the hypothesis either: it fails 1 135 steps, because (R) forgets which sets are already members.
 
 ## Why this problem, and what was discarded
 
@@ -185,14 +231,12 @@ The prior claims above would have to be declared.
 
 1. If Pablo agrees: run the workspace on lean-eval's own Lean, then submit.
 2. A person should read `paper/diamond-interior-draft.md`. Ivan and Jaffe are the natural readers; writing to them is Pablo's decision.
-3. The open half:
-   (a) **`3n/2`.** Enough: `t ≤ k − |𝒵| + c` in `card_twin_le`. Now it is `2(k − |𝒵|) + 3`, because two kinds of twins are counted apart: those that do not lie in all maximal members, and those that miss a point of some minimal member `A'`.
-       The extra members for the first kind lie below a member `g'` and meet the points `J₂` of those twins. Those for the second kind lie above `A'` and miss a point of `J₁`. They can be the same only on the chain from `A'` up to one member next below `g'`
-       (different members next below `g'` have no common member below them). A common one is needed twice only if the step below it adds only points of `J₂` and the step above it only points of `J₁`. That is the same situation as for the twins, now on a chain that does not contain `A`.
-       Ideas: choose `A'` or `z` so that this does not happen, or use the weights of `DiamondInteriorChain.lean` (`mass`) once for both kinds.
-       A proof that `|W ∩ W'|` is bounded would also do, by `three_mul_le_add_inter`.
-   (b) **`2n`** needs an argument that counts all points at once, for example the pairs conjecture by Hall's theorem, or `w ≤ |N| + a'` (above).
-   FAILED in session 263: `w ≤ k + 1` with the old cliques (the extra roots overlap); an argument with an acyclic graph for `2n` (cycles do appear in the dual of the tree example); counting with a pair `A ⊄ T` alone (it fails when all useful `A` lie in all useful `T`, and this is common: 166 of 402 cases in the data).
+3. The open half, `2n − c`, or any constant above `3/2`:
+   (a) **Where `3/2` is lost.** Members of `H` above `A` are in `𝒵 ∪ H` already, so they do not count as new, and `exists_twins` pays for them with maximal members. A family with about `3n/2` members would have about `n/2` maximal members and about `n/2` members of `H`, nearly all above `A`.
+       That is a tree above `A` with few leaves for its number of points, and the table "Families with `[m]`" (by complements) says that such trees are larger. First step: prove conjecture 2 there, best through conjecture 3 and its induction step (section "Families with `[m]`": find a lower bound for `R` that passes all the steps of `tree_min.c 5`). It has the same shape as the weight conjecture (maximal members count twice, branching members do not count); I have not derived one from the other.
+       Second step: the tree above `A` is not itself a saturated family. A set above `A` can also be blocked by a member that does not contain `A`; those members count in `add_card_maxM_add_le'`, except the ones in `M`. This has not been worked out.
+   (b) **`2n`** needs an argument that counts all points at once, for example the pairs conjecture by Hall's theorem.
+   FAILED in session 264: the two shortcuts above. FAILED in session 263: `w ≤ k + 1` with cliques (the extra roots overlap); an argument with an acyclic graph for `2n` (cycles do appear in the dual of the tree example); counting with a pair `A ⊄ T` alone (it fails when all useful `A` lie in all useful `T`: 166 of 402 cases in the data; session 264 uses such a pair only for the twins).
    FAILED in session 262: to show that the losses `e + f + x` for `F` and for the complements cannot both be close to `k`. They can (`n = 7`, `k = 26`, losses 21 and 25).
-   Test ideas on `interior_data.py large 9` before trusting the small families. Repeat the literature search before writing anything up.
+   Test ideas on `interior_data.py large 9`, `fan` and `comb` before trusting the small families. Repeat the literature search before writing anything up.
 4. The other small unsolved problem seen in lean-eval: Suk's bound for the Erdős–Szekeres convex polygon problem (about 7 pages).
