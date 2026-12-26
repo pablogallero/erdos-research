@@ -79,6 +79,9 @@ public import ErdosResearch.CoprimeThreeSevenFinal
 public import ErdosResearch.Erdos307Rigidity
 public import ErdosResearch.DiamondSaturation
 public import ErdosResearch.DiamondInterior
+public import ErdosResearch.DiamondLinear
+public import ErdosResearch.DiamondTwoLevels
+public import ErdosResearch.PosetSaturationSpan
 public import ErdosResearch.DiamondInteriorTree
 public import ErdosResearch.DiamondInteriorHalf
 public import ErdosResearch.DiamondInteriorChain

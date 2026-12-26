@@ -1,6 +1,8 @@
 /* Trees of sets inside a simplicial complex: the least value of 2 #(leaves) + #(members with one next member above).
 
    gcc -O2 -o /tmp/tree_min tree_min.c && /tmp/tree_min 5        (G <= 5; 40 s and 10 MB for G = 5)
+   /tmp/tree_min list 5                                          (seconds) prints the saturated families with {} and without
+       [5], one per line: a number whose bit S is set if the set S is a member ({} is not written). For linear_tests.py trees
 
    D is a simplicial complex on at most G points, given by its smallest non-faces. A tree in D is a family F of faces with
    {} in F in which the members inside each member form a chain.
@@ -18,6 +20,7 @@
    R(D)     the largest function with R = 2 for no points that satisfies the step for all antichains with (R). R <= w. */
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #define SUB(a, b) (!((a) & ~(b)))
 #define INC(a, b) (!SUB(a, b) && !SUB(b, a))
 #define MAXC 7600
@@ -128,11 +131,17 @@ static int parts(Mask D, Mask c, int *part) {
 }
 
 int main(int argc, char **argv) {
-    G = argc > 1 ? atoi(argv[1]) : 0;
-    if (G < 2 || G > 5) { fprintf(stderr, "usage: tree_min G   (2 <= G <= 5)\n"); return 2; }
+    int list = argc > 2 && !strcmp(argv[1], "list");
+    G = argc > 1 + list ? atoi(argv[1 + list]) : 0;
+    if (G < 2 || G > 5) { fprintf(stderr, "usage: tree_min [list] G   (2 <= G <= 5)\n"); return 2; }
     N = 1 << G;
     for (int S = 1; S < N; S++) for (int T = 1; T < N; T++) if (SUB(S, T)) up[S] |= 1u << T;
     trees(1);
+    if (list) {
+        for (long t = 0; t < ntrees; t++)
+            if (!(members[t] >> (N - 1)) && !(needs[t] & ~(1u << (N - 1)))) printf("%u\n", members[t]);
+        return 0;
+    }
     antichains(1);
     qsort(order, nc, sizeof *order, by_faces);
     long below = 0, sharp = 0, steps = 0, bad = 0, wbad = 0, rbelow = 0, rless = 0;

@@ -1,7 +1,8 @@
-# The saturation number of the diamond (sessions 259 to 264, 2026-12-24/26)
+# The saturation number of the diamond (sessions 259 to 265, 2026-12-24/26)
 
 Not an Erdős problem. It is a 2026 theorem that the benchmark `leanprover/lean-eval` lists as unsolved; here it has a complete Lean proof.
 The problem itself is not open. Its companion conjecture on interior families is. **Session 264 proved `|F| ≥ 3n/2 − 1` for all of them, in Lean** (below; before: `9n/8`, `4n/3`, `(7n − 4)/5`); the conjecture is `2n − c`.
+**Session 265 found a much shorter proof of the main theorem, by linear algebra,** and a stronger conjecture that would give `2n` (section "Linear algebra").
 
 ## The statement
 
@@ -52,7 +53,7 @@ Not checked: the workspace on lean-eval's own Lean (4.38.0-rc2) with its extra d
 
 **Every interior family has at least `3n/2 − 1` members.** New as far as we found, proved in Lean, not published. The conjecture (`2n − c`) is still open.
 The best published bound is `n + 2` (Eriksson, who lists the rest as open). Last search: session 264, 2026-12-26 (arXiv, Zenodo, OpenAlex, GitHub repositories): nothing on interior families beyond that.
-The October 2026 paper on 4-point posets (arXiv:2610.06527) is about another poset; its abstract does not mention interior families.
+The October 2026 paper on 4-point posets (arXiv:2610.06527) is about another poset ("V and an isolated point") and does not mention interior families; see `poset-span.md` for what the linear algebra gives there.
 
 The proof in prose, to be read by a person: `paper/diamond-interior-draft.md` (DRAFT). The Lean files are in the library `ErdosResearchExtra`, no `sorry`, standard axioms.
 The default `lake build` does not compile this library. Evidence that it compiles (output of `lake build ErdosResearchExtra`, `#print axioms`, hashes of the sources): `data/diamond-lean-check.txt`.
@@ -86,6 +87,44 @@ The chain and the star with `∅`, which are not interior, fail `twins` and `hal
 
 **Removed in session 264:** `DiamondInteriorLinear.lean` (`9n/8`), `DiamondInteriorThird.lean` (`4n/3`), `DiamondInteriorTrunk.lean`, and the parts of the other files that only served `(7n − 4)/5`. The new proof does not need them; the few lemmas it uses moved to `DiamondInteriorTree.lean`.
 They are in the git history (merge of session 263, commit a4d246f). Two statements went with them that nothing replaces: at most two members contain all minimal members and lie in all maximal ones (`Trunk.not_three`), and `|W ∩ W'| ≤ k + 1` (`add_card_inter_le`).
+
+## Linear algebra: a short proof, and two conjectures (session 265)
+
+The proof in prose, to be read by a person: `paper/diamond-linear-draft.md` (DRAFT). Write `a(S)` for the sum of a vector `a : [n] → ℚ` over `S`.
+
+**Main step.** *If `a(S) = 0` for every member of a diamond-saturated family, then `a = 0` at every point of every minimal member.*
+Take `a([n]) ≤ 0`, a minimal member `A` where `a` is not zero, and `X = {a < 0} ∪ (A ∩ {a = 0})`. `X` contains no member, so it is the bottom of a diamond with middle sets `P`, `Q`.
+Outside `P` all values are `≥ 0` and their sum is `≤ 0`, so `a = 0` outside `P`, and outside `Q`. So `A ⊆ P ∩ Q`, and `A` can replace `X` in the diamond.
+This replaces the nested sequence of Ivan and Jaffe (`Peel`, `hasPair_of_small`, about 500 lines of Lean) by about 40 lines.
+
+| theorem | statement | file |
+|---|---|---|
+| `eq_zero_of_inA`, `eq_zero_of_inA_of_nonneg` | the main step, using only `𝒜` and `ℳ`; the second one with `a(S) ≥ 0` and `a([n]) ≤ 0` | `DiamondLinear.lean` |
+| `DiamondSaturated.eq_zero` | the members span `ℚⁿ` | `DiamondLinear.lean` |
+| `DiamondSaturated.add_one_le_card` | `\|F\| ≥ n + 1` (Ivan and Jaffe), with the short proof | `DiamondLinear.lean` |
+| `card_lower_linear` | `\|𝒜 ∪ ℳ\| ≥ n + 1 − max(1, w)`, the lower half of the `3n/2` proof, with the short proof | `DiamondLinear.lean` |
+| `two_mul_le_of_no_chain` | **`\|F\| ≥ 2n` if `∅`, `[n]` are not members and no three members form a chain.** Best possible | `DiamondTwoLevels.lean` |
+| `Saturated.le_card_add_card_of_bounded`, `cube_le_card_add_card` | any poset with a least and a greatest element (for example the cubes `Q_k`, `k ≥ 2`), `∅` not a member: `n ≤ \|F\| + w₀`, `w₀` = points in no minimal member and in all maximal ones | `PosetSaturationSpan.lean` |
+
+**What may be claimed.** `n + 1` is Ivan and Jaffe's. The short proof and the last two rows seem new: neither of their two papers on the diamond (arXiv:2507.05122, 2604.06521, sources read for this) uses linear algebra,
+and an arXiv and Zenodo search on 2026-12-26 shows nothing else. The last row is **not** a linear lower bound for `Q_k`: it says nothing if `∅` or `[n]` is a member (their best examples contain both) or if `w₀` is close to `n`.
+
+**Conjecture (two bases).** *If neither `∅` nor `[n]` is a member, the members contain two disjoint bases of `ℚⁿ`.* It implies `|F| ≥ 2n`. Equivalent (Edmonds): for every space `V` of vectors, at least `2 dim V` members `S` have `a(S) ≠ 0` for some `a ∈ V`.
+Also stronger: the vectors `(S, 1)` contain two disjoint independent sets with `min(|F|, 2n + 2)` members in all. Both also over GF(2). It is a better target than `|F| ≥ 2n`, because it can be tested on families of any size.
+Test: `linear_tests.py` (`bases`, `affine`). No failure on the complete lists `n = 4, 5, 6` up to 12, 14, 14 members (10, 365, 7 classes), on the lists `points` 6 17 3 0, 6 17 2 2 and 7 17 3 2 (395, 93, 2), on 293 random families with `n = 5, 6, 7`,
+and on 40 constructed ones (`large`, `fan`, `comb`, blow-ups; `n ≤ 12`). The chain and the star with `∅` fail (`control`). A success is a proof for that family, up to the arithmetic of the script.
+
+**Conjecture (trees).** *`F` saturated on `[m]` with `∅` and without `[m]`; `r` = rank of the maximal members, `U` = number of members with one next member above. Then `2(m − r) ≤ U`.* It implies conjecture 2 of the section "Families with `[m]`" (there by complements), because `r ≤` #(maximal members).
+No failure on all 7 + 162 + 11 888 families with `m = 3, 4, 5` (`tree_min list M`), and on about 14 000 random ones with `m = 6, 7, 8`. False over GF(2) (`∅, 1, 12, 13, 23`), so a proof must use signs or division, as the main step does.
+In all cases with `m ≤ 5` two of these labels are parallel modulo the leaves, also after setting one coordinate to zero (tried as a way to do induction on `m − r`; no proof).
+
+**Blow-up.** Let the point `y` be in no minimal member and in all maximal ones. Replace each step `S → S + y` by `S → S + y → S + y + t`, and add the new point `t` to the other members with `y`. In the eight cases checked (`n = 7, 8, 9`) the result is saturated (`linear_tests.py`, `blow_up`; no proof).
+So the number of points in `W ∩ W'` has no bound; the solver had only found two. Each blow-up costs as many members as there are steps in direction `y`, at least 2 (one above `A`, one below a maximal `T ⊉ A`).
+
+**Refuted in session 265:**
+- *Without `𝒵 ∪ ℋ` the members still have rank `≥ n − 1` if `ℳ ∩ ℋ = ∅`.* True in the first 231 families with `ℳ ∩ ℋ = ∅` that I tried, then false in 11 classes with `n = 6`, `w = 3` (for example 4, 124, 1234, 5, 125, 1235, 12345, 6, 126, 1236, 12346, 12356, 456, 1456, 2456, 13456, 23456). It would have given `2n − min(w, w')`.
+- *All members form a balanced collection* (`a(S) ≥ 0` for all members and `a([n]) ≤ 0` imply `a = 0`): true in 540 families, false for the blow-ups, where every member with `t` contains `y`.
+- *Signs of the labels in trees:* see `linear_tests.py` (`sign`); it fails for 60 of the 11 888 trees with `m = 5`. The version with `a(leaf) ≥ 0` fails too (67 of 7 605 trees, linear programming).
 
 ## The bound that depends on `w` and `w'` (session 260)
 
@@ -231,7 +270,10 @@ The prior claims above would have to be declared.
 
 1. If Pablo agrees: run the workspace on lean-eval's own Lean, then submit.
 2. A person should read `paper/diamond-interior-draft.md`. Ivan and Jaffe are the natural readers; writing to them is Pablo's decision.
-3. The open half, `2n − c`, or any constant above `3/2`:
+3. The open half, `2n − c`, or any constant above `3/2`. **Session 265: try the conjecture "two bases" first** (section "Linear algebra"). What is missing there: the main step gives one basis inside `𝒜 ∪ ℳ` and, by complements, one inside `𝒵 ∪ ℋ`,
+   for the points outside `W` and `W'`. Even for `w = w' = 0` the members of `ℳ ∩ ℋ` are used twice. A first case to try: `w = w' = 0`, where a set contains no member if and only if its complement meets all minimal members, so the maximal bottoms are the complements of the minimal transversals of `𝒜`.
+   Each of these transversals is `Pᶜ ∪ Qᶜ` for two members `P`, `Q`, so `𝒜` has at most `|F|(|F| − 1)/2` minimal transversals (not used yet).
+   Older ideas:
    (a) **Where `3/2` is lost.** Members of `H` above `A` are in `𝒵 ∪ H` already, so they do not count as new, and `exists_twins` pays for them with maximal members. A family with about `3n/2` members would have about `n/2` maximal members and about `n/2` members of `H`, nearly all above `A`.
        That is a tree above `A` with few leaves for its number of points, and the table "Families with `[m]`" (by complements) says that such trees are larger. First step: prove conjecture 2 there, best through conjecture 3 and its induction step (section "Families with `[m]`": find a lower bound for `R` that passes all the steps of `tree_min.c 5`). It has the same shape as the weight conjecture (maximal members count twice, branching members do not count); I have not derived one from the other.
        Second step: the tree above `A` is not itself a saturated family. A set above `A` can also be blocked by a member that does not contain `A`; those members count in `add_card_maxM_add_le'`, except the ones in `M`. This has not been worked out.
@@ -239,4 +281,6 @@ The prior claims above would have to be declared.
    FAILED in session 264: the two shortcuts above. FAILED in session 263: `w ≤ k + 1` with cliques (the extra roots overlap); an argument with an acyclic graph for `2n` (cycles do appear in the dual of the tree example); counting with a pair `A ⊄ T` alone (it fails when all useful `A` lie in all useful `T`: 166 of 402 cases in the data; session 264 uses such a pair only for the twins).
    FAILED in session 262: to show that the losses `e + f + x` for `F` and for the complements cannot both be close to `k`. They can (`n = 7`, `k = 26`, losses 21 and 25).
    Test ideas on `interior_data.py large 9`, `fan` and `comb` before trusting the small families. Repeat the literature search before writing anything up.
-4. The other small unsolved problem seen in lean-eval: Suk's bound for the Erdős–Szekeres convex polygon problem (about 7 pages).
+4. **Other posets.** See `poset-span.md` first (session 265): a conjecture for every poset, and one poset where the proof lacks a single case. A linear lower bound for the saturation number of the cube `Q_3` seems open (the general bound is `2√n`; Ivan and Jaffe conjecture `3n − c`). `cube_le_card_add_card` leaves three cases: `∅ ∈ F`, `[n] ∈ F`, and many points in `W ∩ W'`.
+   For a point `i ∈ W ∩ W'` I get on paper members `M ∋ i` and `Y ∌ i` with `M \ Y = {i}` (or a step `S → S + i`), which alone gives only `√w₀` members. If `∅ ∈ F`, the set `X` of the main step is an atom of the copy, not the bottom, and the last step of the proof breaks. Search the literature on `Q_3` first.
+5. The other small unsolved problem seen in lean-eval: Suk's bound for the Erdős–Szekeres convex polygon problem (about 7 pages).
