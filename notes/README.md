@@ -2,16 +2,19 @@
 
 One file per problem or line of attack: the statement, what is known (with references),
 what was tried, what failed and why, and the next step. Plain language; Lean goes in
-`ErdosResearch/`. State of each line as of session 264 (2026-12-26).
+`ErdosResearch/`. State of each line as of session 265 (2026-12-26).
 
-## Where things stand (session 264, 2026-12-26)
+## Where things stand (session 265, 2026-12-26)
 
 - **#470:** the ω = 6 search has finished 3^1 … 3^49 with no odd weird number and nothing left open (`nfail` 0). Two roots are missing. At the `read` of 23:32 UTC on 12-25: 3^50 is at 5^27, 17^16 and 3^51 at 5^24, 17^15; both workers run, 0 restarts.
   Expected end ≈ 2026-12-27. The verification note is written except for the figures that depend on the end. The last checkpoint copy is from that `read`.
 - **#307:** reconnaissance done in session 247. No search: other groups are on it and success is very unlikely (`erdos-307.md`).
-- **Session 264 worked on** interior diamond-saturated families, because #470 only has to wait and must not share the CPU. Result: at least `3n/2 − 1` members, in Lean (`data/diamond-lean-check.txt`); session 263 had `(7n − 4)/5`. The proof is also about half as long. The conjecture `2n − c` is still open.
+- **Session 265 worked on** saturated families, because #470 only has to wait and must not share the CPU. No `read` of #470 in this session (the next one is due from 05:30 UTC).
+  - In Lean (`data/diamond-lean-check.txt`): the members of a diamond-saturated family span `ℚⁿ`, which gives a short proof of `|F| ≥ n + 1`; interior families without a chain of three members have at least `2n`; the main step also works for other posets.
+  - Conjectures, tested and not proved: an interior diamond-saturated family contains two disjoint bases of `ℚⁿ`, which would give `2n` (`diamond-saturation.md`); and for every poset, either the saturated families span `ℚⁿ` or one of them does not separate two points (`poset-span.md`).
+  - Proved by hand, except for one explicit case, and not reviewed: the second conjecture for the poset "V and a point". It would raise the published lower bound from `n/2 + 2` to `n + 1`.
 - **Next:** (1) `sh scripts/owf-queue.sh read` from 05:30 UTC on 12-26, then about every 6 h. (2) When the search ends: `omega6-closing-day.md`. (3) Card #505 (what to do with the diamond results) waits for Pablo.
-  (4) Meanwhile: the inequality on trees in "Next steps" of `diamond-saturation.md`.
+  (4) Meanwhile: the missing case in `poset-span.md`, then its Lean proof.
 
 ## #470, odd weird numbers (current)
 
@@ -32,7 +35,8 @@ The text of the result is `../paper/omega6-verification.md` (draft; `../scripts/
 
 ## Other problems
 
-- `diamond-saturation.md`: the saturation number of the diamond (a 2026 theorem). **Complete Lean proof**; submitting it is Pablo's decision. Also, in Lean, the bound `3n/2 − 1` on the half of the conjecture that is still open (prose draft: `paper/diamond-interior-draft.md`), with data and sharper conjectures.
+- `diamond-saturation.md`: the saturation number of the diamond (a 2026 theorem). **Complete Lean proof**; submitting it is Pablo's decision. Also, in Lean, the bound `3n/2 − 1` on the half of the conjecture that is still open (prose draft: `paper/diamond-interior-draft.md`), a short proof of the theorem by linear algebra (draft: `paper/diamond-linear-draft.md`), data and sharper conjectures.
+- `poset-span.md`: do saturated families span `ℚⁿ`, for every poset? Conjecture with exhaustive small tests, and a proof with one missing case for the poset "V and a point".
 - `erdos-1052.md`: unitary perfect numbers. Paused; the Lean package is complete.
 - `erdos-307.md`: reconnaissance, with the reasons for not starting a search.
 - `erdos-43-status.md`: resolved by others; dropped in session 1.
