@@ -82,6 +82,9 @@ public import ErdosResearch.DiamondInterior
 public import ErdosResearch.DiamondLinear
 public import ErdosResearch.DiamondTwoLevels
 public import ErdosResearch.PosetSaturationSpan
+public import ErdosResearch.VPointSaturation
+public import ErdosResearch.ForkSaturation
+public import ErdosResearch.NPosetSaturation
 public import ErdosResearch.DiamondInteriorTree
 public import ErdosResearch.DiamondInteriorHalf
 public import ErdosResearch.DiamondInteriorChain

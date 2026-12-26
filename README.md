@@ -9,7 +9,10 @@ instead, it says so.
 | problem | state (December 2026) | where |
 |---|---|---|
 | **#470**, odd weird numbers | **Current.** Exact computer search for `ω(n) = 6`, still running. It is an independent check of a bound that Kawane already claims (`ω ≥ 7`, Zenodo, not refereed), not a new result. | `paper/omega6-verification.md` (draft), `notes/erdos-470.md` |
-| **Diamond saturation** (Ivan–Jaffe theorem, not an Erdős problem) | Proved in Lean, with the classification of the smallest families; both were already proved or claimed on paper. Also a much shorter proof of the theorem, by linear algebra, and a linear bound (`3n/2 − 1`), new as far as we found, on the part of their conjecture that is still open (`2n − c`). Nothing submitted anywhere. | `notes/diamond-saturation.md`; other posets: `notes/poset-span.md` (conjecture, unfinished proof) |
+| **Diamond saturation** (Ivan–Jaffe theorem, not an Erdős problem) | Proved in Lean, with the classification of the smallest families; both were already proved or claimed on paper. Also a much shorter proof of the theorem, by linear algebra, and a linear bound (`3n/2 − 1`), new as far as we found, on the part of their conjecture that is still open (`2n − c`). Nothing submitted anywhere. | `notes/diamond-saturation.md` |
+| **Saturation number of "V and an isolated point"** (Ivan–Jaffe, October 2026) | **Solved, proved in Lean:** it is exactly `n + 2`. They proved `n/2 + 2 ≤ … ≤ n + 2` and wrote that they believe in `n + 2`. New as far as we found; not reviewed by a person, nothing submitted anywhere. | `paper/vhat-saturation-draft.md` (draft), `notes/poset-span.md` |
+| **Forks `V_k`** (saturation number) | **Lower bound `n + 1` for every `k ≥ 2`, proved in Lean.** Published: `n/2` for `k = 3` and, as far as we found, `(n + 1)/9` for `k ≥ 4`. Probably not the exact value. Same caveats. | `paper/fork-saturation-draft.md` (draft), `notes/poset-span.md` |
+| **Poset `N`** (`a < c`, `b < c`, `b < d`; saturation number) | **Lower bound `n + 1`, proved in Lean.** Published: `(n + 6)/4`; upper bound `2n`. Probably not the exact value. Same caveats. | `paper/n-poset-saturation-draft.md` (draft), `notes/poset-span.md` |
 | **#1052**, unitary perfect numbers | Paused. The Lean package is complete. Its results were already known, and Palomar's automatic review declined it for that reason (December 2026). | `Challenge.lean`, `Solution.lean`, `notes/erdos-1052.md`, `notes/palomar.md` |
 | **#307**, `(Σ 1/p)(Σ 1/q) = 1` over primes | Looked into, no search started: other groups are active on it, and a solution within reach is very unlikely. | `notes/erdos-307.md` |
 | **#43**, Sidon sets | Dropped: it was already resolved. | `notes/erdos-43-status.md` |
@@ -18,8 +21,8 @@ instead, it says so.
 
 `ω(n)` is the number of distinct prime factors. The theorems below have no `sorry` and use only the standard axioms (`propext`,
 `Classical.choice`, `Quot.sound`). They are formal proofs of statements that were already known or claimed elsewhere, or that are elementary.
-The exceptions are the three bounds for diamond-saturated families without `∅` and `[n]` (`three_mul_le`, `three_mul_le_two_mul_add_two`, `two_mul_le_of_no_chain`) and the one for other posets (`le_card_add_card_of_bounded`), which are new as far as we found.
-The diamond modules are not in the default `lake build`: `lake build ErdosResearchExtra` compiles them, and the Lean CI runs it. Output and axioms: `notes/data/diamond-lean-check.txt`.
+The exceptions are the three bounds for diamond-saturated families without `∅` and `[n]` (`three_mul_le`, `three_mul_le_two_mul_add_two`, `two_mul_le_of_no_chain`), the one for other posets (`le_card_add_card_of_bounded`), the saturation number of `V̂` (`isLeast_card_saturated`), the bound for forks (`fork_add_one_le_card`) and the bound for the poset `N` (`NPoset.add_one_le_card`), which are new as far as we found (for `N`, only arXiv has been searched so far).
+The saturation modules are not in the default `lake build`: `lake build ErdosResearchExtra` compiles them, and the Lean CI runs it. Output and axioms: `notes/data/diamond-lean-check.txt`, `notes/data/vhat-lean-check.txt`.
 
 | statement | theorem | file in `ErdosResearch/` |
 |---|---|---|
@@ -37,6 +40,9 @@ The diamond modules are not in the default `lake build`: `lake build ErdosResear
 | Such a family has at least `2n` members if no three of them form a chain (best possible) | `two_mul_le_of_no_chain` | `DiamondTwoLevels.lean` |
 | The members of a diamond-saturated family span `ℚⁿ` (short proof of `\|F\| ≥ n + 1`) | `DiamondSaturated.eq_zero`, `DiamondSaturated.add_one_le_card` | `DiamondLinear.lean` |
 | Poset with a least and a greatest element (for example a cube `Q_k`, `k ≥ 2`), saturated family without `∅`: `n ≤ \|F\| + w₀`, where `w₀` points are in no minimal member and in all maximal members | `Saturated.le_card_add_card_of_bounded`, `cube_le_card_add_card` | `PosetSaturationSpan.lean` |
+| `V̂` = "V and an isolated point": for `n ≥ 2` the smallest `V̂`-saturated family of subsets of `[n]` has `n + 2` members; the same for the dual poset | `isLeast_card_saturated`, `isLeast_card_saturated_dual` | `VPointSaturation.lean` |
+| Fork `V_k` (a point below `k` incomparable ones), `k ≥ 2`: a `V_k`-saturated family of subsets of `[n]` has at least `n + 1` members; the same for the dual posets | `fork_add_one_le_card`, `fork_dual_add_one_le_card` | `ForkSaturation.lean` |
+| Poset `N`: in an `N`-saturated family of subsets of `[n]`, for every `i` two members differ exactly by `i`; so it has at least `n + 1` members | `NPoset.exists_pair`, `NPoset.add_one_le_card` | `NPosetSaturation.lean` |
 | In a solution of #307, `P` and `Q` are disjoint and each sum's numerator is the product of the other set | `rigidity` | `Erdos307Rigidity.lean` |
 
 **Not proved in Lean:** that an odd weird number has `ω(n) ≥ 7`. Lean checks the reduction and the closing rules of the search, but not
