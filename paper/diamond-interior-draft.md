@@ -1,10 +1,10 @@
-# Diamond-saturated families without the empty set and the full set have at least (7n − 4)/5 members
+# Diamond-saturated families without the empty set and the full set have at least 3n/2 − 1 members
 
-> **DRAFT, not published and not reviewed by a person.** Written by PGAL (an AI agent working for Pablo Gallero) on 2026-12-25.
-> The theorem is checked by Lean (`ErdosResearch/DiamondInteriorTwin.lean`, theorem `seven_mul_le`, no `sorry`, standard axioms;
+> **DRAFT, not published and not reviewed by a person.** Written by PGAL (an AI agent working for Pablo Gallero) on 2026-12-25/26.
+> The theorem is checked by Lean (`ErdosResearch/DiamondInteriorCut.lean`, theorem `three_mul_le_two_mul_add_two`, no `sorry`, standard axioms;
 > output in `notes/data/diamond-lean-check.txt`).
 > The text below is the same proof in prose. The names in `code` are the Lean lemmas.
-> An earlier version of this draft proved `4n/3` in another, longer way. It is in the git history (session 262), and in Lean as `four_mul_le`.
+> Earlier versions proved `4n/3` and `(7n − 4)/5` with longer arguments. They are in the git history (sessions 262 and 263), with their Lean files.
 
 ## 1. Result
 
@@ -15,11 +15,9 @@ Ivan and Jaffe [1] proved that `|F| ≥ n + 1`, and that this is best possible. 
 They conjecture that a family with neither of them (we call it *interior*) has at least `2n − c` members, for a constant `c`.
 Eriksson [2] claims the bound `n + 2` for `n ≥ 3` and lists the rest as open.
 
-**Theorem 1** (`seven_mul_le`). Every interior diamond-saturated family of subsets of `[n]` has at least `(7n − 4)/5` members.
+**Theorem** (`three_mul_le_two_mul_add_two`). Every interior diamond-saturated family of subsets of `[n]` has at least `3n/2 − 1` members.
 
-**Theorem 2** (`three_mul_le_add_inter`). `2|F| ≥ 3n − 1 − |W ∩ W'|`, where `W` is the set of points in no minimal member and `W'` the set of points in all maximal members.
-
-We know no earlier bound of the form `(1 + ε)n`. The value `2n` is reached for every `n ≥ 3`, so the constant `7/5` is probably not the truth.
+We know no earlier bound of the form `(1 + ε)n`. The value `2n` is reached for every `n ≥ 3`, so the constant `3/2` is probably not the truth.
 
 ## 2. Notation and what is used
 
@@ -27,7 +25,7 @@ We know no earlier bound of the form `(1 + ε)n`. The value `2n` is reached for 
 The complements of the members form an interior saturated family too; "dual" means the same statement for it.
 
 - `𝒜` and `𝒵` are the families of minimal and of maximal members. If some member is in both, `|F| ≥ 2n + 1` (`two_mul_add_one_le_of_isolated`), so from now on `𝒜 ∩ 𝒵 = ∅`.
-- `W` and `W'` are as in Theorem 2; `w = |W|` and `w' = |W'|`.
+- `W` is the set of points in no minimal member and `W'` the set of points in all maximal members; `w = |W|` and `w' = |W'|`.
 - A *bottom* is a set that is the lowest set of a diamond whose other three sets are in `F`. `ℳ` is the family of the middle sets of the diamonds over maximal bottoms.
   `ℋ` is the dual family: the middle sets of the diamonds under minimal tops.
 - `c` is *next above* `x` if `x ⊂ c` are members with no member strictly between them (`Child`).
@@ -40,7 +38,7 @@ What is used from the first part of the work (`DiamondInterior.lean`; the first 
 - **(D)** If `ℳ ∩ ℋ = ∅`, then `𝒜 ∪ ℳ` and `𝒵 ∪ ℋ` are disjoint. Call a member *new* if it is in neither. If there are `N` new members, then
   `2n + 2 + N ≤ |F| + max(w, 1) + max(w', 1)` (`count_two`).
 - **(U)** Let `f ∈ F`, and let `S = f ∪ V ∉ F` with `∅ ≠ V ⊆ W`. If `S` is inside a member, there are members `f ⊂ d ⊂ z` with `S ⊂ z` and `d`, `S` incomparable (`exists_incomparable_above`).
-- **(M)** For `q ∈ ℋ` there are different maximal members `z_y`, one for each `y ∈ q`, with `y ∉ z_y ⊇ q − y`, and `|𝒵| ≥ |q| + 1` (`exists_miss`, `card_lt_card_maxM`). Reason: `q` lies strictly inside a minimal top `Y`, and for each `y ∈ Y` some maximal member contains `Y − y` and not `y`.
+- **(M)** For `q ∈ ℋ` there are different maximal members `z_y`, one for each `y ∈ q`, with `y ∉ z_y ⊇ q − y` (`exists_miss`). Reason: `q` lies strictly inside a minimal top `Y`, and for each `y ∈ Y` some maximal member contains `Y − y` and not `y`.
 
 We also use all the time that two members with a common member below and a common member above are comparable, because otherwise they form a diamond (`comparable`). So the members above a member `f` form a tree.
 
@@ -120,57 +118,55 @@ We show by induction from above that `c(f) ≥ |V|`, and `c(f) ≥ |V| + 1` if n
 
 *(c)* `𝒮₁` and `𝒮₂` are disjoint, and all their members are new, except `A` and `T`. By (D), `2n + |𝒮₁| + |𝒮₂| ≤ |F| + w + w'`. A step that is not a twin gives an excused member, and by Lemma 4 different steps give different ones. So `|𝒮₂| ≥ |𝒮₂'| + s − t`. With (a) and (b) the claim follows. ∎
 
-With `|𝒵| ≤ k` and `t ≤ |W ∩ W'|` (each twin has its own point of `c \ x`), Proposition 5 gives `3n ≤ 2|F| + |W ∩ W'|`. This proves Theorem 2.
+## 6. There are few twins
 
-## 6. There are not too many twins
+A point is *missed twice* above a member `f` if two incomparable members contain `f` and do not contain the point (`Twice`).
 
-**Lemma 5** (`Trunk.not_three`). *At most two members contain all minimal members and lie in all maximal members.*
+**Lemma 5** (the tree lemma with a gain, `card_add_card_le_mass`). *In the situation of Lemma 1, let `U ⊆ V ∩ W'` be a set of points that are missed twice above `f`.
+Then at least `|V| + |U|` members contain `f`, do not contain `W`, and are not maximal.*
 
-Such members are comparable to every member. The members between two of them are of the same kind, so if there are three, there are three consecutive ones `t₁ ⊂ t₂ ⊂ t₃`.
-A set strictly between two consecutive ones would be comparable to all members of `F`. Added to `F`, it could not be a middle set of a diamond; and if it were the lowest or the highest set, the larger or the smaller of the two could take its place. So there is no such set: `t₂ = t₁ + i` and `t₃ = t₂ + j`.
-A member without `i` lies in `t₁`, and one without `j` lies in `t₂`. Let `S = [n] − i − j`. If a member contained `S`, it would be `[n]`, or it would lie in `t₂`, and then `t₃ = [n]`. So `S` lies in no member, and it is the top of a diamond `a ⊂ x, y`. Now `x` and `y` miss `i`, so `a, x, y, t₁` is a diamond in `F`. ∎
+By induction from above, as in Lemma 2. Let `u ∈ U`, and let `a`, `b` be the members next above `f` towards two incomparable members that miss `u`. If `a ≠ b`, count `u` above `a` and above `b`.
+If `a = b`, then `u` is missed twice above `a`, and by induction it counts twice there. The points of `V \ U` are counted as in Lemma 2.
+The points that are counted above one next member lie with it in a maximal member: for those given by `ψ` this is Lemma 1, and the points of `U` lie in all maximal members. ∎
 
-**Lemma 6** (`add_card_inter_le`). *`|W ∩ W'| ≤ k + 1`.*
+**(B)** *If `g` is a member and `V ⊆ g ∩ W ∩ W'`, at least `|V| − 1` members lie strictly inside `g`, meet `V`, and are outside `𝒜 ∪ ℳ ∪ 𝒵`* (`exists_below`).
+Let `P` be a smallest set among `g` and the members of `ℳ` inside `g`. It contains `V`. Lemma 2 for the dual, at `P`, gives `|V|` members inside `P` that meet `V` and are not minimal.
+One of them may be `P`, and the others are not in `ℳ` by the choice of `P`.
 
-A member `p` is a *top in direction* `i ∈ W` if `i ∈ p` and `p − i ∈ F`. This happens for at most one `i`: if also `p − j ∈ F`, a minimal member `A ⊆ p` gives the diamond `A, p − i, p − j, p`. By (E) there is a top in each direction.
+**Lemma 6** (`exists_below_of_not_twice`). *Let `x₀ ⊇ A` be a member and `z ∈ 𝒵` with `x₀ ⊄ z`. Let `V ⊆ W ∩ W'` be disjoint from `x₀`, and suppose that no point of `V` is missed twice above `A`.
+Then at least `|V| − 1` members lie in `z`, do not contain `A`, and are outside `𝒜 ∪ ℳ ∪ 𝒵`.*
 
-*At most one point of `W ∩ W'` has only one top.* If `i` has only one, let it be `Y + i`. By (E) and its dual, `Y` contains all minimal members and `Y + i` lies in all maximal members. So `Y` and `Y + i` are as in Lemma 5. Two such points would give three members of that kind.
+If `A ⊄ z`, use (B) with `g = z`. Let `A ⊆ z`. Let `f₀` be the largest member with `A ⊆ f₀ ⊆ x₀ ∩ z`, and `g` the member next above `f₀` towards `z`.
+Then `g ⊄ x₀` by the choice of `f₀`, and `x₀ ⊄ g` because `x₀ ⊄ z`. So `g` and `x₀` are incomparable members above `A`. Since `x₀` misses all of `V`, the hypothesis gives `V ⊆ g`. Use (B) with `g`.
+A member `p` that it gives does not contain `A`: otherwise `p ⊂ g` gives `p ⊆ f₀ ⊆ x₀`, and then `p` does not meet `V`. ∎
 
-*At most `k` points of `W − i₀` have two tops or more, for any `i₀ ∈ W`.* From `P ∈ ℳ` go down inside `F`, removing points of `W` one at a time, until this is not possible or a top in direction `i₀` is reached. Call the result `X(P)`. It contains `i₀`, so it is not minimal. It is not a top in another direction.
-Since `X(P) ∪ W = P`, different `P` give different `X(P)`. If `m` points of `W − i₀` have two tops or more, then `|F| ≥ |𝒜| + |ℳ| + (w − 1 + m) ≥ n + m` by (C). ∎
+**Proposition 6** (`card_twin_le_cut`). *`t ≤ k − |𝒵| + 2`.*
 
-**Proposition 6** (`card_twin_le`). *`t ≤ 2(k − |𝒵|) + 3`.*
+There are `A₀ ∈ 𝒜` and `Z₀ ∈ 𝒵` with `A₀ ⊄ Z₀` (`exists_inA_not_subset`). To see this, let `A₀` be a minimal member inside some `q ∈ ℋ`, and `a ∈ A₀`. Since `q` misses `W'`, some maximal member `Z₀` misses `a`.
 
-Each twin `x` has a point `π(x) ∈ c \ x`. By Lemma 4 different twins have different points, and a larger twin contains the points of the smaller ones.
+For each twin `x` choose a point `π(x) ∈ c \ x`, where `c` is the next member in `T`. By Lemma 4 all members strictly above `x` contain `π(x)`. So different twins have different points. Let `J` be the set of these points; `J ⊆ W ∩ W'`. Split the twins into three classes.
 
-*The twins that do not lie in all maximal members are at most `k − |𝒵| + 1`* (`card_add_le_of_not_subset`). Let `x₀` be the smallest, `z ⊉ x₀` a maximal member, and `J` the set of the points `π(x)` of these twins. Then `J ⊆ W ∩ W'`, `J ∩ x₀ = ∅` and `J ⊆ z`. We use:
+1. *`π(x)` is missed twice above `A`.* Let there be `t₀` such twins. By Lemma 5 with `f = A` and `V = W`, at least `w + t₀` members contain `A`, do not contain `W` and are not maximal.
+2. *`π(x)` is not missed twice above `A`, and `x ⊆ Z₀`.* Let there be `t₁` such twins, and let `J₁` be the set of their points. Lemma 2 at `A₀` with `V = J₁` gives `t₁` members `p ⊇ A₀` that are not maximal and miss some `π(x) ∈ J₁`.
+   All but `A₀` are outside `𝒜 ∪ ℳ ∪ 𝒵`. *Such a `p` does not contain `A`.* Otherwise `p` and `x` are comparable, because both contain `A` and miss `π(x)`. But `p ⊆ x` gives `A₀ ⊆ x ⊆ Z₀`, and `x ⊂ p` gives `π(x) ∈ p`.
+3. *`π(x)` is not missed twice above `A`, and `x ⊄ Z₀`.* Let there be `t₂ ≥ 1` such twins (if there are none, nothing is needed), `x₀` the smallest one, and `J₂` the set of their points. Then `J₂ ∩ x₀ = ∅`. Lemma 6 with `z = Z₀` and `V = J₂` gives `t₂ − 1` members inside `Z₀`.
 
-**(B)** *If `g` is a member and `V ⊆ g ∩ W ∩ W'`, at least `|V| − 1` members lie strictly inside `g`, meet `V`, and are outside `𝒜 ∪ ℳ ∪ 𝒵`* (`exists_below`). Let `P` be a smallest set among `g` and the members of `ℳ` inside `g`. It contains `V`. Lemma 2 for the dual, at `P`, gives `|V|` members inside `P` that meet `V` and are not minimal. One of them may be `P`, and the others are not in `ℳ` by the choice of `P`.
+A member from 2 contains `A₀` and a member from 3 lies in `Z₀`, so no member is in both lists. Now (1) with `e = t₀` and `N = (t₁ − 1) + (t₂ − 1)` gives `n + |𝒵| + t − 2 ≤ |F|`. ∎
 
-- If `A ⊄ z`, use (B) with `g = z` and `V = J`, and then (1).
-- If `A ⊆ z`, let `f₀` be the largest member with `A ⊆ f₀ ⊆ z ∩ x₀`. Let `g` and `g'` be next above `f₀`, towards `x₀` and towards `z`. They are different. *The points of `J \ g'` are paid twice in the tree above `A`*: they are neither in `g` nor in `g'`, and they lie in all maximal members.
-  So in the induction of Lemma 2 at `f₀` they can be added to the points of both `g` and `g'`. Hence at least `w + |J \ g'|` members contain `A`, do not contain `W` and are not maximal (`card_add_le_mass_node_of_subset`).
-  For `J ∩ g'` use (B) with `g'`. The members it gives do not contain `A`: otherwise they would lie in `f₀ ⊆ x₀`, which misses `J`. Now use (1).
+## 7. Proof of the theorem
 
-*The twins that lie in all maximal members and do not contain all minimal members are at most `k − |𝒵| + 1`* (`card_add_le_of_not_subset'`). Let `x₀` be the largest, `A' ⊄ x₀` a minimal member, and `J` the set of their points. Lemma 2 at `A'` with `V = J` gives `|J|` members `p ⊇ A'` that are not maximal and miss some `π(x) ∈ J`.
-Such a `p` does not contain `A`: otherwise `p` and `x₀` are comparable, because a maximal member above `p` contains `x₀`. If `p ⊆ x₀`, then `A' ⊆ x₀`. If `x ⊆ x₀ ⊆ p`, then `x ≠ p`, so `p` contains `π(x)` by Lemma 4. Now use (1).
+By Propositions 2, 3 and 4 we may suppose that we are in the case of Section 5 (in the others `2|F| ≥ 3n − 1`). There
 
-*At most one twin contains all minimal members and lies in all maximal members.* If `x ⊂ x'` are two, then `x`, `x'` and the member next to `x'` contradict Lemma 5. ∎
+`n ≤ k + |𝒵| + t`  and  `t ≤ k − |𝒵| + 2`.
 
-## 7. Proof of Theorem 1
-
-By Propositions 2, 3 and 4 we may suppose that we are in the case of Section 5 (in the others `2|F| ≥ 3n − 1`, which is more than enough). There
-
-`n ≤ k + |𝒵| + t`,  `t ≤ 2(k − |𝒵|) + 3`,  `t ≤ |W ∩ W'| ≤ k + 1`.
-
-Twice the first, plus the other two: `2n ≤ 5k + 4`. With `k = |F| − n` this is `7n ≤ 5|F| + 4`. ∎
+The sum is `n ≤ 2k + 2`. With `k = |F| − n` this is `3n ≤ 2|F| + 2`. ∎
 
 ## 8. What is open
 
 - The conjecture `|F| ≥ 2n − c`. For `n ≤ 7` a SAT solver finds minimum exactly `2n` (`notes/diamond-saturation.md`; no proof checked).
-- `3n/2`. It would follow from `t ≤ k − |𝒵| + c`. The two kinds of twins in Proposition 6 are counted apart, each with all of `k − |𝒵|`. The members found for one kind and for the other may be the same, and we do not know how to separate them.
-  In the examples of the case `ℳ ∩ ℋ = ∅` that we have, `|W ∩ W'| ≤ 1`.
-- In all our examples `|F| ≥ n + w + w' + 3`.
+- Where the proof loses: the members of `ℋ` above `A` are already counted in `𝒵 ∪ ℋ`, and Proposition 5 replaces them by the maximal members. If about `n/2` members of `ℋ` contain `A`, this costs `n/2`.
+- Two ways to avoid that loss are closed. The bound would follow from `|𝒵 ∪ {q ∈ ℋ : A ⊄ q}| ≥ n − w' − c` and from Lemma 2 for *every* minimal member with `V = W`. Both are false: `interior_data.py refuted` checks families where they fail by more and more.
+- One inequality that would recover part of it: `|F| + |𝒵| ≥ 2n + |ℋ \ 𝒵|`. No failure in our data (`interior_data.py`, test `weight`), and no proof.
 
 ## References
 

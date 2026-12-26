@@ -55,27 +55,6 @@ theorem count_two (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Finset.univ �
   have h5 := card_lower' hF.dual (by simpa [mem_dual] using h1)
   omega
 
-/-- The new members above `A` when no member of `ℋ` contains `A`: nothing is lost. -/
-theorem exists_extra_free (hF : DiamondSaturated F) {A P : Finset (Fin n)} (hA : InA F A)
-    (hP : P ∈ F) (hAP : A ⊆ P) (hWP : unc F ⊆ P) (hno : ∀ q, InM (dual F) qᶜ → ¬ A ⊆ q) :
-    ∃ 𝒩 ⊆ F, (unc F).card ≤ 𝒩.card + 1 ∧ ∀ p ∈ 𝒩, A ⊆ p ∧ New F p := by
-  classical
-  have hWA : Disjoint (unc F) A := Finset.disjoint_left.2 fun x hx hxA =>
-    (Finset.mem_filter.1 hx).2 ⟨A, mem_famA.2 hA, hxA⟩
-  have h1 := card_le_card_nodes hF A (unc F) P hA.1 hP hAP hWP subset_rfl hWA
-  have h2 := Finset.pred_card_le_card_erase (s := nodes F A (unc F)) (a := A)
-  refine ⟨(nodes F A (unc F)).erase A,
-    fun p hp => (mem_nodes.1 (Finset.mem_of_mem_erase hp)).1, by omega, fun p hp => ?_⟩
-  obtain ⟨hpA, hp⟩ := Finset.mem_erase.1 hp
-  obtain ⟨-, hAp, hVp, hpm⟩ := mem_nodes.1 hp
-  refine ⟨hAp, fun h => ?_, fun h => ?_⟩
-  · rcases Finset.mem_union.1 h with h | h
-    · exact hpA ((mem_famA.1 h).2 A hA.1 hAp).symm
-    · exact hVp (unc_subset_of_inM hF (mem_famM.1 h))
-  · rcases Finset.mem_union.1 h with h | h
-    · exact hpm (mem_maxM_iff.2 (mem_famA.1 h))
-    · exact hno p (mem_famM.1 h) hAp
-
 /-- The new members above a member `f` of `ℋ` with no other member of `ℋ` above it. -/
 theorem exists_extra_high (hF : DiamondSaturated F) {f z : Finset (Fin n)}
     (hf : InM (dual F) fᶜ) (hmax : ∀ q, InM (dual F) qᶜ → f ⊆ q → q = f) (hz : z ∈ F)
@@ -148,17 +127,6 @@ theorem Full.card_inter_add_leaves_le (hF : DiamondSaturated F) (hfull : Full F)
     exact h2 (hfull _ h1 q hq hqz hyW)
   have h2 : leaves F A ∅ ⊆ maxM F := fun _ hz => (mem_leaves.1 hz).1
   have h3 := Finset.card_sdiff_add_card_eq_card h2
-  omega
-
-theorem card_lt_card_maxM (hF : DiamondSaturated F) {f : Finset (Fin n)}
-    (hf : InM (dual F) fᶜ) : f.card + 1 ≤ (maxM F).card := by
-  obtain ⟨-, C, hC, _, -, _, -, h⟩ := hf
-  have h1 := card_famA_of_maxBot hF.dual hC
-  have h2 := Finset.card_lt_card h.1
-  rw [Finset.card_compl, Fintype.card_fin] at h2
-  rw [card_maxM]
-  have := f.card_le_univ
-  rw [Fintype.card_fin] at this
   omega
 
 /-- **The first case**: `Full` for `F` and for the complements. Then `2|F| ≥ 3n - 1`. -/

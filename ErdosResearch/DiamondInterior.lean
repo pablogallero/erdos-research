@@ -16,8 +16,8 @@ member of `F`, and `w'` the number of points that lie in all maximal members (`u
 * `two_mul_add_one_le_of_isolated`: `|F| ≥ 2n + 1`, if some member is both minimal and maximal.
 
 So `|F| ≥ 3n/2 + 1` when every point is in some minimal member and outside some maximal member.
-For large `w + w'` the first bound alone says nothing. `ErdosResearch/DiamondInteriorLinear.lean`
-treats that case and proves `|F| ≥ 9n/8` with no condition.
+For large `w + w'` the first bound alone says nothing. The other `DiamondInterior*` files treat that
+case: `ErdosResearch/DiamondInteriorCut.lean` proves `2|F| ≥ 3n - 2` with no condition.
 
 Two tools for the points counted by `w` and `w'`, not used in the bounds above:
 `exists_incomparable_above`, and `add_card_not_above_le`: `|F| ≥ n +` (the number of maximal members

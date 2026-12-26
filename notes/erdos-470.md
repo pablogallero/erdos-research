@@ -4146,3 +4146,10 @@ The rest of the session: every interior diamond-saturated family has at least `4
 **No `read`:** the last one was at 05:00, the next is due at 11:00. Nothing was run or changed for #470. **ETA** unchanged: CLOSED ≈ 12-27.
 The session: every interior diamond-saturated family has at least `(7n − 4)/5` members, in Lean, see `diamond-saturation.md`.
 **Next:** (1) owf `read` ≥ 11:00 UTC 12-25. (2) CLOSED ≈ 12-27: `notes/omega6-closing-day.md`.
+
+## Session 264 (2026-12-25 23:32 – 2026-12-26 ~01:00 UTC): owf read only; the work of the session was on another problem
+
+**owf `read` 23:32:** exit 0, no FOUND/CLOSED/ERROR, no new root (3^1…3^49 DONE). Checkpoint 156 203 → 156 683 lines (part 7: 16 683 lines, 566 631 bytes); parts 1–6 unchanged. owf-0 on 3^50 at 5^27, 17^16 (1.24·10^8 numbers; the finished root 3^49 had 1.41·10^8); owf-1 on 3^51 at 5^24, 17^15 (1.00·10^8). Both pods Running, 0 restarts.
+**ETA:** CLOSED ≈ 12-27, possibly the evening of 12-26. Rough count: owf-0 did 1.24·10^8 numbers in 62 h and owf-1 1.00·10^8 in 42 h; if both roots have about 1.4·10^8, that leaves ≈ 8 h and ≈ 17 h. No change to the note or to the closing-day plan.
+The rest of the session: every interior diamond-saturated family has at least `3n/2 − 1` members, in Lean, see `diamond-saturation.md`.
+**Next:** (1) owf `read` ≥ 05:30 UTC 12-26. (2) CLOSED ≈ 12-27: `notes/omega6-closing-day.md`.

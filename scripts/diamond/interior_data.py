@@ -8,6 +8,7 @@
   interior_data.py random N SECONDS      random interior families, each one tested
   interior_data.py large N               known interior families with 2N and 2N + 2 members, each one tested
   interior_data.py control               families with {} as a member: some of the tests must FAIL on them
+  interior_data.py refuted               two families of examples against shortcuts to 2n - c (see fan and comb below)
 
 Needs python-sat (pip install python-sat); the encoding is the one of interior_sat.py. Every family found is checked again
 from the definition. That the list is complete is only the solver's word.
@@ -17,18 +18,17 @@ Tested on each family F, with the names of ErdosResearch/DiamondInterior.lean (w
   isolated  a member minimal and maximal gives |F| >= 2n + 1     (two_mul_add_one_le_of_isolated, proved)
   disjoint  no member in M and in the dual M: |F| >= 2n - w - w' (two_mul_le_of_disjoint, proved)
   main      2|F| >= 3n + 2 - w - w'                              (three_mul_le, proved)
-  outside   w and w' are at most 3(|F| - n) + 1                  (card_unc_le in DiamondInteriorLinear.lean, proved)
-  linear    3|F| >= 4n                                           (four_mul_le in DiamondInteriorThird.lean, proved)
-  most      with no isolated member: at most 2(|F| - n) members are maximal, and at most 2(|F| - n) minimal
-                                                                 (card_maxM_le in DiamondInteriorThird.lean, proved)
   maximal   with no isolated member, at most |F| - n members are maximal, and at most |F| - n minimal
                                                                  (add_card_maxM_le in DiamondInteriorTree.lean, proved)
-  fifths    5|F| + 4 >= 7n                                       (seven_mul_le in DiamondInteriorTwin.lean, proved)
   tree      2|F| >= 3n + 1 - min(w, w'), and 2|F| >= 3n + 2 if some member is in M and in the dual M
                           (three_mul_add_one_le, three_mul_add_two_le_of_inM_inM in DiamondInteriorTree.lean, proved)
-  both      c = |unc F ^ unc (dual F)| is at most |F| - n + 1, and 2|F| + 1 + c >= 3n
-                          (add_card_inter_le, three_mul_le_add_inter in DiamondInteriorTwin.lean, proved)
+  gain      the tree lemma where points missed by two incomparable members count twice
+                                                                 (card_add_card_le_mass in DiamondInteriorCut.lean, proved)
+  twins     n + #(maximal members) + #(twins between A and T) <= |F| + 2
+                                                                 (card_twin_le_cut in DiamondInteriorCut.lean, proved)
+  halves    2|F| + 2 >= 3n                                       (three_mul_le_two_mul_add_two, same file, proved)
   sum       CONJECTURE: |F| >= n + w + w' + 3
+  weight    CONJECTURE: |F| + #(maximal members) >= 2n + #(members of the dual M that are not maximal), and the dual
   pairs     CONJECTURE: there are 2n different members, S_x and P_x for each point x, with
             S_x \\ T = {x} for some member T, and T' \\ P_x = {x} for some member T'
 Also counted: the families where some point is in at least n members and outside at least n members. This holds for all
@@ -99,27 +99,55 @@ def has_split(n, fam):
     return any(min(c, len(fam) - c) >= n for c in inside)
 
 
+def points_of(n, sets):
+    """The union and the intersection of some sets."""
+    return functools.reduce(operator.or_, sets, 0), functools.reduce(operator.and_, sets, (1 << n) - 1)
+
+
+def gain(n, fam, z, w, w2):
+    """For each f and each maximal m above f, with V = (W ^ m) - f: the members above f that are not maximal and do not
+    contain W are at least |V| + #(points of V ^ W' that two incomparable members above f miss). w, w2: the sets W, W'."""
+    for f in fam:
+        above = [x for x in fam if not f & ~x]
+        twice = 0
+        for p, q in itertools.combinations(above, 2):
+            if inc(p, q):
+                twice |= ~(p | q)
+        count = sum(1 for x in above if x not in z and w & ~x)
+        if any(count < size(w & m & ~f) + size(w & m & ~f & w2 & twice) for m in z if not f & ~m):
+            return False
+    return True
+
+
+def most_twins(fam, a, z, both):
+    """The largest number of members between a minimal A and a maximal T whose step adds only points of `both`."""
+    best = 0
+    for lo, hi in itertools.product(a, z):
+        chain = sorted((x for x in fam if not lo & ~x and not x & ~hi), key=size)
+        best = max(best, sum(1 for x, c in zip(chain, chain[1:]) if not c & ~x & ~both))
+    return best
+
+
 def failures(n, fam):
     full = (1 << n) - 1
     a, m, w = half(n, fam)
     z, h, w2 = half(n, [full ^ x for x in fam])
     z, h, f = {full ^ x for x in z}, {full ^ x for x in h}, len(fam)
     k = f - n
-    # points in no minimal member and in all maximal members
-    c = size(full & ~functools.reduce(operator.or_, a, 0) & functools.reduce(operator.and_, z, full))
+    out, common = full & ~points_of(n, a)[0], points_of(n, z)[1]  # W and W'
+    useful = {x for x in a if any(not x & ~y and not out & ~y for y in fam)}  # A lies in a member that contains W
     tests = {
         "half": len(a | m) >= n - w and len(z | h) >= n - w2,
         "isolated": not a & z or f >= 2 * n + 1,
         "disjoint": bool(m & h) or f >= 2 * n - w - w2,
         "main": 2 * f >= 3 * n + 2 - w - w2,
-        "outside": max(w, w2) <= 3 * (f - n) + 1,
-        "linear": 3 * f >= 4 * n,
-        "most": bool(a & z) or max(len(a), len(z)) <= 2 * k,
         "maximal": bool(a & z) or max(len(a), len(z)) <= k,
-        "fifths": 5 * f + 4 >= 7 * n,
         "tree": 2 * f >= 3 * n + 1 - min(w, w2) and (not m & h or 2 * f >= 3 * n + 2),
-        "both": c <= k + 1 and 2 * f + 1 + c >= 3 * n,
+        "gain": gain(n, fam, z, out, common),
+        "twins": bool(a & z) or not out or n + len(z) + most_twins(fam, useful, z, out & common) <= f + 2,
+        "halves": 2 * f + 2 >= 3 * n,
         "sum": f >= n + w + w2 + 3,
+        "weight": f + len(z) >= 2 * n + len(h - z) and f + len(a) >= 2 * n + len(m - a),
         "pairs": has_pairs(n, fam),
     }
     return [t for t, ok in tests.items() if not ok]
@@ -188,6 +216,42 @@ def large_families(n):
         yield around + [extra] + tree(0, q, lambda lo, hi: (lo + hi) // 2)  # balanced
 
 
+def fan(m):
+    """n = m + 3 points: W (m points), a, b, c. The members {a}, {a, i} (i in W, b, c), W + b + c, and for b and for c a
+    chain that adds the points of W one by one. The minimal member {a} has only one member above it that is not maximal
+    (itself), and W has m points: so `card_le_card_nodes` fails for a minimal member that lies in no member with W."""
+    a, b, c, w = 1 << m, 2 << m, 4 << m, (1 << m) - 1
+    chains = [t | (1 << i) - 1 for t in (b, c) for i in range(m + 1)]
+    return m + 3, [a, a | b, a | c, w | b | c] + [a | 1 << i for i in range(m)] + chains
+
+
+def comb(s):
+    """n = 2s + 1 points: S (s points), one more point x' for each x in S, and u. The members S, {u}, {u, i} (all other i), for
+    each x a chain from {x'} to S - x + x', and a chain from S to T = all points but u. All members of M lie in T, and there
+    are only s + 2 minimal members: so M without the members inside T, and A, are not n - w - c together."""
+    block, u = (1 << s) - 1, 1 << 2 * s
+    chains = []
+    for x in range(s):
+        rest = [1 << y for y in range(s) if y != x]
+        chains += [1 << s + x | sum(rest[:i]) for i in range(s)]
+    return 2 * s + 1, ([block, u] + [u | 1 << i for i in range(2 * s)] + chains
+                       + [(1 << s + i) - 1 for i in range(1, s + 1)])
+
+
+def refuted():
+    for build in (fan, comb):
+        for size_ in (2, 3, 4):
+            n, fam = build(size_)
+            full, fam = (1 << n) - 1, sorted(set(fam))
+            assert saturated(n, fam) and 0 not in fam and full not in fam and not failures(n, fam)
+            (a, m, w), (z, _, _) = half(n, fam), half(n, [full ^ x for x in fam])
+            z, out = {full ^ x for x in z}, full & ~points_of(n, a)[0]
+            up = min(sum(1 for x in fam if not lo & ~x and x not in z and out & ~x) for lo in a)
+            low = min(len(a | {p for p in m if p & ~t}) for t in z)
+            print(f"{build.__name__}({size_}): n={n}, {len(fam)} members; above a minimal member at least {up} (w = {w});",
+                  f"A and the members of M outside T at least {low} (n - w = {n - w})")
+
+
 def excess(n, fam):
     """Whether M and the dual M have a common member, and k - w - w'."""
     full = (1 << n) - 1
@@ -209,20 +273,25 @@ def report(n, fams):
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("list", "check", "points", "random", "large", "control"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("list", "check", "points", "random", "large", "control", "refuted"):
         sys.exit(__doc__)
     mode = sys.argv[1]
+    if mode == "refuted":
+        return refuted()
     if mode == "control":
-        for n in (4, 5, 6):
+        for n in (5, 6, 7):
             chain = [(1 << k) - 1 for k in range(n + 1)]
             star = [0] + [1 << i for i in range(n)]
-            for fam, must in ((chain, {"pairs", "linear", "both"}),
-                              (star, {"pairs", "linear", "most", "maximal", "tree", "both"})):
+            for fam, must in ((chain, {"pairs", "twins", "halves", "weight"}),
+                              (star, {"pairs", "maximal", "tree", "twins", "halves", "weight"})):
                 assert saturated(n, fam)
                 if not must <= set(failures(n, fam)):
                     sys.exit(f"control passed a test it had to fail: n={n} {fam}")
-        print("control ok (n = 4, 5, 6): chain and star, which contain {}, fail 'pairs', 'linear' and 'both';",
-              "the star also fails 'most', 'maximal' and 'tree'")
+        # a family that is not saturated must fail `gain`: a member {1} with only {1, 2, 3} above it
+        if "gain" not in failures(4, [0b0001, 0b0111, 0b1000]):
+            sys.exit("control passed 'gain'")
+        print("control ok (n = 5, 6, 7): chain and star, which contain {}, fail 'pairs', 'twins', 'halves' and 'weight';",
+              "the star also fails 'maximal' and 'tree'; a family that is not saturated fails 'gain'")
         return
     n = int(sys.argv[2])
     if mode == "large":

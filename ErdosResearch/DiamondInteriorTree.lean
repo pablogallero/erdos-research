@@ -1,12 +1,14 @@
 module
-public import ErdosResearch.DiamondInteriorThird
+public import ErdosResearch.DiamondInterior
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
 # The members above one minimal member of an interior diamond-saturated family
 
 `F` is a diamond-saturated family of subsets of `[n]` that contains neither `∅` nor `[n]`. Ivan and
-Jaffe conjecture `|F| ≥ 2n - c`. `ErdosResearch.DiamondInteriorThird` proves `|F| ≥ 4n/3`. This file
-proves bounds that give `3n/2` in part of the cases.
+Jaffe conjecture `|F| ≥ 2n - c`. This file proves bounds that give `3n/2` in part of the cases;
+`ErdosResearch.DiamondInteriorCut` has the general bound.
 
 Notation: `𝒜` are the minimal members, `𝒵` the maximal ones, `ℳ` the middle sets over the maximal
 bottoms, `ℋ` the dual of `ℳ`, `W = unc F` the points in no minimal member, `W'` the points in all
@@ -20,15 +22,13 @@ maximal members, `w = |W|`, `w' = |W'|`.
 * `card_le_card_nodesN`: the first statement without counting the members of `ℋ`. The maximal
   members above `f` that contain a member of `ℋ` make up for them.
 * `three_mul_add_one_le`: `2|F| ≥ 3n + 1 - min w w'`, always.
-* `two_mul_add_two_le_add_card`: `|F| + |𝒜| + |𝒵| ≥ 2n + 2`, under a condition on one minimal and
-  one maximal member.
 
-**Idea.** The members above `f` form a tree: two of them inside one member are comparable. Go from
-`f` to its next member `g` on the way to a member that contains `V`. The points of `V` outside `g`
-are counted above `g`. For the points of `V` inside `g`, except one, saturation gives other branches
-at `f`: if `f ∪ U` is strictly inside `g`, some member above `f` is incomparable to it
-(`exists_incomparable_above`), so the branch of that member misses a point of `U`. The point left
-out is counted by `f` itself.
+**Idea.** The members above `f` form a tree: two of them inside one member are comparable
+(`comparable`). Go from `f` to its next member `g` on the way to a member that contains `V`. The
+points of `V` outside `g` are counted above `g`. For the points of `V` inside `g`, except one,
+saturation gives other branches at `f`: if `f ∪ U` is strictly inside `g`, some member above `f` is
+incomparable to it (`exists_incomparable_above`), so the branch of that member misses a point of
+`U`. The point left out is counted by `f` itself.
 -/
 
 @[expose] public section
@@ -36,6 +36,89 @@ out is counted by `f` itself.
 namespace DiamondSaturation
 
 variable {n : ℕ} {F : Finset (Finset (Fin n))}
+
+theorem notMem_of_unc {i : Fin n} (hi : i ∈ unc F) {A : Finset (Fin n)} (hA : InA F A) : i ∉ A := by
+  classical
+  exact fun h => (Finset.mem_filter.1 hi).2 ⟨A, mem_famA.2 hA, h⟩
+
+/-- Two members with a common lower and a common upper bound in `F` are comparable. -/
+theorem comparable (hF : DiamondSaturated F) {A X Y Z : Finset (Fin n)} (hA : A ∈ F) (hX : X ∈ F)
+    (hY : Y ∈ F) (hZ : Z ∈ F) (h1 : A ⊆ X) (h2 : A ⊆ Y) (h3 : X ⊆ Z) (h4 : Y ⊆ Z) :
+    X ⊆ Y ∨ Y ⊆ X := by
+  by_contra hc
+  push Not at hc
+  refine hF.1 ⟨A, hA, X, hX, Y, hY, Z, hZ, lt_of_le_of_ne h1 ?_, lt_of_le_of_ne h2 ?_,
+    lt_of_le_of_ne h3 ?_, lt_of_le_of_ne h4 ?_, hc.1, hc.2⟩
+  · rintro rfl; exact hc.1 h2
+  · rintro rfl; exact hc.2 h1
+  · rintro rfl; exact hc.2 h4
+  · rintro rfl; exact hc.1 h3
+
+/-- There are two different minimal members. -/
+theorem exists_two_inA (hF : DiamondSaturated F) (h0 : ∅ ∉ F) :
+    ∃ A P A', InA F A ∧ InA F A' ∧ A ≠ A' ∧ InM F P ∧ A ⊆ P := by
+  obtain ⟨B, hB, -⟩ := exists_maxBot hF (X := ∅) fun A hA h => h0 (Finset.subset_empty.1 h ▸ hA.1)
+  obtain ⟨P, Q, hP, hQ, -, -, -, hint⟩ := hB.exists_pair
+  obtain ⟨A, hA, hAP⟩ := exists_inA hP.1
+  obtain ⟨A', hA', hAQ⟩ := exists_inA hQ.1
+  refine ⟨A, P, A', hA, hA', ?_, hP, hAP⟩
+  rintro rfl
+  exact not_subset_of_isBot hF hB.1 hA.1 (hint ▸ Finset.subset_inter hAP hAQ)
+
+open Classical in
+/-- The maximal members. -/
+noncomputable def maxM (F : Finset (Finset (Fin n))) : Finset (Finset (Fin n)) :=
+  F.filter fun z => ∀ z' ∈ F, z ⊆ z' → z' = z
+
+theorem mem_maxM {z : Finset (Fin n)} : z ∈ maxM F ↔ z ∈ F ∧ ∀ z' ∈ F, z ⊆ z' → z' = z := by
+  classical
+  simp [maxM]
+
+theorem unc_subset_of_inM (hF : DiamondSaturated F) {P : Finset (Fin n)} (hP : InM F P) :
+    unc F ⊆ P := by
+  obtain ⟨-, B, hB, q, -, r, -, h⟩ := hP
+  exact (hB.unc_subset hF).trans h.1.subset
+
+theorem mem_maxM_iff {z : Finset (Fin n)} : z ∈ maxM F ↔ InA (dual F) zᶜ := by
+  rw [mem_maxM, InA, compl_mem_dual]
+  refine and_congr_right fun _ => ⟨fun h X hX hXz => ?_, fun h z' hz' hzz => ?_⟩
+  · have := h Xᶜ (mem_dual.1 hX) (by simpa using compl_le_compl hXz)
+    rw [← this, compl_compl]
+  · exact compl_injective (h z'ᶜ (compl_mem_dual.2 hz') (compl_le_compl hzz))
+
+theorem card_maxM : (maxM F).card = (famA (dual F)).card := by
+  rw [← card_dual (famA (dual F))]
+  congr 1
+  ext z
+  rw [mem_maxM_iff, mem_dual, mem_famA]
+
+theorem exists_maxM {p : Finset (Fin n)} (hp : p ∈ F) : ∃ z ∈ maxM F, p ⊆ z := by
+  obtain ⟨z, hpz, hz⟩ := F.exists_le_maximal hp
+  exact ⟨z, mem_maxM.2 ⟨hz.prop, fun z' h' hle => le_antisymm (hz.le_of_ge h' hle) hle⟩, hpz⟩
+
+theorem notMem_of_maxM (hiso : ∀ A, InA F A → ¬ InA (dual F) Aᶜ) {z : Finset (Fin n)}
+    (hz : z ∈ maxM F) : z ∈ F ∧ z ∉ famA F ∧ z ∉ famM F :=
+  ⟨(mem_maxM.1 hz).1, fun h => hiso z (mem_famA.1 h) (mem_maxM_iff.1 hz),
+    fun h => not_inA_dual_of_inM (mem_famM.1 h) (mem_maxM_iff.1 hz)⟩
+
+/-- One more than `card_lower` when `unc F` is not empty. -/
+theorem card_lower' (hF : DiamondSaturated F) (h0 : ∅ ∉ F) :
+    n + 1 ≤ (famA F ∪ famM F).card + max 1 (unc F).card := by
+  classical
+  by_cases hdis : Disjoint (famA F) (famM F)
+  · obtain ⟨l, r, hp⟩ := exists_peel (famA F)
+    have hne : (famM F).Nonempty := by
+      obtain ⟨-, P, -, -, -, -, hP, -⟩ := exists_two_inA hF h0
+      exact ⟨P, mem_famM.2 hP⟩
+    have := count_all hp (unc F) (fun x hx => by simpa [unc] using hx)
+      (fun x hx _ => hasPair hF hp hx) hne
+    rw [Finset.card_union_of_disjoint hdis]
+    omega
+  · rw [Finset.disjoint_left] at hdis
+    push Not at hdis
+    obtain ⟨A, hA, hM⟩ := hdis
+    have := card_of_inA_inM hF (mem_famA.1 hA) (mem_famM.1 hM)
+    omega
 
 open Classical in
 /-- The members that contain `f`, do not contain `V`, and are not maximal. -/
@@ -553,56 +636,6 @@ theorem three_mul_add_one_le (hF : DiamondSaturated F) (h0 : ∅ ∉ F) (h1 : Fi
   have b := three_mul_add_one_le_unc_dual hF.dual (by simpa [mem_dual] using h1)
     (by simpa [mem_dual] using h0)
   rw [dual_dual, card_dual] at b
-  omega
-
-/-- **Minimal and maximal members.** Suppose that a minimal member `A` lies together with `unc F` in
-a member, that the complement `T` of a maximal member has the same property in the dual family, and
-that this maximal member does not contain `A`. Then `|F| + |𝒜| + |𝒵| ≥ 2n + 2`, where `𝒜` are the
-minimal members and `𝒵` the maximal ones. -/
-theorem two_mul_add_two_le_add_card (hF : DiamondSaturated F) (h0 : ∅ ∉ F)
-    (h1 : Finset.univ ∉ F) {A P T Q : Finset (Fin n)} (hA : InA F A) (hP : P ∈ F) (hAP : A ⊆ P)
-    (hWP : unc F ⊆ P) (hT : InA (dual F) T) (hQ : Q ∈ dual F) (hTQ : T ⊆ Q)
-    (hWQ : unc (dual F) ⊆ Q) (hAT : ¬ A ⊆ Tᶜ) :
-    2 * n + 2 ≤ F.card + (famA F).card + (maxM F).card := by
-  classical
-  have h0' : ∅ ∉ dual F := by simpa [mem_dual] using h1
-  have hcard := hF.card_ge_add_two h0 h1
-  have hA0 : 0 < (famA F).card := Finset.card_pos.2 ⟨A, mem_famA.2 hA⟩
-  have hTm : Tᶜ ∈ maxM F := mem_maxM_iff.2 (by rwa [compl_compl])
-  have hZ0 : 0 < (maxM F).card := Finset.card_pos.2 ⟨_, hTm⟩
-  by_cases hiso : ∃ A, InA F A ∧ InA (dual F) Aᶜ
-  · obtain ⟨A, hA, hA'⟩ := hiso
-    have := two_mul_add_one_le_of_isolated hF hA hA'
-    omega
-  push Not at hiso
-  by_cases hdis : ∀ P, InM F P → ¬ InM (dual F) Pᶜ
-  swap
-  · push Not at hdis
-    obtain ⟨P, hP, hP'⟩ := hdis
-    have := card_famA_add_card_famA hF hP hP'
-    rw [card_maxM]
-    omega
-  obtain ⟨𝒩, h𝒩F, h2, h𝒩⟩ := exists_extra hF hA hP hAP hWP subset_rfl
-  obtain ⟨𝒩', h𝒩F', h2', h𝒩'⟩ := exists_extra hF.dual hT hQ hTQ hWQ subset_rfl
-  rw [dual_dual] at h𝒩'
-  have hd : Disjoint 𝒩 (dual 𝒩') := Finset.disjoint_left.2 fun p hp hp' =>
-    hAT (((h𝒩 p hp).1.1).trans fun x hx => Finset.mem_compl.2 fun hxT =>
-      Finset.mem_compl.1 ((h𝒩' _ (mem_dual.1 hp')).1.1 hxT) hx)
-  have h3 := card_halves_add hiso hdis (𝒩 := 𝒩 ∪ dual 𝒩')
-    (Finset.union_subset h𝒩F fun p hp => compl_mem_dual.1 (h𝒩F' (mem_dual.1 hp))) fun p hp => by
-      rcases Finset.mem_union.1 hp with hp | hp
-      · exact (h𝒩 p hp).2
-      · obtain ⟨-, a, b⟩ := h𝒩' _ (mem_dual.1 hp)
-        rw [compl_compl] at b
-        exact ⟨b, a⟩
-  rw [Finset.card_union_of_disjoint hd, card_dual] at h3
-  have h4 := card_lower' hF h0
-  have h5 := card_lower' hF.dual h0'
-  have h6 := card_leaves_lt hTm hAT
-  have h7 := card_leaves_lt (F := dual F) (A := T) (T := Aᶜ)
-    (mem_maxM_iff.2 (by rwa [compl_compl, dual_dual]))
-    fun h => hAT fun x hx => Finset.mem_compl.2 fun hxT => Finset.mem_compl.1 (h hxT) hx
-  rw [card_maxM, dual_dual] at h7
   omega
 
 end DiamondSaturation
