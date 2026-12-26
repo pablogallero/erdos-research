@@ -1,0 +1,139 @@
+Lean check of ErdosResearch/VPointSaturation.lean, ForkSaturation.lean and NPosetSaturation.lean (session 266, 2026-12-26)
+
+Main statement: for n >= 2 the smallest saturated families for "V and an isolated point" have exactly n + 2 members
+(`isLeast_card_saturated`; dual poset: `isLeast_card_saturated_dual`). Prose: paper/vhat-saturation-draft.md.
+Second statement: saturated families for a fork with k >= 2 teeth have at least n + 1 members (`fork_add_one_le_card`; dual:
+`fork_dual_add_one_le_card`). Prose: paper/fork-saturation-draft.md. Its output is in section 4.
+Third statement: saturated families for the poset N have at least n + 1 members (`NPoset.add_one_le_card`), because for every i
+two members differ exactly by i (`NPoset.exists_pair`). Prose: paper/n-poset-saturation-draft.md. Its output is in section 5.
+
+The default `lake build` does NOT compile these modules: they are in the library ErdosResearchExtra (lakefile.toml). What compiles them is
+`lake build ErdosResearchExtra`: a step of its own in the Lean CI (.github/workflows/lean.yml, "Build non-default research
+modules"), and the local runs below. The pull request of this session was not open when this file was written, so there is no
+CI run to quote here.
+
+== 1. Sources checked (git blob hash; `git hash-object FILE`) ==
+3943be0dda12c9a7d0cef49d1006603d0ae54570  ErdosResearch/VPointSaturation.lean
+33fda00d255a8bcf9cee554c4c45361ab0e11f48  ErdosResearch/PosetSaturationSpan.lean
+a581df838734628e70edc6d61b9298183f45f908  ErdosResearch/ForkSaturation.lean
+56dcecc30d082fe83f53d1d0d075aa56384876d9  ErdosResearch/NPosetSaturation.lean
+daabaa548421946c7fd3cea3b97455dd05426ee5  ErdosResearchExtra.lean
+
+Lines with 'sorry', 'axiom' or 'native_decide' in the three new files: 0
+
+== 2. First full build of the session (04:53 UTC, Lean 4.35.0): the lines of the new module and of the library ==
+✔ [9136/9137] Built ErdosResearchExtra (18s)
+✔ [9130/9137] Built ErdosResearch.VPointSaturation (52s)
+Build completed successfully (9137 jobs).
+
+== 3. V and an isolated point: build and axioms (before ForkSaturation was added) ==
+Axioms.lean is a scratch file with the #check and #print lines that give this output. Its last theorem is a control: it uses
+sorry on purpose, to show that the axiom report detects it.
+
+Sat Dec 26 05:07:24 UTC 2026
+$ lake build ErdosResearchExtra
+```
+Build completed successfully (9137 jobs).
+[exit code 0]
+
+$ lake env lean Axioms.lean
+@isLeast_card_saturated : ∀ {n : ℕ}, 2 ≤ n → IsLeast {k | ∃ F, Saturated VHat F ∧ F.card = k} (n + 2)
+@isLeast_card_saturated_dual : ∀ {n : ℕ}, 2 ≤ n → IsLeast {k | ∃ F, Saturated VHatᵒᵈ F ∧ F.card = k} (n + 2)
+@Insep.eq_zero : ∀ {α : Type u_1} [DecidableEq α] {E : Finset α} {F : Finset (Finset α)},
+  Insep E F → Sat E F → 2 ≤ E.card → ∀ {a : α → ℚ}, (∀ S ∈ F, S ≠ E → ∑ i ∈ S, a i = 0) → ∀ x ∈ E, a x = 0
+@Sat.card_le : ∀ {α : Type u_1} [DecidableEq α] {E : Finset α} {F : Finset (Finset α)},
+  Sat E F → E.card + 1 ≤ F.card ∧ (2 ≤ E.card → E.card + 2 ≤ F.card)
+@sat_copoints : ∀ {α : Type u_1} [inst : DecidableEq α] (E : Finset α),
+  Sat E (insert ∅ (insert E (Finset.image E.erase E)))
+@saturated_iff : ∀ {n : ℕ} (F : Finset (Finset (Fin n))), Saturated VHat F ↔ Sat Finset.univ F
+'VPoint.isLeast_card_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPoint.isLeast_card_saturated_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPoint.Insep.eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPoint.Sat.card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VPoint.saturated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PosetSaturation.Saturated.{u_2} : {n : ℕ} → (P : Type u_2) → [PartialOrder P] → Finset (Finset (Fin n)) → Prop :=
+fun {n} P [PartialOrder P] F => ¬HasCopy P F ∧ ∀ S ∉ F, HasCopy P (insert S F)
+def PosetSaturation.HasCopy.{u_2} : {n : ℕ} → (P : Type u_2) → [PartialOrder P] → Finset (Finset (Fin n)) → Prop :=
+fun {n} P [PartialOrder P] F => ∃ φ, ∀ (p : P), φ p ∈ F
+inductive VPoint.VHat : Type
+number of parameters: 0
+constructors:
+VPoint.VHat.v : VHat
+VPoint.VHat.p : VHat
+VPoint.VHat.q : VHat
+VPoint.VHat.z : VHat
+def VPoint.Inc.{u_1} : {α : Type u_1} → Finset α → Finset α → Prop :=
+fun {α} A B => ¬A ⊆ B ∧ ¬B ⊆ A
+def VPoint.Insep.{u_1} : {α : Type u_1} → Finset α → Finset (Finset α) → Prop :=
+fun {α} E F => ∀ X ⊆ E, X ≠ ∅ → X ≠ E → ∃ S ∈ F, Inc X S
+/tmp/w/ax/Axioms.lean:20:8: warning: declaration uses `sorry`
+'pgalControlFalse' depends on axioms: [sorryAx]
+[exit code 0]
+Sat Dec 26 05:08:24 UTC 2026
+
+== 4. Forks: build and axioms (before NPosetSaturation was added) ==
+Sat Dec 26 05:17:39 UTC 2026
+$ lake build ErdosResearchExtra
+✔ [9131/9138] Built ErdosResearch.ForkSaturation (9.5s)
+✔ [9137/9138] Built ErdosResearchExtra (16s)
+Build completed successfully (9138 jobs).
+[exit code 0]
+
+$ lake env lean Axioms2.lean
+@fork_add_one_le_card : ∀ {n : ℕ} {F : Finset (Finset (Fin n))} {k : ℕ}, 2 ≤ k → Saturated (Fork k) F → n + 1 ≤ F.card
+@fork_dual_add_one_le_card : ∀ {n : ℕ} {F : Finset (Finset (Fin n))} {k : ℕ},
+  2 ≤ k → Saturated (Fork k)ᵒᵈ F → n + 1 ≤ F.card
+@Saturated.add_one_le_card : ∀ {n : ℕ} {P : Type u_1} [inst : PartialOrder P] {F : Finset (Finset (Fin n))}
+  [inst_1 : OrderBot P] [Nontrivial P],
+  (∀ (q : P), (∀ (p : P), p ≠ ⊥ → q ≤ p) → q = ⊥) →
+    (∀ (p q : P), p ≠ ⊥ → p ≤ q → p = q) → Saturated P F → n + 1 ≤ F.card
+@Saturated.erase_mem : ∀ {n : ℕ} {P : Type u_1} [inst : PartialOrder P] {F : Finset (Finset (Fin n))}
+  [inst_1 : OrderBot P],
+  (∀ (q : P), (∀ (p : P), p ≠ ⊥ → q ≤ p) → q = ⊥) →
+    (∀ (p q : P), p ≠ ⊥ → p ≤ q → p = q) →
+      Saturated P F →
+        ∀ {S M : Finset (Fin n)} {i : Fin n},
+          S ∈ F → (∀ C ∈ F, i ∈ C → C ⊆ S → C = S) → M ∈ F → M ⊆ S.erase i → S.erase i ∈ F
+'PosetSaturation.fork_add_one_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PosetSaturation.fork_dual_add_one_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PosetSaturation.Saturated.add_one_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PosetSaturation.Saturated.{u_2} : {n : ℕ} → (P : Type u_2) → [PartialOrder P] → Finset (Finset (Fin n)) → Prop :=
+fun {n} P [PartialOrder P] F => ¬HasCopy P F ∧ ∀ S ∉ F, HasCopy P (insert S F)
+def PosetSaturation.HasCopy.{u_2} : {n : ℕ} → (P : Type u_2) → [PartialOrder P] → Finset (Finset (Fin n)) → Prop :=
+fun {n} P [PartialOrder P] F => ∃ φ, ∀ (p : P), φ p ∈ F
+inductive PosetSaturation.Fork : ℕ → Type
+number of parameters: 1
+constructors:
+PosetSaturation.Fork.root : {k : ℕ} → Fork k
+PosetSaturation.Fork.tooth : {k : ℕ} → Fin k → Fork k
+/tmp/w/ax/Axioms2.lean:14:8: warning: declaration uses `sorry`
+'pgalControlFalse' depends on axioms: [sorryAx]
+[exit code 0]
+Sat Dec 26 05:19:08 UTC 2026
+
+== 5. Poset N: the last build of the session, with the three modules, and axioms ==
+Sat Dec 26 05:44:29 UTC 2026
+✔ [9131/9134] Built ErdosResearch.NPosetSaturation (20s)
+✔ [9138/9139] Built ErdosResearchExtra (15s)
+Build completed successfully (9139 jobs).
+lake exit: 0
+$ lake env lean Axioms3.lean
+@NPoset.exists_pair : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  PosetSaturation.Saturated NPoset.NPos F → ∀ (i : Fin n), ∃ S ∈ F, i ∉ S ∧ insert i S ∈ F
+@NPoset.add_one_le_card : ∀ {n : ℕ} {F : Finset (Finset (Fin n))},
+  PosetSaturation.Saturated NPoset.NPos F → n + 1 ≤ F.card
+@[instance_reducible] def NPoset.instPartialOrderNPos : PartialOrder NPoset.NPos :=
+{
+  le := fun x y =>
+    x = y ∨ x = NPoset.NPos.a ∧ y = NPoset.NPos.c ∨ x = NPoset.NPos.b ∧ (y = NPoset.NPos.c ∨ y = NPoset.NPos.d),
+  le_refl := NPoset.instPartialOrderNPos._proof_4, le_trans := ⋯,
+  lt_iff_le_not_ge := NPoset.instPartialOrderNPos._proof_2, le_antisymm := ⋯ }
+def PosetSaturation.Saturated.{u_2} : {n : ℕ} → (P : Type u_2) → [PartialOrder P] → Finset (Finset (Fin n)) → Prop :=
+fun {n} P [PartialOrder P] F => ¬PosetSaturation.HasCopy P F ∧ ∀ S ∉ F, PosetSaturation.HasCopy P (insert S F)
+def PosetSaturation.HasCopy.{u_2} : {n : ℕ} → (P : Type u_2) → [PartialOrder P] → Finset (Finset (Fin n)) → Prop :=
+fun {n} P [PartialOrder P] F => ∃ φ, ∀ (p : P), φ p ∈ F
+'NPoset.exists_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NPoset.add_one_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/w/ax/Axioms3.lean:11:8: warning: declaration uses `sorry`
+'control_uses_sorry' depends on axioms: [sorryAx]
+Sat Dec 26 05:47:56 UTC 2026

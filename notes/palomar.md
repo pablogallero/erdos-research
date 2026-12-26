@@ -177,3 +177,8 @@ Status for ω = 6 unchanged: **not proposed; blocked by point 2.**
 
 
 **Session 252 (2026-12-22) addendum.** A third-party, unrefereed claim of `ω ≥ 8` was found (`AndrewRegnier/erdos-470`, commit 7580fedc; its own repository is not consistent on whether the last row is validated; review in `notes/erdos-470.md` s252). If it holds, an ω = 6 proposal would be weaker still than the claimed state of the art, which strengthens the "not substantial" objection. Status unchanged: **not proposed.**
+
+
+**Session 266 (2026-12-26) addendum: `sat*(n, V̂) = n + 2` (`ErdosResearch/VPointSaturation.lean`, `isLeast_card_saturated`).** Checked against the two criteria used above. (1) *Not implied by a published result, as far as we found:* the paper that studies this poset
+(Ivan and Jaffe, arXiv:2610.06527, October 2026) proves only `n/2 + 2 ≤ sat* ≤ n + 2` and says of `n + 2` "We strongly believe that this is true". So the objection made to #1052 (it follows from a published bound) does not apply. (2) *A complete Lean proof of the statement exists*, with the standard
+axioms and no program in the trust base. Weak points, to be said openly: it is one poset with four points, the main question about it (bounded or linear) was already settled by that paper, and no person has reviewed the text. **Possible candidate; the decision is Pablo's (card #505).** No package was prepared and nothing was sent.
