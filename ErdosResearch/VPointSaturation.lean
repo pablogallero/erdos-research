@@ -30,7 +30,8 @@ strictly inside, `P ∪ Q = T`, and all the members incomparable to `T` contain 
 The steps come from adding one set `X` to `F` and looking at its place in the new copy, where `X` is made of
 points with `a < 0` and points with `a = 0`: such a set contains no nonempty member. The reduction to
 families that nothing separates, and the upper bound, are in the paper of Ivan and Jaffe; the rest of
-their proof is not used. The text version is `paper/vhat-saturation-draft.md`.
+their proof is not used. Álex Lidón Murcia published a proof of the same theorem, also in Lean, some days
+before this one (github.com/73is37backwards/loose-ends, December 2026); the two are independent. The text version is `paper/vhat-saturation-draft.md`.
 -/
 
 @[expose] public section

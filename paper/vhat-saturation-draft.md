@@ -4,6 +4,8 @@
 > Theorem 1 and Theorem 2 are checked by Lean in full (`ErdosResearch/VPointSaturation.lean`; no `sorry`, standard axioms; output in
 > `notes/data/vhat-lean-check.txt`). The names in `code` are the Lean theorems. This text follows the Lean proof step by step, but only the Lean file is machine-checked.
 
+> **Priority (2026-12-27):** Álex Lidón Murcia published the same theorem first, also with a Lean proof (commit of 2026-12-21 00:33 CET, [loose-ends](https://github.com/73is37backwards/loose-ends/tree/main/problems/ivan_jaffe_fork_isolate)); ours is a later, independent proof by another method.
+
 ## 1. Result
 
 Let `V̂` be the poset with `v < p`, `v < q` and a fourth point `z` incomparable to the other three. A family `F` of subsets of `[n]` is *`V̂`-saturated* if it has no
