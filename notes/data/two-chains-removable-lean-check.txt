@@ -1,0 +1,214 @@
+Session 268, 2026-12-27. Lean leanprover/lean4:v4.35.0. Commands run on the working tree of this change.
+
+$ lake build ErdosResearchExtra        (only the lines about the new module and the end; the other lines are old linter messages)
+✔ [9134/9141] Built ErdosResearch.TwoChainsRemovable (21s)
+✔ [9140/9141] Built ErdosResearchExtra (12s)
+Build completed successfully (9141 jobs).
+exit 0
+
+$ lake env lean Ax.lean                 (#check, #print and #print axioms)
+@TwoChains.IsMaximal.exists_removable : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {F : Finset (Finset α)},
+  TwoChains.IsMaximal S F →
+    (∃ G ∈ F, ¬TwoChains.Low S G G) →
+      ∃ z ∈ S,
+        (∀ G ∈ F, ¬TwoChains.Low S G G → ∃ m ∈ S, m ∉ G ∧ m < z) ∧
+          ∃ G ∈ F,
+            ¬TwoChains.Low S G G ∧
+              z ∈ G ∧
+                (TwoChains.Low S (G.erase z) (G.erase z) ∨
+                  G.erase z ∈ F ∨
+                    ∃ G' ∈ F, G' ≠ G ∧ (TwoChains.Linked S (G.erase z) G' ∨ TwoChains.Linked S G' (G.erase z)))
+@TwoChains.IsMaximal.exists_erase : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {F : Finset (Finset α)}
+  {z : α},
+  TwoChains.IsMaximal S F →
+    z ∈ S →
+      (∀ G ∈ F, ¬TwoChains.Low S G G → ∃ m ∈ S, m ∉ G ∧ m < z) →
+        ∃ F',
+          TwoChains.IsMaximal (S.erase z) F' ∧
+            ∀ B ⊆ TwoChains.core S F,
+              (∀ G ∈ B,
+                  z ∈ G ∧
+                    ∀ (Q : Finset α),
+                      TwoChains.Free' S F z Q → Q ⊆ G.erase z → TwoChains.Low (S.erase z) Q (G.erase z)) →
+                (TwoChains.core (S.erase z) F').card + B.card ≤ (TwoChains.core S F).card
+@TwoChains.IsMaximal.exists_split : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {F : Finset (Finset α)}
+  {v : α},
+  TwoChains.IsMaximal S F →
+    v ∈ S →
+      {v} ∈ TwoChains.core S F →
+        S.erase v ∈ TwoChains.core S F →
+          ∃ F₁ F₂,
+            TwoChains.IsMaximal ({x ∈ S | x < v}) F₁ ∧
+              TwoChains.IsMaximal ({x ∈ S | v < x}) F₂ ∧
+                (TwoChains.core ({x ∈ S | x < v}) F₁).card + (TwoChains.core ({x ∈ S | v < x}) F₂).card + 2 ≤
+                  (TwoChains.core S F).card
+@TwoChains.IsMaximal.mem_of_noLoss : ∀ {α : Type u_1} [inst : LinearOrder α] {S W : Finset α} {F : Finset (Finset α)}
+  {z : α},
+  TwoChains.IsMaximal S F →
+    W ∈ F →
+      ¬TwoChains.Low S W W →
+        TwoChains.LexLeast F S W →
+          (∀ z ∈ S, TwoChains.Above S F z → TwoChains.NoLoss S F z) →
+            z ∈ W → TwoChains.Above S F z → ∀ {w : α}, w ∈ S → TwoChains.Above S F w → w ∈ W
+def TwoChains.NoLoss.{u_1} : {α : Type u_1} → [LinearOrder α] → Finset α → Finset (Finset α) → α → Prop :=
+fun {α} [LinearOrder α] S F z =>
+  ∀ G ∈ F,
+    ¬TwoChains.Low S G G →
+      z ∈ G → ∃ Q, TwoChains.Free' S F z Q ∧ Q ⊆ G.erase z ∧ ¬TwoChains.Low (S.erase z) Q (G.erase z)
+def TwoChains.Above.{u_1} : {α : Type u_1} → [LinearOrder α] → Finset α → Finset (Finset α) → α → Prop :=
+fun {α} [LinearOrder α] S F z => ∀ G ∈ F, ¬TwoChains.Low S G G → ∃ m ∈ S, m ∉ G ∧ m < z
+def TwoChains.LexLeast.{u_1} : {α : Type u_1} → [LinearOrder α] → Finset (Finset α) → Finset α → Finset α → Prop :=
+fun {α} [LinearOrder α] F S W => ∀ G ∈ F, ¬TwoChains.Low S G G → G ≠ W → ∃ d ∈ G, d ∉ W ∧ ∀ x < d, x ∈ G ↔ x ∈ W
+'TwoChains.IsMaximal.exists_removable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsMaximal.exists_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsMaximal.exists_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsMaximal.mem_of_noLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ python scripts/diamond/two_chains_induction.py ...      (python-sat, CaDiCaL 1.5.3; Glucose 4 for lexnoloss)
+$ two_chains_induction.py privacy 5 top
+privacy 5 top UNSAT 0.0 s 
+$ two_chains_induction.py privacy 6 top
+privacy 6 top UNSAT 0.0 s 
+$ two_chains_induction.py privacy 7 top
+privacy 7 top UNSAT 0.0 s 
+$ two_chains_induction.py privacy 8 top
+privacy 8 top UNSAT 0.0 s 
+$ two_chains_induction.py privacy 7 last
+privacy 7 last SAT 0.0 s 124 2456 23457 123467 123567 134567
+$ two_chains_induction.py privacy 7 n
+privacy 7 n SAT 0.0 s 23 124 134 125 135 145 245 356 456 3457 123467 1567 2567
+$ two_chains_induction.py noloss 6 top
+noloss 6 top UNSAT 0.0 s 
+$ two_chains_induction.py noloss 7 top
+noloss 7 top SAT 0.0 s 34 12356 2357 123467 13567 124567
+$ two_chains_induction.py noloss 8 top
+noloss 8 top SAT 0.0 s 145 12467 123468 1234578 134678 1235678 2345678
+$ two_chains_induction.py noloss 6 ends
+noloss 6 ends UNSAT 0.0 s 
+$ two_chains_induction.py noloss 7 ends
+noloss 7 ends UNSAT 0.0 s 
+$ two_chains_induction.py noloss 8 ends
+noloss 8 ends UNSAT 0.1 s 
+$ two_chains_induction.py lex 5 2000 1
+5 random families 2000 failures 0
+$ two_chains_induction.py lex 6 2000 1
+6 random families 2000 failures 0
+$ two_chains_induction.py lex 7 500 1
+7 random families 500 failures 0
+$ two_chains_induction.py remove 5 1000 1
+5 {'families': 1000, 'no loss at any end point': 0, 'no loss at any point': 0, 'points z<q': 115, 'points z>q': 4101, 'violations z<q': 0, 'violations z>q': 0}
+$ two_chains_induction.py remove 6 300 1
+6 {'families': 300, 'no loss at any end point': 0, 'no loss at any point': 0, 'points z<q': 36, 'points z>q': 1445, 'violations z<q': 0, 'violations z>q': 0}
+$ two_chains_induction.py lexnoloss 7 100 1
+7 families without canonical loss above q 4 failures 0
+$ two_chains_induction.py lexnoloss 8 500 1
+8 families without canonical loss above q 500 failures 0
+$ two_chains_induction.py lexnoloss 9 100 1
+9 families without canonical loss above q 100 failures 0
+$ two_chains_induction.py noloss 9 ends
+noloss 9 ends UNSAT 2.0 s 
+$ two_chains_induction.py remove 7 150 1
+7 {'families': 150, 'no loss at any end point': 0, 'no loss at any point': 0, 'points z<q': 20, 'points z>q': 892, 'violations z<q': 0, 'violations z>q': 0}
+$ two_chains_induction.py sum15
+members 14 | (P): True | maximal: True | no loss at the top: True | no loss at the bottom: True | 
+$ two_chains_induction.py check 7 34 2356 12357 123467 13567 124567
+members 6 | (P): True | maximal: True | no loss at the top: True | no loss at the bottom: False | 
+$ two_chains_induction.py check 8 24 35 123467 2368 1234578 134678 125678 145678
+members 8 | (P): True | maximal: True | no loss at the top: True | no loss at the bottom: False | 
+$ two_chains_induction.py check 6 3 24 45 146 12356
+members 5 | (P): True | maximal: True | no loss at the top: False | no loss at the bottom: False | 
+$ two_chains_induction.py check 6 23 134 35 12346 12456
+members 5 | (P): True | maximal: True | no loss at the top: False | no loss at the bottom: False | 
+$ two_chains_induction.py check 11 3 2.4.5.6 1.2.3.6.7 5.6.7 1.4.5.6.8 1.2.3.4.5.7.8 4.5.6.9 1.2.3.4.6.8.9 5.7.8.9 1.2.3.4.5.7.9.10 1.2.3.5.7.9.11 1.2.3.4.5.6.7.8.10.11 1.2.3.4.6.9.10.11 1.2.4.5.7.9.10.11 1.2.3.4.5.8.9.10.11 1.2.3.5.6.8.9.10.11 1.2.3.4.7.8.9.10.11 1.2.4.6.7.8.9.10.11
+members 18 | (P): True | maximal: True | no loss at the top: True | no loss at the bottom: True | 
+
+The same family with a separate program written from the definitions (all subsets Q, plain Python sets):
+no initial segments True P True
+maximal True
+no loss at (top) {10: True, 11: True} (dual) {10: True, 11: True}
+splits False members 18
+
+{removed point: (members with it, least number of added sets)}, for the family and for its dual:
+up q 9 {7: (10, 4), 8: (9, 6), 10: (8, 8), 11: (8, 6)}
+down q 9 {7: (6, 1), 8: (6, 5), 10: (5, 5), 11: (5, 5)}
+
+Certificates for N(n), n = 3..10. For each n: two_chains_induction.py cnf n f.cnf; cadical --lrat --no-binary --quiet f.cnf f.lrat (CaDiCaL shipped with Lean; exit 20 = UNSAT; sizes of f.cnf and f.lrat in bytes);
+lake env lean --run scripts/diamond/lrat_check.lean f.cnf f.lrat
+n=3 cadical exit 20 315 72 
+35 clauses, 5 proof steps: UNSAT, verified
+checker exit 0
+n=4 cadical exit 20 1974 541 
+193 clauses, 29 proof steps: UNSAT, verified
+checker exit 0
+n=5 cadical exit 20 10623 2697 
+945 clauses, 104 proof steps: UNSAT, verified
+checker exit 0
+n=6 cadical exit 20 48316 8562 
+4103 clauses, 238 proof steps: UNSAT, verified
+checker exit 0
+n=7 cadical exit 20 197684 31144 
+16315 clauses, 570 proof steps: UNSAT, verified
+checker exit 0
+n=8 cadical exit 20 798709 245186 
+60997 clauses, 2510 proof steps: UNSAT, verified
+checker exit 0
+n=9 cadical exit 20 2937610 5050732 
+218333 clauses, 27104 proof steps: UNSAT, verified
+checker exit 0
+n=10 cadical exit 20 10380556 23308474 
+757387 clauses, 219124 proof steps: UNSAT, verified
+checker exit 0
+Controls: f8.cnf with the proof for n = 7: NOT VERIFIED, exit 1. f8.cnf with its first clause replaced by a copy of the second, and the proof for n = 8: NOT VERIFIED, exit 1.
+
+N'(11): two_chains_induction.py cnf 11 f11.cnf 9; cadical --lrat --binary --quiet f11.cnf f11.lrat; the same checker (times: start, after cadical, after the checker)
+Sun Dec 27 02:51:58 UTC 2026
+s UNSATISFIABLE
+cadical exit 20
+-rw-r--r-- 1 pgal pgal  38593025 Dec 27 02:51 f11.cnf
+-rw-r--r-- 1 pgal pgal 153650216 Dec 27 02:55 f11.lrat
+Sun Dec 27 02:55:08 UTC 2026
+2606063 clauses, 2481742 proof steps: UNSAT, verified
+checker exit 0
+Sun Dec 27 02:56:59 UTC 2026
+
+$ two_chains_induction.py check 11 3 1.4 1.2.3.5 4.6 6.7 1.2.3.4.5.6.8 2.4.5.7.8 4.5.8.9 6.8.9 1.2.3.6.9.10 1.2.3.4.5.6.7.9.11 1.2.3.4.5.6.7.8.10.11 1.2.5.6.9.10.11 1.2.3.4.5.7.9.10.11 1.2.3.4.7.8.9.10.11 1.2.5.7.8.9.10.11
+members 16 | (P): True | maximal: True | no loss at the top: True | no loss at the bottom: True | 
+The same family (B) with the separate program:
+no initial segments True P True
+maximal True
+no loss at (top) {10: True, 11: True} (dual) {10: True, 11: True}
+splits False members 16
+{removed point: (members with it, least number of added sets)}, for (B) and for its dual:
+up q 9 {10: (6, 6), 11: (6, 6)}
+down q 9 {10: (6, 6), 11: (6, 6)}
+
+$ two_chains_induction.py anypoint 4 1000 1
+4 families 1000 {'families with greatest gain 1': 623, 'families without a gain at any point': 0, 'not (P) after removal': 0, 'points': 4000, 'points with gain 0': 0, 'points with gain < 0': 0}
+$ two_chains_induction.py anypoint 5 6000 1
+5 families 6000 {'families with greatest gain 1': 2269, 'families without a gain at any point': 0, 'not (P) after removal': 0, 'points': 30000, 'points with gain 0': 56, 'points with gain < 0': 0}
+$ two_chains_induction.py anypoint 6 2000 1
+6 families 2000 {'families with greatest gain 1': 495, 'families without a gain at any point': 0, 'not (P) after removal': 0, 'points': 12000, 'points with gain 0': 24, 'points with gain < 0': 0}
+$ two_chains_induction.py anypoint 7 250 1
+7 families 250 {'families with greatest gain 1': 48, 'families without a gain at any point': 0, 'not (P) after removal': 0, 'points': 1750, 'points with gain 0': 1, 'points with gain < 0': 0}
+$ two_chains_induction.py anypoint 8 25 1
+8 families 25 {'families with greatest gain 1': 2, 'families without a gain at any point': 0, 'not (P) after removal': 0, 'points': 200, 'points with gain 0': 0, 'points with gain < 0': 0}
+$ two_chains_induction.py anypoint1 7 34 2356 12357 123467 13567 124567
+gain at each point: {1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 0, 7: 1}
+$ two_chains_induction.py anypoint1 8 24 35 123467 2368 1234578 134678 125678 145678
+gain at each point: {1: 0, 2: 2, 3: 2, 4: 2, 5: 2, 6: 1, 7: 0, 8: 0}
+$ two_chains_induction.py anypoint1 11 3 2.4.5.6 1.2.3.6.7 5.6.7 1.4.5.6.8 1.2.3.4.5.7.8 4.5.6.9 1.2.3.4.6.8.9 5.7.8.9 1.2.3.4.5.7.9.10 1.2.3.5.7.9.11 1.2.3.4.5.6.7.8.10.11 1.2.3.4.6.9.10.11 1.2.4.5.7.9.10.11 1.2.3.4.5.8.9.10.11 1.2.3.5.6.8.9.10.11 1.2.3.4.7.8.9.10.11 1.2.4.6.7.8.9.10.11
+gain at each point: {1: 6, 2: 6, 3: 6, 4: 5, 5: 7, 6: 8, 7: 6, 8: 3, 9: 6, 10: 0, 11: 2}
+$ two_chains_induction.py anypoint1 11 3 1.4 1.2.3.5 4.6 6.7 1.2.3.4.5.6.8 2.4.5.7.8 4.5.8.9 6.8.9 1.2.3.6.9.10 1.2.3.4.5.6.7.9.11 1.2.3.4.5.6.7.8.10.11 1.2.5.6.9.10.11 1.2.3.4.5.7.9.10.11 1.2.3.4.7.8.9.10.11 1.2.5.7.8.9.10.11
+gain at each point: {1: 3, 2: 3, 3: 2, 4: 4, 5: 4, 6: 5, 7: 0, 8: 4, 9: 4, 10: 0, 11: 0}
+$ two_chains_induction.py anysmall 5 2000 1
+5 {'all such families seen': 1, 'families of size 4': 65, 'families of size 5': 54, 'families without a gain at any point': 0, 'points with gain < 0': 0}
+$ two_chains_induction.py anysmall 6 1500 1
+6 {'all such families seen': 1, 'families of size 5': 422, 'families of size 6': 752, 'families without a gain at any point': 0, 'points with gain < 0': 0}
+$ two_chains_induction.py anysmall 7 400 1
+negative gain: 24 45 1346 12356 17 47 23567 [2, -1, 0, 2, 1, 0, 2]
+7 {'families of size 6': 147, 'families of size 7': 253, 'families without a gain at any point': 0, 'points with gain < 0': 1}
+$ two_chains_induction.py anysmall 8 100 1
+negative gain: 14 456 23457 123467 123567 28 48 135678 [-1, 2, 0, 2, 1, 1, 0, 2]
+negative gain: 14 12346 1267 1367 123568 1234578 15678 2345678 [2, 1, 1, -1, 1, 2, 2, 1]
+8 {'families of size 7': 48, 'families of size 8': 52, 'families without a gain at any point': 0, 'points with gain < 0': 2}

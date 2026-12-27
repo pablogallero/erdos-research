@@ -1,4 +1,4 @@
-# Do saturated families span? A conjecture for every poset, and the posets V̂, forks, N and 2C₂ (sessions 265–267)
+# Do saturated families span? A conjecture for every poset, and the posets V̂, forks, N and 2C₂ (sessions 265–268)
 
 `F ⊆ 𝒫([n])` is **`P`-saturated** if it has no induced copy of the poset `P` and adding any other set creates one; `sat*(n, P)` is
 the smallest size. Known (Keszegh, Lemons, Martin, Pálvölgyi, Patkós): if for some `n` a `P`-saturated family does not separate
@@ -78,7 +78,7 @@ A family with a chain through every inclusion has no `2C₂`. So if `X` is compa
 
 and it is enough to show that **a maximal family with (P) has at least `2n` members**, that is, `n − 1` members besides the sets `[k]`. (P) is self-dual (complements and the reversed order). No mention of `2C₂` is left.
 - **Exact computation** (`scripts/diamond/two_chains_sat.py link N`): the minimum is `2n` for `n = 3, …, 9`. With the reduction this gives `sat*(8, 2C₂) = 16` and `sat*(9, 2C₂) = 18`; we found no published value beyond `n = 7`.
-  Limits: the lower bounds are the "UNSAT" of a solver (CaDiCaL; 3 s and 66 s), without a certificate. A second solver with a separately written encoding (`two_chains_sat2.py`, Glucose) agrees for `n = 5, 6, 7, 8` (266 s for `n = 8`); for `n = 9` there is only one solver. `n = 10` was stopped after 18 minutes without an answer.
+  Limits: the lower bounds are the "UNSAT" of a solver (CaDiCaL; 3 s and 66 s), without a certificate. A second solver with a separately written encoding (`two_chains_sat2.py`, Glucose) agrees for `n = 5, 6, 7, 8` (266 s for `n = 8`); for `n = 9` there is only one solver. `n = 10` was stopped after 18 minutes without an answer. **Session 268:** another route (`two-chains-induction.md`) gives `2n` for `n ≤ 11`, with LRAT proofs accepted by Lean's verified checker, so `sat*(10, 2C₂) = 20` and `sat*(11, 2C₂) = 22`.
 - **How much of the hypothesis is needed.** Only "every other set is linked to a member", without (P) inside `F`, is not enough: 3 sets for `n = 5`, 4 for `n = 6` (`weak`). Only the sets `[k−1] ∪ {k+1}` ("shackles", all that Martin and Veldt use) is not enough either: sizes 7, 9, 10, 11 for `n = 4, 5, 6, 7` (`shackle`),
   so their method cannot reach `2n`. The sets `[k] ∪ {x}` and `[k] ∖ {x}` are enough for `n = 4, 5, 6` (`near`).
 
@@ -88,7 +88,7 @@ and it is enough to show that **a maximal family with (P) has at least `2n` memb
 
 **Proved by hand, tested by the same script, not in Lean.**
 - *Lemma (★).* For `1 ≤ e ≤ n − 1` let `α` be the largest `mex G` of the members `G ∋ e + 1` with `[e] ⊄ G`. Then `α = e`, or `[α−1] ∪ {e+1}` is a member, or there are two different members, one with `mex = α` that contains `e + 1`, and one with maximum `e + 1` inside `[α] ∪ {e+1}`. (Proof: the set `[α] ∪ {e+1}` is not a member if `α < e`; it must be linked.) The dual holds too.
-- *Induction on `n`, one step short.* Let `F₀` be the members without `n`, and `𝒰` the sets `U ≠ [n−1]` with `U ∪ {n} ∈ F`. Then `F₀` can be completed to a maximal family with (P) on `[n−1]` by adding at most one set for each `U ∈ 𝒰`, always of the form `U ∩ [s]`. (Go through the `U` by decreasing `mex`, and take an inclusion-maximal `U ∩ [s]` that fits.)
+- *Induction on `n`, one step short* (session 268 has this step in Lean, for more points than `n`, and says exactly when it falls short: `two-chains-induction.md`). Let `F₀` be the members without `n`, and `𝒰` the sets `U ≠ [n−1]` with `U ∪ {n} ∈ F`. Then `F₀` can be completed to a maximal family with (P) on `[n−1]` by adding at most one set for each `U ∈ 𝒰`, always of the form `U ∩ [s]`. (Go through the `U` by decreasing `mex`, and take an inclusion-maximal `U ∩ [s]` that fits.)
   If one `U` adds nothing, then `|F| ≥ 2(n−1) + 2 = 2n`. It can happen that every `U` adds a set (`n = 5`: `13, 34, 235, 1245` besides the chain; about 0.5 % of random families), and very rarely the same for the dual step (`n = 6`: `4, 13, 35, 236, 1256`; about 1 in 15 000).
   In both examples the completed family is larger than `2(n−1)`, so what is missing is a stronger statement to carry through the induction.
 
@@ -98,8 +98,8 @@ and it is enough to show that **a maximal family with (P) has at least `2n` memb
 ## Next steps
 
 1. Card #505 asks Pablo what to do with these results. For `V̂` and the forks the natural step is to write to Ivan and Jaffe, or a short arXiv note; both are his decision.
-2. **`2C₂`: prove that a maximal family with (P) has `2n` members** (section above). This is the best open step: a short statement with exact data up to `n = 9`. Ideas not tried to the end: a stronger induction hypothesis in the step that removes `n` (it has to gain one when every `U` adds a set);
-   a minimal set of positions that violates H1, with every edge choice allowed (exchange argument). Before any new claim about values for `n ≥ 8`, produce a certificate (DRAT/LRAT) and let a checker verify it.
+2. **`2C₂`: prove that a maximal family with (P) has `2n` members** (section above). This is the best open step: a short statement with exact data up to `n = 11`. Session 268 (`two-chains-induction.md`) proves in Lean the removal of a point at the ends and the splitting of a family. That gives `2n` for `n ≤ 11` (with checked certificates) and cannot give it for all `n`. A new conjecture there, on the removal of any point, would be enough. Continue from its "Next steps". Idea not tried to the end:
+   a minimal set of positions that violates H1, with every edge choice allowed (exchange argument). The certificates for `n ≤ 11` exist since session 268.
    **N poset:** is it `2n`? The pairs only give `n + 1`. Does the same descent work for other posets whose free families have a tree structure?
 3. Forks with `k = 3`: is it `2n`? Only families without `∅` are open.
 4. Does the descent through frames work for other posets with an isolated point? Ivan and Jaffe ask how the saturated families of `P` and of "`P` and a point" are related.
