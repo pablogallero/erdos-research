@@ -87,6 +87,7 @@ public import ErdosResearch.ForkSaturation
 public import ErdosResearch.NPosetSaturation
 public import ErdosResearch.TwoChainsReduction
 public import ErdosResearch.TwoChainsRemovable
+public import ErdosResearch.TwoChainsRank
 public import ErdosResearch.DiamondInteriorTree
 public import ErdosResearch.DiamondInteriorHalf
 public import ErdosResearch.DiamondInteriorChain

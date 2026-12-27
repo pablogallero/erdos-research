@@ -83,6 +83,8 @@ Proved by hand, not in Lean. `W` is as in 4, `W*` its dual (at the last point wh
 
 ## Next steps
 
+**Superseded (session 269):** continue with the rank conjecture in `two-chains-rank.md`. It is linear, needs no "least completion", and is checked on every maximal family for `n ≤ 6`. The list below is kept for reference.
+
 1. **The conjecture on the gain.** First try to break it: ask a solver for a family where the greedy completion gains nothing at any point, for `n = 6, …, 11` (the gain itself is a minimum, so it needs a loop: propose a family, compute its gains, exclude it with the completion that gains). Glue and dualise the known examples too.
 2. If it survives, find a rule for the choice of `z`. Theorem 1 is the case `z > q`; its proof needs "a free set lies inside some `G ∖ z`", which is false for other `z`.
 3. Which `z` gives the gain? In (A) and (B) most points in the middle do, and the two last points do not (except 11 in (A), by 2).
