@@ -1,0 +1,107 @@
+Session 269, 2026-12-27. Lean leanprover/lean4:v4.35.0. Commands run on the working tree of this change.
+
+$ lake build ErdosResearch.TwoChainsRank
+✔ [1680/1680] Built ErdosResearch.TwoChainsRank (7.8s)
+Build completed successfully (1680 jobs).
+
+$ lake build ErdosResearchExtra        (only the end; the other lines are old linter messages)
+✔ [9141/9142] Built ErdosResearchExtra (13s)
+Build completed successfully (9142 jobs).
+exit 0
+
+$ lake env lean Ax.lean                 (#check, #print and #print axioms)
+@TwoChains.card_le_card_core_add_one : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {F : Finset (Finset α)}
+  (c : α → α → ℚ),
+  (∀ (v : α → ℚ), (∀ G ∈ TwoChains.core S F, TwoChains.Balanced S c v G) → ∀ x ∈ S, ∀ y ∈ S, v x = v y) →
+    S.card ≤ (TwoChains.core S F).card + 1
+@TwoChains.IsMaximal.const_of_first_least : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α}
+  {F : Finset (Finset α)},
+  TwoChains.IsMaximal S F →
+    ∀ {c : α → α → ℚ},
+      (∀ (x y : α), 0 < c x y) →
+        ∀ {v : α → ℚ},
+          (∀ G ∈ TwoChains.core S F, TwoChains.Balanced S c v G) →
+            ∀ {a : α}, a ∈ S → (∀ x ∈ S, a ≤ x) → (∀ x ∈ S, v a ≤ v x) → ∀ x ∈ S, v x = v a
+@TwoChains.IsMaximal.exists_below_star : ∀ {α : Type u_1} [inst : LinearOrder α] {S X : Finset α}
+  {F : Finset (Finset α)} {q : α},
+  TwoChains.IsMaximal S F →
+    X ⊆ S → q ∈ X → (∀ x ∈ X, x ≤ q) → TwoChains.star S F q ⊆ X → ¬TwoChains.Low S X X → ∃ H ∈ F, TwoChains.Linked S H X
+@TwoChains.IsMaximal.exists_swap : ∀ {α : Type u_1} [inst : LinearOrder α] {S G : Finset α} {F : Finset (Finset α)}
+  [inst_1 : DecidableEq α],
+  TwoChains.IsMaximal S F →
+    G ∈ F →
+      ∀ {a b : α},
+        a ∈ S →
+          a < b →
+            a ∉ G →
+              b ∈ G →
+                ∃ H ∈ F,
+                  a ∈ H ∧ b ∉ H ∧ (TwoChains.Low S H H → TwoChains.Low S (insert a (G.erase b)) (insert a (G.erase b)))
+def TwoChains.Balanced.{u_1} : {α : Type u_1} → [LinearOrder α] → Finset α → (α → α → ℚ) → (α → ℚ) → Finset α → Prop :=
+fun {α} [LinearOrder α] S c v G => ∀ (g : α), TwoChains.Mex S G g → ∑ u ∈ G with g < u, c g u * (v u - v g) = 0
+'TwoChains.card_le_card_core_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsMaximal.const_of_first_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsMaximal.exists_below_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsMaximal.exists_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ python scripts/diamond/two_chains_rank.py MODE ...   (python-sat in a venv; a count that is 0 or absent means no failure)
+signs 4 {'families': 12, 'zero for weights b[u]': 0, 'BOTH SIGNS for weights b[u]': 0, 'both signs for weights c[g][u]': 0, 'all such families seen': 1}
+signs 5 {'families': 65, 'zero for weights b[u]': 0, 'BOTH SIGNS for weights b[u]': 0, 'both signs for weights c[g][u]': 0, 'all such families seen': 1}
+signs 6 {'families': 422, 'zero for weights b[u]': 0, 'BOTH SIGNS for weights b[u]': 0, 'both signs for weights c[g][u]': 32, 'all such families seen': 1}
+3 1245 246 12356 1456 with c(1,2) = 2, c(2,5) = 4, c(3,4) = 3, c(4,6) = 4, the others 1: determinant 0 ; all weights 1: 15
+signs 7 {'families': 3145, 'zero for weights b[u]': 0, 'BOTH SIGNS for weights b[u]': 0, 'both signs for weights c[g][u]': 660, 'all such families seen': 1}
+area 3 {'families': 19576, 'NO UNLINKED X': 0}
+area 4 {'families': 19896, 'NO UNLINKED X': 0}
+area 5 {'families': 7964, 'NO UNLINKED X': 0}
+area 6 {'families': 2000, 'NO UNLINKED X': 0}
+all 3 {'families': 3, 'RANK < n - 1': 0}
+all 4 {'families': 16, 'RANK < n - 1': 0}
+all 5 {'families': 265, 'RANK < n - 1': 0}
+all 6 {'families': 26616, 'RANK < n - 1': 0}
+family n = 11 members 18 {'families': 1, 'rank computations': 32}
+dual n = 11 members 18 {'families': 1, 'rank computations': 32}
+family n = 11 members 16 {'families': 1, 'rank computations': 32}
+dual n = 11 members 16 {'families': 1, 'rank computations': 32}
+family n = 7 members 6 {'families': 1, 'rank computations': 32}
+dual n = 7 members 6 {'families': 1, 'rank computations': 32}
+family n = 7 members 6 {'families': 1, 'rank computations': 32}
+dual n = 7 members 6 {'families': 1, 'rank computations': 32}
+family n = 15 members 14 {'families': 1, 'rank computations': 32}
+dual n = 15 members 14 {'families': 1, 'rank computations': 32}
+extremal 5 {'families': 65, 'rank computations': 2080, 'all such families seen': 1}
+extremal 6 {'families': 422, 'rank computations': 13504, 'all such families seen': 1}
+extremal 7 {'families': 3145, 'rank computations': 100640, 'all such families seen': 1}
+extremal 8 {'families': 600, 'rank computations': 19200}
+random 5 {'families': 3000, 'rank computations': 96000}
+random 6 {'families': 2000, 'rank computations': 64000}
+random 7 {'families': 800, 'rank computations': 25600}
+random 8 {'families': 150, 'rank computations': 4800}
+extremal 9 {'families': 60, 'rank computations': 1920}
+statement 4 {'families': 11844, 'NO UNLINKED X': 0, 'no unlinked X of the form [x] - W': 0}
+statement 5 {'families': 11936, 'NO UNLINKED X': 0, 'no unlinked X of the form [x] - W': 0}
+statement 6 {'families': 11988, 'NO UNLINKED X': 0, 'no unlinked X of the form [x] - W': 0}
+statement 7 {'families': 2796, 'NO UNLINKED X': 0, 'no unlinked X of the form [x] - W': 0}
+universal 5 {'orders': 400, 'NO UNIVERSAL X': 0, 'none of the form [m-1] + {m+1}': 39, 'no universal level set of a prefix': 0}
+universal 6 {'orders': 200, 'NO UNIVERSAL X': 0, 'none of the form [m-1] + {m+1}': 32, 'no universal level set of a prefix': 0}
+universal 7 {'orders': 60, 'NO UNIVERSAL X': 0, 'none of the form [m-1] + {m+1}': 15, 'no universal level set of a prefix': 0}
+orders 3 {'orders': 5, 'LEAST SIZE IS NOT THE NUMBER OF PAIRS': 0, 'families': 100, 'rank computations': 3200}
+orders 4 {'orders': 14, 'LEAST SIZE IS NOT THE NUMBER OF PAIRS': 0, 'families': 300, 'rank computations': 9600}
+orders 5 {'orders': 42, 'LEAST SIZE IS NOT THE NUMBER OF PAIRS': 0, 'families': 800, 'rank computations': 25600}
+orders 6 {'orders': 132, 'LEAST SIZE IS NOT THE NUMBER OF PAIRS': 0, 'families': 500, 'rank computations': 16000}
+orders 7 {'orders': 429, 'LEAST SIZE IS NOT THE NUMBER OF PAIRS': 0, 'families': 200, 'rank computations': 6400}
+priority 3 every {'NO ORDER': 0, 'greedy': 3}
+priority 4 every {'NO ORDER': 0, 'greedy': 16}
+priority 5 every {'NO ORDER': 0, 'greedy': 265}
+priority 6 every {'NO ORDER': 0, 'greedy': 26608, 'another order': 8}
+priority 7 least {'NO ORDER': 0, 'greedy': 3105, 'another order': 40}
+priority 7 random {'NO ORDER': 0, 'greedy': 3145}
+priority 8 least {'NO ORDER': 0, 'greedy': 583, 'another order': 17}
+priority 8 random {'NO ORDER': 0, 'greedy': 600}
+moves 5 {'NO ORDER': 0, 'families': 65, 'all such families seen': 1}
+moves 6 {'NO ORDER': 0, 'families': 422, 'all such families seen': 1}
+moves 7 {'NO ORDER': 0, 'families': 3145, 'all such families seen': 1}
+   least component: no end; 1 good orders; 24 1345 46 123567 168 1234578 235678
+   least component: no end; 1 good orders; 24 1345 46 167 123568 1234578 235678
+   random component: no end; 126 good orders; 3 25 1236 14567 568 1234578 124678
+   least component: no end; 126 good orders; 3 25 1236 14567 568 1234578 124678
+moves 8 {'NO ORDER': 0, 'families': 12000, 'least component: no end': 3, 'random component: no end': 1}

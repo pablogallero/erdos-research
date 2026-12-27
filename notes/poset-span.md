@@ -98,7 +98,7 @@ and it is enough to show that **a maximal family with (P) has at least `2n` memb
 ## Next steps
 
 1. Card #505 asks Pablo what to do with these results. For `V̂` and the forks the natural step is to write to Ivan and Jaffe, or a short arXiv note; both are his decision.
-2. **`2C₂`: prove that a maximal family with (P) has `2n` members** (section above). This is the best open step: a short statement with exact data up to `n = 11`. Session 268 (`two-chains-induction.md`) proves in Lean the removal of a point at the ends and the splitting of a family. That gives `2n` for `n ≤ 11` (with checked certificates) and cannot give it for all `n`. A new conjecture there, on the removal of any point, would be enough. Continue from its "Next steps". Idea not tried to the end:
+2. **`2C₂`: prove that a maximal family with (P) has `2n` members** (section above). This is the best open step: a short statement with exact data up to `n = 11`. Session 268 (`two-chains-induction.md`) proves in Lean the removal of a point at the ends and the splitting of a family. That gives `2n` for `n ≤ 11` (with checked certificates) and cannot give it for all `n`. Session 269 (`two-chains-rank.md`) has a better conjecture, on the rank of one vector for each member; it would be enough too. Continue from its "Next steps". Idea not tried to the end:
    a minimal set of positions that violates H1, with every edge choice allowed (exchange argument). The certificates for `n ≤ 11` exist since session 268.
    **N poset:** is it `2n`? The pairs only give `n + 1`. Does the same descent work for other posets whose free families have a tree structure?
 3. Forks with `k = 3`: is it `2n`? Only families without `∅` are open.
