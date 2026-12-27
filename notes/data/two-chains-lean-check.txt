@@ -1,0 +1,36 @@
+Session 267, 2026-12-27. Lean leanprover/lean4:v4.35.0. Commands run on the working tree of this change.
+
+$ lake build ErdosResearchExtra        (only the lines about the new module and the end; the other lines are old linter messages)
+✔ [9132/9137] Built ErdosResearch.TwoChainsReduction (37s)
+✔ [9139/9140] Built ErdosResearchExtra (42s)
+Build completed successfully (9140 jobs).
+exit 0
+
+$ lake env lean Ax.lean                 (#check and #print axioms)
+@TwoChains.free_of_chain : ∀ {α : Type u_1} {F : Finset (Finset α)} {C : Set (Finset α)},
+  IsChain (fun x1 x2 => x1 ⊆ x2) C → TwoChains.Through C F → TwoChains.Free F
+@TwoChains.Saturated.mem_of_comparable : ∀ {α : Type u_1} {F : Finset (Finset α)} [inst : DecidableEq α],
+  TwoChains.Saturated F →
+    ∀ {C : Set (Finset α)},
+      IsChain (fun x1 x2 => x1 ⊆ x2) C → TwoChains.Through C F → ∀ {X : Finset α}, (∀ Z ∈ C, X ⊆ Z ∨ Z ⊆ X) → X ∈ F
+@TwoChains.Saturated.exists_maxChain : ∀ {α : Type u_1} {F : Finset (Finset α)} [inst : DecidableEq α],
+  TwoChains.Saturated F →
+    ∃ M,
+      IsMaxChain (fun x1 x2 => x1 ⊆ x2) M ∧
+        (∀ X ∈ M, X ∈ F) ∧ TwoChains.Through M F ∧ ∀ (X : Finset α), TwoChains.Through M (insert X F) → X ∈ F
+'TwoChains.free_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.Saturated.exists_maxChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ gcc -O2 -o two_chains scripts/diamond/two_chains.c; ./two_chains N 14 77
+n=5 families 1212907 (size 2n: 542761) min 10 | failures: loops 0, chain/K 0, star 0, H1 0, width 0 | H3 (known false) 0
+n=6 families 442605 (size 2n: 165352) min 12 | failures: loops 0, chain/K 0, star 0, H1 0, width 0 | H3 (known false) 0
+n=7 families 185918 (size 2n: 62193) min 14 | failures: loops 0, chain/K 0, star 0, H1 0, width 0 | H3 (known false) 0
+
+$ python scripts/diamond/two_chains_sat.py link N
+link n=7: minimum 6 sets besides the chain (n-1 = 6), 0s
+link n=8: minimum 7 sets besides the chain (n-1 = 7), 3s
+link n=9: minimum 8 sets besides the chain (n-1 = 8), 66s
+
+$ python scripts/diamond/two_chains_sat2.py 8          (second solver, second encoding)
+n=8 Glucose4/totalizer: at most 6 outside: False, at most 7: True (266s)
