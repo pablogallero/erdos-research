@@ -91,6 +91,7 @@ public import ErdosResearch.TwoChainsRank
 public import ErdosResearch.TwoChainsCut
 public import ErdosResearch.TwoChainsEnds
 public import ErdosResearch.TwoChainsBound
+public import ErdosResearch.TwoChainsSystem
 public import ErdosResearch.DiamondInteriorTree
 public import ErdosResearch.DiamondInteriorHalf
 public import ErdosResearch.DiamondInteriorChain

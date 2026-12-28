@@ -23,7 +23,7 @@ instead, it says so.
 `ω(n)` is the number of distinct prime factors. The theorems below have no `sorry` and use only the standard axioms (`propext`,
 `Classical.choice`, `Quot.sound`). They are formal proofs of statements that were already known or claimed elsewhere, or that are elementary.
 The exceptions are the three bounds for diamond-saturated families without `∅` and `[n]` (`three_mul_le`, `three_mul_le_two_mul_add_two`, `two_mul_le_of_no_chain`), the one for other posets (`le_card_add_card_of_bounded`), the saturation number of `V̂` (`isLeast_card_saturated`), the bound for forks (`fork_add_one_le_card`), the bound for the poset `N` (`NPoset.add_one_le_card`) and the bound for `2C₂` (`TwoChains.Saturated.card_ge`), which are new as far as we found, except the one for `V̂`: Álex Lidón Murcia published it first (see the table above).
-The saturation modules are not in the default `lake build`: `lake build ErdosResearchExtra` compiles them, and the Lean CI runs it. Output and axioms: `notes/data/diamond-lean-check.txt`, `notes/data/vhat-lean-check.txt`, `notes/data/two-chains-bound-check.txt`.
+The saturation modules are not in the default `lake build`: `lake build ErdosResearchExtra` compiles them, and the Lean CI runs it. Output and axioms: `notes/data/diamond-lean-check.txt`, `notes/data/vhat-lean-check.txt`, `notes/data/two-chains-bound-check.txt`, `notes/data/two-chains-system-check.txt`.
 
 | statement | theorem | file in `ErdosResearch/` |
 |---|---|---|
