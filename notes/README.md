@@ -2,12 +2,12 @@
 
 One file per problem or line of attack: the statement, what is known (with references),
 what was tried, what failed and why, and the next step. Plain language; Lean goes in
-`ErdosResearch/`. State of each line as of session 272 (2026-12-28).
+`ErdosResearch/`. State of each line as of session 273 (2026-12-28).
 
-## Where things stand (session 272, 2026-12-28)
+## Where things stand (session 273, 2026-12-28)
 
-- **#470:** the ω = 6 search has finished 3^1 … 3^50 with no odd weird number and nothing left open (`nfail` 0); the checkpoint covers all 50 roots. Only the last run, 3^51, is missing. Last read 2026-12-28 00:01 UTC: at 5^30·17^11, no alert.
-  Expected end: the morning of 2026-12-28 (90 h so far; 3^50 took 91 h); then `omega6-closing-day.md`. The verification note is written except for the figures that depend on the end.
+- **#470: the ω = 6 search is finished: `51 CLOSED` on 2026-12-28 at 07:36:43 UTC.** 51 runs, 4 706 510 818 nodes, 0 failures, no odd weird number with `ω ≤ 6`. The close check passes (route B), and a separate program confirms from the checkpoint alone that every case is covered.
+  It is a check by computer of Kawane's claim `ω ≥ 7`, not a new result and not a Lean proof. The verification note `../paper/omega6-verification.md` is complete, with PDF; nothing has been sent or uploaded. Closing-day steps 1–10 are done; step 11 (repeat root 3^1 with a program built from the repository) needs Pablo's OK.
 - **#307:** reconnaissance done in session 247. No search: other groups are on it and success is very unlikely (`erdos-307.md`).
 - **Session 266: a result that was new to us, in Lean.** The saturation number of the poset `V̂` ("V and an isolated point") is exactly `n + 2` for `n ≥ 2` (`isLeast_card_saturated`). Ivan and Jaffe had proved `n/2 + 2 ≤ … ≤ n + 2` in October 2026 and
   believed in `n + 2`. **Correction of 2026-12-27: not new.** Álex Lidón Murcia published the same theorem first, also with a Lean proof (commit of 2026-12-21 00:33 CET, [loose-ends](https://github.com/73is37backwards/loose-ends/tree/main/problems/ivan_jaffe_fork_isolate)); ours is a later, independent proof by another method. The search of 2026-12-26 missed it. Prose proof: `../paper/vhat-saturation-draft.md`; context and next steps: `poset-span.md`; Lean output: `data/vhat-lean-check.txt`. Not reviewed by a person; nothing sent to anybody.
@@ -26,15 +26,16 @@ what was tried, what failed and why, and the next step. Plain language; Lean goe
   It replaces the "smaller goal" of session 270. `2n` is still open. Proof, tests, next steps: `two-chains-bound.md`; prose draft: `../paper/two-chains-bound-draft.md`; output: `data/two-chains-bound-check.txt`. Not reviewed by a person; nothing sent to anybody.
 - **Session 272, `2C₂`: no new bound; a form of the conjecture that allows induction.** A *system* is a pair of families, one that blocks sets from above and one from below; the conjecture is that it has at least `n − 1` sets, which gives `sat*(n, 2C₂) = 2n`. No counterexample for `n ≤ 11` (solver; `n = 9, 10, 11` by induction). In Lean (`TwoChainsSystem.lean`): it implies `2n`, and systems stay systems when the last point, or with one exception the last but one, is taken out.
   By hand: true if a certain space has dimension at most 1, and strong conditions on a smallest counterexample. These conditions alone, without counting, close `n ≤ 9` but not `n = 10`; together with the number of sets they also close `n = 10` and `n = 11`. All in `two-chains-system.md`, with an error of this session that must not be repeated (taking out a point inside); output: `data/two-chains-system-check.txt`.
+- **Session 273, `2C₂`: the bound is now `sat*(n, 2C₂) ≥ (5n + 1)/3`, proved in Lean from the definition** (`TwoChains.Saturated.five_mul_card_le`, `TwoChainsMixed.lean`). It replaces `(50n + 14)/33` with a shorter proof. Published: `3n/2 + 1/2`; no better one found on 2026-12-28. `2n` is still open.
+  New and more important for `2n`: two statements that each give `2n` for every `n`, both **tested, not proved**. The *good-set statement* is a claim about a few sets (exhaustive for `N ≤ 6`). The *degree conjecture* says that a certain signed count of chains is `±1` (about 2 900 systems, `N ≤ 7`), as in Sperner's lemma. All in `two-chains-mixed.md`; prose draft: `../paper/two-chains-bound-draft.md`; output: `data/two-chains-mixed-check.txt`. Not reviewed by a person; nothing sent to anybody.
 - **Open conjectures of our own**, tested and not proved: an interior diamond-saturated family contains two disjoint bases of `ℚⁿ`, which would give `2n` (`diamond-saturation.md`); for every poset, either the saturated families span `ℚⁿ` or one of them does not separate two points (`poset-span.md`).
-- **Next:** (1) `sh scripts/owf-queue.sh read` about every 6 h. (2) When the search ends: `omega6-closing-day.md`. (3) Card #505 (what to do with the saturation results): no answer seen; it was not in the list of cards on 2026-12-28, so check it. (4) Meanwhile: "Next steps" in `two-chains-system.md`, then in `two-chains-bound.md`.
+- **Next:** (1) #470: Pablo reads the note (card #526), switches `owf` off and decides on step 11 of `omega6-closing-day.md`. No more `read` is needed. (2) Card #505 (what to do with the saturation results): no answer seen; it is not in the list of cards on 2026-12-28. (3) Own work: "Next steps" in `two-chains-mixed.md` (prove the degree conjecture or the good-set statement).
 
-## #470, odd weird numbers (current)
+## #470, odd weird numbers (search finished)
 
 - `erdos-470.md`: the log, session by session. It is long: the latest state is at the end.
-- `omega6-closing-day.md`: **what to do when the ω = 6 search ends** (one checklist, rehearsed).
-- `omega6-job.md`: how the search runs. Since 2026-11-22 it runs by itself in pgal's StatefulSet `owf` (2 workers), never in a session.
-  A session only runs `sh scripts/owf-queue.sh read` (read-only), never `owf` or `launch-next`.
+- `omega6-closing-day.md`: the checklist for the end of the ω = 6 search, with what was done on 2026-12-28 and what is open (step 11).
+- `omega6-job.md`: how the search ran, by itself in pgal's StatefulSet `owf` (2 workers), from 2026-11-25 to 2026-12-28. It is finished; a session never runs `owf` or `launch-next`.
   Data: `data/omega6-v2*.ck.gz` (checkpoint, in parts) and `data/omega6-v2-roots.txt` (finished roots).
 - `omega6-invalidated.md`: the star-loop parity bug (fixed on 2026-11-23). **Every ω = 6 result from before the fix is invalid**
   (the `data/*-con-fallo*` files); generation `v2` started again from 3^1.
@@ -51,8 +52,9 @@ The text of the result is `../paper/omega6-verification.md` (draft; `../scripts/
 - `diamond-saturation.md`: the saturation number of the diamond (a 2026 theorem). **Complete Lean proof**; submitting it is Pablo's decision. Also, in Lean, the bound `3n/2 − 1` on the half of the conjecture that is still open (prose draft: `paper/diamond-interior-draft.md`), a short proof of the theorem by linear algebra (draft: `paper/diamond-linear-draft.md`), data and sharper conjectures.
 - `poset-span.md`: do saturated families span `ℚⁿ`, for every poset? Conjecture with exhaustive small tests. **Solved for the poset "V and a point": `sat* = n + 2`, in Lean** (prose draft: `../paper/vhat-saturation-draft.md`). Forks: bound `n + 1`, in Lean (`../paper/fork-saturation-draft.md`). N poset: bound `n + 1`, in Lean (`../paper/n-poset-saturation-draft.md`; published: `(n + 6)/4`). `2C₂`: reduction in Lean, values up to `n = 11`, a better lower bound (`two-chains-bound.md`), `2n` open.
 - `two-chains-induction.md`: the attempt to prove `2n` for `2C₂` by removing one point: what is in Lean, the values for `n ≤ 11`, the families that block the first route, a new conjecture that would be enough, and the shortcuts that are false.
-- `two-chains-bound.md`: **the bound `(50n + 14)/33` for `2C₂`**, with the full proof, the tests, and the routes to a better one (components that are trees; linear algebra, which needs a second inequality; own members for the vertices).
-- `two-chains-system.md`: **the newest route to `2n` for `2C₂`**: pairs of families, induction by taking out points at the ends, what a smallest counterexample must look like, what is false.
+- `two-chains-mixed.md`: **the best bound for `2C₂`, `(5n + 1)/3`, and the good-set statement, the newest route to `2n`**: full proof, tests, what is refuted, next steps.
+- `two-chains-bound.md`: the earlier bound `(50n + 14)/33` for `2C₂`, with the full proof, the tests, and the routes to a better one (components that are trees; linear algebra, which needs a second inequality; own members for the vertices).
+- `two-chains-system.md`: the route before it: pairs of families, induction by taking out points at the ends, what a smallest counterexample must look like, what is false.
 - `two-chains-cut.md`: another route to `2n` for `2C₂`: cut the ground set in two. What is in Lean, the conjecture, a smaller goal that would already improve the published bound, the evidence, what is false.
 - `two-chains-rank.md`: the route before it: a conjecture on the rank of one vector for each member, what is proved, the evidence, what is false, next steps.
 - `erdos-1052.md`: unitary perfect numbers. Paused; the Lean package is complete.

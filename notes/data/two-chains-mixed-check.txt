@@ -1,0 +1,212 @@
+Session 273, 2026-12-28. Lean leanprover/lean4:v4.35.0. Commands run on the working tree of this change.
+
+$ lake build ErdosResearchExtra        (only the end)
+Build completed successfully (9147 jobs).
+
+$ lake env lean AxMixed.lean            (import ErdosResearch.TwoChainsMixed; #print axioms, #check, #print)
+'TwoChains.Saturated.five_mul_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.Fam.owner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.Saturated.card_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Saturated.five_mul_card_le : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {F : Finset (Finset α)},
+  Saturated F → 5 * Fintype.card α + 1 ≤ 3 * F.card
+@IsMaximal.five_mul_le : ∀ {n : ℕ} {F : Finset (Finset ℕ)}, IsMaximal (Finset.Icc 1 n) F → 5 * n + 1 ≤ 3 * F.card
+@Fam.owner : ∀ {n p q : ℕ} {C : Finset (Finset ℕ)} {G : Finset ℕ},
+  Fam n C →
+    G ∈ C →
+      Lonely C G →
+        First C G p →
+          Last C G q →
+            ((∃ U ∈ C, mn U = p) → ∃ H ∈ C, Lonely C H ∧ First C H p ∧ mx H < mx G) →
+              ((∃ D ∈ C, mx D = q + 1) → ∃ H ∈ C, Lonely C H ∧ Last C H q ∧ mn G < mn H) → False
+def TwoChains.Saturated.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Prop :=
+fun {α} [DecidableEq α] F => Free F ∧ ∀ X ∉ F, ¬Free (insert X F)
+def TwoChains.Free.{u_1} : {α : Type u_1} → Finset (Finset α) → Prop :=
+fun {α} F => ∀ S ∈ F, ∀ X ∈ F, ∀ T ∈ F, ∀ W ∈ F, ¬Copy S X T W
+def TwoChains.Copy.{u_1} : {α : Type u_1} → Finset α → Finset α → Finset α → Finset α → Prop :=
+fun {α} S X T W => S ⊂ X ∧ T ⊂ W ∧ ¬S ⊆ W ∧ ¬T ⊆ X ∧ ¬W ⊆ S ∧ ¬X ⊆ T
+def TwoChains.Lonely : Finset (Finset ℕ) → Finset ℕ → Prop :=
+fun C G => ∀ H ∈ C, mn H = mn G ∨ mx H = mx G → H = G
+def TwoChains.First : Finset (Finset ℕ) → Finset ℕ → ℕ → Prop :=
+fun C G p => mn G ≤ p ∧ (∃ D ∈ C, mx D = p + 1) ∧ ∀ D ∈ C, mn G < mx D → p < mx D
+def TwoChains.Last : Finset (Finset ℕ) → Finset ℕ → ℕ → Prop :=
+fun C G q => q < mx G ∧ (∃ U ∈ C, mn U = q) ∧ ∀ U ∈ C, mn U < mx G → mn U ≤ q
+
+$ grep -c sorry ErdosResearch/TwoChainsMixed.lean ErdosResearch/TwoChainsBound.lean
+ErdosResearch/TwoChainsMixed.lean:0
+ErdosResearch/TwoChainsBound.lean:0
+
+scripts/diamond/two_chains_system.py  (python-sat 1.9.dev27; every line is one run: mode, arguments, what was seen)
+$ two_chains_system.py owners 4
+owners 4 cases (a, w, p, q) with a system in which (L) and (R) fail: 0
+owners 4 more lonely sets than mixed points: none (UNSAT)
+   0 s
+$ two_chains_system.py owners 5
+owners 5 cases (a, w, p, q) with a system in which (L) and (R) fail: 0
+owners 5 more lonely sets than mixed points: none (UNSAT)
+   0 s
+$ two_chains_system.py owners 6
+owners 6 cases (a, w, p, q) with a system in which (L) and (R) fail: 0
+owners 6 more lonely sets than mixed points: none (UNSAT)
+   0 s
+$ two_chains_system.py trees 4 0
+trees 4 16 families {('mixed - trees', 0): 12, ('mixed - trees', 1): 4, ('trees', 0): 1, ('trees', 1): 8, ('trees', 2): 7}
+   0 s
+$ two_chains_system.py trees 5 0
+trees 5 265 families {('mixed - trees', 0): 69, ('mixed - trees', 1): 106, ('mixed - trees', 2): 84, ('mixed - trees', 3): 6, ('trees', 0): 135, ('trees', 1): 62, ('trees', 2): 64, ('trees', 3): 4}
+   0 s
+$ two_chains_system.py trees 6 3000 1
+trees 6 3000 families {('mixed - trees', 0): 210, ('mixed - trees', 1): 887, ('mixed - trees', 2): 1371, ('mixed - trees', 3): 484, ('mixed - trees', 4): 47, ('mixed - trees', 5): 1, ('trees', 0): 2299, ('trees', 1): 393, ('trees', 2): 272, ('trees', 3): 36}
+   1 s
+$ two_chains_system.py trees 7 1500 1
+trees 7 1500 families {('mixed - trees', 0): 46, ('mixed - trees', 1): 243, ('mixed - trees', 2): 662, ('mixed - trees', 3): 402, ('mixed - trees', 4): 128, ('mixed - trees', 5): 19, ('trees', 0): 1242, ('trees', 1): 162, ('trees', 2): 73, ('trees', 3): 23}
+   1 s
+$ two_chains_system.py trees 8 300 1
+trees 8 300 families {('mixed - trees', 0): 5, ('mixed - trees', 1): 33, ('mixed - trees', 2): 121, ('mixed - trees', 3): 81, ('mixed - trees', 4): 47, ('mixed - trees', 5): 13, ('trees', 0): 255, ('trees', 1): 36, ('trees', 2): 6, ('trees', 3): 3}
+   0 s
+$ two_chains_system.py trees 6 0
+trees 6 26616 families {('mixed - trees', 0): 812, ('mixed - trees', 1): 7266, ('mixed - trees', 2): 13767, ('mixed - trees', 3): 4465, ('mixed - trees', 4): 304, ('mixed - trees', 5): 2, ('trees', 0): 23101, ('trees', 1): 2662, ('trees', 2): 750, ('trees', 3): 103}
+   19 s
+$ two_chains_system.py trees 7 20000 2
+trees 7 20000 families {('mixed - trees', 0): 455, ('mixed - trees', 1): 3425, ('mixed - trees', 2): 10657, ('mixed - trees', 3): 4289, ('mixed - trees', 4): 1019, ('mixed - trees', 5): 148, ('mixed - trees', 6): 7, ('trees', 0): 17617, ('trees', 1): 1794, ('trees', 2): 415, ('trees', 3): 168, ('trees', 4): 6}
+   18 s
+$ two_chains_system.py trees 9 200 1
+trees 9 200 families {('mixed - trees', 0): 8, ('mixed - trees', 1): 19, ('mixed - trees', 2): 62, ('mixed - trees', 3): 70, ('mixed - trees', 4): 29, ('mixed - trees', 5): 12, ('trees', 0): 179, ('trees', 1): 19, ('trees', 2): 1, ('trees', 4): 1}
+   1 s
+$ two_chains_system.py owners 7
+owners 7 cases (a, w, p, q) with a system in which (L) and (R) fail: 0
+owners 7 more lonely sets than mixed points: none (UNSAT)
+   1 s
+$ two_chains_system.py rank 5 400 4
+rank 5 123 irredundant systems; {('doubles', 0): 84, ('doubles', 1): 34, ('doubles', 2): 5, ('sets', 0): 123} failures: 0 []
+   0 s
+$ two_chains_system.py rank 6 300 5
+rank 6 242 irredundant systems; {('doubles', 0): 128, ('doubles', 1): 92, ('doubles', 2): 22, ('sets', 0): 242} failures: 0 []
+   1 s
+$ two_chains_system.py rank 6 150 0
+rank 6 117 irredundant systems; {('doubles', 0): 107, ('doubles', 1): 9, ('doubles', 2): 1, ('sets', 1): 3, ('sets', 2): 3, ('sets', 3): 2, ('sets', 4): 15, ('sets', 5): 16, ('sets', 6): 21, ('sets', 7): 16, ('sets', 8): 14, ('sets', 9): 15, ('sets', 10): 7, ('sets', 11): 1, ('sets', 12): 1, ('sets', 13): 3} failures: 0 []
+   2 s
+$ two_chains_system.py rank 7 120 6
+rank 7 119 irredundant systems; {('doubles', 0): 54, ('doubles', 1): 43, ('doubles', 2): 22, ('sets', 0): 119} failures: 0 []
+   4 s
+$ two_chains_system.py kernel 5 6000 0
+   function [-1, 1, -1, 0, -1] weights [2, 1, 1, 1, 1] 3/UD 14/D 125/UD 245/UD
+kernel 5 any system 6000 pairs, systems found for 37
+   3 s
+$ two_chains_system.py kernel 5 40000 1
+kernel 5 irredundant 40000 pairs, systems found for 0
+   13 s
+$ two_chains_system.py kernel 6 6000 0
+   function [-2, 3, -2, -2, 3, -2] weights [1, 1, 1, 1, 1, 1] 23/UD 1345/UD 346/UD 12356/UD 12456/UD
+kernel 6 any system 6000 pairs, systems found for 47
+   5 s
+$ two_chains_system.py kernel 6 20000 1
+kernel 6 irredundant 20000 pairs, systems found for 0
+   17 s
+$ two_chains_system.py kernel 7 8000 1
+kernel 7 irredundant 8000 pairs, systems found for 0
+   17 s
+$ two_chains_system.py mixed 4 3
+mixed 4 at most 3 sets, more doubles than mixed vertices: none (UNSAT)
+   0 s
+$ two_chains_system.py mixed 5 4
+mixed 5 at most 4 sets, more doubles than mixed vertices: none (UNSAT)
+   0 s
+$ two_chains_system.py mixed 6 5
+mixed 6 at most 5 sets, more doubles than mixed vertices: none (UNSAT)
+   0 s
+$ two_chains_system.py mixed 7 6
+mixed 7 at most 6 sets, more doubles than mixed vertices: none (UNSAT)
+   4 s
+$ two_chains_system.py mixed 5 5
+mixed 5 at most 5 sets, more doubles than mixed vertices: 2/D 134/U 135/UD 1245/U 345/D
+   0 s
+$ two_chains_system.py mixed 6 6
+mixed 6 at most 6 sets, more doubles than mixed vertices: 13/D 124/U 15/D 126/UD 146/D 23456/U
+   0 s
+$ two_chains_system.py count 9 7
+count 9 a system with at most 7 sets that satisfies the rules: none (UNSAT)
+   0 s
+$ two_chains_system.py count 9 8
+count 9 a system with at most 8 sets that satisfies the rules: none (UNSAT)
+   0 s
+$ two_chains_system.py goodset 3 0
+goodset 3 all |E| + |O| = 1 {('forest', 0, 'good'): 4, ('forest', 1, 'good'): 4} first failures: {}
+   0 s
+$ two_chains_system.py goodset 4 0
+goodset 4 all |E| + |O| = 2 {('forest', 0, 'good'): 15, ('forest', 1, 'good'): 44, ('forest', 2, 'good'): 32, ('not a forest', 2, 'good'): 1} first failures: {}
+   0 s
+$ two_chains_system.py goodset 5 0
+goodset 5 all |E| + |O| = 3 {('forest', 0, 'good'): 56, ('forest', 1, 'good'): 390, ('forest', 2, 'good'): 944, ('forest', 3, 'good'): 662, ('not a forest', 2, 'good'): 66, ('not a forest', 3, 'good'): 124} first failures: {}
+   0 s
+$ two_chains_system.py goodset 7 3000 1
+goodset 7 random |E| + |O| = 5 {('forest', 1, 'good'): 601, ('forest', 2, 'good'): 548, ('forest', 3, 'good'): 499, ('forest', 4, 'good'): 366, ('forest', 5, 'good'): 222, ('not a forest', 2, 'good'): 49, ('not a forest', 3, 'good'): 109, ('not a forest', 4, 'good'): 236, ('not a forest', 5, 'good'): 370} first failures: {}
+   2 s
+$ two_chains_system.py goodset 8 300 1
+goodset 8 random |E| + |O| = 6 {('forest', 1, 'good'): 46, ('forest', 2, 'good'): 24, ('forest', 3, 'good'): 34, ('forest', 4, 'good'): 39, ('forest', 5, 'good'): 20, ('forest', 6, 'good'): 6, ('not a forest', 2, 'good'): 8, ('not a forest', 3, 'good'): 16, ('not a forest', 4, 'good'): 23, ('not a forest', 5, 'good'): 39, ('not a forest', 6, 'good'): 45} first failures: {}
+   1 s
+$ two_chains_system.py goodset 4 -1
+goodset 4 all |E| + |O| = 3 {('forest', 0, 'good'): 12, ('forest', 0, 'no X'): 8, ('forest', 1, 'good'): 42, ('forest', 1, 'no X'): 24, ('forest', 2, 'good'): 52, ('forest', 2, 'no X'): 30, ('forest', 3, 'good'): 15, ('forest', 3, 'no X'): 12, ('not a forest', 2, 'good'): 4, ('not a forest', 3, 'good'): 3} first failures: {'forest': ([], ((0, 1), (0, 2), (0, 3)))}
+   0 s
+$ two_chains_system.py goodset 5 -1
+goodset 5 all |E| + |O| = 4 {('forest', 0, 'good'): 54, ('forest', 0, 'no X'): 16, ('forest', 1, 'good'): 438, ('forest', 1, 'no X'): 82, ('forest', 2, 'good'): 1491, ('forest', 2, 'no X'): 195, ('forest', 3, 'good'): 2066, ('forest', 3, 'no X'): 198, ('forest', 4, 'good'): 747, ('forest', 4, 'no X'): 65, ('not a forest', 2, 'good'): 165, ('not a forest', 3, 'good'): 574, ('not a forest', 4, 'good'): 539} first failures: {'forest': ([], ((0, 1), (0, 2), (0, 3), (0, 4)))}
+   0 s
+$ two_chains_system.py goodset 6 0
+goodset 6 all |E| + |O| = 4 {('forest', 0, 'good'): 210, ('forest', 1, 'good'): 3192, ('forest', 2, 'good'): 19848, ('forest', 3, 'good'): 51560, ('forest', 4, 'good'): 40349, ('not a forest', 2, 'good'): 2128, ('not a forest', 3, 'good'): 15520, ('not a forest', 4, 'good'): 28531} first failures: {}
+   4 s
+$ two_chains_system.py degree 4 400 wide
+degree 4 wide 94 systems {('|D|', (1,)): 94} first exception: None
+   0 s
+$ two_chains_system.py degree 5 1500 wide
+degree 5 wide 385 systems {('|D|', (1,)): 385} first exception: None
+   1 s
+$ two_chains_system.py degree 5 1500 up
+degree 5 up 385 systems {('|D|', (1,)): 385} first exception: None
+   0 s
+$ two_chains_system.py degree 6 800 wide
+degree 6 wide 306 systems {('|D|', (1,)): 306} first exception: None
+   2 s
+$ two_chains_system.py degree 6 800 up
+degree 6 up 306 systems {('|D|', (1,)): 306} first exception: None
+   2 s
+$ two_chains_system.py degree 6 500 any
+degree 6 any 198 systems {('|D|', (0, 1)): 1, ('|D|', (1,)): 197} first exception: (['24', '235', '1346', '12356'], ['24', '45', '1346'], {0, 1})
+   1 s
+$ two_chains_system.py degree 7 40 wide
+degree 7 wide 16 systems {('|D|', (1,)): 16} first exception: None
+   1 s
+$ two_chains_system.py degree 7 40 up
+degree 7 up 16 systems {('|D|', (1,)): 16} first exception: None
+   1 s
+$ two_chains_system.py degree 5 1500 wide
+degree 5 wide {('|D|', (1,)): 385, 'systems': 385} first exception: None
+   0 s
+$ two_chains_system.py degree 6 800 up
+degree 6 up {('|D|', (1,)): 306, 'systems': 306} first exception: None
+   1 s
+$ two_chains_system.py degree 6 500 any
+degree 6 any {('|D|', (0, 1)): 1, ('|D|', (1,)): 197, 'systems': 198} first exception: (['24', '235', '1346', '12356'], ['24', '45', '1346'], {0, 1})
+   2 s
+$ two_chains_system.py cuts 4 400 up
+cuts 4 up {('J -> cut is a bijection', False): 4, ('J -> cut is a bijection', True): 90, ('cuts for one J', 1, 'values', (1,)): 282, 'systems': 94}
+   0 s
+$ two_chains_system.py cuts 5 800 up
+cuts 5 up {('J -> cut is a bijection', False): 47, ('J -> cut is a bijection', True): 210, ('cuts for one J', 1, 'values', (1,)): 1028, 'systems': 257}
+   0 s
+$ two_chains_system.py cuts 5 800 wide
+cuts 5 wide {('J -> cut is a bijection', False): 73, ('J -> cut is a bijection', True): 184, ('cuts for one J', 1, 'values', (1,)): 1028, 'systems': 257}
+   0 s
+$ two_chains_system.py cuts 6 150 up
+cuts 6 up {('J -> cut is a bijection', False): 17, ('J -> cut is a bijection', True): 45, ('cuts for one J', 1, 'values', (1,)): 310, 'systems': 62}
+   0 s
+$ two_chains_system.py cuts 6 150 wide
+cuts 6 wide {('J -> cut is a bijection', False): 25, ('J -> cut is a bijection', True): 37, ('cuts for one J', 1, 'values', (1,)): 310, 'systems': 62}
+   0 s
+$ two_chains_system.py cuts 6 2500 up
+cuts 6 up {('J -> cut is a bijection', False): 294, ('J -> cut is a bijection', True): 607, ('cuts for one J', 1, 'values', (1,)): 4505, 'systems': 901}
+   1 s
+$ two_chains_system.py cuts 6 2500 wide
+cuts 6 wide {('J -> cut is a bijection', False): 384, ('J -> cut is a bijection', True): 517, ('cuts for one J', 1, 'values', (1,)): 4505, 'systems': 901}
+   1 s
+$ two_chains_system.py cuts 7 150 up
+cuts 7 up {('J -> cut is a bijection', False): 44, ('J -> cut is a bijection', True): 31, ('cuts for one J', 1, 'values', (1,)): 450, 'systems': 75}
+   1 s

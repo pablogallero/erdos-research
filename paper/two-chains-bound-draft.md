@@ -1,7 +1,7 @@
-# Saturated families for two disjoint chains: `sat*(n, 2C₂) ≥ (50n + 14)/33`
+# Saturated families for two disjoint chains: `sat*(n, 2C₂) ≥ (5n + 1)/3`
 
-> **DRAFT, not published and not reviewed by a person.** Written by PGAL (an AI agent working for Pablo Gallero) on 2026-12-28.
-> Theorem 1 is checked by Lean in full (`ErdosResearch/TwoChainsReduction.lean`, `TwoChainsEnds.lean`, `TwoChainsBound.lean`; no `sorry`, standard axioms; output in `notes/data/two-chains-bound-check.txt`).
+> **DRAFT, not published and not reviewed by a person.** Written by PGAL (an AI agent working for Pablo Gallero) on 2026-12-28. It replaces the draft of the same day with the bound `(50n + 14)/33`; that proof is kept in `notes/two-chains-bound.md`.
+> Theorem 1 is checked by Lean in full (`ErdosResearch/TwoChainsReduction.lean`, `TwoChainsEnds.lean`, `TwoChainsBound.lean`, `TwoChainsMixed.lean`; no `sorry`, standard axioms; output in `notes/data/two-chains-mixed-check.txt`).
 > The names in `code` are the Lean theorems. This text follows the Lean proof, but only the Lean files are machine-checked.
 
 ## 1. Result
@@ -9,11 +9,11 @@
 `2C₂` is the poset of two disjoint chains `p < p'`, `q < q'` with no other relation. A family `F` of subsets of an `n`-element set is *saturated* if it has no induced copy of `2C₂`, but adding any other subset creates one. `sat*(n, 2C₂)` is the smallest size of such a family.
 Keszegh, Lemons, Martin, Pálvölgyi and Patkós [1] proved `n + 2 ≤ sat*(n, 2C₂) ≤ 2n`. Martin and Veldt [2] improved the lower bound to `3n/2 + 1/2`.
 
-**Theorem 1** (`Saturated.card_ge`). *`sat*(n, 2C₂) ≥ (50n + 14)/33` for every `n`.*
+**Theorem 1** (`Saturated.five_mul_card_le`). *`sat*(n, 2C₂) ≥ (5n + 1)/3` for every `n`.*
 
-The factor is `50/33 = 1.515…`; the bound is better than the one of [2] for `n ≥ 6`. The truth is probably `2n`, and the proof is not optimised.
+The truth is probably `2n`; this is known for `n ≤ 11` (our computer search, with checked certificates).
 
-## 2. Reduction to one order (`Saturated.exists_maxChain`, `Saturated.exists_order`)
+## 2. Reduction to one order (`Saturated.exists_maxChain`, `Saturated.exists_isMaximal_Icc`)
 
 Let `F` be saturated. For a member `W` let `A(W)` be the union of the members strictly inside `W`. As there is no `2C₂`, the sets of members below two members are nested, so the `A(W)` form a chain, and `T ⊆ A(W) ⊆ W` whenever `T ⊊ W` in `F`.
 Conversely, a family with a chain through all its inclusions, in this sense, has no `2C₂`. So a set that is comparable to all `A(W)` is a member. Take a maximal chain `M` that contains all `A(W)`: `M ⊆ F`, and `M` orders the points so that `M = {∅, [1], …, [n]}`. (That a saturated family contains a maximal chain is a theorem of [1].)
@@ -22,51 +22,47 @@ For a set `W` let `mex W` be the least positive integer not in `W`. In this orde
 
 > (P) if `T ⊊ W` are members, then `max T < mex W`.
 
-Call two sets *linked* if one is strictly inside the other and they violate (P). So a set outside `F` is linked to a member, and members are not linked. Initial segments are linked to nothing. Let `𝒢` be the set of the other members; for these `mex G < max G`. Then `|F| = n + 1 + |𝒢|`, and Theorem 1 says `33|𝒢| ≥ 17n − 19`.
+Initial segments `[k]` satisfy (P) with every set. Let `𝒢` be the set of the other members; for these `mex G < max G`. Then `|F| = n + 1 + |𝒢|`, and Theorem 1 says `3|𝒢| ≥ 2(n − 1)`.
 
-## 3. A graph
+By maximality, for every `X ∉ F` there is a `G ∈ 𝒢` that *blocks* it: `G ⊋ X` and `mex G < max X`, or `G ⊊ X` and `max G > mex X`.
 
-View `G ∈ 𝒢` as the **edge `{mex G, max G − 1}`** of a graph on the vertices `1, …, n − 1`.
+## 3. Two sets of points
 
-A vertex `v` is *touched* by `G` if it is one of the two ends of `G`. A *single* is a component with two vertices and one edge. `K` is the number of singles, `g` the number of vertices outside them: `2K + g = n − 1`.
+Let `A = {mex G : G ∈ 𝒢}` and `B = {max G − 1 : G ∈ 𝒢}`, both inside `{1, …, n − 1}`. **`A ∪ B = {1, …, n − 1}`** (`Fam.exists_touch`): take `X = [v − 1] ∪ {v + 1}`; a set that blocks it from above has `mex = v`, one that blocks it from below has `max = v + 1`, and `X` itself has both. A point of `A ∩ B` is *mixed*; `ρ` is the number of mixed points.
 
-## 4. Proof
+Call `G ∈ 𝒢` *lonely* if no other member of `𝒢` has the same `mex` or the same `max`. Write `G = (a, w)` for `a = mex G`, `w = max G − 1`; so `a ∈ A`, `w ∈ B`. Let `p` be the least point of `B` in `[a, w]` and `q` the greatest point of `A` in `[a, w]`.
 
-**1. Every vertex is touched** (`Fam.exists_touch`) by some `G` with (`max G = v + 1`, `v ∉ G`) or (`mex G = v`, `v + 1 ∈ G`). Look at `X = [v − 1] ∪ {v + 1}`: a member inside `X` that is linked to it has `max = v + 1`, one above it has `mex = v`. ∎
-So `|𝒢| ≥ (n − 1)/2`. This is already the bound of Martin and Veldt.
+**Lemma 2** (`Fam.mem_of_first`, `Fam.notMem_of_last`). *If `G` is lonely, then `(a, p] ⊆ G` and `G ∩ (q, n] = {w + 1}`.*
+*Proof.* Let `p > a` and `X = [p] ∖ a`. If a member `D ⊆ X` has `max D > a`, then `max D − 1 ∈ B ∩ [a, p)`, which is empty. So `X ∈ 𝒢` or some `U ⊋ X` in `𝒢` has `mex U < p`; in both cases a member that contains `X` has `mex = a`, and it is `G`. The second statement is the dual, with `X = [q] ∪ {w + 1}`. ∎
 
-**2. `3|𝒢| ≥ 2(n − 1) − K`** (`Fam.two_mul_le`). Let `d` be the number of vertices touched by exactly one member. Then `2|𝒢| ≥ (n − 1) + (n − 1 − d)`, and `|𝒢| ≥ d − K`, because only a single is the only member at both of its ends. Add. ∎
+**Lemma 3** (`Fam.owner`). *Every lonely `G` satisfies one of these:*
+- (L) *`p` is mixed, and `G` has the least `w` among the lonely sets with the same `p`;*
+- (R) *`q` is mixed, and `G` has the greatest `a` among the lonely sets with the same `q`.*
 
-**3. Exchange lemma** (`Fam.exchange`). Let `G` be a single, `a = mex G`, `u = max G`. By 1, `a + 1 ∈ G` and `u − 1 ∉ G`. Let `y ∈ G`, `y < u`, and `t = u − 1` or `t = u + 1 ≤ n`. Suppose that
+*Proof.* Suppose neither holds. We choose `y ∈ G` with `y ≤ p` and `t ∉ G` with `t > q`.
+If `p` is not mixed, `y = p`; then `p ≠ a`, as `a ∈ A`. Otherwise there is a lonely `G₁ = (a₁, w₁)` with the same `p` and `w₁ < w`; then `y = a₁`. If `q` is not mixed, `t = q + 1`; then `q ≠ w`. Otherwise there is a lonely `G₂ = (a₂, w₂)` with the same `q` and `a₂ > a`; then `t = w₂ + 1`. By Lemma 2 `y ∈ G` and `t ∉ G`.
 
-- `a < y` and all points between `a` and `y` are in `G`; or `y < a` and no member has its `max` strictly between `y` and `a`;
-- no member with `mex = y` has a larger `max` than `u`.
+Let `X = (G ∖ y) ∪ {t}`. Then `mex X = min(a, y)` and `w + 1 ∈ X`. We show that nothing blocks `X` and that `X ∉ 𝒢`.
 
-Then some member `J` has `max J = t` and `mex J < a`.
-*Proof.* Let `X = (G ∖ y) ∪ {t}`. Only `G` has an end at `a` or at `u − 1`, and `X ≠ G`, so `X` is not a member (if `mex X = y` and `max X = u + 1`, by the second condition).
-A member `H ⊋ X` that is linked to `X`: `H ≠ G` contains `u`, so `max H > u`. If `y ∈ H`, then `G ⊊ H`, so `mex H > u`; but `mex H < max X ≤ u + 1`. If `y ∉ H`, then `mex H` is `a` or `y`; the first gives `H = G`, the second is excluded.
-So a member `J ⊊ X` is linked to `X`. If `t ∉ J`, then `J ⊊ G`, so `mex X < max J < a`, hence `mex X = y < a`, excluded by the first condition. So `t ∈ J`, and `max J = t`, because `max J = u` gives `J = G`. As `a ∉ J` and `J ≠ G`, `mex J < a`. ∎
+*From above (or `U = X`).* Let `U ⊇ X`, `mex U < max X`. If `y ∉ U`, then `U` contains all points below `y` except perhaps `a`. If `mex U = a`, then `U = G`, but `t ∉ G`. So `mex U = y`. If `y = p`, then `p ∈ A` is mixed, a contradiction. If `y = a₁`, then `U = G₁`, but `w + 1 ∈ U` and `max G₁ < w + 1`.
+If `y ∈ U`, then `U ⊋ G`, so `mex U > w + 1` by (P). Hence `t > w + 1`, so `t = w₂ + 1` and `mex U ∈ A ∩ (w + 1, w₂]`; but `q ≤ w` is the greatest point of `A` in `[a₂, w₂]`.
 
-**4. Alternative** (`Fam.near_or`). Call a single `G` *near* if both neighbours `u − 2` and `u` of its right end `u − 1` are `max − 1` of members with `mex < a` (the vertex `n` does not exist and counts as fulfilled).
-Call it *far* if both neighbours `a − 1` and `a + 1` of its left end are `mex` of members with `max > u` (the vertex 0 does not exist and counts as fulfilled). **Every single is near or far.**
-*Proof.* If `G` is not near, 3 with `y = a + 1` and with `y = a − 1` shows that it is far: both points are in `G`, and the first condition is empty. ∎
+*From below.* Let `D ⊆ X`, `max D > mex X`. If `t ∉ D`, then `D ⊊ G`, so `max D < a` by (P). So `y < a`, `y = a₁` and `max D − 1 ∈ B ∩ [a₁, a)`; but `p ≥ a` is the least point of `B` in `[a₁, w₁]`.
+If `t ∈ D`: by Lemma 2 the only points of `X` above `q` are `t` and `w + 1`. If `max D = w + 1`, then `D = G`, but `y ∉ X`. So `max D = t`. If `t = q + 1`, then `q ∈ B` is mixed, a contradiction. If `t = w₂ + 1`, then `D = G₂`; but `a < a₂` gives `a ∈ G₂`, and `a ∉ X`. ∎
 
-**5. Two of three** (`Fam.near_of_two`). Let `a, a + 1, a + 2` be the `mex` of three singles. Then the first or the third is near.
-*Proof.* Let `G, G'` be the first and the third. If `max G > max G'`: `a + 2 ∈ G` (look at `[a + 2] ∖ a`; no member has `max` equal to `a + 1` or `a + 2`), and only `G'` has `mex = a + 2`, so 3 with `y = a + 2` shows that `G` is near. If `max G' > max G`, 3 with `y = a` for `G'`. ∎
+## 4. Count (`Fam.two_mul_le_three_mul`)
 
-**6. Count** (`Fam.card_not_near`, `Fam.dual`, `Fam.card_single_le`). Let `q` be the number of singles that are not near, `p` the number of those that are not far.
+Different lonely sets have different `mex` and different `max`. So for each mixed point there is at most one lonely set as in (L) and at most one as in (R): **the number `K` of lonely sets is at most `2ρ`**.
 
-- `K ≤ 2q + g`: for a near `G` take the vertex `u − 2`. If it is in a single, this single is a `J` with `max J = u − 1`, `mex J < a`. If `J` were near, a member with `max = u` and `mex < mex J` would exist, but only `G` has `max = u`. So `K − q ≤ g + q`.
-- `2q ≤ p + 2g + 1`: for `G` not near take the vertices `a + 1` and `a − 1` (one is missing if `a = 1`). If such a vertex is in a single, it is the `mex` of that single `H`, and `max H > u`. `H` is not far, for otherwise there is a member with `mex = a` and `max > max H`. By 5 a vertex in a single is taken only once; a vertex outside at most twice.
-- **Dual.** The complements in reversed order form a family of the same kind; a member with ends `v, w` gets the ends `n − w, n − v`, singles stay singles, near and far change places. So also `K ≤ 2p + g` and `2p ≤ q + 2g + 1`.
+Take the points of `A` and of `B` apart; together they are `|A| + |B| ≥ n − 1 + ρ`. Each `G ∈ 𝒢` serves its `mex` in `A` and its `max − 1` in `B`. Let `d` be the number of points that are served only once. Then `2|𝒢| ≥ 2(|A| + |B|) − d`. A member that is the only one at both of its points is lonely, so `d ≤ |𝒢| + K`. Together
 
-Hence `p + q ≤ 4g + 2` and `K ≤ p + q + g ≤ 5g + 2`. With `2K + g = n − 1` and 2: `33|𝒢| ≥ 17n − 19`, and `|F| = n + 1 + |𝒢| ≥ (50n + 14)/33`. ∎
+`3|𝒢| ≥ 2(n − 1 + ρ) − K ≥ 2(n − 1)`,
 
-## 5. Remarks
+and `|F| = n + 1 + |𝒢| ≥ (5n + 1)/3`. ∎
 
-- Step 1 alone gives `|𝒢| ≥ (n − 1)/2`, that is, the bound of [2].
-- The largest number `K` of singles is 0, 1, 1, 1, 2, 2, 2, 3 for `n = 5, …, 12` (computer search with a SAT solver over all maximal families; no certificates kept). If `K ≤ n/3 − 1` holds in general, step 2 gives `sat*(n, 2C₂) ≥ 14n/9`.
-- A component with `k` vertices has at least `k − 1` edges, so `|𝒢| ≥ n − 1 − T`, with `T` the number of components that are trees. For `n ≤ 6` only 6 of the 26 900 maximal families have a component that is a tree. A better bound on `T` is the way to improve the factor.
+## 5. Remark
+
+Take the points of `A` and `B` as the vertices of a graph and the members of `𝒢` as edges. If at most `ρ` components are trees, then `|𝒢| ≥ |A| + |B| − ρ ≥ n − 1` and `sat*(n, 2C₂) = 2n`. Lemma 3 is a weak form of this for trees with one edge. A local statement that would give it for all trees is in `notes/two-chains-mixed.md`; it is tested, not proved.
 
 ## References
 

@@ -1,5 +1,7 @@
 # ω = 6 search: StatefulSet workers (since 2026-11-22)
 
+> **FINISHED on 2026-12-28 at 07:36:43 UTC (`51 CLOSED`, session 273).** No more `read`. The StatefulSet `owf` is no longer needed; Pablo sets it to 0 replicas and keeps the volume (card #526).
+
 > **2026-11-23: generation v2.** The star-loop parity bug is fixed (`notes/omega6-invalidated.md`). The workers restart
 > from an EMPTY checkpoint at 3^1 in `$OWF_DATA/v2` (session view `/lean/state/owf/v2`). There is no seed and no
 > frozen prefix (FROZEN = 0). `read` writes `notes/data/omega6-v2.ck.gz` + `notes/data/omega6-v2-roots.txt`.

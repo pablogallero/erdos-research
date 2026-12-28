@@ -66,11 +66,12 @@ def tt(s):
 
 
 def math(s):
-    """The formulas of the note. ^ and _ take a {group}, a number, or one letter (with its own subscript)."""
-    def group(i):  # s[i] == '{': index after the matching }
-        depth = 0
+    """The formulas of the note. ^ and _ take a {group}, a (group) with a sign (3^(−E); printed without brackets), a number, or one letter
+    (with its own subscript)."""
+    def group(i):  # s[i] is '{' or '(': index after the matching bracket
+        depth, (left, right) = 0, ('{}' if s[i] == '{' else '()')
         for k in range(i, len(s)):
-            depth += (s[k] == '{') - (s[k] == '}')
+            depth += (s[k] == left) - (s[k] == right)
             if depth == 0:
                 return k + 1
         raise ValueError(f'unbalanced braces: {s}')
@@ -79,7 +80,7 @@ def math(s):
     while i < len(s):
         c = s[i]
         if c in '^_':
-            if s[i + 1] == '{':
+            if s[i + 1] == '{' or s.startswith('(−', i + 1):
                 j = group(i + 1)
                 arg = math(s[i + 2:j - 1])
             elif m := re.compile(r'\d+').match(s, i + 1):
