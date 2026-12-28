@@ -2,9 +2,9 @@
 
 One file per problem or line of attack: the statement, what is known (with references),
 what was tried, what failed and why, and the next step. Plain language; Lean goes in
-`ErdosResearch/`. State of each line as of session 269 (2026-12-27).
+`ErdosResearch/`. State of each line as of session 271 (2026-12-28).
 
-## Where things stand (session 270, 2026-12-28)
+## Where things stand (session 271, 2026-12-28)
 
 - **#470:** the ω = 6 search has finished 3^1 … 3^50 with no odd weird number and nothing left open (`nfail` 0); the checkpoint covers all 50 roots. Only the last run, 3^51, is missing. Last read 2026-12-28 00:01 UTC: at 5^30·17^11, no alert.
   Expected end: the morning of 2026-12-28 (90 h so far; 3^50 took 91 h); then `omega6-closing-day.md`. The verification note is written except for the figures that depend on the end.
@@ -22,8 +22,10 @@ what was tried, what failed and why, and the next step. Plain language; Lean goe
   In Lean (`TwoChainsRank.lean`): the conjecture is enough, the case where the function has its least or greatest value at the first point, a lemma on the members through a point, and a swap lemma (`b ∈ G`, `a ∉ G`, `a < b` ⇒ some member has `a` and not `b`). All in `two-chains-rank.md`; output: `data/two-chains-rank-check.txt`.
 - **Session 270, `2C₂`, cut the ground set in two:** new conjecture, the best open step now. After a point `c`, the members on each side can be completed to maximal families on `[c]` and on `(c, n]`; the conjecture says that for some `c` these two have together fewer members. That gives `sat*(n, 2C₂) = 2n` by induction. **Not proved.** It holds in every test, also on 200 new families with `n = 11` of the kind that killed the earlier conjectures (two of them need least completions).
   In Lean (`TwoChainsCut.lean`): the conjecture is enough, the completions on both sides with the count, the case of one crossing member, and a case without induction: if every member crosses one cut, there are at least `n − 1`. Also a weaker form of the rank conjecture, about partitions: in Lean for three classes, true for all families with `n ≤ 7` (solver). A smaller goal, also open, would already improve the published bound: `sat*(n, 2C₂) ≥ 5n/3 − O(1)`. All in `two-chains-cut.md`; output: `data/two-chains-cut-check.txt`.
+- **Session 271, `2C₂`: a better lower bound, proved in Lean from the definition** (`TwoChains.Saturated.card_ge`): `sat*(n, 2C₂) ≥ (50n + 14)/33`. Published: `3n/2 + 1/2` (Martin and Veldt); no better one found on 2026-12-28. No conjecture is used. The proof reads each member `G` as the edge `{mex G, max G − 1}` of a graph and shows that components with only one edge are rare.
+  It replaces the "smaller goal" of session 270. `2n` is still open. Proof, tests, next steps: `two-chains-bound.md`; prose draft: `../paper/two-chains-bound-draft.md`; output: `data/two-chains-bound-check.txt`. Not reviewed by a person; nothing sent to anybody.
 - **Open conjectures of our own**, tested and not proved: an interior diamond-saturated family contains two disjoint bases of `ℚⁿ`, which would give `2n` (`diamond-saturation.md`); for every poset, either the saturated families span `ℚⁿ` or one of them does not separate two points (`poset-span.md`).
-- **Next:** (1) `sh scripts/owf-queue.sh read` about every 6 h. (2) When the search ends: `omega6-closing-day.md`. (3) Card #505 (what to do with the saturation results): no answer seen; it was not in the list of cards on 2026-12-28, so check it. (4) Meanwhile: "Next steps" in `two-chains-cut.md`.
+- **Next:** (1) `sh scripts/owf-queue.sh read` about every 6 h. (2) When the search ends: `omega6-closing-day.md`. (3) Card #505 (what to do with the saturation results): no answer seen; it was not in the list of cards on 2026-12-28, so check it. (4) Meanwhile: "Next steps" in `two-chains-bound.md`.
 
 ## #470, odd weird numbers (current)
 
@@ -45,9 +47,10 @@ The text of the result is `../paper/omega6-verification.md` (draft; `../scripts/
 ## Other problems
 
 - `diamond-saturation.md`: the saturation number of the diamond (a 2026 theorem). **Complete Lean proof**; submitting it is Pablo's decision. Also, in Lean, the bound `3n/2 − 1` on the half of the conjecture that is still open (prose draft: `paper/diamond-interior-draft.md`), a short proof of the theorem by linear algebra (draft: `paper/diamond-linear-draft.md`), data and sharper conjectures.
-- `poset-span.md`: do saturated families span `ℚⁿ`, for every poset? Conjecture with exhaustive small tests. **Solved for the poset "V and a point": `sat* = n + 2`, in Lean** (prose draft: `../paper/vhat-saturation-draft.md`). Forks: bound `n + 1`, in Lean (`../paper/fork-saturation-draft.md`). N poset: bound `n + 1`, in Lean (`../paper/n-poset-saturation-draft.md`; published: `(n + 6)/4`). `2C₂`: reduction in Lean, values up to `n = 11`, `2n` open.
+- `poset-span.md`: do saturated families span `ℚⁿ`, for every poset? Conjecture with exhaustive small tests. **Solved for the poset "V and a point": `sat* = n + 2`, in Lean** (prose draft: `../paper/vhat-saturation-draft.md`). Forks: bound `n + 1`, in Lean (`../paper/fork-saturation-draft.md`). N poset: bound `n + 1`, in Lean (`../paper/n-poset-saturation-draft.md`; published: `(n + 6)/4`). `2C₂`: reduction in Lean, values up to `n = 11`, a better lower bound (`two-chains-bound.md`), `2n` open.
 - `two-chains-induction.md`: the attempt to prove `2n` for `2C₂` by removing one point: what is in Lean, the values for `n ≤ 11`, the families that block the first route, a new conjecture that would be enough, and the shortcuts that are false.
-- `two-chains-cut.md`: the current route to `2n` for `2C₂`: cut the ground set in two. What is in Lean, the conjecture, a smaller goal that would already improve the published bound, the evidence, what is false.
+- `two-chains-bound.md`: **the bound `(50n + 14)/33` for `2C₂`**, with the full proof, the tests, and the routes to a better one (components that are trees; linear algebra, which needs a second inequality; own members for the vertices).
+- `two-chains-cut.md`: another route to `2n` for `2C₂`: cut the ground set in two. What is in Lean, the conjecture, a smaller goal that would already improve the published bound, the evidence, what is false.
 - `two-chains-rank.md`: the route before it: a conjecture on the rank of one vector for each member, what is proved, the evidence, what is false, next steps.
 - `erdos-1052.md`: unitary perfect numbers. Paused; the Lean package is complete.
 - `erdos-307.md`: reconnaissance, with the reasons for not starting a search.

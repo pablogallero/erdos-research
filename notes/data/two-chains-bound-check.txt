@@ -1,0 +1,94 @@
+Session 271, 2026-12-28. Lean leanprover/lean4:v4.35.0. Commands run on the working tree of this change.
+
+$ lake build ErdosResearchExtra        (only the end)
+Build completed successfully (9145 jobs).
+exit 0
+
+$ lake env lean AxBound.lean            (#print axioms, #check, #print)
+'TwoChains.Saturated.card_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsMaximal.card_core_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.Fam.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.Fam.near_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.Fam.near_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.Fam.card_single_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.Fam.two_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Saturated.card_ge : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {F : Finset (Finset α)},
+  Saturated F → 50 * Fintype.card α + 14 ≤ 33 * F.card
+@IsMaximal.card_core_ge : ∀ {n : ℕ} {F : Finset (Finset ℕ)},
+  IsMaximal (Finset.Icc 1 n) F → 17 * n ≤ 33 * (core (Finset.Icc 1 n) F).card + 19
+def TwoChains.Saturated.{u_1} : {α : Type u_1} → [DecidableEq α] → Finset (Finset α) → Prop :=
+fun {α} [DecidableEq α] F => Free F ∧ ∀ X ∉ F, ¬Free (insert X F)
+def TwoChains.Free.{u_1} : {α : Type u_1} → Finset (Finset α) → Prop :=
+fun {α} F => ∀ S ∈ F, ∀ X ∈ F, ∀ T ∈ F, ∀ W ∈ F, ¬Copy S X T W
+def TwoChains.Copy.{u_1} : {α : Type u_1} → Finset α → Finset α → Finset α → Finset α → Prop :=
+fun {α} S X T W => S ⊂ X ∧ T ⊂ W ∧ ¬S ⊆ W ∧ ¬T ⊆ X ∧ ¬W ⊆ S ∧ ¬X ⊆ T
+
+$ grep -c sorry ErdosResearch/TwoChainsEnds.lean ErdosResearch/TwoChainsBound.lean
+ErdosResearch/TwoChainsEnds.lean:0
+ErdosResearch/TwoChainsBound.lean:0
+
+scripts/diamond/two_chains_ends.py  (python-sat 1.9.dev27; every line is one run: mode, arguments, what was seen; no check failed)
+all 3 {'families': 3, ('singles', 0): 3, 'least g - K': 2} 0 s
+all 4 {'families': 16, ('singles', 0): 16, 'least g - K': 3} 0 s
+all 5 {'families': 265, ('singles', 0): 265, 'least g - K': 4} 0 s
+all 6 {'families': 26616, ('singles', 0): 26610, 'least g - K': 2, ('singles', 1): 6} 5 s
+random 7 3000 1 {'families': 3000, ('singles', 0): 3000, 'least g - K': 6} 2 s
+random 8 1500 1 {'families': 1500, ('singles', 0): 1500, 'least g - K': 7} 2 s
+many 6 1 100 {'families': 5, ('singles', 1): 5, 'least g - K': 2} 0 s
+many 7 1 300 {'families': 15, ('singles', 1): 15, 'least g - K': 3} 0 s
+many 8 1 300 {'families': 30, ('singles', 1): 30, 'least g - K': 4} 0 s
+many 9 2 200 {'families': 10, ('singles', 2): 10, 'least g - K': 2} 0 s
+many 10 2 300 {'families': 80, ('singles', 2): 80, 'least g - K': 3} 2 s
+kmax 5 largest number of singles 0 kmax 5 {} 0 s
+kmax 6 largest number of singles 1 e.g. 2 4 1.3.5 3.6 1.2.5.6 kmax 6 {'families': 1, ('singles', 1): 1, 'least g - K': 2} 0 s
+kmax 7 largest number of singles 1 e.g. 2 4 1.3.5 3.6 1.2.5.6 7 kmax 7 {'families': 1, ('singles', 1): 1, 'least g - K': 3} 0 s
+kmax 8 largest number of singles 1 e.g. 2 4 1.3.5 3.6 1.2.5.6 7 8 kmax 8 {'families': 1, ('singles', 1): 1, 'least g - K': 4} 0 s
+kmax 9 largest number of singles 2 e.g. 2 4.5 1.2.4.6 4.7 5.6.7 1.3.4.6.8 1.2.3.4.5.6.7.9 1.2.3.4.5.8.9 4.6.8.9 1.2.3.5.6.8.9 1.2.3.5.7.8.9 1.2.3.6.7.8.9 kmax 9 {'families': 2, ('singles', 1): 1, 'least g - K': 2, ('singles', 2): 1} 0 s
+kmax 10 largest number of singles 2 e.g. 2 3.4 1.3.5 6 8 1.2.3.4.5.7.9 3.7.10 1.2.4.5.7.10 1.2.3.4.5.6.9.10 7.9.10 kmax 10 {'families': 2, ('singles', 1): 1, 'least g - K': 3, ('singles', 2): 1} 1 s
+
+The same checks on the families that a solver found for n = 13, 14 with three singles in a row (scratch run; L = left end, R = right end; 'printed list cut': the family was not kept)
+13 LLL 2 members 23 maximal with (P): True {'three in a row': 1, 'families': 1, ('singles', 3): 1, 'least g - K': 3}
+    ['2', '5.6', '1.2.3.5.7', '5.8', '6.7.8', '1.3.4.5.7.9', '3.5.7.9.10', '5.9.10.11', '6.7.9.10.11', '6.8.9.10.11', '7.8.9.10.11', '1.2.4.5.7.9.10.12', '1.2.3.4.5.6.7.8.9.10.11.13', '1.2.3.4.5.6.9.10.12.13', '5.7.9.10.12.13', '1.2.3.4.6.7.9.10.12.13', '1.2.3.4.6.8.9.10.12.13', '1.2.3.4.7.8.9.10.12.13', '1.2.3.4.5.6.7.8.9.11.12.13', '1.2.3.4.5.6.7.8.10.11.12.13', '1.2.3.4.6.9.10.11.12.13', '1.2.3.4.7.9.10.11.12.13', '1.2.3.4.8.9.10.11.12.13']
+14 LLL 2 members 26 maximal with (P): True {'three in a row': 1, 'families': 1, ('singles', 3): 1, 'least g - K': 4}
+14 LLL 3 members 26 maximal with (P): True {'three in a row': 1, 'families': 1, ('singles', 3): 1, 'least g - K': 4}
+14 LLR 4 members 34 maximal with (P): True {'families': 1, ('singles', 3): 1, 'least g - K': 4}
+14 LLR 5 members 37 maximal with (P): True {'families': 1, ('singles', 3): 1, 'least g - K': 4}
+14 LRL 4 members 25 maximal with (P): True {'families': 1, ('singles', 3): 1, 'least g - K': 4}
+14 LRL 5 printed list cut, skipped
+14 RLL 4 members 16 maximal with (P): True {'families': 1, ('singles', 3): 1, 'least g - K': 4}
+14 RLL 5 printed list cut, skipped
+14 RLL 6 printed list cut, skipped
+
+two_chains_ends.py twins N K [BOUND]: is there a maximal family (with <= BOUND members) and K points that no member separates? None = no (n = 7, ..., 12)
+twins 7 3 -> class 2.4.6 members 7: 1.3 1.5 1.2.3.4.6 2.3.4.5.6 3.7 5.7 1.2.4.6.7 (0 s)
+twins 7 4 -> None (0 s)
+twins 8 3 -> class 2.4.6 members 10: 1.3 1.5 2.3.4.5.6 3.5.7 1.2.3.4.6.7 2.4.5.6.7 3.8 1.2.4.6.8 2.4.5.6.8 7.8 (0 s)
+twins 8 4 -> None (0 s)
+twins 9 3 -> class 4.6.9 members 9: 2 3 1.5 5.7 1.2.3.8 1.2.3.4.5.6.9 1.2.3.4.6.7.9 4.5.6.8.9 1.2.4.6.7.8.9 (0 s)
+twins 9 4 -> None (0 s)
+twins 10 4 -> class 2.4.6.9 members 13: 1.3 1.5 1.7 3.5.8 3.7.8 1.2.3.4.5.6.9 2.3.4.5.6.7.9 1.2.3.4.6.8.9 2.4.5.6.7.8.9 3.10 8.10 1.2.4.6.9.10 2.4.5.6.7.9.10 (1 s)
+twins 10 5 -> None (1 s)
+twins 11 5 -> class 2.4.6.8.11 members 14: 1.3 1.5 3.5 1.7 3.7.9 5.10 3.9.10 1.2.3.4.5.6.7.8.11 1.2.3.4.5.6.8.9.11 2.4.5.6.7.8.9.11 1.2.3.4.6.8.10.11 2.3.4.6.7.8.10.11 1.2.4.6.8.9.10.11 2.4.6.7.8.9.10.11 (4 s)
+twins 11 6 -> None (5 s)
+twins 7 3 6 -> None (0 s)
+twins 8 3 7 -> None (1 s)
+twins 9 3 8 -> class 1.4.6 members 8: 2.3 3.5 1.2.4.5.6 5.7 1.2.3.4.6.7.8 2.7.9 1.2.3.4.5.6.8.9 1.3.4.6.7.8.9 (2 s)
+twins 10 4 9 -> None (7 s)
+twins 10 4 10 -> class 1.4.6.9 members 10: 2.3 3.5 5.7 2.7.8 1.2.3.4.6.7.9 1.2.3.4.5.6.8.9 1.3.4.6.7.8.9 3.10 7.10 1.2.4.5.6.8.9.10 (3 s)
+twins 11 5 13 -> None (13 s)
+twins 11 5 14 -> class 2.4.6.8.11 members 14: 1.3 1.5 3.5 1.7 3.7.9 5.10 3.9.10 1.2.3.4.5.6.7.8.11 1.2.3.4.5.6.8.9.11 2.4.5.6.7.8.9.11 1.2.3.4.6.8.10.11 2.3.4.6.7.8.10.11 1.2.4.6.8.9.10.11 2.4.6.7.8.9.10.11 (8 s)
+twins 12 5 -> class 2.5.7.9.12 members 18: 1.4 3.4 1.3.6 4.8 1.6.8.10 3.6.11 1.3.8.11 1.2.3.4.5.6.7.8.9.12 1.2.3.4.5.6.7.9.10.12 1.2.3.5.7.8.9.10.12 2.3.5.6.7.8.9.10.12 1.2.5.6.7.8.9.11.12 1.2.3.4.5.7.9.10.11.12 1.2.5.6.7.9.10.11.12 2.4.5.6.7.9.10.11.12 1.2.5.7.8.9.10.11.12 2.3.5.7.8.9.10.11.12 2.5.6.7.8.9.10.11.12 (12 s)
+twins 12 6 -> None (20 s)
+twins 8 3 8 -> class 3.5.8 members 8: 2 1.4 4.6 1.2.7 1.2.3.4.5.8 1.2.3.5.6.8 3.4.5.7.8 1.3.5.6.7.8 (0 s)
+twins 13 6 -> class 2.4.6.8.10.12 members 19: 1.3 3.5 1.5.7 3.9 1.5.9.11 1.2.3.4.5.6.7.8.9.10.12 1.2.3.4.5.6.7.8.10.11.12 1.2.4.6.7.8.9.10.11.12 2.4.5.6.7.8.9.10.11.12 5.7.13 1.11.13 5.11.13 7.11.13 9.11.13 1.2.3.4.5.6.8.10.12.13 1.2.3.4.6.7.8.10.12.13 1.2.4.5.6.8.9.10.12.13 1.2.4.6.7.8.9.10.12.13 2.3.4.6.8.10.11.12.13 (118 s)
+
+two_chains_ends.py hall N WIDE: have the vertices 1, ..., n - 1 always different members G_v? (WIDE = 0: v in [mex, first ascent] or [last ascent, max - 1]; WIDE = 1: v in [mex, max - 1])
+hall 5 0 -> true for all maximal families (9 sets of vertices up to reversal) (0 s)
+hall 6 0 -> true for all maximal families (19 sets of vertices up to reversal) (0 s)
+hall 7 0 -> true for all maximal families (35 sets of vertices up to reversal) (1 s)
+hall 8 0 -> true for all maximal families (71 sets of vertices up to reversal) (16 s)
+hall 9 0 -> FALSE for the vertices [2, 3, 6]: 2.5 1.2.3.4.6 1.2.4.7 2.8 1.2.3.4.5.6.9 1.2.3.6.7.9 2.3.4.6.7.9 1.3.4.5.6.7.8.9 (2 s)
+hall 5 1 -> true for all maximal families (9 sets of vertices up to reversal) (0 s)
+hall 6 1 -> true for all maximal families (19 sets of vertices up to reversal) (0 s)
+hall 7 1 -> true for all maximal families (35 sets of vertices up to reversal) (1 s)
+hall 8 1 -> true for all maximal families (71 sets of vertices up to reversal) (17 s)
