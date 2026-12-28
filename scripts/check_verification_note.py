@@ -124,7 +124,7 @@ def spot(*files):
     return (len(rows), sum(r[0] == 'TOO_BIG' for r in rows), len(hit), sum(r[1] for r in rows), sum(r[2] + r[3] for r in rows), max(r[4] for r in hit))
 
 
-rnd, strat = spot('s191', 's191-rest'), spot('s191-strat', 's209-strat', 'closed-a')
+rnd, strat = spot('s191', 's191-rest'), spot('s191-strat', 's209-strat', 'closed-a', 'closed-b')
 solved = [x[0] - x[1] for x in (rnd, strat)]
 hits = rnd[2] + strat[2]
 for text in (f'{solved[0]} lines of a random sample of {rnd[0]} checkpoint lines (the other {rnd[1]} were too big)',

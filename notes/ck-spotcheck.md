@@ -138,3 +138,8 @@ Synthetic endings (made-up lines for 3^49, 3^50 and the region `≥ 51`): the co
   The interim sample of s214 (16 lines of 3^44/3^45, all empty) is not in these counts.
 - **`notes/data/ck-spotcheck-nonempty-in.txt`:** the 46 lines that do have completions, in one file, so that a reader can repeat the part of the sample that can fail. Run today: 46/46 OK, 21 709 completions, all pseudoperfect, 0 unknown, the same total as the recorded runs (15 min of CPU, 53 min of wall time next to owf). It is now in `paper/REPRODUCING.md` 1b.
 - **Coverage** (05:47 UTC, 154 345 lines): all **49** finished roots covered by 132 892 of the 151 445 depth-3 lines; 8 632 + 1 745 lines verified without a search; 0 problems.
+
+## Session 273 (2026-12-28): the final checkpoint
+
+Coverage: 160 739 lines (52 + 2 969 + 157 718 at depth 1, 2, 3), none malformed or repeated. The 50 roots, the region `3^(≥ 51)` and the branch without 3 are covered, by 138 500 lines of depth 3; 10 800 lines (8 982 + 1 818) are verified by the program itself, 146 918 remain as claims. Exit 0.
+Sample: 16 lines of 3^50 and 3^51 (seed 210): 16 OK, 0 FAIL, all slices empty. With s258 this completes the 64 lines of the closing-day draw.

@@ -8,7 +8,8 @@
 > session-by-session notes, to be cut when the note is finalised (after CLOSED).
 > *Session 209:* the clean text (no session notes) is now **`paper/omega6-verification.md`**; this file stays as the working log with the full history.
 >
-> **Status (updated 2026-12-15, session 209): our search is NOT finished.** The ω = 6 search (generation v2) has
+> **Status (2026-12-28, session 273): our search is FINISHED** (`51 CLOSED`, 0 failures; table in §4). The final text is `paper/omega6-verification.md`; this log is not updated any more, and what follows is the history.
+> **Status of 2026-12-15 (session 209):** the ω = 6 search (generation v2) has
 > finished roots 3^1 … 3^43 with no failure (last read 2026-12-15 00:10 UTC; roots 3^44 and 3^45 running; closing needs 3^1 … 3^51, see §4).
 > **Kawane's own C++ run is REPRODUCED in full (session 209):** networkless Job (`deploy/kawane/`, run by Pablo 2026-12-15 01:07–02:58 UTC, card #395), binary compiled from exactly the published
 > `verify_part1_opan6_full.cpp` (SHA-256 checked); **all 11 slices = 51 564 / 51 564 depth-4 tasks: EXIT = 0, weird = 0, UNRES = 0, and all 14 counters equal to their published
@@ -25,11 +26,11 @@
 > has not been reproduced. Unless it turns out to be wrong, this note can only be an **independent confirmation**, by a different method
 > with partial Lean support, not a new result.
 
-## Abstract (draft, session 208; numbers marked [CLOSED] are filled in when our search ends)
+## Abstract (draft, session 208; superseded by `paper/omega6-verification.md`)
 
 Kawane (Zenodo, December 2026, unrefereed) claims that every odd weird number has at least seven distinct prime factors, by a symbolic
-family search over 51 564 depth-4 tasks closed by five lemmas. This note will report (once our search ends) an independent verification of this bound. Our main check is an exact search with a
-different method (exact roots `3^k`, `k = 1 … 51`, plus a region closure at the exactly computed threshold `E* = 51`) [CLOSED: all roots done, no failure].
+family search over 51 564 depth-4 tasks closed by five lemmas. This note reports an independent verification of this bound. Our main check is an exact search with a
+different method (exact roots `3^k`, `k = 1 … 51`, plus a region closure at the exactly computed threshold `E* = 51`) (all closed, no failure).
 Three further checks back it up. First, Kawane's own C++ verifier, compiled from the published source, was re-run in an isolated environment without network:
 all 51 564 depth-4 tasks finish with no weird number and no unresolved node, and every counter equals the published summary (4 225 650 depth-5 nodes, 11 711 133 Pareto leaves, 455 252 concrete subset-sum checks).
 Second, a second program that shares no code with the main search enumerates all 22 110 180 odd primitive non-deficient numbers with `ω = 6` and `v₃ = 1`
@@ -45,12 +46,12 @@ reduction are formalised in Lean 4 (no `sorry`, standard axioms). The full searc
 | `ω = 5` | no odd weird number | Liddy–Riedl 2018; third-party Lean proof (Regnier) replayed piecewise on Lean 4.35; our search (`validate-owf.sh`) | done (replay is split, §5) |
 | `3 ∤ n`, `ω ≤ 6` | deficient, so not weird | Lean `OddWeirdCoprimeThree.lean` | done |
 | `3 ∤ n`, `ω = 7` | not weird (so odd weird ∧ `3 ∤ n` ⇒ `ω ≥ 8`) | Lean `CoprimeThreeSevenFinal.lean` (`eight_le_card_primeFactors_of_odd_weird`; interval-split coverage certificates + the 229 witnesses), session 213 | done |
-| `ω = 6`, `3 ∣ n` | every odd non-deficient `n` is pseudoperfect | owf exact search (C, with a Python twin), roots `3^1 … 3^51` | roots `3^1 … 3^43` done, 0 failures; `3^44 … 3^51` running |
+| `ω = 6`, `3 ∣ n` | every odd non-deficient `n` is pseudoperfect | owf exact search (C, with a Python twin), roots `3^1 … 3^51` | done (2026-12-28), 0 failures |
 | Closing rules of the search (§3) | rule (1) (stride-2 deficiency bound, also the end of each loop over `q`), the star loop's two deficiency exits, the primality test never rejecting a prime; rule (2), Lemma B (⇐), windows, Lemma C, digit certificates | Lean `OwfSearchRules.lean` (s211); `OddWeirdReduction`, `OddWeirdLastPrime`, `FamilyWindow`, `SubsetSumSymChain`, `StarDigits` | done (the search code itself is not formalised) |
 | Region closure (§3) | the region child follows from root `3^51` and `E* = 51` | Lean `OddWeirdRegionClose.lean` + `three_e0_exact.py` (exact, no owf code) | done |
 | Second program, root `3^1` | 22 110 180 numbers, all pseudoperfect | `scripts/root_indep/` (exact cover check; brute force ≤ 5·10^7 matches) | done |
 | Bounded exponents ≤ 2 | ≈ 44.1 M numbers, all pseudoperfect | `bounded_exp_omega6_check.py` + C port | done |
-| Checkpoint spot-check | sampled checkpoint lines re-solved with witnesses, 0 failures | `scripts/ck_spotcheck/` (no owf code) | sample; redo on the final checkpoint |
+| Checkpoint spot-check | sampled checkpoint lines re-solved with witnesses, 0 failures | `scripts/ck_spotcheck/` (no owf code) | sample, final checkpoint included; and (s256) the lines cover the whole search |
 | Kawane's run | `UNRES = 0`, `weird = 0`, counters equal to the published summary | Kawane's C++ (source SHA-256 checked), networkless Job, `sum_slices.py` | done: 51 564 / 51 564 tasks reproduced, all 14 counters equal (2026-12-15) |
 | Kawane's five lemmas | their mathematical content, from their stated hypotheses | Lean (Extra): `KawaneCGE`, `KawaneCGEPow`, `KawaneModKill`, `KawaneStability`, `KawaneDualBound`; the exponent bound of the Pareto step: `KawanePareto`; the Pareto recursion (abstract model of `find_minA_fixed`/`enum_pareto` with their early cuts, s210): `KawaneParetoRec`; the hole bookkeeping (coverage bands, s210): `KawaneHoles`; multi-ray combination (s210): `KawaneMultiRay` | done; not formalised: the code itself (bitset DP, 768-bit arithmetic, caps, wiring; its run is reproduced) (the enumeration is also tested: exact port vs brute force on 500 families, ≈ 9.5 M members, 2 negative controls caught, `pareto_port_check.py`, s209) |
 
@@ -239,10 +240,13 @@ route A = exact roots 3^1 … 3^51 all DONE with nfail 0; route B = a CLOSED roo
 | 3^31 … 3^36 | DONE | 830 000 734 | 0 |
 | 3^37 … 3^40 | DONE (resumed, `skip` > 0) | 34 936 432 | 0 |
 | 3^41 … 3^42 | DONE | 275 755 755 | 0 |
-| 3^43 | DONE (resumed, `skip` > 0) | 6 654 198 | 0 |
+| 3^43 … 3^48 | DONE (resumed, `skip` > 0) | 225 049 718 | 0 |
+| 3^49 … 3^50 | DONE | 282 306 328 | 0 |
+| 3^51 and above | CLOSED (region `v₃ ≥ 51`) | 132 500 458 | 0 |
+| total | 51 roots | 4 706 510 818 | 0 |
 
 Resumed roots (after a worker restart) have node counts that cover only the resumed part.
-As of the read on 2026-12-14 at 18:10 UTC (table regenerated in session 206), roots 44 and 45 are in progress; neither route is met yet (missing exact roots: 44 … 51).
+Final state, read on 2026-12-28 at 07:37 UTC (session 273): route B holds at `E = 51` (`omega6_close_check.py` exit 0). Route A does not apply, because the region child closed and the exact root 3^51 was not needed.
 
 ## 5. Independent checks and Lean status (what is checked how)
 

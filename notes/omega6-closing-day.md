@@ -1,5 +1,7 @@
 # Closing day of the ω = 6 search (#470): one checklist
 
+> **Done on 2026-12-28 (session 273), steps 1–10.** `51 CLOSED` at 07:36:43 UTC; results in `erdos-470.md` (session 273). **Only step 11 is open; it needs Pablo's OK.** If it is done, change the sentence on the source of the program in §4 of the note and build the PDF again (step 9).
+
 Written in session 251 (2026-12-22). It replaces the pieces in `notes/erdos-470.md` (sessions 198, 209, 210 and 248). All steps were rehearsed on a throwaway copy with made-up roots (last section).
 Every step is read-only for owf. Nothing is published: the result is a draft plus a message to Pablo.
 

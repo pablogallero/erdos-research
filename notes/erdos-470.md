@@ -4153,3 +4153,11 @@ The session: every interior diamond-saturated family has at least `(7n − 4)/5`
 **ETA:** CLOSED ≈ 12-27, possibly the evening of 12-26. Rough count: owf-0 did 1.24·10^8 numbers in 62 h and owf-1 1.00·10^8 in 42 h; if both roots have about 1.4·10^8, that leaves ≈ 8 h and ≈ 17 h. No change to the note or to the closing-day plan.
 The rest of the session: every interior diamond-saturated family has at least `3n/2 − 1` members, in Lean, see `diamond-saturation.md`.
 **Next:** (1) owf `read` ≥ 05:30 UTC 12-26. (2) CLOSED ≈ 12-27: `notes/omega6-closing-day.md`.
+
+## Session 273 (2026-12-28): **the ω = 6 search is finished, `51 CLOSED`**
+
+**Reads:** 06:23 UTC (exit 0, 3^51 in its region child at 5^30) and 07:37 UTC (exit 5, `CLOSED`). Line of the roots file: `51 CLOSED 2026-12-28T07:36:43Z {'n': 132500458, …, 'skip': 0, 'nfail': 0}`; the log of the root has one attempt, `START3=51 STOP3=51`, and ends with `6 True`. 97.8 h for this run; 1 535 h over the 51 roots.
+**Checks of the closing day** (`omega6-closing-day.md`): close check exit 0, route B at 51, total 4 706 510 818 nodes, 0 failures. Coverage exit 0: 160 739 lines, 138 500 of the 157 718 lines of depth 3 cover the 50 roots and the region `v₃ ≥ 51`; no gap. Sample: the draw with seed 210 repeats the 48 lines of s258; the 16 lines of 3^50 and 3^51: 16 OK, all slices empty as expected (`data/ck-spotcheck-closed-b.txt`).
+`check_verification_note.py`: 0 problems; its 29 Lean names use only the standard axioms (checked earlier in the session; those files did not change).
+**Literature (2026-12-28):** nothing that changes the note. Regnier's `erdos-470` is still at commit 7580fedc (ω ≥ 8 claimed, not confirmed). New: `Javilop/erdos-470-odd-weird` (asymptotic bounds for a large least prime factor), one sentence in §7.
+**What this is:** no odd weird number has six or fewer distinct prime factors, by computer, independently of Kawane. Not a Lean proof, not a new bound. **Open:** step 11 (does the image that ran match our C source?), the four points of the note that only Pablo can settle, and `owf` still runs 3^52, which is not needed.

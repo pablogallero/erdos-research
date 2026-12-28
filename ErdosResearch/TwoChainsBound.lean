@@ -144,10 +144,10 @@ theorem IsMaximal.card_ge {n : ℕ} {F : Finset (Finset ℕ)} (hF : IsMaximal (F
   have h2 := hF.card_core_ge
   omega
 
-/-- **`sat*(n, 2C₂) ≥ (50 n + 14) / 33`.** A `2C₂`-saturated family of subsets of an `n`-element set
-has at least `(50 n + 14) / 33` members. -/
-theorem Saturated.card_ge [Fintype α] [DecidableEq α] {F : Finset (Finset α)} (hF : Saturated F) :
-    50 * Fintype.card α + 14 ≤ 33 * F.card := by
+/-- A `2C₂`-saturated family has as many members as some maximal family with (P) on `{1, …, n}`. -/
+theorem Saturated.exists_isMaximal_Icc [Fintype α] [DecidableEq α] {F : Finset (Finset α)}
+    (hF : Saturated F) :
+    ∃ F' : Finset (Finset ℕ), IsMaximal (Finset.Icc 1 (Fintype.card α)) F' ∧ F'.card = F.card := by
   obtain ⟨lo, h⟩ := hF.exists_order
   let e : α ≃o Fin (Fintype.card α) := (Fintype.orderIsoFinOfCardEq α rfl).symm
   let φ : α ↪o ℕ := OrderEmbedding.ofStrictMono (fun x => (e x : ℕ) + 1) fun x y hxy => by
@@ -169,6 +169,13 @@ theorem Saturated.card_ge [Fintype α] [DecidableEq α] {F : Finset (Finset α)}
       omega
   have h' := h.map φ
   rw [hS] at h'
-  simpa using h'.card_ge
+  exact ⟨_, h', by simp⟩
+
+/-- **`sat*(n, 2C₂) ≥ (50 n + 14) / 33`.** A `2C₂`-saturated family of subsets of an `n`-element set
+has at least `(50 n + 14) / 33` members. (Improved in `TwoChainsMixed.lean`.) -/
+theorem Saturated.card_ge [Fintype α] [DecidableEq α] {F : Finset (Finset α)} (hF : Saturated F) :
+    50 * Fintype.card α + 14 ≤ 33 * F.card := by
+  obtain ⟨F', h, hcard⟩ := hF.exists_isMaximal_Icc
+  exact hcard ▸ h.card_ge
 
 end TwoChains

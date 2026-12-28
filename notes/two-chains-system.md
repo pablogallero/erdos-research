@@ -1,6 +1,8 @@
 # `2C₂`: systems, a self-contained form of the conjecture (session 272, 2026-12-28)
 
-**No new bound.** The best proved bound is still `(50n + 14)/33` (`two-chains-bound.md`). New here: a cleaner statement that implies `sat*(n, 2C₂) = 2n` and that is closed under taking out points at the ends, so induction on `n` makes sense for it. In Lean: the frame of that induction. By hand: strong conditions on a smallest counterexample.
+**Session 273: continue in `two-chains-mixed.md`** (bound `(5n + 1)/3`, and a local statement that gives `2n`).
+
+**No new bound in this file.** New here: a cleaner statement that implies `sat*(n, 2C₂) = 2n` and that is closed under taking out points at the ends, so induction on `n` makes sense for it. In Lean: the frame of that induction. By hand: strong conditions on a smallest counterexample.
 
 Words as in `two-chains-bound.md`: `𝒢` is the set of members that are not initial segments, in a maximal family with (P); wanted is `|𝒢| ≥ n − 1`. `mex X` is the least missing point.
 

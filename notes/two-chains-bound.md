@@ -1,6 +1,6 @@
 # `sat*(n, 2C₂) ≥ (50n + 14)/33`: a better lower bound (session 271, 2026-12-28)
 
-**Continue in `two-chains-system.md` (session 272)** for `2n`: a form of the conjecture that allows induction. Its bound `|𝒢| ≥ n − max(d, 1)` is one better than `n − 1 − d` below. The bound of this file is still the best one proved.
+**Continue in `two-chains-system.md` (session 272)** for `2n`: a form of the conjecture that allows induction. Its bound `|𝒢| ≥ n − max(d, 1)` is one better than `n − 1 − d` below. **The bound of this file is no longer the best one: session 273 proved `(5n + 1)/3` with a shorter proof, `two-chains-mixed.md`.**
 
 **Proved, and checked in Lean from the definition of a saturated family.** `sat*(n, 2C₂)` is the least size of a family of subsets of an `n`-element set that has no induced `2C₂` and gets one with every further set.
 
