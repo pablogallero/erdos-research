@@ -1,0 +1,167 @@
+Session 270, 2026-12-28. Lean leanprover/lean4:v4.35.0. Commands run on the working tree of this change.
+
+$ lake build ErdosResearchExtra        (only the end)
+✔ [9142/9143] Built ErdosResearchExtra (20s)
+Build completed successfully (9143 jobs).
+
+$ lake env lean Ax.lean                 (#print axioms, #print and #check)
+'TwoChains.card_le_of_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsMaximal.exists_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsMaximal.exists_cut_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsMaximal.exists_aboveCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsMaximal.card_le_of_common_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsMaximal.exists_belowCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.card_core_cut_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsMaximal.exists_two_meetsTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@card_le_of_cut : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {F : Finset (Finset α)},
+  (∀ (S : Finset α) (F : Finset (Finset α)),
+      IsMaximal S F →
+        2 ≤ S.card →
+          ∃ c ∈ S,
+            (∃ d ∈ S, c < d) ∧
+              ∃ F₁ F₂,
+                IsMaximal ({x ∈ S | x ≤ c}) F₁ ∧
+                  IsMaximal ({x ∈ S | c < x}) F₂ ∧
+                    (core ({x ∈ S | x ≤ c}) F₁).card + (core ({x ∈ S | c < x}) F₂).card + 1 ≤ (core S F).card) →
+    IsMaximal S F → S.card ≤ (core S F).card + 1
+@IsMaximal.exists_belowCut : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {F : Finset (Finset α)}
+  [inst_1 : DecidableEq (Finset α)],
+  IsMaximal S F →
+    ∀ (c : α),
+      ∃ N,
+        IsMaximal ({x ∈ S | x ≤ c}) (belowCut S F c ∪ N) ∧
+          ∃ g, Set.InjOn g ↑N ∧ ∀ Y ∈ N, g Y ∈ F ∧ Crosses S c (g Y) ∧ Y ⊆ g Y
+@card_core_cut_le : ∀ {α : Type u_1} [inst : LinearOrder α] (S : Finset α) (F : Finset (Finset α)) (c : α)
+  (N₁ N₂ : Finset (Finset α)),
+  (core ({x ∈ S | x ≤ c}) (belowCut S F c ∪ N₁)).card + (core ({x ∈ S | c < x}) (aboveCut S F c ∪ N₂)).card +
+      (Finset.filter (Crosses S c) (core S F)).card ≤
+    (core S F).card + N₁.card + N₂.card
+@IsMaximal.exists_cut_of_unique : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {F : Finset (Finset α)}
+  {c : α},
+  IsMaximal S F →
+    c ∈ S →
+      (∃ d ∈ S, c < d) →
+        (∀ V ∈ F, ∀ W ∈ F, Crosses S c V → Crosses S c W → V = W) →
+          ∃ F₁ F₂,
+            IsMaximal ({x ∈ S | x ≤ c}) F₁ ∧
+              IsMaximal ({x ∈ S | c < x}) F₂ ∧
+                (core ({x ∈ S | x ≤ c}) F₁).card + (core ({x ∈ S | c < x}) F₂).card + 1 ≤ (core S F).card
+@IsMaximal.exists_aboveCut : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {F : Finset (Finset α)}
+  [inst_1 : DecidableEq (Finset α)],
+  IsMaximal S F →
+    ∀ (c : α),
+      ∃ N,
+        IsMaximal ({x ∈ S | c < x}) (aboveCut S F c ∪ N) ∧
+          ∃ g, Set.InjOn g ↑N ∧ ∀ Y ∈ N, g Y ∈ F ∧ Crosses S c (g Y) ∧ {x ∈ g Y | c < x} ⊆ Y
+@IsMaximal.card_le_of_common_cut : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {F : Finset (Finset α)}
+  {c : α}, IsMaximal S F → c ∈ S → (∃ d ∈ S, c < d) → (∀ G ∈ core S F, Crosses S c G) → S.card ≤ (core S F).card + 1
+def TwoChains.MeetsTwo.{u_1, u_2} : {α : Type u_1} →
+  [LinearOrder α] → {β : Type u_2} → Finset α → (α → β) → Finset α → Prop :=
+fun {α} [LinearOrder α] {β} S v G => ∃ g, Mex S G g ∧ ∃ u ∈ G, g < u ∧ v u ≠ v g
+@IsMaximal.exists_two_meetsTwo : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {F : Finset (Finset α)}
+  {β : Type u_2} {v : α → β},
+  IsMaximal S F →
+    ∀ {x y z : α},
+      x ∈ S →
+        y ∈ S → z ∈ S → v x ≠ v y → v x ≠ v z → v y ≠ v z → ∃ G ∈ F, ∃ H ∈ F, G ≠ H ∧ MeetsTwo S v G ∧ MeetsTwo S v H
+exit 0
+
+$ grep -cE "sorry|native_decide" ErdosResearch/TwoChainsCut.lean
+0
+
+$ python3 scripts/check-lean-sources.py; echo exit $?
+exit 0
+
+== Tests, scripts/diamond/two_chains_cut.py (python-sat) ==
+
+$ python3 scripts/diamond/two_chains_cut.py all 4
+all 4 {'NO GOOD CUT': 0, 'families': 16, 'completions checked': 48, 'COMPLETION NOT MAXIMAL': 0, 'neither q nor p - 1 is good': 0, 'q is not good': 0} good cuts at: {1: 16, 2: 16, 3: 16} max e: {0: 12, 1: 3, 2: 1}
+exit 0
+$ python3 scripts/diamond/two_chains_cut.py all 5
+all 5 {'NO GOOD CUT': 0, 'families': 265, 'completions checked': 1060, 'COMPLETION NOT MAXIMAL': 0, 'neither q nor p - 1 is good': 0, 'q is not good': 0} good cuts at: {1: 261, 2: 265, 3: 265, 4: 261} max e: {0: 65, 1: 54, 2: 91, 3: 48, 4: 5, 5: 2}
+exit 0
+$ python3 scripts/diamond/two_chains_cut.py special
+special C1 members 10 maximal procedure: [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1] least: [-1, -1, 0, 0, 0, 0, 0, 0, -1, -1]
+special C2 members 10 maximal procedure: [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1] least: [-1, -1, 0, 0, 0, 0, 0, 0, -1, -1]
+special A members 18 e(c): [-1, -1, 2, 3, 6, 7, 4, 5, 1, 0]
+special B members 16 e(c): [-1, -1, 1, 3, 4, 4, 3, 1, -1, -1] least: [-1, 0, 3, 3, 4, 4, 3, 3, 0, -1]
+special 7 points members 6 e(c): [-1, 0, 0, -1, -1, -1]
+special 7 points, dual members 6 e(c): [-1, -1, -1, 0, 0, -1]
+special 15 points members 14 e(c): [-1, -1, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, -1, -1]
+exit 0
+$ python3 scripts/diamond/two_chains_cut.py partitions 6
+partitions 6 {'bad': 0, 'partitions': 202}
+exit 0
+$ python3 scripts/diamond/two_chains_cut.py last 5 3 0 1
+last 5 3 all families (0: e >= 0) {'LEAST <= -2': 0, 'least e = 0': 265}
+exit 0
+$ python3 scripts/diamond/two_chains_cut.py last 6 3 0 1
+last 6 3 all families (0: e >= 0) {'LEAST <= -2': 0, 'least e = 0': 26616}
+exit 0
+$ python3 scripts/diamond/two_chains_cut.py last 6 2 0 1
+last 6 2 all families (0: e >= 0) {'LEAST <= -2': 0, 'least e = 0': 26592, 'least e = -1': 24}
+exit 0
+$ python3 scripts/diamond/two_chains_cut.py last 7 3 15 5
+last 7 3 {'LEAST <= -2': 0, 'starts': 104, 'steps': 52087}
+exit 0
+$ python3 scripts/diamond/two_chains_cut.py last 9 3 90 6
+last 9 3 {'LEAST <= -2': 0, 'starts': 111, 'steps': 85877, 'procedure <= -2': 14}
+exit 0
+$ python3 scripts/diamond/two_chains_cut.py last 11 3 240 7
+last 11 3 {'LEAST <= -2': 0, 'starts': 33, 'steps': 57062}
+
+Longer runs, same script ("all 6" and "descent" as they are now; the lines are copied from the log):
+$ python3 scripts/diamond/two_chains_cut.py all 6 ; descent 7 / 8 / 9
+all 6 {'NO GOOD CUT': 0, 'families': 26616, 'neither q nor p - 1 is good': 0, 'q is not good': 4, 'completions checked': 2875, 'COMPLETION NOT MAXIMAL': 0} good cuts at: {1: 26423, 2: 26592, 3: 26616, 4: 26592, 5: 26423} max e: {0: 422, 1: 752, 2: 2293, 3: 4797, 4: 5749, 5: 6234, 6: 3977, 7: 1664, 8: 434, 9: 228, 10: 33, 11: 28, 12: 4, 14: 1}
+descent 7 {'NO GOOD CUT': 0, 'starts': 593, 'steps': 378415} (max e, good cuts) at the end: {(0, 2): 75, (0, 3): 86, (0, 4): 133, (0, 5): 164, (0, 6): 135}
+descent 8 {'NO GOOD CUT': 0, 'starts': 321, 'steps': 223115} (max e, good cuts) at the end: {(0, 2): 19, (0, 3): 22, (0, 4): 28, (0, 5): 46, (0, 6): 69, (0, 7): 135, (1, 7): 2}
+descent 9 {'NO GOOD CUT': 0, 'starts': 66, 'steps': 55739} (max e, good cuts) at the end: {(0, 2): 2, (0, 3): 4, (0, 4): 3, (0, 5): 2, (0, 6): 7, (0, 7): 10, (0, 8): 37, (1, 8): 1}
+
+$ python3 scripts/diamond/two_chains_cut.py noloss 9 300 SEED top ; noloss 11 200 3 ends      (last line of each run)
+  These two ran before the script had the step with least completions. So "NO GOOD CUT" means here: none with the procedure.
+  The two families are C1 and C2 of "special" above, where the least completions give good cuts.
+noloss 9 top {'NO GOOD CUT': 0, 'families': 300, 'ends not good': 40} members: {8: 53, 9: 21, 10: 37, 11: 33, 12: 45, 13: 33, 14: 37, 15: 16, 16: 12, 17: 6, 18: 3, 19: 1, 20: 3} max e: {0: 57, 1: 24, 2: 43, 3: 37, 4: 44, 5: 39, 6: 28, 7: 14, 8: 5, 9: 4, 10: 2, 11: 2, 12: 1}
+   NO GOOD CUT 11 3 156 7 24568 569 1235910 123458911 123456781011 1245891011 12346891011 [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+   NO GOOD CUT 11 3 256 7 14568 569 123458910 1235911 123456781011 1245891011 12346891011 [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+noloss 11 ends {'NO GOOD CUT': 2, 'families': 200, 'ends not good': 142} members: {10: 2, 11: 40, 12: 20, 13: 52, 14: 30, 15: 33, 16: 1, 17: 22} max e: {-1: 2, 0: 16, 1: 36, 2: 35, 3: 55, 4: 25, 5: 24, 6: 7}
+
+== Scratch runs (not modes of the script, or an earlier form of a mode) ==
+
+Descent to make e(n - M) small, least completions whenever the procedure gives <= -2 (now mode "last"):
+e(n-3) 7 {'LEAST <= -2': 0, 'starts': 243, 'steps': 115334}
+e(n-3) 8 {'LEAST <= -2': 0, 'starts': 181, 'steps': 109556}
+e(n-3) 9 {'LEAST <= -2': 0, 'starts': 153, 'steps': 122115}
+e(n-3) 10 {'LEAST <= -2': 0, 'starts': 40, 'steps': 48277}
+e(n-2) 8 {'LEAST <= -2': 0, 'starts': 34, 'steps': 21086}
+e(n-2) 9 {'LEAST <= -2': 0, 'starts': 37, 'steps': 30044}
+
+Partition form, SAT, all maximal families; classes: number of partitions, then "bad" and seconds (now modes "partitions", "cuts"):
+n {k: partitions with k classes} seconds      (a violation would print a line "VIOLATION"; there was none)
+4 {2: 7, 3: 6, 4: 1} 0.0
+5 {2: 15, 3: 25, 4: 10, 5: 1} 0.1
+6 {2: 31, 3: 90, 4: 65, 5: 15, 6: 1} 1.5
+7 {2: 63, 3: 301, 4: 350, 5: 140, 6: 21, 7: 1} 28.2
+n 8 cuts 1 bad 0 0.2 s
+n 8 cuts 2 bad 0 0.9 s
+n 8 cuts 3 bad 0 3.0 s
+n 8 cuts 4 bad 0 7.0 s
+n 8 cuts 5 bad 0 13.6 s
+n 8 cuts 6 bad 0 11.5 s
+n 8 cuts 7 bad 0 2.5 s
+n 9 cuts 1 bad 0 0.2 s
+n 9 cuts 2 bad 0 1.6 s
+n 9 cuts 3 bad 0 5.2 s
+n 9 cuts 4 bad 0 22.4 s
+n 9 cuts 5 bad 0 73.2 s
+n 9 cuts 6 bad 0 130.5 s
+n 9 cuts 7 bad 0 126.6 s
+n 9 cuts 8 bad 0 60.6 s
+n 10 cuts 1 bad 0 0.8 s
+n 10 cuts 2 bad 0 8.4 s
+n 10 cuts 3 bad 0 37.8 s
+n 10 cuts 4 bad 0 315.7 s
+
+Section "A smaller goal" of the note, all families (scratch): nu+ = m - 1 - o for m = 2, 3, and the first step for two points:
+4 {'families': 16, 'o = 0': 9, 'p not in K2': 8, 'o = 1': 7, 'open case': 1}
+5 {'families': 265, 'o = 0': 206, 'p not in K2': 162, 'o = 1': 59, 'open case': 44}
+6 {'families': 26616, 'o = 0': 24265, 'p not in K2': 17507, 'o = 1': 2351, 'open case': 6758}
