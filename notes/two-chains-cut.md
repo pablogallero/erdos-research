@@ -1,7 +1,9 @@
 # `2C₂`: cut the ground set in two (session 270, 2026-12-27/28)
 
+**Session 271: the published bound is now improved without any conjecture**, by another method: `sat*(n, 2C₂) ≥ (50n + 14)/33`, in Lean. See `two-chains-bound.md` and continue there. "Three points" below (`5n/3 − O(1)`) would still be better.
+
 **Not proved: the cut conjecture below.** If it is true, `sat*(n, 2C₂) = 2n` for every `n`. Proved in Lean: that it is enough, the completion lemma behind it, two cases (one crossing member; all members cross), and the case `k = 3` of a weaker form.
-It is now the best open step: it is an induction with two smaller families, both halves are in Lean, and it holds on the families that killed the earlier conjectures.
+At the end of session 270 it was the best open step: it is an induction with two smaller families, both halves are in Lean, and it holds on the families that killed the earlier conjectures.
 
 ## Words
 
