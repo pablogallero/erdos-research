@@ -1,5 +1,7 @@
 # `2C₂`: a rank conjecture that gives `sat*(n, 2C₂) = 2n` (session 269, 2026-12-27)
 
+**Continue in `two-chains-cut.md` (session 270):** an induction that cuts the ground set in two, and a form of the conjectures below that is weaker than both ("Partition").
+
 **Not proved: the two conjectures below (rank, priority).** Proved: that each is enough, two cases of the first, and two lemmas on the members (Lean, except the easy "priority is enough"). It replaces the "gain" conjecture of `two-chains-induction.md` as the best open step:
 it is linear, it needs no "least completion", it holds on every family tested, and for most functions the reason is already visible.
 
