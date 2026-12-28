@@ -1,0 +1,139 @@
+Session 272, 2026-12-28. Lean leanprover/lean4:v4.35.0. Commands run on the working tree of this change.
+
+$ lake build ErdosResearchExtra        (only the end)
+Build completed successfully (9146 jobs).
+
+$ lake env lean AxSys.lean             (#print axioms, #check, #print)
+'TwoChains.IsMaximal.two_mul_le_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsSystem.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsSystem.erase_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsSystem.erase_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.card_lt_of_lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsSystem.erase_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoChains.IsSystem.erase : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {U D : Finset (Finset α)} {t : α},
+  TwoChains.IsSystem S U D →
+    (∀ X ⊆ S.erase t, ¬TwoChains.Low (S.erase t) X X → ∃ m ∈ S, m < t ∧ m ∉ X) →
+      (∀ W ∈ U, ¬TwoChains.Mex S W t) →
+        TwoChains.IsSystem (S.erase t) (TwoChains.eraseUp S U t) (TwoChains.eraseDn S D t)
+@TwoChains.IsSystem.erase_second : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {U D : Finset (Finset α)}
+  {t z : α},
+  TwoChains.IsSystem S U D →
+    (∀ s ∈ S, s ≤ t ∨ s = z) →
+      S.erase t ∉ U → TwoChains.IsSystem (S.erase t) (TwoChains.eraseUp S U t) (TwoChains.eraseDn S D t)
+@TwoChains.card_lt_of_lost : ∀ {α : Type u_1} [inst : LinearOrder α] {S E : Finset α} {U D : Finset (Finset α)} {t : α},
+  E ∈ U ∪ D → ¬TwoChains.Kept S U D t E → (TwoChains.eraseUp S U t ∪ TwoChains.eraseDn S D t).card < (U ∪ D).card
+@TwoChains.IsMaximal.two_mul_le_of_bound : ∀ {n : ℕ} {F : Finset (Finset ℕ)},
+  TwoChains.SystemBound n → TwoChains.IsMaximal (Finset.Icc 1 n) F → 2 * n ≤ F.card
+structure TwoChains.IsSystem.{u_1} {α : Type u_1} [LinearOrder α] (S : Finset α) (U D : Finset (Finset α)) : Prop
+number of parameters: 5
+fields:
+  TwoChains.IsSystem.up_sub : ∀ W ∈ U, W ⊆ S
+  TwoChains.IsSystem.up_gap : ∀ W ∈ U, ¬TwoChains.Low S W W
+  TwoChains.IsSystem.dn_sub : ∀ T ∈ D, T ⊆ S
+  TwoChains.IsSystem.dn_gap : ∀ T ∈ D, ¬TwoChains.Low S T T
+  TwoChains.IsSystem.low : ∀ T ∈ D, ∀ W ∈ U, T ⊂ W → TwoChains.Low S T W
+  TwoChains.IsSystem.cover : ∀ X ⊆ S,
+      ¬TwoChains.Low S X X → (∃ W ∈ U, X ⊆ W ∧ ¬TwoChains.Low S X W) ∨ ∃ T ∈ D, T ⊆ X ∧ ¬TwoChains.Low S T X
+constructor:
+  TwoChains.IsSystem.mk.{u_1} {α : Type u_1} [LinearOrder α] {S : Finset α} {U D : Finset (Finset α)}
+    (up_sub : ∀ W ∈ U, W ⊆ S) (up_gap : ∀ W ∈ U, ¬TwoChains.Low S W W) (dn_sub : ∀ T ∈ D, T ⊆ S)
+    (dn_gap : ∀ T ∈ D, ¬TwoChains.Low S T T) (low : ∀ T ∈ D, ∀ W ∈ U, T ⊂ W → TwoChains.Low S T W)
+    (cover :
+      ∀ X ⊆ S, ¬TwoChains.Low S X X → (∃ W ∈ U, X ⊆ W ∧ ¬TwoChains.Low S X W) ∨ ∃ T ∈ D, T ⊆ X ∧ ¬TwoChains.Low S T X) :
+    TwoChains.IsSystem S U D
+def TwoChains.SystemBound : ℕ → Prop :=
+fun n => ∀ (U D : Finset (Finset ℕ)), TwoChains.IsSystem (Finset.Icc 1 n) U D → n ≤ (U ∪ D).card + 1
+
+$ grep -c sorry ErdosResearch/TwoChainsSystem.lean
+0
+
+scripts/diamond/two_chains_system.py  (python-sat 1.9.dev27; the word of the solver, no certificates)
+least 4 a system with N - 2 sets: none (UNSAT)
+   0 s
+least 5 a system with N - 2 sets: none (UNSAT)
+   0 s
+least 6 a system with N - 2 sets: none (UNSAT)
+   0 s
+least 7 a system with N - 2 sets: none (UNSAT)
+   1 s
+least 8 a system with N - 2 sets: none (UNSAT)
+   12 s
+windows 5 4 windows up to duality, failures: []
+   0 s
+windows 6 6 windows up to duality, failures: []
+   0 s
+windows 7 9 windows up to duality, failures: []
+   1 s
+windows 8 12 windows up to duality, failures: []
+local 5 a system that satisfies the rules: none (UNSAT)
+   0 s
+local 6 a system that satisfies the rules: none (UNSAT)
+   0 s
+local 7 a system that satisfies the rules: none (UNSAT)
+   0 s
+local 8 a system that satisfies the rules: none (UNSAT)
+   0 s
+local 9 a system that satisfies the rules: none (UNSAT)
+   1 s
+exact 5 a system in which no valid removal loses a set: none (UNSAT)
+   0 s
+exact 6 a system in which no valid removal loses a set: none (UNSAT)
+   0 s
+exact 7 a system in which no valid removal loses a set: none (UNSAT)
+   0 s
+extremal 6 ratio 1 7 sets V, closed: 7 one test is enough: {'exchange': 2, 'V - y + (N - 1)': 2} not closed: []
+   0 s
+extremal 6 ratio 23 7 sets V, closed: 7 one test is enough: {'exchange': 2, 'V - y + (N - 1)': 2} not closed: []
+   0 s
+extremal 7 ratio 1 15 sets V, closed: 15 one test is enough: {'exchange': 8, 'V - y + (N - 1)': 6} not closed: []
+   0 s
+extremal 7 ratio 23 15 sets V, closed: 15 one test is enough: {'exchange': 8, 'V - y + (N - 1)': 6} not closed: []
+   0 s
+extremal 8 ratio 1 31 sets V, closed: 31 one test is enough: {'exchange': 18, 'V - y + (N - 1)': 14} not closed: []
+   0 s
+extremal 8 ratio 23 31 sets V, closed: 31 one test is enough: {'exchange': 18, 'V - y + (N - 1)': 14} not closed: []
+   0 s
+extremal 9 ratio 1 63 sets V, closed: 59 one test is enough: {'exchange': 32, 'V - y + (N - 1)': 30} not closed: ['146', '246', '1346', '2346']
+   0 s
+extremal 9 ratio 23 63 sets V, closed: 59 one test is enough: {'exchange': 32, 'V - y + (N - 1)': 30} not closed: ['146', '246', '1346', '2346']
+   0 s
+extremal 10 ratio 1 127 sets V, closed: 107 one test is enough: {'exchange': 50, 'V - y + (N - 1)': 62} not closed: ['146', '246', '1346', '2346', '147', '247', '1347', '2347', '157', '257', '1357', '2357', '1457', '2457', '13457', '23457', '1467', '2467', '13467', '23467']
+   1 s
+extremal 10 ratio 23 127 sets V, closed: 107 one test is enough: {'exchange': 50, 'V - y + (N - 1)': 62} not closed: ['146', '246', '1346', '2346', '147', '247', '1347', '2347', '157', '257', '1357', '2357', '1457', '2457', '13457', '23457', '1467', '2467', '13467', '23467']
+   2 s
+local 10 a system that satisfies the rules: 3/UD 4/UD 56/D 267/UD 68/D 123578/D 1234579/UD 123589/UD 1234610/U 1235710/UD 12345810/U 123456910/U 167910/UD 123478910/U 12578910/U
+local 11 a system that satisfies the rules: 34/D 135/UD 567/D 23568/UD 124568/U 1234689/D 5689/D 6789/D 12368910/U 368911/UD 12346781011/U 123456781011/UD 12346791011/U 123456791011/UD 1246891011/U 123457891011/UD
+count 5 a system with at most 3 sets that satisfies the rules: none (UNSAT)
+   0 s
+count 6 a system with at most 4 sets that satisfies the rules: none (UNSAT)
+   0 s
+count 7 a system with at most 5 sets that satisfies the rules: none (UNSAT)
+   0 s
+count 8 a system with at most 6 sets that satisfies the rules: none (UNSAT)
+   0 s
+count 9 a system with at most 7 sets that satisfies the rules: none (UNSAT)
+   2 s
+count 10 a system with at most 8 sets that satisfies the rules: none (UNSAT)
+   14 s
+count 10 a system with at most 9 sets that satisfies the rules: 4/D 135/UD 6/D 2357/UD 358/D 389/UD 12347810/UD 1234567910/U 12578910/U
+   2 s
+refine 10 at most 9 sets: none (UNSAT), 31 rounds
+   76 s
+refine 11 9 450     stopped after 600 s, no answer
+count 11 at most 9 sets: none (UNSAT)     run with a scratch script that has the same clauses as mode count; 5 s + 127 s
+
+Scratch run, not in the script: the rules plus the longer removals at the ends (only the X that contain [i] and miss
+j, ..., N; k points in all; at most k - 1 sets lost)
+9 windows up to k = 3 UNSAT build 1 solve 2
+10 windows up to k = 2 SAT 34/D 135/UD 45/D 56/D 12347/U 1257/U 2357/UD 12367/U 12467/U 23467/D 123468/D 568/D 78/D 123689/U 36810/UD 12346910/U 1247910/U 1267910/U 1234567910/U 1258910/U 123458910/U 12468910/U build 2 solve 2
+10 windows up to k = 3 SAT 3/UD 4/UD 156/D 12357/D 67/D 123468/UD 123589/UD 12345810/UD 1234567910/U 12368910/U 2568910/UD 123478910/U 12578910/UD build 2 solve 1
+10 windows up to k = 4 SAT 3/D 25/UD 12346/D 67/UD 12345689/U 1236810/UD 1234567910/UD 12468910/U 14568910/UD 1234578910/U build 1 solve 2
+10 windows up to k = 5 SAT 4/UD 235/UD 36/UD 1357/UD 358/D 1234789/UD 3810/UD 1234567910/U 125678910/UD build 2 solve 13
+11 windows up to k = 3 SAT 3/D 12346/D 12356/D 2456/UD 12367/D 467/D 12368/D 4568/D 123578/D 5678/D 12379/UD 5679/UD 123589/D 45789/UD 6789/UD 1235710/UD 123456910/U 123611/UD 12345711/U 1235911/UD 125671011/UD 1234581011/U 1234781011/U 1245781011/UD 126781011/UD 145691011/UD 1245791011/UD 126791011/UD 1234891011/U 1245891011/UD 1246891011/UD 1256891011/UD 1247891011/UD 1257891011/UD build 6 solve 7
+11 windows up to k = 4 SAT 4/D 1235/U 2356/UD 27/UD 123469/UD 3569/UD 79/UD 123456810/UD 12346811/UD 12345671011/U 1356781011/UD 12345891011/U 1236891011/UD 1256891011/UD build 7 solve 5
+11 windows up to k = 5 SAT 3/UD 12346/D 247/UD 57/UD 123568/UD 78/UD 123689/UD 12356910/UD 1234567911/UD 123456781011/U 1236791011/UD 146791011/UD 12345891011/U 12456891011/UD build 7 solve 27
+
+Separate brute-force check of the 9-set system on [10] quoted in the note (own definitions, no solver)
+N=10 system: (True, None) sets 9
+without 10: (True, None) sets 9
+  superfluous alone: [3, 8] left 8
