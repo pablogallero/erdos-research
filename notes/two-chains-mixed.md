@@ -135,3 +135,4 @@ A system is *irredundant* if no role can be dropped. A *double* is a set with bo
 2. A partial result already improves the constant: with `τ₁`, `τ₂` = number of trees with one and two edges, `4|𝒰 ∪ 𝒟| ≥ 3(N − 1 + ρ) − 2τ₁ − τ₂`; so `2τ₁ + τ₂ ≤ 3ρ` would give `|𝒢| ≥ 3(n − 1)/4`, `sat* ≥ (7n + 1)/4`.
 3. The rank conjecture for irredundant systems, if 1 fails: it is linear and has no failure either.
 4. If (Good set) is proved: Lean, with `TwoChainsMixed.lean` as the model (`Fam.exists_touch` and `Fam.cover` are the only facts about families that are needed).
+5. Session 274 (`two-chains-neutral.md`) tried a different route, linear algebra and unsatisfiable clauses. It leaves the systems of rank at most `N − 2`; read its table of refuted statements before trying a shortcut.

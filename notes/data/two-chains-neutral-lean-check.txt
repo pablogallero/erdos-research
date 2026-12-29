@@ -1,0 +1,82 @@
+Session 274, 2026-12-29. Lean leanprover/lean4:v4.35.0. Commands run on the working tree of this change.
+
+$ lake build ErdosResearchExtra        (only the end)
+Build completed successfully (9148 jobs).
+
+$ lake env lean AxNeutral.lean            (import ErdosResearch.TwoChainsNeutral; #print axioms, #check, #print)
+'TwoChains.IsSystem.exists_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsSystem.exists_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsSystem.le_card_of_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsSystem.exists_whole_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsSystem.ends_of_whole_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.card_vars_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IsSystem.exists_block : ∀ {n : ℕ} {U D : Finset (Finset ℕ)},
+  IsSystem (Finset.Icc 1 n) U D →
+    (U ∪ D).card + 2 ≤ n →
+      ∃ p q,
+        1 ≤ p ∧
+          q ≤ n ∧
+            p < q ∧
+              ∃ F ⊆ U ∪ D,
+                q ≤ F.card + p ∧
+                  ∀ G ∈ F, G ∈ U ∧ p ∈ G ∧ q ∈ G ∧ p < mn G ∧ mn G < q ∨ G ∈ D ∧ p ∉ G ∧ q ∉ G ∧ p < mx G ∧ mx G < q
+@IsSystem.exists_balanced : ∀ {n : ℕ} {U D : Finset (Finset ℕ)},
+  IsSystem (Finset.Icc 1 n) U D →
+    (U ∪ D).card + 2 ≤ n →
+      ∃ T B,
+        T ⊆ Finset.Icc 1 n ∧
+          B ⊆ Finset.Icc 1 n ∧
+            T.Nonempty ∧
+              B.Nonempty ∧
+                Disjoint T B ∧
+                  ∃ a,
+                    (∀ (G : Finset ℕ), 0 ≤ a G) ∧
+                      (∀ (G : Finset ℕ), a G ≠ 0 → G ∈ U ∪ D ∧ (T ⊆ G ∧ B ⊆ G ∨ Disjoint T G ∧ Disjoint B G)) ∧
+                        ∃ c, 0 < c ∧ ∀ x ∈ Finset.Icc 1 n, ∑ G ∈ U ∪ D with x ∈ G, a G = c
+@IsSystem.le_card_of_finrank : ∀ {n : ℕ} {U D : Finset (Finset ℕ)},
+  IsSystem (Finset.Icc 1 n) U D →
+    n ≤ Module.finrank ℝ ↥(Submodule.span ℝ (insert (ind (Finset.Icc 1 n)) ↑(Finset.image ind (U ∪ D)))) + 1 →
+      n ≤ (U ∪ D).card + 1
+@IsSystem.exists_whole_block : ∀ {n : ℕ} {U D : Finset (Finset ℕ)},
+  IsSystem (Finset.Icc 1 n) U D →
+    (U ∪ D).card + 2 ≤ n →
+      ∃ S ⊆ Finset.Icc 1 n, S.Nonempty ∧ ∀ Y ⊆ Finset.Icc 1 n, (∃ W ∈ U, S ⊆ W ∧ Y ⊆ W) ∨ ∃ E ∈ D, Disjoint S E ∧ E ⊆ Y
+@IsSystem.ends_of_whole_block : ∀ {n : ℕ} {U D : Finset (Finset ℕ)},
+  IsSystem (Finset.Icc 1 n) U D →
+    ∀ {S G : Finset ℕ},
+      (∀ Y ⊆ Finset.Icc 1 n, (∃ W ∈ U, S ⊆ W ∧ Y ⊆ W) ∨ ∃ E ∈ D, Disjoint S E ∧ E ⊆ Y) →
+        G ∈ U →
+          G ∈ D →
+            (∃ W ∈ U, S ⊆ W ∧ G ⊆ W ∧ (G = W ∨ mx G < mn W)) ∨ ∃ E ∈ D, Disjoint S E ∧ E ⊆ G ∧ (E = G ∨ mx E < mn G)
+@card_vars_lt : ∀ {ι : Type u_1} {β : Type u_2} [DecidableEq ι] [inst : DecidableEq β] (F : Finset ι) (V : ι → Finset β)
+  (s : ι → β → Prop),
+  (∀ (Y : Finset β), ∃ i ∈ F, ¬Sat V s Y i) → (∀ G ⊂ F, ∃ Y, ∀ i ∈ G, Sat V s Y i) → (F.biUnion V).card < F.card
+structure TwoChains.IsSystem.{u_1} {α : Type u_1} [LinearOrder α] (S : Finset α) (U D : Finset (Finset α)) : Prop
+number of parameters: 5
+fields:
+  TwoChains.IsSystem.up_sub : ∀ W ∈ U, W ⊆ S
+  TwoChains.IsSystem.up_gap : ∀ W ∈ U, ¬Low S W W
+  TwoChains.IsSystem.dn_sub : ∀ T ∈ D, T ⊆ S
+  TwoChains.IsSystem.dn_gap : ∀ T ∈ D, ¬Low S T T
+  TwoChains.IsSystem.low : ∀ T ∈ D, ∀ W ∈ U, T ⊂ W → Low S T W
+  TwoChains.IsSystem.cover : ∀ X ⊆ S, ¬Low S X X → (∃ W ∈ U, X ⊆ W ∧ ¬Low S X W) ∨ ∃ T ∈ D, T ⊆ X ∧ ¬Low S T X
+constructor:
+  TwoChains.IsSystem.mk.{u_1} {α : Type u_1} [LinearOrder α] {S : Finset α} {U D : Finset (Finset α)}
+    (up_sub : ∀ W ∈ U, W ⊆ S) (up_gap : ∀ W ∈ U, ¬Low S W W) (dn_sub : ∀ T ∈ D, T ⊆ S) (dn_gap : ∀ T ∈ D, ¬Low S T T)
+    (low : ∀ T ∈ D, ∀ W ∈ U, T ⊂ W → Low S T W)
+    (cover : ∀ X ⊆ S, ¬Low S X X → (∃ W ∈ U, X ⊆ W ∧ ¬Low S X W) ∨ ∃ T ∈ D, T ⊆ X ∧ ¬Low S T X) : IsSystem S U D
+'TwoChains.IsSystem.card_add_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IsSystem.card_add_card_le : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {U D F : Finset (Finset α)}
+  {p q : α} [inst_1 : DecidableEq (Finset α)],
+  IsSystem S U D →
+    p ∈ S →
+      q ∈ S →
+        p < q →
+          (∀ (U' D' : Finset (Finset α)),
+              IsSystem ({x ∈ S | x ≤ p}) U' D' → {x ∈ S | x ≤ p}.card ≤ (U' ∪ D').card + 1) →
+            (∀ (U' D' : Finset (Finset α)),
+                IsSystem ({x ∈ S | q ≤ x}) U' D' → {x ∈ S | q ≤ x}.card ≤ (U' ∪ D').card + 1) →
+              (∀ G ∈ F, (G ∈ U ∧ ∀ s ∈ S, s ≤ p ∨ q ≤ s → s ∈ G) ∨ G ∈ D ∧ ∀ s ∈ G, p < s ∧ s < q) →
+                (∀ Y ⊆ S,
+                    (∃ W ∈ U, (∀ s ∈ S, s ≤ p ∨ q ≤ s → s ∈ W) ∧ Y ⊆ W) ∨ ∃ E ∈ D, (∀ s ∈ E, p < s ∧ s < q) ∧ E ⊆ Y) →
+                  {x ∈ S | x ≤ p}.card + {x ∈ S | q ≤ x}.card + F.card ≤ (U ∪ D).card + 2
