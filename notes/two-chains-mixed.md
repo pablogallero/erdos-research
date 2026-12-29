@@ -136,3 +136,4 @@ A system is *irredundant* if no role can be dropped. A *double* is a set with bo
 3. The rank conjecture for irredundant systems, if 1 fails: it is linear and has no failure either.
 4. If (Good set) is proved: Lean, with `TwoChainsMixed.lean` as the model (`Fam.exists_touch` and `Fam.cover` are the only facts about families that are needed).
 5. Session 274 (`two-chains-neutral.md`) tried a different route, linear algebra and unsatisfiable clauses. It leaves the systems of rank at most `N − 2`; read its table of refuted statements before trying a shortcut.
+6. Session 275 (`two-chains-split.md`): the graph `{mex G, max G}` on `[N]` and the split at a point `z`. `K ≤ ρ` cannot come from a matching of the lonely sets with their points `p, q` (false for `n = 13`).

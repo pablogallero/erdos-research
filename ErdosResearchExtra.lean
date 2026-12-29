@@ -94,6 +94,8 @@ public import ErdosResearch.TwoChainsBound
 public import ErdosResearch.TwoChainsMixed
 public import ErdosResearch.TwoChainsSystem
 public import ErdosResearch.TwoChainsNeutral
+public import ErdosResearch.TwoChainsPush
+public import ErdosResearch.TwoChainsSplit
 public import ErdosResearch.DiamondInteriorTree
 public import ErdosResearch.DiamondInteriorHalf
 public import ErdosResearch.DiamondInteriorChain
