@@ -76,6 +76,7 @@ Mode `exact` lets every point be taken out, with the validity checked set by set
 
 ## Next steps
 
+0. **Session 275 (`two-chains-split.md`, "Taking out any point"):** a point inside can be taken out without the condition `h1`, if the points below `t` are added to the `D ∋ t` (`IsSystem.erase_push`). With it no example is left in which the induction stops. Start there.
 1. A proof that uses the rules **and** the number of sets `N − 2`: for `N ≤ 12` nothing else is needed. `count 12 10` is UNSAT (session 274). If mode `count` finds a system for a larger `N` (`COUNT = N − 2`), then (R) for several members together: `J ∖ q` is superfluous when every `X ⊆ J ∖ q` with `max X > mex(J ∖ q)` is blocked by some other member (mode `refine`).
 2. A weaker goal by the same induction: `|𝒰 ∪ 𝒟| ≥ c(N − 1)` with `c > 17/33` would beat the bound we have. For `c ≤ 2/3` a smallest counterexample loses at most one member with **three** points, so the rules are stronger (mode `extremal N 23`; the two test sets fail for the same `V` as above).
 3. More relations: for `d ≥ 2` find `d` independent ones. If `S` is one class of twins `c₁ < … < c_r`, each window `(cᵢ, cᵢ₊₁)` has its own members and its own relation, which is the right number; for overlapping supports nothing is known.

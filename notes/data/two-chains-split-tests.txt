@@ -1,0 +1,131 @@
+Session 275, 2026-12-29. scripts/diamond/two_chains_split.py (python-sat, CaDiCaL 1.5.3). See the docstring for the modes. "UNSAT" is the word of the solver, no certificates.
+
+$ two_chains_split.py border 7
+border 3 system with n - 2 sets: none (UNSAT)
+border 4 system with n - 2 sets: none (UNSAT)
+border 5 system with n - 2 sets: none (UNSAT)
+border 6 system with n - 2 sets: none (UNSAT)
+border 7 system with n - 2 sets: none (UNSAT)
+$ two_chains_split.py short 6
+short 3 least L that excludes n - 2 sets: 1 | for L - 1: -
+short 4 least L that excludes n - 2 sets: 2 | for L - 1: 3/d 24/ud
+short 5 least L that excludes n - 2 sets: 3 | for L - 1: 3/d 4/d 25/ud
+short 6 least L that excludes n - 2 sets: 4 | for L - 1: 3/d 4/d 5/d 26/ud
+$ two_chains_split.py twotrees 8
+twotrees 4 with (1) 7 splits, families found: 0 [] 0.0 s
+twotrees 5 with (1) 15 splits, families found: 0 [] 0.0 s
+twotrees 6 with (1) 31 splits, families found: 0 [] 0.1 s
+twotrees 7 with (1) 63 splits, families found: 0 [] 0.4 s
+twotrees 8 with (1) 127 splits, families found: 0 [] 4.9 s
+twotrees 4 without (1) 7 splits, families found: 0 [] 0.0 s
+twotrees 5 without (1) 15 splits, families found: 0 [] 0.0 s
+twotrees 6 without (1) 31 splits, families found: 4 ['12346: 23 4 136 12356'] 0.0 s
+twotrees 7 without (1) 63 splits, families found: 15 ['12347: 23 4 12346 137 123567'] 0.3 s
+$ two_chains_split.py component 6
+component 4 family with at most n - 2 members: none (UNSAT) 0.0 s
+component 5 family with at most n - 2 members: none (UNSAT) 0.0 s
+component 6 family with at most n - 2 members: none (UNSAT) 0.2 s
+$ two_chains_split.py split 8 1000
+split 3 best z against n - 1: {0: 3} smallest exception: -
+split 4 best z against n - 1: {0: 16} smallest exception: -
+split 5 best z against n - 1: {0: 257, -1: 8} smallest exception: 2 3 4 125
+split 6 best z against n - 1: {0: 26076, -1: 540} smallest exception: 2 3 4 5 126
+split 7 best z against n - 1: {0: 982, -1: 18} smallest exception: 2 3 4 5 6 127
+split 8 best z against n - 1: {0: 984, -1: 16} smallest exception: 2 3 4 5 6 7 128
+$ two_chains_split.py unmixed 8
+unmixed 5 least size 5 14 234 25 135 45 | no z gives all points: none (UNSAT)
+unmixed 6 least size 6 14 234 25 135 45 6 | no z gives all points: none (UNSAT)
+unmixed 7 least size 7 14 234 25 135 45 6 7 | no z gives all points: none (UNSAT)
+unmixed 8 least size 8 14 234 25 135 45 6 7 8 | no z gives all points: 125 13457 123467 234567 238 258 268 134568 12478 3478 135678 145678
+$ two_chains_split.py lonely 8
+lonely 5 with p not mixed: 0 [] | two with the same p: 0 []
+lonely 6 with p not mixed: 0 [] | two with the same p: 0 []
+lonely 7 with p not mixed: 0 [] | two with the same p: 3 [((2, 5), (3, 4), 3, '2 4 125 1356 123457 123467 567')]
+lonely 8 with p not mixed: 4 [((2, 5), 4, '2 125 13456 123457 123467 567 38 1248 58 68 1278 478')] | two with the same p: 18 [((2, 5), (3, 4), 3, '2 4 125 1356 123467 567 1234568 1234578 678')]
+$ two_chains_split.py clash 11
+clash 6 positions 1 found 0 [] 0.0 s
+clash 7 positions 8 found 0 [] 0.0 s
+clash 8 positions 36 found 0 [] 0.0 s
+clash 9 positions 120 found 0 [] 0.1 s
+clash 10 positions 330 found 0 [] 0.4 s
+clash 11 positions 792 found 0 [] 3.5 s
+$ two_chains_split.py homology 5 600
+homology 4 {'all, 1 members, rank 0': 194, 'all, 2 members, rank 0': 192, 'near, 1 members, rank 0': 194, 'near, 2 members, rank 0': 184, 'near, 2 members, rank 1': 8} first with rank > 0: {('near', 2): '34 13'}
+homology 5 {'all, 1 members, rank 0': 143, 'all, 2 members, rank 0': 175, 'all, 3 members, rank 0': 130, 'near, 1 members, rank 0': 143, 'near, 2 members, rank 0': 175, 'near, 3 members, rank 0': 121, 'near, 3 members, rank 1': 9} first with rank > 0: {('near', 3): '14 45 34'}
+$ two_chains_split.py neverend 9
+neverend 5 x = 3 | at most n - 2 members: none (UNSAT) | can be missing: [] | at most x - 2 low members: none (UNSAT) 0.0 s
+neverend 6 x = 3 | at most n - 2 members: none (UNSAT) | can be missing: [5] | at most x - 2 low members: none (UNSAT) 0.0 s
+neverend 6 x = 4 | at most n - 2 members: none (UNSAT) | can be missing: [1] | at most x - 2 low members: none (UNSAT) 0.0 s
+neverend 7 x = 3 | at most n - 2 members: none (UNSAT) | can be missing: [5, 6] | at most x - 2 low members: none (UNSAT) 0.1 s
+neverend 7 x = 4 | at most n - 2 members: none (UNSAT) | can be missing: [1, 6] | at most x - 2 low members: none (UNSAT) 0.1 s
+neverend 7 x = 5 | at most n - 2 members: none (UNSAT) | can be missing: [1, 2] | at most x - 2 low members: none (UNSAT) 0.1 s
+neverend 8 x = 3 | at most n - 2 members: none (UNSAT) | can be missing: [5, 6, 7] | at most x - 2 low members: none (UNSAT) 0.7 s
+neverend 8 x = 4 | at most n - 2 members: none (UNSAT) | can be missing: [1, 6, 7] | at most x - 2 low members: none (UNSAT) 0.7 s
+neverend 8 x = 5 | at most n - 2 members: none (UNSAT) | can be missing: [1, 2, 7] | at most x - 2 low members: none (UNSAT) 0.8 s
+neverend 8 x = 6 | at most n - 2 members: none (UNSAT) | can be missing: [1, 2, 3] | at most x - 2 low members: least size 9, e.g. 15 57 123467 1238 1248 1348 168 234568 78 0.8 s
+neverend 9 x = 3 | at most n - 2 members: none (UNSAT) | can be missing: [5, 6, 7, 8] | at most x - 2 low members: none (UNSAT) 4.3 s
+neverend 9 x = 4 | at most n - 2 members: none (UNSAT) | can be missing: [1, 6, 7, 8] | at most x - 2 low members: none (UNSAT) 6.2 s
+neverend 9 x = 5 | at most n - 2 members: none (UNSAT) | can be missing: [1, 2, 7, 8] | at most x - 2 low members: none (UNSAT) 7.3 s
+neverend 9 x = 6 | at most n - 2 members: none (UNSAT) | can be missing: [1, 2, 3, 8] | at most x - 2 low members: least size 10, e.g. 15 1237 1247 1347 167 234567 58 123468 78 9 10.1 s
+neverend 9 x = 7 | at most n - 2 members: none (UNSAT) | can be missing: [1, 2, 3, 4] | at most x - 2 low members: least size 10, e.g. 145 46 1248 1348 23458 478 1235678 69 1234579 89 14.1 s
+
+---- longer runs and scratch runs of the same session (same solver, same encodings; not modes of the script unless a mode is named) ----
+
+twotrees, N = 9 (mode twotrees): 255 splits, families found: 0, 53 s
+component, N = 7 (mode component): family with at most 5 members: none (UNSAT), 11.1 s
+clash, n = 12 (mode clash): 1716 positions, found 0, 20.2 s
+clash, n = 13 (mode clash): stopped after 2379 positions, found 3, 82 s. First one: lonely members with (mex, max) = (6, 10) and (2, 6);
+   2 35 126 56 13467 678 459 69 379 579 389 589 789 123457811 1234567812 12345671012 12345681012 3781012 45781012 371112 671112 4581112 681112 12457101112 12348101112 12478101112 12578101112 12349101112 1259101112 12489101112 8913 123456781013 391013 591013 1234567101113 1234568101113 123478101113 124578101113 371213 571213 671213 381213 681213 12458101213 12478101213 8111213 12349111213 1259111213 12345610111213 1247910111213
+   (digits run together as in the output: 10, 11, 12, 13 are single points)
+more lonely members than mixed points: none (UNSAT) for n = 5, ..., 10; 30.4 s for n = 10
+two_chains_system.py mixed 8 7: "at most 7 sets, more doubles than mixed vertices: none (UNSAT)", 209 s
+x never a mex nor a max: x = 2 impossible (n = 4, ..., 8; after that proved, Lean `IsSystem.singleton_notMem_of_not_end`); least sizes: n = 5: 5; n = 6: 6; n = 7: 7; n = 8, x = 3: 7, x = 4: 8
+   {x - 1} is a member: none of any size for n = 6, ..., 9 and all x (after that proved, the same theorem)
+   the traces G - {x} satisfy (1): least sizes n = 5: 5; n = 6: 6; n = 7: 7, 7 (x = 3, 4); n = 8: 7, 8; n = 9: 8, 8, 9 (x = 3, 4, 5)
+a point not given at z, no gap at z: 0 of 83 cases (after that proved, Lean `IsSystem.gapUnsat_or`)
+component, N = 8 (mode component): no answer in 40 minutes
+twotrees, N = 10, one split of each symmetry class (scratch version of the mode): 271 splits, families found: 0, 2284.6 s
+
+---- scripts/diamond/two_chains_push.py, the step that takes out a point; systems from the solver can have superfluous roles ----
+
+$ two_chains_push.py families 10 300
+families 4 16 systems; sizes minus (N - 1): {0: 12, 1: 3, 2: 1} | least change: {-3: 1, -2: 3, -1: 12} | with drop: {-3: 1, -2: 3, -1: 12} | (S) fails: never 0.0 s
+families 5 265 systems; sizes minus (N - 1): {0: 65, 1: 54, 2: 91, 3: 48, 4: 5, 5: 2} | least change: {-4: 6, -3: 78, -2: 114, -1: 67} | with drop: {-6: 2, -5: 4, -4: 37, -3: 102, -2: 55, -1: 65} | (S) fails: never 0.3 s
+families 6 300 systems; sizes minus (N - 1): {0: 13, 1: 22, 2: 45, 3: 49, 4: 47, 5: 35, 6: 35, 7: 22, 8: 15, 9: 10, 10: 1, 11: 6} | least change: {-7: 2, -6: 8, -5: 30, -4: 65, -3: 104, -2: 75, -1: 16} | with drop: {-10: 3, -9: 5, -8: 11, -7: 35, -6: 35, -5: 47, -4: 62, -3: 53, -2: 35, -1: 14} | (S) fails: never 0.5 s
+families 7 300 systems; sizes minus (N - 1): {0: 16, 1: 9, 2: 14, 3: 21, 4: 27, 5: 18, 6: 24, 7: 20, 8: 34, 9: 27, 10: 26, 11: 23, 12: 18, 13: 11, 14: 5, 15: 2, 16: 2, 17: 1, 18: 2} | least change: {-8: 2, -7: 16, -6: 33, -5: 62, -4: 70, -3: 56, -2: 45, -1: 16} | with drop: {-13: 3, -12: 3, -11: 7, -10: 16, -9: 35, -8: 34, -7: 43, -6: 36, -5: 39, -4: 28, -3: 21, -2: 19, -1: 16} | (S) fails: never 1.1 s
+families 8 300 systems; sizes minus (N - 1): {0: 10, 1: 2, 3: 4, 4: 11, 5: 14, 6: 13, 7: 17, 8: 17, 9: 19, 10: 17, 11: 17, 12: 15, 13: 29, 14: 18, 15: 12, 16: 13, 17: 11, 18: 13, 19: 12, 20: 11, 21: 6, 22: 9, 23: 1, 24: 5, 25: 2, 26: 2} | least change: {-11: 1, -10: 9, -9: 16, -8: 30, -7: 30, -6: 45, -5: 59, -4: 55, -3: 32, -2: 12, -1: 11} | with drop: {-20: 1, -19: 1, -18: 3, -17: 5, -16: 10, -15: 15, -14: 21, -13: 24, -12: 20, -11: 18, -10: 32, -9: 31, -8: 24, -7: 22, -6: 25, -5: 15, -4: 15, -3: 6, -2: 1, -1: 11} | (S) fails: never 3.0 s
+families 9 300 systems; sizes minus (N - 1): {0: 10, 2: 1, 3: 1, 4: 3, 5: 2, 6: 9, 7: 9, 8: 5, 9: 9, 10: 8, 11: 8, 12: 9, 13: 10, 14: 7, 15: 13, 16: 10, 17: 10, 18: 4, 19: 10, 20: 8, 21: 8, 22: 11, 23: 6, 24: 4, 25: 9, 26: 8, 27: 9, 28: 14, 29: 8, 30: 6, 31: 8, 32: 5, 33: 6, 34: 3, 35: 6, 36: 5, 37: 8, 38: 4, 39: 8, 40: 2, 41: 1, 42: 3, 43: 2, 44: 1, 46: 4, 47: 3, 51: 1, 52: 1} | least change: {-21: 1, -17: 2, -16: 2, -15: 7, -14: 7, -13: 12, -12: 22, -11: 24, -10: 15, -9: 33, -8: 27, -7: 23, -6: 34, -5: 36, -4: 21, -3: 20, -2: 4, -1: 10} | with drop: {-32: 1, -30: 1, -29: 4, -27: 7, -26: 7, -25: 5, -24: 8, -23: 8, -22: 15, -21: 9, -20: 12, -19: 17, -18: 17, -17: 11, -16: 15, -15: 20, -14: 14, -13: 12, -12: 16, -11: 15, -10: 15, -9: 10, -8: 10, -7: 15, -6: 5, -5: 7, -4: 12, -3: 2, -1: 10} | (S) fails: never 9.8 s
+families 10 300 systems; sizes minus (N - 1): {0: 11, 8: 1, 9: 1, 10: 2, 11: 4, 12: 2, 13: 1, 14: 7, 15: 4, 16: 5, 17: 6, 18: 9, 19: 8, 20: 4, 21: 4, 22: 8, 23: 9, 24: 11, 25: 5, 26: 11, 27: 9, 28: 11, 29: 7, 30: 6, 31: 12, 32: 2, 33: 8, 34: 10, 35: 10, 36: 3, 37: 4, 38: 4, 39: 8, 40: 8, 41: 7, 42: 7, 43: 4, 44: 7, 45: 4, 46: 2, 47: 4, 48: 4, 49: 5, 50: 6, 51: 7, 52: 1, 55: 2, 56: 2, 57: 1, 58: 2, 59: 1, 61: 1, 62: 2, 63: 1, 67: 2, 68: 3, 69: 2, 70: 3, 71: 1, 76: 1, 78: 2, 81: 1} | least change: {-24: 1, -23: 4, -22: 1, -21: 8, -20: 11, -19: 4, -18: 4, -17: 10, -16: 7, -15: 16, -14: 20, -13: 25, -12: 23, -11: 22, -10: 21, -9: 22, -8: 23, -7: 29, -6: 13, -5: 16, -4: 7, -3: 2, -1: 11} | with drop: {-56: 1, -54: 1, -53: 1, -52: 1, -51: 2, -49: 1, -48: 1, -47: 2, -46: 1, -45: 1, -44: 3, -43: 1, -42: 2, -40: 1, -39: 5, -38: 1, -37: 6, -36: 3, -35: 6, -34: 8, -33: 5, -32: 7, -31: 9, -30: 5, -29: 7, -28: 8, -27: 11, -26: 11, -25: 7, -24: 6, -23: 13, -22: 13, -21: 9, -20: 15, -19: 13, -18: 9, -17: 10, -16: 12, -15: 15, -14: 12, -13: 10, -12: 4, -11: 12, -10: 3, -9: 6, -8: 4, -7: 2, -6: 2, -5: 1, -1: 11} | (S) fails: never 26.3 s
+$ two_chains_push.py tight 7 10
+tight 7 4381 systems; sizes minus (N - 1): {0: 4381} | least change: {-1: 4381} | with drop: {-1: 4381} | (S) fails: never 10.0 s
+$ two_chains_push.py tight 8 15
+tight 8 1242 systems; sizes minus (N - 1): {0: 1242} | least change: {-1: 1242} | with drop: {-1: 1242} | (S) fails: never 15.0 s
+$ two_chains_push.py hard 10 40
+all found: hard 10 92 systems; sizes minus (N - 1): {0: 92} | least change: {-1: 92} | with drop: {-1: 92} | (S) fails: never 11.2 s
+$ two_chains_push.py points 8 10 tight
+points tight 8
+    no T with max t, no W with mex t - 1, no cut, loss: 198
+    no T with max t, some W with mex t - 1, cut, no loss: 256
+    no T with max t, some W with mex t - 1, no cut, loss: 834
+    no T with max t, some W with mex t - 1, no cut, no loss: 1698
+    some T with max t, no W with mex t - 1, cut, no loss: 28
+    some T with max t, no W with mex t - 1, no cut, loss: 4583
+    some T with max t, no W with mex t - 1, no cut, no loss: 866
+    some T with max t, some W with mex t - 1, cut, no loss: 17
+    some T with max t, some W with mex t - 1, no cut, loss: 1081
+    some T with max t, some W with mex t - 1, no cut, no loss: 104
+$ two_chains_push.py points 10 40 hard
+all found: points hard 10
+    no T with max t, some W with mex t - 1, cut, no loss: 67
+    no T with max t, some W with mex t - 1, no cut, no loss: 67
+    some T with max t, no W with mex t - 1, cut, no loss: 35
+    some T with max t, no W with mex t - 1, no cut, loss: 32
+    some T with max t, no W with mex t - 1, no cut, no loss: 290
+    some T with max t, some W with mex t - 1, cut, no loss: 20
+    some T with max t, some W with mex t - 1, no cut, loss: 223
+    some T with max t, some W with mex t - 1, no cut, no loss: 69
+$ two_chains_push.py hard 11 330
+hard 11 270 systems; sizes minus (N - 1): {0: 270} | least change: {-1: 269, 0: 1} | with drop: {-1: 270} | (S) fails: [(-1, 'both 4 2367 39 123456810 12346811 12345781011 1356781011 12567891011 | only U 12345671011 1235681011 | only D ')] 334.7 s
+the system of the last line, made irredundant in 40 random orders (always the same result; steps with a loss: (change, with drop, members cut)):
+10 sets, roles 18
+irredundant: roles 13 sets 10 | least change by counting -1 | with drop -1 {('U', 9): (-1, -1, 0), ('D', 8): (-1, -1, 0), ('D', 6): (-1, -1, 0), ('D', 3): (-1, -1, 0), ('D', 2): (-1, -1, 0)}

@@ -1,0 +1,91 @@
+Session 275, 2026-12-29. Lean leanprover/lean4:v4.35.0. Commands run on the working tree of this change.
+
+$ lake build ErdosResearchExtra        (only the end)
+✔ [9142/9150] Built ErdosResearch.TwoChainsPush (3.5s)
+✔ [9149/9150] Built ErdosResearchExtra (7.9s)
+Build completed successfully (9150 jobs).
+
+$ lake env lean AxSplit.lean            (import ErdosResearch.TwoChainsSplit, ErdosResearch.TwoChainsPush; #print axioms, #check, #print)
+'TwoChains.IsSystem.eqvGen_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.not_blocks_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.le_card_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsSystem.gapUnsat_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsSystem.exists_gapUnsat_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsSystem.le_card_of_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsMaximal.two_mul_le_of_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoChains.IsSystem.eqvGen_one : ∀ {n : ℕ} {U D : Finset (Finset ℕ)},
+  TwoChains.IsSystem (Finset.Icc 1 n) U D →
+    1 ≤ n → Relation.EqvGen (fun x y => ∃ G ∈ U ∪ D, TwoChains.mn G = x ∧ TwoChains.mx G = y) 1 n
+@TwoChains.not_blocks_both : ∀ {z : ℕ} {G X Y : Finset ℕ},
+  1 ≤ z →
+    TwoChains.mn G < TwoChains.mx G →
+      TwoChains.mx X = z →
+        TwoChains.mn Y = z →
+          X ⊆ G ∧ TwoChains.mn G < TwoChains.mx X ∨ G ⊆ X ∧ TwoChains.mn X < TwoChains.mx G →
+            ¬(Y ⊆ G ∧ TwoChains.mn G < TwoChains.mx Y ∨ G ⊆ Y ∧ TwoChains.mn Y < TwoChains.mx G)
+@TwoChains.le_card_of_split : ∀ {n z : ℕ} {U D : Finset (Finset ℕ)},
+  (∀ W ∈ U, TwoChains.mn W < TwoChains.mx W) →
+    (∀ T ∈ D, TwoChains.mn T < TwoChains.mx T) →
+      1 ≤ z →
+        (∀ (v : ℕ),
+            1 ≤ v →
+              v < z → v < n → (∃ W ∈ U, TwoChains.mn W = v ∧ z ∈ W) ∨ v + 1 < z ∧ ∃ T ∈ D, TwoChains.mx T = v + 1) →
+          (∀ (v : ℕ), z ≤ v → v < n → (∃ T ∈ D, TwoChains.mx T = v + 1 ∧ z ∉ T) ∨ z < v ∧ ∃ W ∈ U, TwoChains.mn W = v) →
+            n ≤ (U ∪ D).card + 1
+@TwoChains.IsSystem.gapUnsat_or : ∀ {n : ℕ} {U D : Finset (Finset ℕ)} {p q : ℕ},
+  TwoChains.IsSystem (Finset.Icc 1 n) U D →
+    1 ≤ p →
+      p < q →
+        q ≤ n → TwoChains.GapUnsat U D p q ∨ (∃ W ∈ U, TwoChains.mn W = p ∧ q ∈ W) ∨ ∃ T ∈ D, TwoChains.mx T = q ∧ p ∉ T
+@TwoChains.IsSystem.exists_gapUnsat_of_card : ∀ {n z : ℕ} {U D : Finset (Finset ℕ)},
+  TwoChains.IsSystem (Finset.Icc 1 n) U D →
+    (U ∪ D).card + 2 ≤ n →
+      1 ≤ z →
+        z ≤ n →
+          (∀ W ∈ U, TwoChains.mn W ≠ z) →
+            (∀ T ∈ D, TwoChains.mx T ≠ z) →
+              (∃ p, 1 ≤ p ∧ p < z ∧ TwoChains.GapUnsat U D p z) ∨ ∃ q, z < q ∧ q ≤ n ∧ TwoChains.GapUnsat U D z q
+@TwoChains.IsSystem.le_card_of_separated : ∀ {n z : ℕ} {U D : Finset (Finset ℕ)},
+  TwoChains.IsSystem (Finset.Icc 1 n) U D →
+    1 ≤ z → z ≤ n → (∀ W ∈ U, TwoChains.mn W < z) → (∀ T ∈ D, z < TwoChains.mx T) → n ≤ (U ∪ D).card + 1
+@TwoChains.IsMaximal.two_mul_le_of_separated : ∀ {n z : ℕ} {F : Finset (Finset ℕ)},
+  TwoChains.IsMaximal (Finset.Icc 1 n) F →
+    1 ≤ z → z ≤ n → (∀ G ∈ TwoChains.core (Finset.Icc 1 n) F, TwoChains.mn G < z ∧ z < TwoChains.mx G) → 2 * n ≤ F.card
+def TwoChains.GapUnsat : Finset (Finset ℕ) → Finset (Finset ℕ) → ℕ → ℕ → Prop :=
+fun U D p q =>
+  ∀ (Y : Finset ℕ),
+    (∃ W ∈ U, p ∈ W ∧ q ∈ W ∧ p < TwoChains.mn W ∧ TwoChains.mn W < q ∧ ∀ y ∈ Y, p < y → y < q → y ∈ W) ∨
+      ∃ E ∈ D, p ∉ E ∧ q ∉ E ∧ p < TwoChains.mx E ∧ TwoChains.mx E < q ∧ ∀ y ∈ E, p < y → y < q → y ∈ Y
+'TwoChains.IsSystem.exists_of_not_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.IsSystem.singleton_notMem_of_not_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoChains.IsSystem.exists_of_not_end : ∀ {n : ℕ} {F : Finset (Finset ℕ)},
+  TwoChains.IsSystem (Finset.Icc 1 n) F F →
+    ∀ {y : ℕ},
+      1 ≤ y →
+        y + 1 ≤ n →
+          (∀ G ∈ F, TwoChains.mn G ≠ y + 1) →
+            (∀ G ∈ F, TwoChains.mx G ≠ y + 1) →
+              ∃ W ∈ F,
+                ∃ T ∈ F,
+                  TwoChains.mn W = y ∧
+                    y + 1 ∈ W ∧ T ⊆ insert y W ∧ y ∈ T ∧ y + 1 ∉ T ∧ TwoChains.mn T < y ∧ y + 1 < TwoChains.mx T
+@TwoChains.IsSystem.singleton_notMem_of_not_end : ∀ {n : ℕ} {F : Finset (Finset ℕ)},
+  TwoChains.IsSystem (Finset.Icc 1 n) F F →
+    ∀ {y : ℕ},
+      1 ≤ y → y + 1 ≤ n → (∀ G ∈ F, TwoChains.mn G ≠ y + 1) → (∀ G ∈ F, TwoChains.mx G ≠ y + 1) → 2 ≤ y ∧ {y} ∉ F
+'TwoChains.IsSystem.erase_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoChains.card_erase_push_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwoChains.IsSystem.erase_push : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {U D : Finset (Finset α)}
+  {t : α},
+  TwoChains.IsSystem S U D →
+    t ∈ S →
+      (∀ W ∈ U, ¬TwoChains.Mex S W t) →
+        TwoChains.IsSystem (S.erase t) (TwoChains.eraseUp S U t) (TwoChains.pushDn S D t)
+@TwoChains.card_erase_push_le : ∀ {α : Type u_1} [inst : LinearOrder α] {S : Finset α} {U D : Finset (Finset α)}
+  {t : α},
+  (TwoChains.eraseUp S U t ∪ TwoChains.pushDn S D t).card ≤
+    (U ∪ D).card + {G ∈ U ∩ D | t ∈ G ∧ ∃ a ∈ S, a < t ∧ a ∉ G}.card
+def TwoChains.push.{u_1} : {α : Type u_1} → [LinearOrder α] → Finset α → α → Finset α → Finset α :=
+fun {α} [LinearOrder α] S t T => if t ∈ T then T.erase t ∪ {a ∈ S | a < t} else T
+def TwoChains.pushDn.{u_1} : {α : Type u_1} → [LinearOrder α] → Finset α → Finset (Finset α) → α → Finset (Finset α) :=
+fun {α} [LinearOrder α] S D t => {X ∈ Finset.image (TwoChains.push S t) D | ∃ a ∈ X, ∃ m ∈ S.erase t, m ∉ X ∧ m ≤ a}
